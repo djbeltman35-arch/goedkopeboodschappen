@@ -23,6 +23,22 @@ ERIK_ID = BV + '/over/#erik'
 ORG_ID = BV + '/#organisatie'
 HUB = BV + '/netwerk/'
 
+# ---------- Verhuisd naar bespaarvriend.nl (nov 2026): oude host -> submap ----------
+VERHUISD = {
+    'goedkopertanken.netlify.app': 'tanken', 'tankgoedkoper.netlify.app': 'tanken',
+    'vluchtwijzer.netlify.app': 'vliegtickets',
+    'vakantietoppers.netlify.app': 'vakantie', 'vakantiewijzer.netlify.app': 'vakantie',
+    'salderingscheck-nl.netlify.app': 'salderingscheck',
+}
+
+
+def verhuis_links(t):
+    """Vervangt adressen van verhuisde sites door hun nieuwe adres op bespaarvriend.nl (geen 301-omweg)."""
+    for host, sub in VERHUISD.items():
+        t = re.sub(r'https?://' + re.escape(host) + r'(?=/|"|\'|\s|<|\)|$)/?', BV + '/' + sub + '/', t)
+    return t
+
+
 # ---------- De sites in het netwerk ----------
 SITES = {
     'bespaarvriend':   {'naam': 'Bespaarvriend', 'url': BV, 'over': '/over/',
@@ -31,15 +47,15 @@ SITES = {
                         'wat': 'Supermarktprijzen vergelijken: zie per boodschappenlijst welke supermarkt het goedkoopst is, plus alle aanbiedingen.'},
     'stroomwekker':    {'naam': 'Stroomwekker', 'url': 'https://stroomwekker.eu', 'over': '/over/',
                         'wat': 'Voor een dynamisch energiecontract: de stroomprijs per kwartier, berichten bij lage prijzen en apparaten die vanzelf schakelen.'},
-    'salderingscheck': {'naam': 'Salderingscheck', 'url': 'https://salderingscheck-nl.netlify.app', 'over': '/over/',
+    'salderingscheck': {'naam': 'Salderingscheck', 'url': BV + '/salderingscheck', 'over': '/over/',
                         'wat': 'Bereken wat het einde van de salderingsregeling in 2027 jou kost en of een thuisbatterij zich terugverdient.'},
-    'tankwijzer':      {'naam': 'Tankwijzer', 'url': 'https://goedkopertanken.netlify.app', 'over': '/gids/over.html',
+    'tankwijzer':      {'naam': 'Tankwijzer', 'url': BV + '/tanken', 'over': '/gids/over.html',
                         'wat': 'Brandstofprijzen in Nederland, Duitsland en België vergelijken: waar tank je over de grens het goedkoopst?'},
     'euroroadrules':   {'naam': 'EuroRoadRules', 'url': 'https://euroroadrules.eu', 'over': '/nl/over-euroroadrules/',
                         'wat': 'Vignetten, tol en milieuzones in heel Europa, met een reiskosten- en tolcalculator voor je route.'},
-    'vluchtwijzer':    {'naam': 'Vluchtwijzer', 'url': 'https://vluchtwijzer.netlify.app', 'over': '/gids/',
+    'vluchtwijzer':    {'naam': 'Vluchtwijzer', 'url': BV + '/vliegtickets', 'over': '/gids/',
                         'wat': 'Vliegtickets vergelijken vanaf meerdere vliegvelden tegelijk, ook vanaf Weeze, Düsseldorf en Brussel.'},
-    'vakantiewijzer':  {'naam': 'Vakantiewijzer', 'url': 'https://vakantietoppers.netlify.app', 'over': '/gids/',
+    'vakantiewijzer':  {'naam': 'Vakantiewijzer', 'url': BV + '/vakantie', 'over': '/gids/',
                         'wat': 'Pakketreizen, all-inclusive, vakantieparken en campings vergelijken bij Nederlandse aanbieders.'},
     'foutcodezoeker':  {'naam': 'Foutcodezoeker', 'url': 'https://foutcodezoeker.nl', 'over': '/over-foutcodezoeker.html',
                         'wat': 'Foutcodes en storingen van witgoed, cv-ketels, warmtepompen, e-bikes en meer zelf oplossen, per merk en model.'},
@@ -328,6 +344,9 @@ def verwerk(map_, site):
         if rel.endswith('/index.html'):
             rel = rel[:-10] or '/'
         s = p.read_text(encoding='utf-8', errors='ignore')
+        s2 = verhuis_links(s)
+        if s2 != s:
+            p.write_text(s2, encoding='utf-8'); s = s2
         if 'nw-voet' in s or '<body' not in s or '</head>' not in s:
             continue
         if OVERSLAAN.search(rel):
@@ -354,6 +373,11 @@ def verwerk(map_, site):
         else:
             i = s.rfind('</body>'); s = s[:i] + VOET + s[i:]
         p.write_text(s, encoding='utf-8'); n += 1
+    for p in root.rglob('*'):
+        if p.is_file() and p.suffix in ('.xml', '.txt', '.js', '.json', '.webmanifest') and p.stat().st_size < 20_000_000 and '.git' not in p.parts:
+            t = p.read_text(encoding='utf-8', errors='ignore'); t2 = verhuis_links(t)
+            if t2 != t:
+                p.write_text(t2, encoding='utf-8')
     print(f'netwerk {site}: {n} pagina\'s gekoppeld, {nb} met inhoudelijke links')
 
 
