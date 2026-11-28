@@ -31,6 +31,37 @@ def _zin(r):
     if not r: return ""
     lab, t, lw, lp, hw, hp, e, n = r
     return f"{lab} is vandaag het goedkoopst bij {lw}: {eur(eff_unit(lp))} per {e} ({lp[1]}). Bij {hw} betaal je {eur(eff_unit(hp))} per {e}."
+# Mandjes per categorie (zelfde eerlijke regels als het vaste mandje: alleen wat bij alle meegenomen winkels ligt).
+def _mandje(lijst, minimum):
+    try: res, termen = pakket_kosten(lijst, OMREKEN, minimum=minimum)
+    except Exception: return None
+    return (res, termen) if len(res) >= 3 and len(termen) >= minimum else None
+def _ranglijst(m, eenheid="dit mandje"):
+    res, termen = m
+    return ('<div class="tblwrap"><table class="ptable"><thead><tr><th>#</th><th>Supermarkt</th><th style="text-align:right">Totaal</th></tr></thead><tbody>'
+            + "".join(f'<tr><td>{i + 1}</td><td><a href="/supermarkt/{stores[r["si"]]["id"]}/">{esc(nm(r["si"]))}</a></td><td class="p">{eur(r["tot"])}</td></tr>' for i, r in enumerate(res))
+            + f'</tbody></table></div><p class="note">{esc(eenheid[0].upper() + eenheid[1:])}: {", ".join(esc(t) for t in termen)}. Per winkel het voordeligste vergelijkbare product voor dezelfde hoeveelheid, inclusief lopende aanbiedingen. Bijgewerkt op {DATUM}.</p>')
+def _mzin(m, wat):
+    if not m: return ""
+    res, termen = m; lo, hi = res[0], res[-1]
+    return f"Voor {wat} is {nm(lo['si'])} vandaag het goedkoopst: {len(termen)} producten kosten daar {eur(lo['tot'])}, bij {nm(hi['si'])} {eur(hi['tot'])} ({round((hi['tot'] / lo['tot'] - 1) * 100)}% meer)."
+_GF = [("bananen", 1, "kg"), ("appels", 1, "kg"), ("peren", 1, "kg"), ("sinaasappels", 1, "kg"), ("mandarijnen", 1, "kg"), ("druiven", .5, "kg"), ("aardappelen", 2, "kg"), ("uien", 1, "kg"),
+       ("wortels", 1, "kg"), ("tomaten", .5, "kg"), ("komkommer", 1, "st"), ("paprika", .5, "kg"), ("broccoli", .5, "kg"), ("champignons", .25, "kg"), ("prei", .5, "kg"), ("courgette", .5, "kg"), ("ijsbergsla", 1, "st"), ("spinazie", .3, "kg")]
+_VL = [("kipfilet", .5, "kg"), ("kippendijen", .5, "kg"), ("gehakt", .5, "kg"), ("rundergehakt", .5, "kg"), ("speklapjes", .5, "kg"), ("varkenshaas", .5, "kg"), ("hamburgers", .4, "kg"),
+       ("rookworst", .275, "kg"), ("shoarma", .4, "kg"), ("slavinken", .4, "kg"), ("ham", .15, "kg"), ("kipdrumsticks", 1, "kg")]
+_gf_m, _vl_m = _mandje(_GF, 8), _mandje(_VL, 6)
+_pk = PAK if PAK and len(PAK) >= 3 else None
+_pk_m = (_pk, PAKTERMEN) if _pk else None
+# Grootste prijsverschillen per product in het vaste mandje
+_versch = []
+if _pk:
+    for i, t in enumerate(PAKTERMEN):
+        vals = sorted((r["regels"][i][1], r["si"]) for r in _pk)
+        if vals[0][0] > 0: _versch.append((vals[-1][0] / vals[0][0], t, vals[0], vals[-1]))
+    _versch.sort(reverse=True)
+_versch_tab = ('<div class="tblwrap"><table class="ptable"><thead><tr><th>Product</th><th>Goedkoopst</th><th>Duurst</th><th style="text-align:right">Verschil</th></tr></thead><tbody>'
+    + "".join(f'<tr><td><a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a></td><td>{esc(nm(lo[1]))} {eur(lo[0])}</td><td>{esc(nm(hi[1]))} {eur(hi[0])}</td><td class="p">{round((f - 1) * 100)}%</td></tr>' for f, t, lo, hi in _versch[:10])
+    + f'</tbody></table></div><p class="note">Prijs voor dezelfde hoeveelheid uit het vaste mandje, bij de {len(_pk) if _pk else 0} vergeleken supermarkten. Bijgewerkt op {DATUM}.</p>') if _versch else ""
 _kof_tab, _kof1 = _soort([("koffiebonen", "Koffiebonen"), ("filterkoffie", "Filterkoffie (gemalen)"), ("koffiepads", "Koffiepads"), ("koffiecups", "Koffiecups"), ("oploskoffie", "Oploskoffie")])
 _was_tab, _was1 = _soort([("wasmiddel-vloeibaar", "Vloeibaar wasmiddel"), ("waspoeder", "Waspoeder"), ("wascapsules", "Wascapsules"), ("wasverzachter", "Wasverzachter")])
 _hond_tab, _hond1 = _soort([("hondenbrokken", "Hondenbrokken"), ("hondenvoer", "Hondenvoer (nat)"), ("kattenbrokken", "Kattenbrokken"), ("kattenvoer-natvoer", "Kattenvoer (nat)"), ("kattenbakvulling", "Kattenbakvulling")])
@@ -133,6 +164,50 @@ KB = [
    ("Mag je ontdooid eten opnieuw invriezen?", "Rauw ontdooid vlees niet. Als je het eerst kookt, mag het gerecht wel weer de vriezer in.")],
   [("/besparen/", "Meer bespaartips"), ("/maaltijden/", "Goedkope maaltijden")]),
 ]
+if _gf_m: KB.append(("goedkoopste-supermarkt-groente-fruit", "Goedkoopste supermarkt voor groente en fruit", "🥦", _mzin(_gf_m, "groente en fruit"),
+  [("Ranglijst van vandaag", _ranglijst(_gf_m, "groente- en fruitmandje")),
+   ("Zo bespaar je op groente en fruit", "<ul><li>Koop wat in het seizoen is: dan is het goedkoper en lekkerder.</li><li>Diepvriesgroente is het hele jaar goedkoop en even gezond.</li><li>Losse groente is soms goedkoper dan voorverpakt; vergelijk de prijs per kilo.</li></ul>")],
+  [("Welke supermarkt is het goedkoopst voor groente en fruit?", _mzin(_gf_m, "groente en fruit")), ("Is diepvriesgroente goedkoper?", "Vaak wel, en het is net zo gezond. Je gooit ook minder weg.")],
+  [("/categorie/", "Alle categorieën"), ("/kennisbank/seizoensgroente/", "Groente van het seizoen")]))
+if _vl_m: KB.append(("goedkoopste-supermarkt-vlees", "Goedkoopste supermarkt voor vlees", "🥩", _mzin(_vl_m, "vlees"),
+  [("Ranglijst van vandaag", _ranglijst(_vl_m, "vleesmandje")),
+   ("Zo bespaar je op vlees", "<ul><li>Kippendijen en gehakt zijn per kilo vaak goedkoper dan kipfilet of biefstuk.</li><li>Grote verpakkingen zijn per kilo goedkoper: vries porties in.</li><li>Vlees is vaak in de aanbieding: kijk naar de acties van deze week.</li><li>Eet een paar dagen per week vegetarisch; peulvruchten en eieren zijn goedkoop.</li></ul>")],
+  [("Welke supermarkt is het goedkoopst voor vlees?", _mzin(_vl_m, "vlees")), ("Mag je vlees invriezen?", "Ja, vers vlees kan tot de datum op de verpakking in de vriezer. Ontdooi het in de koelkast.")],
+  [("/aanbiedingen/", "Aanbiedingen van deze week"), ("/kennisbank/invriezen/", "Slim invriezen")]))
+if _pk_m: KB.append(("wat-kost-een-boodschappenmandje", "Wat kost een gemiddeld boodschappenmandje?", "🧺",
+  f"Ons vaste mandje van {len(PAKTERMEN)} gewone boodschappen kost vandaag gemiddeld {eur(statistics.mean(r['tot'] for r in _pk))}: van {eur(_pk[0]['tot'])} bij {nm(_pk[0]['si'])} tot {eur(_pk[-1]['tot'])} bij {nm(_pk[-1]['si'])}.",
+  [("Het mandje per supermarkt", _ranglijst(_pk_m, "het vaste mandje")),
+   ("Wat zit erin?", "<p>Gewone boodschappen voor een huishouden: zuivel, brood en beleg, groente en fruit, vlees, pasta en rijst, drinken en schoonmaakmiddelen. Per winkel het voordeligste vergelijkbare product, voor dezelfde hoeveelheid. Waarom het aantal per dag kan verschillen, lees je op <a href=\"/zo-vergelijken-wij/\">zo vergelijken wij</a>.</p>"),
+   ("Wat geef jij uit?", "<p>Zet je eigen boodschappen op <a href=\"/\">je lijst</a> en zie wat ze bij elke supermarkt kosten. Het Nibud geeft richtbedragen per huishouden; met de goedkoopste supermarkt en huismerken zit je daar vaak flink onder.</p>")],
+  [("Wat kost een boodschappenmandje?", f"Vandaag gemiddeld {eur(statistics.mean(r['tot'] for r in _pk))} voor {len(PAKTERMEN)} gewone boodschappen, afhankelijk van de supermarkt."),
+   ("Welke supermarkt is het goedkoopst?", f"Voor ons vaste mandje is dat vandaag {nm(_pk[0]['si'])} met {eur(_pk[0]['tot'])}.")],
+  [("/goedkoopste-supermarkt/", "Goedkoopste supermarkt"), ("/prijsindex/", "Prijsindex: worden boodschappen duurder?"), ("/boodschappen-per-week/", "Boodschappen per week")]))
+if _versch: KB.append(("prijsverschillen-supermarkten", "Prijsverschillen tussen supermarkten: bij deze producten scheelt het het meest", "↔️",
+  f"Voor exact dezelfde boodschappen betaal je bij {nm(_pk[-1]['si'])} {round((_pk[-1]['tot'] / _pk[0]['tot'] - 1) * 100)}% meer dan bij {nm(_pk[0]['si'])}. Per product is het verschil soms veel groter.",
+  [("Grootste verschillen per product", _versch_tab),
+   ("Wat betekent dit voor jou?", "<p>Geen enkele supermarkt is overal het goedkoopst. Bij de ene winkel is vlees voordelig, bij de andere groente of drinken. Doe je je boodschappen bij één winkel, kies dan de winkel die voor <b>jouw</b> lijst het goedkoopst is.</p>")],
+  [("Hoe groot zijn de prijsverschillen tussen supermarkten?", f"Voor ons vaste mandje {round((_pk[-1]['tot'] / _pk[0]['tot'] - 1) * 100)}% tussen de goedkoopste en de duurste. Per product kan het meer dan het dubbele schelen."),
+   ("Is één supermarkt altijd het goedkoopst?", "Nee. Per product verschilt het. Vergelijk daarom je eigen lijst.")],
+  [("/", "Vergelijk je eigen lijst"), ("/goedkoopste-supermarkt/", "Goedkoopste supermarkt")]))
+KB.append(("goedkoop-boodschappen-gezin", "Goedkoop boodschappen doen met een gezin", "👨‍👩‍👧",
+  "Met een gezin tellen kleine verschillen op. Met een weekmenu, huismerken en de goedkoopste winkel voor jouw lijst houd je elke week meer over.",
+  [("1. Plan de week", "<p>Maak een weekmenu en één boodschappenlijst. Kies gerechten die ingrediënten delen, zoals gehakt voor macaroni en voor gehaktballen. Ons <a href=\"/maaltijden/weekmenu/\">goedkope weekmenu</a> rekent het voor je uit.</p>"),
+   ("2. Kies de goedkoopste winkel voor jouw lijst", "<p>Zet alles op <a href=\"/\">je lijst</a>. De site rekent uit bij welke supermarkt alles samen het minst kost. Met <a href=\"/\">samen een lijst delen</a> kan iedereen in huis aanvullen.</p>"),
+   ("3. Huismerk en grote verpakkingen", f"<p>Huismerken zijn vandaag gemiddeld {_huis_pct}% goedkoper dan A-merken. Grote pakken pasta, rijst, yoghurt en wasmiddel zijn per kilo of liter meestal goedkoper.</p>"),
+   ("4. Lunch en tussendoortjes zelf maken", "<p>Brood smeren en fruit meegeven is veel goedkoper dan losse koeken en pakjes. Zie de <a href=\"/lunchtrommel/\">lunchtrommel-tips</a>.</p>"),
+   ("5. Kook groot, vries in", "<p>Kook dubbel en vries een portie in. Zo heb je een avond zonder kosten of afhaal.</p>")],
+  [("Wat kosten boodschappen voor een gezin?", "Dat hangt af van je lijst en je winkel. Gebruik het weekmenu op deze site om te zien wat een week avondeten voor 4 personen vandaag kost."),
+   ("Hoe bespaar ik het meest?", "Plan de week, kies huismerken en doe je boodschappen bij de winkel die voor jouw lijst het goedkoopst is.")],
+  [("/maaltijden/weekmenu/", "Goedkoop weekmenu"), ("/boodschappen-per-week/", "Boodschappen per week"), ("/lunchtrommel/", "Lunchtrommel")]))
+KB.append(("echte-aanbieding-herkennen", "Zo herken je een echte aanbieding", "🔍",
+  "Niet elke aanbieding is echt voordelig. Soms is de normale prijs vlak ervoor verhoogd, of is een ander product zonder actie nog goedkoper.",
+  [("Vergelijk met de normale prijs", "<p>Wij bewaren elke dag de prijzen. Bij een aanbieding zie je of de prijs nu echt <b>lager dan normaal</b> is. Normaal is het midden van de laatste 30 metingen bij die winkel.</p>"),
+   ("Kijk naar de prijs per kilo", "<p>Een actie op een klein pak kan per kilo duurder zijn dan een groot pak zonder actie. Of een huismerk is zonder korting goedkoper dan een A-merk in de aanbieding.</p>"),
+   ("Vaak in de aanbieding? Niet hamsteren", "<p>Bij veel acties staat hoe vaak het product de weken ervoor in de aanbieding was. Is dat vaak, dan komt de korting snel terug en hoef je niet in te slaan.</p>"),
+   ("Reken de korting uit", "<p>1+1 gratis is 50% korting, 2e halve prijs maar 25%. Zie <a href=\"/kennisbank/aanbiedingen-uitgelegd/\">hoeveel korting een actie echt is</a>.</p>")],
+  [("Hoe weet ik of een aanbieding echt is?", "Vergelijk met de normale prijs en met de prijs per kilo bij andere winkels. Op deze site zie je bij elke actie of de prijs lager is dan normaal."),
+   ("Zijn aanbiedingen altijd goedkoper?", "Nee. Soms is hetzelfde product elders zonder actie goedkoper, of is een huismerk voordeliger.")],
+  [("/aanbiedingen/", "Aanbiedingen van deze week"), ("/kennisbank/wanneer-nieuwe-aanbiedingen/", "Wanneer beginnen de nieuwe aanbiedingen?")]))
 if _kof_tab: KB.append(("koffie-goedkoopst", "Waar is koffie het goedkoopst? Bonen, filter, pads en cups", "☕", _zin(_kof1),
   [("Prijzen van vandaag", _kof_tab),
    ("Welke soort is het voordeligst?", "<p>Per kopje zijn koffiebonen en filterkoffie bijna altijd het goedkoopst. Pads en vooral cups kosten per kilo vele malen meer, omdat je voor het gemak en de verpakking betaalt.</p>"),
