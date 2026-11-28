@@ -307,9 +307,12 @@ def mark_bad(arr, ref=None):
     bad = {id(p) for p in arr if vgl_unit(p) is not None and (vgl_unit(p) > med * 3 or vgl_unit(p) < med / 3)}
     # Heel lage prijzen die bij minstens twee supermarkten ongeveer gelijk zijn, zijn echt (prijsvechters zoals rode kool,
     # appelmoes of stroopwafels voor een paar dubbeltjes), geen fout in de data.
+    # Streng: bij minstens 3 supermarkten, met ongeveer dezelfde prijs per kilo én dezelfde verpakkingsgrootte.
     laag = [p for p in arr if id(p) in bad and med / 12 <= vgl_unit(p) < med / 3]
+    hoev = lambda p: eff(p) / vgl_unit(p)
     for p in laag:
-        if any(q[0] != p[0] and 0.5 <= vgl_unit(q) / vgl_unit(p) <= 2 for q in laag): bad.discard(id(p))
+        zelfde = {q[0] for q in laag if 0.67 <= vgl_unit(q) / vgl_unit(p) <= 1.5 and 0.85 <= hoev(q) / hoev(p) <= 1.18}
+        if len(zelfde) >= 3: bad.discard(id(p))
     BAD.update(bad)
     return bad
 def rank(p):
