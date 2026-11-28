@@ -6,6 +6,35 @@ _pp_week = eur(bedrag(1, lo[1])) if all(k in _g for k in ("bedrag", "lo")) else 
 
 def _l(href, tekst): return f'<a href="{href}">{tekst}</a>'
 
+# Artikelen met eigen, actuele prijzen: per soort de goedkoopste en duurste supermarkt (prijs per kilo, liter of stuk).
+import collections
+_EH = {"kg": "kilo", "l": "liter", "st": "stuk"}
+def _soort(termen):
+    rijen, eerste = [], None
+    for t, label in termen:
+        try: ps = [(si, p) for si, p in per_store(matches(t), t).items() if eff_unit(p) and stores[si]["id"] not in BIO_WINKELS]
+        except Exception: ps = []
+        eh = collections.Counter(p[6] for _, p in ps).most_common(1)[0][0] if ps else None
+        ps = sorted([(si, p) for si, p in ps if p[6] == eh], key=lambda x: eff_unit(x[1]))
+        if len(ps) < 3: continue
+        (lo_s, lo_p), (hi_s, hi_p) = ps[0], ps[-1]
+        r = (label, t, nm(lo_s), lo_p, nm(hi_s), hi_p, _EH.get(eh, eh), len(ps))
+        rijen.append(r); eerste = eerste or r
+    if not rijen: return "", None
+    href = lambda t: f"/vergelijk/{slug(t)}/"
+    tab = ('<div class="tblwrap"><table class="ptable"><thead><tr><th>Soort</th><th>Goedkoopst</th><th style="text-align:right">Per eenheid</th><th>Duurst</th><th style="text-align:right">Per eenheid</th></tr></thead><tbody>'
+           + "".join(f'<tr><td><a href="{href(t)}">{esc(lab)}</a></td><td><b>{esc(lw)}</b><br><small>{esc(lp[1])}</small></td><td class="p">{eur(eff_unit(lp))}/{e}</td><td>{esc(hw)}</td><td class="p">{eur(eff_unit(hp))}/{e}</td></tr>'
+                     for lab, t, lw, lp, hw, hp, e, n in rijen) + '</tbody></table></div>'
+           + f'<p class="note">Goedkoopste vergelijkbare product per supermarkt (zonder biologische winkels), prijs per kilo, liter of stuk, inclusief lopende aanbiedingen. Bijgewerkt op {DATUM}. Tik op een soort voor alle prijzen per winkel.</p>')
+    return tab, eerste
+def _zin(r):
+    if not r: return ""
+    lab, t, lw, lp, hw, hp, e, n = r
+    return f"{lab} is vandaag het goedkoopst bij {lw}: {eur(eff_unit(lp))} per {e} ({lp[1]}). Bij {hw} betaal je {eur(eff_unit(hp))} per {e}."
+_kof_tab, _kof1 = _soort([("koffiebonen", "Koffiebonen"), ("filterkoffie", "Filterkoffie (gemalen)"), ("koffiepads", "Koffiepads"), ("koffiecups", "Koffiecups"), ("oploskoffie", "Oploskoffie")])
+_was_tab, _was1 = _soort([("wasmiddel-vloeibaar", "Vloeibaar wasmiddel"), ("waspoeder", "Waspoeder"), ("wascapsules", "Wascapsules"), ("wasverzachter", "Wasverzachter")])
+_hond_tab, _hond1 = _soort([("hondenbrokken", "Hondenbrokken"), ("hondenvoer", "Hondenvoer (nat)"), ("kattenbrokken", "Kattenbrokken"), ("kattenvoer-natvoer", "Kattenvoer (nat)"), ("kattenbakvulling", "Kattenbakvulling")])
+
 KB = [
  ("prijs-per-kilo", "Prijs per kilo of liter: zo vergelijk je eerlijk", "📏",
   "Een groot pak lijkt duur, maar is vaak goedkoper. Kijk daarom naar de prijs per kilo of liter.",
@@ -104,6 +133,24 @@ KB = [
    ("Mag je ontdooid eten opnieuw invriezen?", "Rauw ontdooid vlees niet. Als je het eerst kookt, mag het gerecht wel weer de vriezer in.")],
   [("/besparen/", "Meer bespaartips"), ("/maaltijden/", "Goedkope maaltijden")]),
 ]
+if _kof_tab: KB.append(("koffie-goedkoopst", "Waar is koffie het goedkoopst? Bonen, filter, pads en cups", "☕", _zin(_kof1),
+  [("Prijzen van vandaag", _kof_tab),
+   ("Welke soort is het voordeligst?", "<p>Per kopje zijn koffiebonen en filterkoffie bijna altijd het goedkoopst. Pads en vooral cups kosten per kilo vele malen meer, omdat je voor het gemak en de verpakking betaalt.</p>"),
+   ("Zo bespaar je op koffie", "<ul><li>Vergelijk de prijs per kilo, niet per pak.</li><li>Huismerk koffie is vaak flink goedkoper dan een A-merk.</li><li>Koffie is houdbaar: sla in als het in de aanbieding is.</li></ul>")],
+  [("Waar is koffie het goedkoopst?", _zin(_kof1)), ("Zijn koffiecups duur?", "Ja, per kilo zijn cups en capsules veel duurder dan bonen of filterkoffie. Vergelijk de prijs per kilo in de tabel.")],
+  [("/vergelijk/koffiebonen/", "Koffiebonen vergelijken"), ("/huismerk-of-a-merk/", "Huismerk of A-merk"), ("/aanbiedingen/", "Aanbiedingen van deze week")]))
+if _was_tab: KB.append(("wasmiddel-goedkoopst", "Goedkoopste wasmiddel: vloeibaar, poeder en capsules vergeleken", "🧺", _zin(_was1),
+  [("Prijzen van vandaag", _was_tab),
+   ("Waar moet je op letten?", "<p>Vergelijk de prijs per liter of kilo, of nog beter: per wasbeurt. Het aantal wasbeurten staat op de verpakking. Capsules zijn handig, maar per wasbeurt meestal duurder.</p>"),
+   ("Zo bespaar je op wasmiddel", "<ul><li>Doseer volgens de verpakking: te veel helpt niet.</li><li>Huismerk wasmiddel wast vaak even schoon.</li><li>Wasmiddel bederft niet: koop groot als het in de aanbieding is.</li></ul>")],
+  [("Wat is het goedkoopste wasmiddel?", _zin(_was1)), ("Zijn wascapsules duurder?", "Meestal wel, per wasbeurt. Ze zijn wel makkelijk te doseren.")],
+  [("/vergelijk/wasmiddel-vloeibaar/", "Vloeibaar wasmiddel vergelijken"), ("/vergelijk/waspoeder/", "Waspoeder vergelijken")]))
+if _hond_tab: KB.append(("dierenvoer-goedkoopst", "Goedkoopste hondenvoer en kattenvoer bij de supermarkt", "🐾", _zin(_hond1),
+  [("Prijzen van vandaag", _hond_tab),
+   ("Brokken of natvoer?", "<p>Per kilo zijn brokken veel goedkoper dan natvoer, want natvoer bestaat voor een groot deel uit water. Kijk bij het vergelijken dus naar de prijs per kilo binnen dezelfde soort.</p>"),
+   ("Zo bespaar je op dierenvoer", "<ul><li>Huismerk dierenvoer voldoet vaak aan dezelfde eisen.</li><li>Grote zakken brokken zijn per kilo goedkoper.</li><li>Vraag je dierenarts bij een speciaal dieet.</li></ul>")],
+  [("Waar is hondenvoer het goedkoopst?", _zin(_hond1)), ("Is supermarkt-dierenvoer goed genoeg?", "Volledig voer uit de supermarkt bevat alles wat een gezond dier nodig heeft. Bij een speciaal dieet geeft de dierenarts het beste advies.")],
+  [("/vergelijk/hondenbrokken/", "Hondenbrokken vergelijken"), ("/vergelijk/kattenbrokken/", "Kattenbrokken vergelijken")]))
 
 ch, cld = crumbs(("Kennisbank", None))
 _kb_body = '<p><a href="/kennisbank/wanneer-nieuwe-aanbiedingen/"><b>📅 Wanneer beginnen de nieuwe aanbiedingen?</b></a> Per supermarkt de startdag van de folder.</p><ul class="alkaart">' + "".join(f'<li><p class="alkop">{ic} <a href="/kennisbank/{sl}/"><b>{esc(t)}</b></a></p><p class="sub">{esc(i)}</p></li>' for sl, t, ic, i, *_ in KB) + '</ul>'
@@ -120,7 +167,7 @@ for sl, titel, ic, intro, secties, faq, links in KB:
     andere = [k for k in KB if k[0] != sl][:4]
     body += faq_html(faq) + '<h2>Meer uitleg</h2><ul class="links">' + "".join(f'<li><a href="/kennisbank/{k[0]}/">{k[2]} {esc(k[1])}</a></li>' for k in andere) + '<li><a href="/kennisbank/">Alle artikelen</a></li></ul>'
     art = {"@context": "https://schema.org", "@type": "Article", "headline": titel, "description": intro, "inLanguage": "nl-NL",
-           "author": {"@type": "Person", "name": "Erik"}, "publisher": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE},
+           "author": {"@type": "Person", "name": "Erik Beltman"}, "publisher": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE},
            "dateModified": datetime.date.today().isoformat(), "mainEntityOfPage": f"{BASE}{path}"}
     desc = intro if len(intro) >= 110 else intro + " " + faq[0][1]
     desc = desc if len(desc) <= 158 else desc[:desc.rfind(" ", 0, 150)] + "…"
