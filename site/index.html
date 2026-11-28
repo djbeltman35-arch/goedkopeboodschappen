@@ -469,7 +469,9 @@ const vreemd=(x,t)=>!t.includes(x)&&(EXCL.has(x)||!t.some(w=>samenOk(w)&&x.endsW
 const words=p=>p.w??(p.w=p.hay.filter(x=>!/^[\d,.%+]+[a-z]*$/.test(x)&&!UNITW.has(x)).length);
 const rank=p=>p.bad?1e6+eff(p):vglUnit(p)??(eff(p)*1000);
 // Een prijs per kilo of liter die ver van de rest afwijkt, komt bijna altijd door een verkeerde maat in de data.
-function markBad(arr,ref=arr){for(const p of arr)p.bad=false;const u=ref.map(vglUnit).filter(v=>v!=null).sort((a,b)=>a-b);if(u.length<3)return;const med=u[Math.floor(u.length/2)];for(const p of arr){const v=vglUnit(p);p.bad=v!=null&&(v>med*3||v<med/3)}}
+function markBad(arr,ref=arr){for(const p of arr)p.bad=false;const u=ref.map(vglUnit).filter(v=>v!=null).sort((a,b)=>a-b);if(u.length<3)return;const med=u[Math.floor(u.length/2)];for(const p of arr){const v=vglUnit(p);p.bad=v!=null&&(v>med*3||v<med/3)}
+  // Heel lage prijzen die bij minstens twee supermarkten ongeveer gelijk zijn, zijn echt (rode kool, appelmoes, stroopwafels voor een paar dubbeltjes).
+  const laag=arr.filter(p=>p.bad&&vglUnit(p)<med/3&&vglUnit(p)>=med/12);for(const p of laag)if(laag.some(q=>q[0]!==p[0]&&vglUnit(q)/vglUnit(p)>=.5&&vglUnit(q)/vglUnit(p)<=2))p.bad=false}
 // Afgekeurd door de mediaan over alle eenheden samen, maar zelfde eenheid als bij de meeste winkels, korte naam en een prijs
 // die past bij de rest in die eenheid: dan telt het gewoon mee (avocado per stuk tussen avocado's per kilo). Gelijk aan redden() in vergelijk.py.
 function redden(cand,gmin,wq=words,ref=cand){const eh=p=>p.lit?"l":p[6],n={},z=new Set();for(const p of cand){if(vglUnit(p)==null)continue;const k=p[0]+"|"+eh(p);if(z.has(k))continue;z.add(k);n[eh(p)]=(n[eh(p)]||0)+1}
