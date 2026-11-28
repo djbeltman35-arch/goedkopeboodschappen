@@ -30,6 +30,8 @@ sed -i "s/__BOUW__/$(date +%Y%m%d%H%M%S)/" "$OUT/sw.js"
 python3 scripts/bouw_paginas.py "$OUT"
 # Installeerbalk en vaste home/terug-knoppen op alle pagina's
 python3 scripts/installeerknop.py "$OUT"
+# Het Bespaarvriend-netwerk: gedeelde maker/uitgever, inhoudelijke links naar de andere sites, footerlink
+python3 netwerk/netwerk.py "$OUT" boodschappen
 echo "klaar: $(find "$OUT" -type f | wc -l) bestanden in $OUT"
 
 # Snelheid: stijlblad verkleinen (commentaar en overbodige spaties weg)
