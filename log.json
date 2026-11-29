@@ -390,5 +390,21 @@
   "slot": "19:00",
   "onderwerp": "/hoe-werkt-het/ (welke stekkers)",
   "tekst": "Welke slimme stekker werkt met Stroomwekker? 🔌"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "deals"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Alvast voor volgende week 💰",
+  "stijl": "deals"
  }
 ]
