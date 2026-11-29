@@ -406,5 +406,14 @@
   "onderwerp": "vandaag.json aanbiedingen",
   "tekst": "Alvast voor volgende week 💰",
   "stijl": "deals"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "bespaarvriend",
+  "slot": "16:00 (vervangen door r2)",
+  "onderwerp": "/isde-subsidie/",
+  "tekst": "ISDE-subsidie 2027: wat verandert er? 🏠",
+  "stijl": "telefoon",
+  "opening": "getal"
  }
 ]
