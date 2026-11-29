@@ -197,8 +197,11 @@ class Reel:
         if s.punten:
             # opbouw: woorden van de haak komen er op de achtste noten in; bij de drop klapt alles groot
             if h.get("boven"):
-                a = ease_back(seg(t, 0.0, 0.35))
-                pop_laag(img, tekstlaag(h["boven"], font(KOP, 100), s.m["kaart"]), W / 2, 520, a)
+                a = ease_back(seg(t, 0.0, 0.35)); yb0 = 520
+                if h.get("getal") is None:   # bij een haak van 3 regels schuift "boven" mee omhoog, zodat ze niet overlappen
+                    f_, r_ = wrap(d, h.get("groot", ""), KOP, 960, 210, 110, 3)
+                    yb0 = min(520, 860 - (len(r_) - 1) * f_.size * 0.55 - f_.size * 0.62 - 75)
+                pop_laag(img, tekstlaag(h["boven"], font(KOP, 100), s.m["kaart"]), W / 2, yb0, a)
             if h.get("getal") is not None:
                 k = ease_out(seg(t, 0.15, BAR - 0.15)); g = int(round(h["getal"] * k))
                 schud = math.sin(t * 50) * 8 * seg(t, 0.15, BAR - 0.15) * (1 - seg(t, BAR - 0.3, BAR))
