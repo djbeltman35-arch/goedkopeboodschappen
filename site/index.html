@@ -439,6 +439,7 @@ function matches0(q,prefix=true,pool=S.prods,basis=false){klaar();
   if(/(?:^|[^a-z])[a-z]['’‘`´][a-z0-9]+\s*$/i.test(String(q))) prefix=false;
   const t=norm(q).split(" ").filter(Boolean); if(!t.length) return [];
   if(!basis&&VARNORM.has(t.join(" "))) return variant(VARNORM.get(t.join(" ")),pool);
+  if(pool===S.prods&&pool.length>2000){const c=idxKandidaten(t);pool=pool.filter(p=>c.has(p))}
   // Een zoekwoord past als heel woord, als eind van een samengesteld woord (scharreleieren, roomboter) of, voor het laatste woord, als begin.
   // Een bijvoeglijk naamwoord vóór het laatste zoekwoord telt met of zonder -e (glutenvrij/glutenvrije spaghetti, gekookte/gekookt).
   const bijv=(x,w)=>w.length>=5&&(x===w+"e"||(w.endsWith("e")&&x===w.slice(0,-1)));
@@ -1361,7 +1362,8 @@ document.addEventListener("submit",e=>{if(e.target.id==="mailf"){e.preventDefaul
 const rust=()=>new Promise(r=>setTimeout(r,0));
 async function klaarInStukjes(){const P=S.prods;let t0=performance.now();
   while(S.todoL<P.length||S.todo<P.length){if(S.todoL<P.length){const p=P[S.todoL++];p.lk=link(p);Map.prototype.set.call(S.byLink,p.lk,p)}else prep(P[S.todo++]);
-    if(performance.now()-t0>12){await rust();t0=performance.now()}}}
+    if(performance.now()-t0>12){await rust();t0=performance.now()}}
+  while(idxNog()){idxEen();if(performance.now()-t0>12){await rust();t0=performance.now()}}}
 let zoekNr=0;
 $("f").addEventListener("submit",async e=>{e.preventDefault();$("q").blur();const nr=++zoekNr;
   const b=$("f").querySelector("button[type=submit],.btn");if(b)b.setAttribute("aria-busy","true");
@@ -1411,11 +1413,25 @@ S.todo=0;S.todoA=0;
 function prep(p){p.hay=norm(p[1]+" "+(p[4]||"")).split(" ");p.merk=S.amerk?merkVan(p[1],sid(p[0])):""}
 function prepA(o){o.merk=merkVan(o.n,o.s);o.hay=norm(o.n+" "+(o.sz||"")).split(" ")}
 function klaar(){linksKlaar();const P=S.prods;for(;S.todo<P.length;S.todo++)prep(P[S.todo])}
+// Zoekindex (snelheid, nov 2026): per woord uit de productnamen de producten waarin het staat. Zoeken bekijkt daardoor
+// alleen producten met een woord dat op de zoekterm lijkt, in plaats van alle ± 100.000 producten. De uitkomst is precies gelijk:
+// elk woord dat volgens matches0 past (heel woord, eind of begin van een woord, met/zonder -e, -elen/-els, aan elkaar geschreven)
+// bevat de "kern" van het zoekwoord, dus de kandidaten zijn altijd een ruime bovengrens.
+const IDX={arr:null,n:0,woord:new Map(),cache:new Map(),cacheN:-1};
+function idxReset(){if(IDX.arr!==S.prods){IDX.arr=S.prods;IDX.n=0;IDX.woord=new Map();IDX.cache.clear();IDX.cacheN=-1}}
+const idxNog=()=>{idxReset();return IDX.n<S.prods.length&&IDX.n<S.todo};
+function idxEen(){const p=S.prods[IDX.n++];for(const x of new Set(p.hay)){let a=IDX.woord.get(x);if(!a)IDX.woord.set(x,a=[]);a.push(p)}}
+const idxKern=w=>w.length>=6?w.slice(0,-2):w.length>=5?w.slice(0,-1):w;
+function idxKandidaten(t){while(idxNog())idxEen();if(IDX.cacheN!==IDX.n){IDX.cache.clear();IDX.cacheN=IDX.n}let sel=null;
+  for(const w of t){const k=idxKern(w);let set=IDX.cache.get(k);
+    if(!set){set=new Set();for(const [x,a] of IDX.woord)if(x.includes(k))for(const p of a)set.add(p);IDX.cache.set(k,set)}
+    sel=sel?new Set([...sel].filter(p=>set.has(p))):set;if(!sel.size)break}
+  return sel||new Set()}
 function klaarA(){const O=S.offers;for(;S.todoA<O.length;S.todoA++)prepA(O[S.todoA])}
 let achterBezig=false;
 function achtergrond(){if(achterBezig)return;achterBezig=true;
   const stap=()=>{const t0=performance.now(),P=S.prods,O=S.offers;
-    while(performance.now()-t0<8){if(S.todoL<P.length){const p=P[S.todoL++];p.lk=link(p);Map.prototype.set.call(S.byLink,p.lk,p)}else if(S.todo<P.length)prep(P[S.todo++]);else if(S.todoA<O.length)prepA(O[S.todoA++]);else{achterBezig=false;return}}
+    while(performance.now()-t0<8){if(S.todoL<P.length){const p=P[S.todoL++];p.lk=link(p);Map.prototype.set.call(S.byLink,p.lk,p)}else if(S.todo<P.length)prep(P[S.todo++]);else if(idxNog())idxEen();else if(S.todoA<O.length)prepA(O[S.todoA++]);else{achterBezig=false;return}}
     setTimeout(stap,0)};
   setTimeout(stap,0)}
 // Per winkel laden: eerst de producten uit de categorieën (kern), daarna de rest. Alleen voor winkels die aan staan.
