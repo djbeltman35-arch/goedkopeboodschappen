@@ -1,0 +1,105 @@
+From 06600ff276933e90701de793358b9eae96a17eff Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 29 Nov 2026 08:01:39 +0100
+Subject: [PATCH] =?UTF-8?q?Huurtoeslag=202027:=20offici=C3=ABle=20bedragen?=
+ =?UTF-8?q?=20(huurgrens=20=E2=82=AC=20959,71,=20jongeren=20=E2=82=AC=2051?=
+ =?UTF-8?q?7,14,=20vermogen=20=E2=82=AC=2039.480=20/=20=E2=82=AC=2078.960)?=
+ =?UTF-8?q?,=20nieuwe=20titel=20en=20vragen;=20zorgverzekering:=20vraag=20?=
+ =?UTF-8?q?over=20overstappen=20na=201=20januari;=20sw.js=20niet=20meer=20?=
+ =?UTF-8?q?door=20botblok?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- Huurtoeslag 2027 is de pagina met de meeste vertoningen (positie 9-11 op 'huurtoeslag 2027 omhoog',
+  'vermogen huurtoeslag 2027 wanneer bekend'); de pagina zei nog dat de bedragen niet bekend waren.
+  Bron: Belastingdienst (hoeveel huurtoeslag, maximaal vermogen huurtoeslag).
+- Botblok liet testbrowsers (Lighthouse/PageSpeed) het service-workerscript niet ophalen: consolefout,
+  Best practices 96. /sw.js is uitgezonderd.
+
+Claude-Session: https://claude.ai/code/session_01Lxu2D1cmBmKhcaDr63ayTb
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ build.py                          | 26 ++++++++++++++------------
+ netlify/edge-functions/botblok.ts |  3 +++
+ 2 files changed, 17 insertions(+), 12 deletions(-)
+
+diff --git a/build.py b/build.py
+index 4f38f72..05cbfe3 100644
+--- a/build.py
++++ b/build.py
+@@ -1933,6 +1933,7 @@ u.textContent='Zonder verzekering betaal je '+eur(zonder)+'. Met dit pakket beta
+         [("/zorgverzekering-2027/", "Zorgverzekering 2027: premies en verschillen"), ("/aanvullende-verzekering-2027/", "Aanvullende verzekering 2027: nodig of niet?"), ("/tandartsverzekering-2027/", "Tandartsverzekering 2027"), ("/eigen-risico-2027/", "Eigen risico 2027")],
+         [("Moet ik mijn oude zorgverzekering zelf opzeggen?", "Meestal niet. De nieuwe verzekeraar zegt je oude verzekering op via de overstapservice. Controleer dit in je bevestiging. Staat het er niet in, zeg dan zelf op vóór 31 december."),
+          ("Tot wanneer kan ik overstappen van zorgverzekering?", "Zeg je huidige verzekering uiterlijk 31 december 2026 op. Sluit daarna uiterlijk 31 januari 2027 een nieuwe af; die gaat met terugwerkende kracht in op 1 januari 2027."),
++         ("Kan ik na 1 januari nog overstappen van zorgverzekering?", "Alleen als je je huidige verzekering vóór 31 december 2026 hebt opgezegd. Dan heb je tot 31 januari 2027 om een nieuwe af te sluiten, die met terugwerkende kracht ingaat op 1 januari. Heb je niet op tijd opgezegd, dan blijf je in 2027 bij je huidige verzekeraar."),
+          ("Kan ik geweigerd worden bij een nieuwe zorgverzekeraar?", "Voor de basisverzekering niet: iedere verzekeraar moet je accepteren. Voor een aanvullende verzekering kan een verzekeraar soms een gezondheidsverklaring vragen."),
+          ("Moet ik mijn kinderen apart overzetten?", "Kinderen tot 18 jaar zijn gratis meeverzekerd bij een van de ouders. Stap je over, geef je kinderen dan mee op bij je nieuwe verzekeraar.")],
+         [("https://www.overstappen.nl/nieuws/zorgpremies-2027-bekend-alle-polissen-duurder-premiekloof-stijgt-naar-649-euro-per-jaar/", "Overstappen.nl (premies 2027)"), ("https://www.overstappen.nl/zorgverzekering/zorgverzekering-2027/", "Overstappen.nl (data overstappen)"), ("https://www.rabobank.nl/particulieren/verzekering/zorgverzekering/tips-voor-je-zorgverzekering", "Rabobank (aanvullende premies 19 november)")],
+@@ -2441,15 +2442,15 @@ u.textContent='Zonder verzekering betaal je '+eur(zonder)+'. Met dit pakket beta
+         "Bijverdienen met enquêtes: betaalde panels vergelijken", "Bijverdienen met online enquêtes: zo werkt een betaald panel, wat het oplevert en bij welke panels je je gratis aanmeldt. Met tips om oplichting te voorkomen.")
+     artikel("/huurtoeslag-2027/", "Huurtoeslag 2027", "sleutel",
+         "Huurtoeslag 2027: gaat hij omhoog en hoeveel vermogen mag je hebben?",
+-        "Sinds 2026 is je huur nooit meer te hoog om huurtoeslag te krijgen. In 2027 verandert er weer iets: ook het vermogen van je toeslagpartner telt mee. Zo zie je snel of je recht hebt.",
+-        [("Geen", "maximale huur meer als voorwaarde (sinds 2026)"), ("€ 932,93", "huur waarover in 2026 toeslag wordt berekend"), ("1 jan 2027", "vermogen toeslagpartner telt mee"), ("Gratis", "aanvragen via toeslagen.nl")],
++        "Sinds 2026 is je huur nooit meer te hoog om huurtoeslag te krijgen. In 2027 gaan de huurgrens en de vermogensgrens omhoog, en telt ook het vermogen van je toeslagpartner mee. Zo zie je snel of je recht hebt.",
++        [("€ 959,71", "huurgrens 2027 (2026: € 932,93)"), ("€ 39.480", "vermogensgrens 2027 zonder partner"), ("€ 78.960", "vermogensgrens 2027 met partner"), ("1 jan 2027", "vermogen toeslagpartner telt mee")],
+         '<h2>Wat verandert er in 2027?</h2><ul>'
+         '<li><b>Vermogen van je partner telt mee.</b> Vanaf 1 januari 2027 kijkt Dienst Toeslagen ook naar het vermogen van je toeslagpartner. Hebben jullie samen te veel spaargeld of beleggingen, dan vervalt het recht.</li>'
+         '<li><b>De huur is nooit meer te hoog.</b> Sinds 2026 mag je ook bij een hogere huur huurtoeslag aanvragen, zolang je inkomen en vermogen niet te hoog zijn en je in een zelfstandige woning woont. Over het deel boven de huurgrens krijg je geen toeslag.</li>'
+-        '<li><b>Nieuwe bedragen.</b> De precieze huurgrens en inkomensgrenzen voor 2027 maakt de overheid eind van het jaar bekend. In 2026 werd de toeslag berekend tot een huur van € 932,93; voor jongeren van 18 tot en met 20 jaar tot € 498,20.</li></ul>'
+-        '<h2>Gaat de huurtoeslag omhoog in 2027?</h2><p>De bedragen van de huurtoeslag worden elk jaar per 1 januari aangepast aan de prijzen en huren (geïndexeerd). De huurgrens stijgt daarom normaal gesproken mee. Hoeveel jij krijgt, hangt af van je huur, je inkomen en je huishouden. De officiële bedragen voor 2027 waren op 28 november 2026 nog niet gepubliceerd; vorig jaar kwamen ze op 25 november. Zodra ze er zijn, zetten we ze hier.</p>'
+-        '<h2>Vermogensgrens huurtoeslag 2027</h2><table><tr><th>Situatie</th><th>Grens 2026 (op 1 januari)</th></tr><tr><td>Zonder toeslagpartner</td><td>€ 38.479</td></tr><tr><td>Met toeslagpartner (samen)</td><td>€ 76.958</td></tr></table>'
+-        '<p>De grens voor 2027 wordt bekend met de andere bedragen voor 2027. Let op: vanaf 1 januari 2027 telt het vermogen van je toeslagpartner volgens de Belastingdienst mee. Je vermogen is je spaargeld, beleggingen en ander bezit min schulden op 1 januari; je eigen huis telt niet mee. Lees meer over <a href="/kennisbank/vermogensgrens-toeslagen/">hoe de vermogensgrens werkt</a>.</p>'
++        '<li><b>Hogere grenzen.</b> In 2027 krijg je huurtoeslag over je huur tot € 959,71 (2026: € 932,93). Woont er niemand van 21 jaar of ouder in huis, dan is die grens € 517,14 (2026: € 498,20). De vermogensgrens gaat naar € 39.480 zonder en € 78.960 met toeslagpartner.</li></ul>'
++        '<h2>Gaat de huurtoeslag omhoog in 2027?</h2><p>Ja, de grenzen gaan omhoog. De bedragen van de huurtoeslag worden elk jaar per 1 januari aangepast (geïndexeerd). Volgens de Belastingdienst krijg je in 2027 huurtoeslag over je huur tot € 959,71 per maand; in 2026 was dat € 932,93. Voor huishoudens waarin iedereen jonger is dan 21 jaar is de grens € 517,14 (2026: € 498,20). Hoeveel jij precies krijgt, hangt af van je huur, je inkomen en je huishouden: reken het uit met de proefberekening op toeslagen.nl.</p>'
++        '<h2>Vermogensgrens huurtoeslag 2027</h2><table><tr><th>Situatie</th><th>2027 (op 1 januari)</th><th>2026</th></tr><tr><td>Zonder toeslagpartner</td><td>€ 39.480</td><td>€ 38.479</td></tr><tr><td>Met toeslagpartner (samen)</td><td>€ 78.960</td><td>€ 76.958</td></tr><tr><td>Per medebewoner</td><td>€ 39.480</td><td>€ 38.479</td></tr></table>'
++        '<p>Heb je op 1 januari 2027 meer vermogen dan deze grens, dan heb je dat hele jaar geen recht op huurtoeslag. Let op: vanaf 1 januari 2027 telt het vermogen van je toeslagpartner volgens de Belastingdienst mee. Je vermogen is je spaargeld, beleggingen en ander bezit min schulden op 1 januari; je eigen huis telt niet mee. Lees meer over <a href="/kennisbank/vermogensgrens-toeslagen/">hoe de vermogensgrens werkt</a>.</p>'
+         '<h2>Zo regel je het in 4 stappen</h2><ol class="stappen">'
+         '<li><b>Check je vermogen op 1 januari.</b> Heb je op 1 januari te veel vermogen, dan heb je het hele jaar geen recht. Ook niet als het later in het jaar minder wordt.</li>'
+         '<li><b>Doe een proefberekening</b> op toeslagen.nl. Daar vul je je huur, inkomen en huishouden in.</li>'
+@@ -2461,12 +2462,13 @@ u.textContent='Zonder verzekering betaal je '+eur(zonder)+'. Met dit pakket beta
+         [("/zorgtoeslag-2027/", "Zorgtoeslag 2027"), ("/kindgebonden-budget-2027/", "Kindgebonden budget 2027"), ("/administratie/", "Vaste lasten op orde")],
+         [("Is mijn huur te hoog voor huurtoeslag?", "Nee, sinds 2026 niet meer. Je kunt huurtoeslag krijgen bij elke huur, zolang je inkomen en vermogen niet te hoog zijn en je in een zelfstandige woning woont. Over het deel boven de huurgrens krijg je geen toeslag."),
+          ("Telt het vermogen van mijn partner mee?", "Vanaf 1 januari 2027 wel. Dan kijkt Dienst Toeslagen naar het vermogen van jou en je toeslagpartner samen."),
+-         ("Wanneer zijn de bedragen voor 2027 bekend?", "De overheid maakt de huurgrens, inkomensgrenzen en vermogensgrens voor het nieuwe jaar meestal eind november of in december bekend. Vorig jaar was dat op 25 november. Wij werken deze pagina dan bij."),
+-         ("Gaat de huurtoeslag omhoog in 2027?", "De bedragen worden per 1 januari geïndexeerd, dus de huurgrens stijgt normaal gesproken mee. Hoeveel jij krijgt, hangt af van je huur, inkomen en huishouden. De officiële bedragen voor 2027 volgen eind november of in december."),
+-         ("Hoeveel vermogen mag je hebben voor huurtoeslag in 2027?", "De grens voor 2027 is nog niet gepubliceerd. In 2026 was het € 38.479 zonder toeslagpartner en € 76.958 samen met een toeslagpartner, gemeten op 1 januari."),
++         ("Zijn de bedragen voor 2027 al bekend?", "Ja. De huurgrens voor 2027 is € 959,71 (jongeren onder 21: € 517,14) en de vermogensgrens € 39.480 zonder en € 78.960 met toeslagpartner. Dat staat op de site van de Belastingdienst."),
++         ("Gaat de huurtoeslag omhoog in 2027?", "De grenzen gaan omhoog: je krijgt in 2027 huurtoeslag over je huur tot € 959,71 per maand, in 2026 was dat € 932,93. Hoeveel jij krijgt, hangt af van je huur, inkomen en huishouden; reken het uit met de proefberekening op toeslagen.nl."),
++         ("Hoeveel vermogen mag je hebben voor huurtoeslag in 2027?", "Op 1 januari 2027 maximaal € 39.480 zonder toeslagpartner en € 78.960 samen met een toeslagpartner. In 2026 was dat € 38.479 en € 76.958."),
++         ("Hoeveel vermogen mag je als alleenstaande hebben voor huurtoeslag 2027?", "Maximaal € 39.480 op 1 januari 2027. Heb je meer, dan heb je dat hele jaar geen recht op huurtoeslag."),
+          ("Waar vraag ik huurtoeslag aan?", "Via Mijn toeslagen op toeslagen.nl, met je DigiD. Aanvragen is gratis.")],
+-        [("https://www.rijksoverheid.nl/actueel/nieuws/2025/11/24/meer-mensen-in-aanmerking-huurtoeslag", "Rijksoverheid"), ("https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/maximaal-vermogen-huurtoeslag", "Belastingdienst (vermogen)"), ("https://aedes.nl/huurbeleid-en-betaalbaarheid/huurbeleid-2027", "Aedes (huurbeleid 2027)")],
+-        "Huurtoeslag 2027: omhoog? Vermogensgrens en wanneer bekend", "Huurtoeslag 2027: gaat hij omhoog, hoeveel vermogen mag je hebben (2026: € 38.479 alleen, € 76.958 samen) en wanneer zijn de bedragen bekend? Plus: check in 4 stappen.", datum="28 november 2026")
++        [("https://www.rijksoverheid.nl/actueel/nieuws/2025/11/24/meer-mensen-in-aanmerking-huurtoeslag", "Rijksoverheid"), ("https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/hoeveel-huurtoeslag", "Belastingdienst (huurgrens 2027)"), ("https://www.belastingdienst.nl/wps/wcm/connect/nl/huurtoeslag/content/maximaal-vermogen-huurtoeslag", "Belastingdienst (vermogen)"), ("https://aedes.nl/huurbeleid-en-betaalbaarheid/huurbeleid-2027", "Aedes (huurbeleid 2027)")],
++        "Huurtoeslag 2027: huurgrens € 959,71, vermogen € 39.480", "Huurtoeslag 2027 gaat omhoog: huurgrens € 959,71, vermogensgrens € 39.480 alleen en € 78.960 samen. Ook vermogen van je partner telt mee. Check in 4 stappen.", datum="29 november 2026")
+     artikel("/kindgebonden-budget-2027/", "Kindgebonden budget 2027", "toeslag",
+         "Kindgebonden budget 2027: minder bij een inkomen boven € 60.000",
+         "Verdien je samen meer dan zo’n € 60.000? Dan krijg je vanaf 2027 minder kindgebonden budget, of helemaal niets meer. Ook de vermogensgrens gaat flink omlaag. Check het vóór 8 december.",
+@@ -2570,7 +2572,7 @@ u.textContent='Zonder verzekering betaal je '+eur(zonder)+'. Met dit pakket beta
+ - [Kennisbank]({BASE}/kennisbank/): {len(KB.A)} begrippen (eigen risico, NHG, box 3, toetsingsinkomen, salderen, opzegtermijn en meer) uitgelegd met kort antwoord, voorbeeld en officiële bronnen.\n- [Zorgverzekering 2027]({BASE}/zorgverzekering-2027/): gemiddelde premie € 173,13 per maand, laagste premie € 148,40, hoogste € 202,50, verschil € 649 per jaar; overstappen vóór 31 december 2026.
+ - [Eigen risico 2027]({BASE}/eigen-risico-2027/): verplicht eigen risico € 400 (2026: € 385), met rekenhulp vrijwillig eigen risico.
+ - [Zorgtoeslag 2027]({BASE}/zorgtoeslag-2027/): maximaal € 140 per maand (alleenstaand), inkomensgrens ± € 42.950, vermogensgrens € 119.122.
+-- [Belastingen 2027]({BASE}/belastingen-2027/): overzicht in gewone taal; Tweede Kamer stemde 12 november 2026, Eerste Kamer rond 16 december; halvering heffingsvrij vermogen geschrapt (± € 60.280 p.p.); accijnskorting benzine/diesel verlengd tot eind 2027 (voorstel), niet voor LPG; vliegbelasting per afstand.\n- [Wegenbelasting 2027]({BASE}/wegenbelasting-2027/): elektrische personenauto 30% korting in 2027 en 2028, 25% in 2029; camper halftarief alleen nog automatisch met RDW-registratie M + SA; bestelauto particulier moet N1 zijn.\n- [Noodfonds Energie 2027]({BASE}/noodfonds-energie-2027/): aanvragen 4 januari t/m 7 mei 2027; € 120 tot € 1.800 steun; inkomen tot 130% sociaal minimum en energiequote 8% of hoger.\n- [ISDE subsidie 2027]({BASE}/isde-subsidie-2027/): opent 5 januari 2027 12.00 uur; € 200 extra voor slimme warmtepomp; lucht-waterwarmtepomp vóór 31 december 2026 kopen = oud tarief.\n- [Kinderopvangtoeslag 2027]({BASE}/kinderopvangtoeslag-2027/): maximaal 96% tot ± € 72.000 inkomen; max. uurprijs dagopvang € 11,60, BSO € 10,31, gastouder € 8,77 (voorlopig).\n- [Belastingaangifte tips]({BASE}/belastingaangifte-tips/): aangifte 1 maart tot 1 mei (uitstel tot 1 september); vóór 1 april insturen geeft meestal bericht vóór 1 juli; vergeten aftrek tot 5 jaar terug.\n- [Kinderbijslag 2027]({BASE}/kinderbijslag-2027/): bedragen per leeftijd, betaling per kwartaal achteraf; Q4 2026 op 2 januari 2027; licht hoger in 2027.\n- [Huurverhoging 2027]({BASE}/huurverhoging-2027/): max. 4,1% sociale huur (1-7-2026 tot 1-7-2027), 6,1% middenhuur en 4,4% vrije sector (2026).\n- [Abonnementen opzeggen]({BASE}/abonnementen-opzeggen/): na de eerste periode max. 1 maand opzegtermijn; online afgesloten is online opzeggen.\n- [Goedkoop boodschappen doen]({BASE}/goedkoop-boodschappen-doen/): 10 tips, met vergelijking van 12 supermarkten op boodschappenvergelijk.nl.\n- [Huurtoeslag 2027]({BASE}/huurtoeslag-2027/): sinds 2026 geen maximale huur meer als voorwaarde; vanaf 1 januari 2027 telt het vermogen van de toeslagpartner mee.
++- [Belastingen 2027]({BASE}/belastingen-2027/): overzicht in gewone taal; Tweede Kamer stemde 12 november 2026, Eerste Kamer rond 16 december; halvering heffingsvrij vermogen geschrapt (± € 60.280 p.p.); accijnskorting benzine/diesel verlengd tot eind 2027 (voorstel), niet voor LPG; vliegbelasting per afstand.\n- [Wegenbelasting 2027]({BASE}/wegenbelasting-2027/): elektrische personenauto 30% korting in 2027 en 2028, 25% in 2029; camper halftarief alleen nog automatisch met RDW-registratie M + SA; bestelauto particulier moet N1 zijn.\n- [Noodfonds Energie 2027]({BASE}/noodfonds-energie-2027/): aanvragen 4 januari t/m 7 mei 2027; € 120 tot € 1.800 steun; inkomen tot 130% sociaal minimum en energiequote 8% of hoger.\n- [ISDE subsidie 2027]({BASE}/isde-subsidie-2027/): opent 5 januari 2027 12.00 uur; € 200 extra voor slimme warmtepomp; lucht-waterwarmtepomp vóór 31 december 2026 kopen = oud tarief.\n- [Kinderopvangtoeslag 2027]({BASE}/kinderopvangtoeslag-2027/): maximaal 96% tot ± € 72.000 inkomen; max. uurprijs dagopvang € 11,60, BSO € 10,31, gastouder € 8,77 (voorlopig).\n- [Belastingaangifte tips]({BASE}/belastingaangifte-tips/): aangifte 1 maart tot 1 mei (uitstel tot 1 september); vóór 1 april insturen geeft meestal bericht vóór 1 juli; vergeten aftrek tot 5 jaar terug.\n- [Kinderbijslag 2027]({BASE}/kinderbijslag-2027/): bedragen per leeftijd, betaling per kwartaal achteraf; Q4 2026 op 2 januari 2027; licht hoger in 2027.\n- [Huurverhoging 2027]({BASE}/huurverhoging-2027/): max. 4,1% sociale huur (1-7-2026 tot 1-7-2027), 6,1% middenhuur en 4,4% vrije sector (2026).\n- [Abonnementen opzeggen]({BASE}/abonnementen-opzeggen/): na de eerste periode max. 1 maand opzegtermijn; online afgesloten is online opzeggen.\n- [Goedkoop boodschappen doen]({BASE}/goedkoop-boodschappen-doen/): 10 tips, met vergelijking van 12 supermarkten op boodschappenvergelijk.nl.\n- [Huurtoeslag 2027]({BASE}/huurtoeslag-2027/): huurgrens 2027 € 959,71 (onder 21: € 517,14); vermogensgrens € 39.480 zonder, € 78.960 met toeslagpartner; sinds 2026 geen maximale huur meer als voorwaarde; vanaf 1 januari 2027 telt het vermogen van de toeslagpartner mee.
+ - [Kindgebonden budget 2027]({BASE}/kindgebonden-budget-2027/): afbouw 12,35% boven € 61.917 inkomen; vermogensgrens € 119.122 (zonder partner) en € 158.748 (met partner); wijzigingen doorgeven vóór 8 december 2026.
+ - [Energierekening verlagen]({BASE}/energierekening-verlagen/): energierekening 2027 gemiddeld € 149 duurder; energiebelasting gas € 0,7457/m³, stroom € 0,1065/kWh, vermindering € 628,69; 8 bespaartips.
+ - [Einde salderen 2027]({BASE}/salderen-2027/): salderen stopt in één keer op 1 januari 2027; terugleververgoeding minimaal 50% van de kale leveringsprijs tot 2030; tips en rekenhulp.
+diff --git a/netlify/edge-functions/botblok.ts b/netlify/edge-functions/botblok.ts
+index a522fc5..9a3e89a 100644
+--- a/netlify/edge-functions/botblok.ts
++++ b/netlify/edge-functions/botblok.ts
+@@ -20,6 +20,9 @@ export default async (request: Request, context: Context) => {
+ 
+ export const config: Config = {
+   path: "/*",
++  // Het service-workerscript is klein en levert scrapers niets op. Browsers halen het op met hun eigen user-agent
++  // (in testtools als Lighthouse/PageSpeed is dat HeadlessChrome); een 403 daarop gaf een consolefout en kostte punten bij Best practices.
++  excludedPath: ["/sw.js"],
+   // De functie draait ALLEEN als de user-agent op deze lijst past. Gewone bezoekers kosten dus niets extra.
+   header: {
+     "user-agent":
+-- 
+2.43.0
+

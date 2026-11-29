@@ -1,0 +1,44 @@
+[
+ {
+  "datum": "2026-11-29",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~178 productie-deploys van goedkopeboodschappen in november (git log main zonder [skip netlify]) x 15 = ~2.670 credits, plus andere sites: boven 2.700",
+  "resultaat": "niet naar main gepusht; wijzigingen op branch 'verbeteringen'"
+ },
+ {
+  "datum": "2026-11-29",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Productpagina's (sjabloon): FAQ 'Welke supermarkt heeft de beste aanbieding voor <product>?' uit de acties van de dag, anders 'Staat <product> deze week in de aanbieding?'",
+  "waarom": "/vergelijk/ijsjes-multipack/ rankt op positie 8-9 voor 'welke supermarkt heeft de beste aanbiedingen voor multipacks ...'",
+  "resultaat": "gebouwd en getest (zoeken, Aanbiedingen, lijst, JSON-LD, 390 px, sitemap 5370 gelijk); op branch verbeteringen (beeebda), niet live"
+ },
+ {
+  "datum": "2026-11-29",
+  "site": "bespaarvriend.nl",
+  "wat": "Huurtoeslag 2027: officiele bedragen Belastingdienst (huurgrens 959,71; jongeren 517,14; vermogen 39.480/78.960), titel, beschrijving, kerncijfers, FAQ",
+  "waarom": "pagina met meeste vertoningen (1.324/28d), positie 9-11, zei nog 'nog niet bekend'",
+  "resultaat": "gebouwd en getest; push geweigerd (repo niet gekoppeld aan deze taak); patch in seo/patches/2026-11-29-bespaarvriend.patch"
+ },
+ {
+  "datum": "2026-11-29",
+  "site": "bespaarvriend.nl",
+  "wat": "Zorgverzekering overstappen: FAQ 'Kan ik na 1 januari nog overstappen?'",
+  "waarom": "zoekvraag 'overstappen zorgverzekering na 1 januari'",
+  "resultaat": "in dezelfde patch"
+ },
+ {
+  "datum": "2026-11-29",
+  "site": "bespaarvriend.nl",
+  "wat": "Botblok: /sw.js uitgezonderd",
+  "waarom": "Lighthouse Best practices 96: 403 op service-workerscript voor HeadlessChrome",
+  "resultaat": "in dezelfde patch"
+ },
+ {
+  "datum": "2026-11-29",
+  "site": "stroomwekker.eu",
+  "wat": "Contrast 'Gemiddeld' (#B97800 -> #8A5A00 licht) en netwerk.css in sjabloon prijspagina's",
+  "waarom": "Lighthouse toegankelijkheid 97 (home) en 95 (/gasprijs-vandaag)",
+  "resultaat": "getest; push geweigerd (repo niet gekoppeld); patch in seo/patches/2026-11-29-stroomwekker.patch"
+ }
+]
