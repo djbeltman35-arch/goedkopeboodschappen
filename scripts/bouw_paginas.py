@@ -88,7 +88,14 @@ def page(path, title, desc, head_html, body_html, ld=None, actief="", extra_css=
     if len(title) > 65: title = re.sub(r"\s*\([^)]*\)", "", title)
     if len(title) > 65: title = title.replace(": waar is het goedkoopst?", ": prijs per supermarkt").replace(" vergelijken: goedkoopst bij ", ": goedkoopst bij ")
     if len(title) > 68: title = title[:title.rfind(" ", 0, 64)].rstrip(",:;–-") + "…"
-    if len(desc) > 160: desc = desc[:desc.rfind(" ", 0, 155)].rstrip(",;:") + "…"
+    if len(desc) > 160:
+        # Netjes inkorten: op een hele zin, anders op een bijzin met een punt erachter; pas als laatste redmiddel "…".
+        stuk = desc[:158]
+        zin = max(stuk.rfind(". "), stuk.rfind("! "), stuk.rfind("? "))
+        deel = max(stuk.rfind("; "), stuk.rfind(": "), stuk.rfind(", "), stuk.rfind(" – "))
+        if zin >= 60: desc = stuk[:zin + 1]
+        elif deel >= 90: desc = stuk[:deel].rstrip(",;:–- ") + "."
+        else: desc = desc[:desc.rfind(" ", 0, 155)].rstrip(",;:") + "…"
     body_html = uitklap(body_html)
     # Interne links naar de kennisbank die bij het onderwerp van de pagina passen (goed voor bezoekers en Google).
     _kb = next((v for k, v in KB_LINKS if path.startswith(k)), None)
@@ -2093,7 +2100,7 @@ def seizoenpagina(path, kort, h1, title, lead, termen, woorden, faq, extra="", b
             + (f'<h2>{kort}-aanbiedingen</h2><p class="note">{len(acties)} acties die nu of binnenkort lopen.</p><ul class="offers" id="grid">' + "".join(offer_card(o) for o in acties) + "</ul>" if acties else "")
             + extra + faq_html(faq) + '<a class="cta" href="/">Maak je boodschappenlijst</a>')
     _il = {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/vergelijk/{slug(t)}/", "name": cap(t)} for i, t in enumerate(ts) if slug(t) in PAG_SLUGS] if "PAG_SLUGS" in globals() else []}
-    schrijf(path, page(path, title, re.sub(r"<[^>]+>", "", lead_extra or lead)[:155].rsplit(" ", 1)[0] + ("…" if len(re.sub(r"<[^>]+>", "", lead_extra or lead)) > 155 else ""), head, body, [cld, faq_ld(faq)] + ([_il] if _il["itemListElement"] else []), og_title=h1))
+    schrijf(path, page(path, title, re.sub(r"<[^>]+>", "", lead_extra or lead), head, body, [cld, faq_ld(faq)] + ([_il] if _il["itemListElement"] else []), og_title=h1))
     made.append((path, "0.8"))
     print(path, len(ts), "producten,", len(acties), "acties")
 seizoenpagina("/sinterklaas/", "Sinterklaas", "Sinterklaas: pepernoten, chocoladeletters en speculaas vergelijken",
