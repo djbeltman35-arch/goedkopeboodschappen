@@ -121,8 +121,11 @@ class Reel:
             i["pct"] = round((1 - i["prijs"] / i["was"]) * 100) if i.get("was") and i["was"] > i["prijs"] else 0
         if s.met_was: s.items.sort(key=lambda i: i["pct"])  # beste deal als laatste: spanning tot het eind
         # tijden op de maat: haak = opbouw tot de drop, items op hele tellen
-        s.T_HAAK = BAR
-        s.T_ITEM = 6 * BEAT if s.punten else 4 * BEAT
+        # rustig genoeg om te lezen (Eriks wens 29 nov 2026): opening blijft na de drop nog 4 tellen staan,
+        # een tip ca. 5 s (10 tellen), een deal ca. 3 s (6 tellen), slot ca. 4 s
+        s.T_OPEN = BAR + 4 * BEAT
+        s.T_HAAK = s.T_OPEN
+        s.T_ITEM = 10 * BEAT if s.punten else 6 * BEAT
         s.T_SLOT = 8 * BEAT
         s.duur = s.T_HAAK + len(s.items) * s.T_ITEM + s.T_SLOT
         s.scherm = None
@@ -189,6 +192,7 @@ class Reel:
     # ---------- haak ----------
     def haak(s, img, d, t):
         h = s.data.get("haak") or {}
+        t = min(t, BAR - 0.001) if t < s.T_OPEN - 0.25 else BAR - 0.001   # na de drop: opening blijft compleet staan
         drop = seg(t, BAR - 0.12, BAR)
         if s.punten:
             # opbouw: woorden van de haak komen er op de achtste noten in; bij de drop klapt alles groot
@@ -446,8 +450,13 @@ class Reel:
         for k in range(int(s.duur * FPS)): p.stdin.write(s.frame(k / FPS).tobytes())
         p.stdin.close(); p.wait()
         if deuntje and os.path.exists(deuntje):
-            subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", tmp, "-stream_loop", "-1", "-i", deuntje, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                            "-af", f"afade=t=out:st={s.duur - 1.0:.2f}:d=1.0,volume=-2dB", "-c:a", "aac", "-b:a", "128k", "-t", f"{s.duur:.2f}", "-movflags", "+faststart", uit], check=True)
+            # deuntje = 8 maten; is de reel langer, dan loopt hij door met maat 2-8 (zonder de opbouw opnieuw)
+            e = 8 * BAR
+            fc = (f"[1:a]atrim=0:{e:.4f},asetpts=PTS-STARTPTS[a0];"
+                  f"[1:a]atrim={BAR:.4f}:{e:.4f},asetpts=PTS-STARTPTS[a1];[a1]asplit=2[a2][a3];"
+                  f"[a0][a2][a3]concat=n=3:v=0:a=1,afade=t=out:st={s.duur - 1.0:.2f}:d=1.0,volume=-2dB[a]")
+            subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", tmp, "-i", deuntje, "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+                            "-c:a", "aac", "-b:a", "128k", "-t", f"{s.duur:.2f}", "-movflags", "+faststart", uit], check=True)
             os.remove(tmp)
         else: os.replace(tmp, uit)
 
