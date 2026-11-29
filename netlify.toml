@@ -80,6 +80,12 @@
 # Het oude netlify-adres stuurt door naar de eigen domeinnaam (alle pagina's, met behoud van het pad).
 # Browsers en apps vragen deze iconen standaard op in de hoofdmap.
 # Zolang de gewone Lidl-prijzen niet actueel zijn, is er geen Lidl-pagina met prijzen: stuur door naar de Lidl-aanbiedingen.
+# De steunpagina is weg: oude links gaan naar de startpagina.
+[[redirects]]
+  from = "/steun/*"
+  to = "/"
+  status = 301
+
 [[redirects]]
   from = "/supermarkt/lidl/"
   to = "/aanbiedingen/lidl/"

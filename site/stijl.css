@@ -671,9 +671,8 @@ html body .chip,html body ul.chips a,html body .terug .tknop,html body .filterkn
 html body nav.terug.vast,html body #results nav.terug.app{background:linear-gradient(180deg,var(--surface) 0%,var(--page) 100%);border-bottom:1px solid var(--line);box-shadow:0 10px 16px -10px rgba(20,40,28,.55)}
 /* Voettekst op de telefoon compacter: startpagina blijft binnen 5 schermen */
 @media (max-width:700px){html body .foot .versie,html body .foot .uitleg{display:none}}
-/* Steun de site */
+/* Tips en lijsten */
 .tiplink a+a{margin-left:8px}
-.steunknop{display:inline-block;font-size:18px;padding:12px 22px}
 .steunlijst li{margin:0 0 10px}
 .nbform input[type=email]{width:100%;max-width:420px;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin:6px 0 12px;display:block}
 .nbform fieldset{border:0;padding:0;margin:0 0 10px}.nbform fieldset label{margin-right:14px}
