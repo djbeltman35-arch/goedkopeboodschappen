@@ -471,8 +471,8 @@ const rank=p=>p.bad?1e6+eff(p):vglUnit(p)??(eff(p)*1000);
 // Een prijs per kilo of liter die ver van de rest afwijkt, komt bijna altijd door een verkeerde maat in de data.
 function markBad(arr,ref=arr){for(const p of arr)p.bad=false;const u=ref.map(vglUnit).filter(v=>v!=null).sort((a,b)=>a-b);if(u.length<3)return;const med=u[Math.floor(u.length/2)];for(const p of arr){const v=vglUnit(p);p.bad=v!=null&&(v>med*3||v<med/3)}
   // Heel lage prijzen die bij minstens twee supermarkten ongeveer gelijk zijn, zijn echt (rode kool, appelmoes, stroopwafels voor een paar dubbeltjes).
-  // Streng: bij minstens 3 supermarkten, met ongeveer dezelfde prijs per kilo én dezelfde verpakkingsgrootte.
-  const laag=arr.filter(p=>p.bad&&vglUnit(p)<med/3&&vglUnit(p)>=med/12),hv=p=>eff(p)/vglUnit(p);
+  // Streng: bij minstens 3 supermarkten, met ongeveer dezelfde prijs per kilo én dezelfde verpakkingsgrootte (tot 1/16 van de mediaan: rode kool met appel voor 24 cent).
+  const laag=arr.filter(p=>p.bad&&vglUnit(p)<med/3&&vglUnit(p)>=med/16),hv=p=>eff(p)/vglUnit(p);
   for(const p of laag){const z=new Set(laag.filter(q=>{const a=vglUnit(q)/vglUnit(p),b=hv(q)/hv(p);return a>=.67&&a<=1.5&&b>=.85&&b<=1.18}).map(q=>q[0]));if(z.size>=3)p.bad=false}}
 // Afgekeurd door de mediaan over alle eenheden samen, maar zelfde eenheid als bij de meeste winkels, korte naam en een prijs
 // die past bij de rest in die eenheid: dan telt het gewoon mee (avocado per stuk tussen avocado's per kilo). Gelijk aan redden() in vergelijk.py.
