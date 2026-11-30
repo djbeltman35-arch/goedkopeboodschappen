@@ -40,5 +40,47 @@
   "wat": "Contrast 'Gemiddeld' (#B97800 -> #8A5A00 licht) en netwerk.css in sjabloon prijspagina's",
   "waarom": "Lighthouse toegankelijkheid 97 (home) en 95 (/gasprijs-vandaag)",
   "resultaat": "getest; push geweigerd (repo niet gekoppeld); patch in seo/patches/2026-11-29-stroomwekker.patch"
+ },
+ {
+  "datum": "2026-11-30",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "november: ~141 productie-commits in de drie repo's (git log main zonder [skip netlify]) x 15 = ~2.115 credits, plus foutcodezoeker en euroroadrules (bijna dagelijks deploys); waarschijnlijk boven 2.700",
+  "resultaat": "niet naar main gepusht; alles op branch 'verbeteringen' (vanaf 1 december is er weer tegoed)"
+ },
+ {
+  "datum": "2026-11-30",
+  "site": "bespaarvriend.nl",
+  "wat": "Elektronica: merkpagina's heten 'LG monitoren vergelijken – 19 modellen vanaf € 149,-' (titel, h1, beschrijving; 552 titels)",
+  "waarom": "merkpagina's ranken op positie 12-50 voor 'lg monitor', 'dji drone', 'jura koffiemachine', 'garmin horloge'; oude titel 'LG – Monitoren vergelijken' noemde de zoekterm niet",
+  "resultaat": "gebouwd en getest (390 px, JSON-LD geldig, 4.522 pagina's gelijk); op branch verbeteringen"
+ },
+ {
+  "datum": "2026-11-30",
+  "site": "bespaarvriend.nl",
+  "wat": "Botblok: app-iconen, manifest en favicon uitgezonderd",
+  "waarom": "Lighthouse Best practices 96 op home, huurtoeslag en zorg: 403 op /huisstijl/icons/bespaarvriend-192.png voor HeadlessChrome",
+  "resultaat": "op branch verbeteringen"
+ },
+ {
+  "datum": "2026-11-30",
+  "site": "stroomwekker.eu",
+  "wat": "netwerk.css direct in de pagina (netwerk/inline.py in de build)",
+  "waarom": "Lighthouse home performance 95 (mediaan), netwerk.css render-blocking",
+  "resultaat": "lokaal getest: render-blocking weg, score gelijk; op branch verbeteringen"
+ },
+ {
+  "datum": "2026-11-30",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "netwerk.css direct in de pagina (netwerk/inline.py in build.sh, 5.373 pagina's)",
+  "waarom": "Lighthouse home performance 95 (mediaan), netwerk.css render-blocking",
+  "resultaat": "gebouwd en getest (zoeken, lijst, aanbiedingen, sitemap 5.377); op branch verbeteringen samen met de FAQ van 29 nov"
+ },
+ {
+  "datum": "2026-11-30",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Daling na mediapiek gecontroleerd",
+  "waarom": "klikken 21-27 nov 87 tegen 2.279 de week ervoor; vrijwel alles merkzoekopdrachten na de piek van 16-19 nov",
+  "resultaat": "geen siteprobleem (Googlebot 200, sitemap 5.377)"
  }
 ]
