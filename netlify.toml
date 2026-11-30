@@ -419,3 +419,11 @@
   from = "/aanbiedingen/vomar/"
   to = "/aanbiedingen/"
   status = 302
+
+# Botverkeer: bezoekers uit landen waar de site geen echte bezoekers heeft, krijgen een 403 (geen functie nodig, kost geen credits).
+[[redirects]]
+  from = "/*"
+  to = "/geblokkeerd.html"
+  status = 403
+  force = true
+  conditions = {Country = ["BD", "PK", "ID", "AR"]}
