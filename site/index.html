@@ -550,7 +550,7 @@ const SYNONIEM={"wc papier":"toiletpapier","wcpapier":"toiletpapier","wc rol":"t
   "luier":"luiers","pamper":"luiers","pampers":"luiers","tandpasta's":"tandpasta","shampo":"shampoo","wasverzachter":"wasverzachter","wasmiddel":"wasmiddel vloeibaar","vaatwasser tabletten":"vaatwastabletten",
   "afwastabletten":"vaatwastabletten","pindasaus":"satesaus","satésaus":"satesaus","mayo":"mayonaise","ketsjup":"ketchup","sambal oelek":"sambal","choco":"chocoladepasta","nutella":"hazelnootpasta",
   "kattenbak":"kattenbakvulling","hondenbrok":"hondenbrokken","kattenbrok":"kattenbrokken",
-  "sojamelk":"sojadrink","havermelk":"haverdrink","cristal clear":"crystal clear","ranja":"vruchtensiroop","raak ranja":"raak vruchtensiroop"};
+  "sojamelk":"sojadrink","havermelk":"haverdrink","winterwortel":"winterpeen","winterwortels":"winterpeen","winter wortel":"winterpeen","winter wortels":"winterpeen","closetpapier":"toiletpapier","barbecue sauce":"barbecuesaus","clementines":"mandarijnen","clementine mandarijnen":"mandarijnen","cristal clear":"crystal clear","ranja":"vruchtensiroop","raak ranja":"raak vruchtensiroop"};
 let VOCAB=null;
 function woordenlijst(){klaar();if(VOCAB&&VOCAB.n===S.prods.length)return VOCAB;const m=new Map();for(const p of S.prods)for(const w of p.hay)if(w.length>=3&&!/\d/.test(w))m.set(w,(m.get(w)||0)+1);VOCAB={m,n:S.prods.length};return VOCAB}
 function bewerkAfstand(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let v=Array.from({length:b.length+1},(_,i)=>i);
@@ -572,6 +572,9 @@ function verbeter(q){
   if(veranderd)return uit.join(" ");
   // los geschreven samenstelling (koffie pads, half volle melk): twee woorden aan elkaar als dat een bekend woord is
   for(let i=0;i<ws.length-1;i++){const j=ws[i]+ws[i+1];if((V.get(j)||0)>=3)return ws.slice(0,i).concat(j,ws.slice(i+2)).join(" ")}
+  // verkleinwoord (blikje cola, flesjes): het grondwoord als dat vaak in de productnamen staat
+  const klein=w=>{if(w.length<5||!/je$|jes$/.test(w))return null;for(const b of [w.replace(/tjes?$/,""),w.replace(/jes?$/,"")])if(b.length>=3&&b!==w&&(V.get(b)||0)>=3)return b;return null};
+  if(ws.some(klein))return ws.map(w=>klein(w)||w).join(" ");
   return "";
 }
 // Prijsalarm: mail als een soort onder een gekozen prijs per kilo, liter of stuk komt (via de e-mailmeldingen).
@@ -638,7 +641,10 @@ function search(fromUser){
   if(fromUser) gc("zoek/"+norm(q),"Zoekt: "+q);
   // Niets gevonden: synoniem, enkelvoud/meervoud of tikfout proberen ("pindakas" wordt pindakaas).
   let bedoeld="";
-  if(!m.length){const alt=verbeter(q); if(alt){const m2=matches(alt,false).length?matches(alt,false):matches(alt); if(m2.length){m=m2;bedoeld=alt;if(fromUser)gc("verbeterd/"+norm(q)+"/"+norm(alt),"Zoekt (verbeterd): "+q+" → "+alt)}}}
+  if(!m.length){let alt=verbeter(q); if(alt){let m2=matches(alt,false).length?matches(alt,false):matches(alt);
+    // Nog niets na de verbetering (blikjes cola → blikje cola): nog één keer verbeteren (→ blik cola).
+    if(!m2.length){const a2=verbeter(alt);if(a2&&a2!==alt){const m3=matches(a2,false).length?matches(a2,false):matches(a2);if(m3.length){alt=a2;m2=m3}}}
+    if(m2.length){m=m2;bedoeld=alt;if(fromUser)gc("verbeterd/"+norm(q)+"/"+norm(alt),"Zoekt (verbeterd): "+q+" → "+alt)}}}
   if(!m.length){if(fromUser&&S.restGeladen)gc("geen/"+norm(q),"Niets gevonden: "+q);$("results").innerHTML=`<div class="empty">Niets gevonden voor “${esc(q)}”. Probeer een korter woord, bijvoorbeeld alleen “melk”.${!S.restGeladen?" (De laatste producten worden nog geladen; probeer het zo nog eens.)":""}</div>`;return}
   const paarM=m.paar;
   if(S.pakQ!==norm(q)){S.pak="";S.pakQ=norm(q)}
