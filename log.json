@@ -555,5 +555,55 @@
   "stijl": "telefoon",
   "opening": "woorden",
   "video": "boodschappenvergelijk-2026-11-30-tip-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/veranderingen-2027/",
+  "tekst": "Wat verandert er op 1 januari 2027? 📅",
+  "stijl": "telefoon",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-02-1600-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "bespaarvriend",
+  "slot": "18:00",
+  "onderwerp": "/tandartsverzekering/",
+  "tekst": "Tandartsverzekering 2027: loont het nog? 🦷",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-02-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/saldering-stopt-2027/",
+  "tekst": "Nog 30 dagen, dan stopt het salderen ☀️",
+  "stijl": "groot",
+  "opening": "getal",
+  "video": "stroomwekker-2026-12-02-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "stroomwekker",
+  "slot": "18:00",
+  "onderwerp": "/zo-rekenen-wij/",
+  "tekst": "Wat betaal je echt per kWh? 🧮",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-02-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-01",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/nieuwsbrief/ (nieuwsbrief met aanbiedingen)",
+  "tekst": "De beste supermarktaanbiedingen gratis in je mail 📬",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "boodschappenvergelijk-2026-12-01-tip-r2.mp4"
  }
 ]
