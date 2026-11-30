@@ -605,5 +605,23 @@
   "stijl": "kaarten",
   "opening": "woorden",
   "video": "boodschappenvergelijk-2026-12-01-tip-r2.mp4"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Nieuwe week, nieuwe aanbiedingen 💰",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-11-30-aanbiedingen-r2.mp4"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "boodschappenvergelijk",
+  "slot": "19:00 avond (16:00 gemist: prijsupdate pas om 17:07)",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-11-30-avond-r2.mp4"
  }
 ]
