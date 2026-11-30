@@ -45,18 +45,25 @@ export default async (req, context) => {
   const store = getStore('email');
 
   // Bevestigen en afmelden gaan via een link in de mail (GET), afmelden ook via de afmeldknop van Gmail (POST).
-  const bevestig = url.searchParams.get('bevestig'), uit = url.searchParams.get('uit');
+  const bevestig = url.searchParams.get('bevestig'), uit = url.searchParams.get('uit'), week = url.searchParams.get('week');
+  // "Liever 1× per week?" uit de nieuwsbrief: eerst een knop op de site (zodat een linkscanner van een mailprogramma niets wijzigt).
+  if (week) return naar(geldigToken(week) ? `/?email=weekvraag&t=${week}#lijst` : '/?email=onbekend#lijst');
   if (bevestig) {
     if (!geldigToken(bevestig)) return naar('/?email=onbekend#lijst');
     const a = await store.get('t-' + bevestig, { type: 'json' }).catch(() => null);
     if (!a) return naar('/?email=onbekend#lijst');
     if (!a.bevestigd) { a.bevestigd = new Date().toISOString(); await store.setJSON('t-' + bevestig, a); }
-    return naar(`/?email=bevestigd&t=${bevestig}#lijst`);
+    return naar(`/?email=${a.nieuws && !a.termen?.length ? 'bevestigd-nb' : 'bevestigd'}&t=${bevestig}#lijst`);
   }
   if (uit) {
     if (geldigToken(uit)) {
       const a = await store.get('t-' + uit, { type: 'json' }).catch(() => null);
-      if (a) { await store.delete('t-' + uit); await store.delete(adresSleutel(a.email)); }
+      if (a) {
+        await store.delete('t-' + uit); await store.delete(adresSleutel(a.email));
+        // Anoniem bijhouden waarom en na hoeveel dagen mensen afhaken (geen e-mailadres).
+        await getStore('afmeldingen').setJSON('r-' + uit, { uit: new Date().toISOString(), sinds: a.sinds || null, bevestigd: a.bevestigd || null, nieuws: a.nieuws || null, lijst: !!a.termen?.length, winkels: a.winkels?.length || 0, via: req.method === 'POST' ? 'mailknop' : 'link', reden: null }).catch(() => {});
+        if (req.method !== 'POST') return naar(`/?email=uit&r=${uit}#lijst`);
+      }
     }
     return req.method === 'POST' ? json({ ok: true }) : naar('/?email=uit#lijst');
   }
@@ -70,6 +77,14 @@ export default async (req, context) => {
   }
   if (req.method !== 'POST') return json({ fout: 'niet toegestaan' }, 405);
   let body; try { body = await req.json(); } catch { return json({ fout: 'ongeldig verzoek' }, 400); }
+  // Reden van afmelden (één keer per afmelding).
+  if (body.reden) {
+    const REDENEN = ['te-vaak', 'niet-mijn-winkel', 'niet-interessant', 'te-veel-mail', 'anders'];
+    if (!geldigToken(body.r) || !REDENEN.includes(body.reden)) return json({ ok: false });
+    const as = getStore('afmeldingen'), r = await as.get('r-' + body.r, { type: 'json' }).catch(() => null);
+    if (r && !r.reden) { r.reden = body.reden; await as.setJSON('r-' + body.r, r); }
+    return json({ ok: true });
+  }
   const { termen, winkels } = lijst(body);
 
   // Bestaande aanmelding: lijst bijwerken of afmelden met het token dat de browser bewaart.

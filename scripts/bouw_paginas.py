@@ -1144,20 +1144,21 @@ made += [("/in-de-media/", "0.4")]
 # ---------- nieuwsbrief ----------
 _nb_winkels = "".join(f'<label class="nbw"><input type="checkbox" name="w" value="{w}"> {n}</label>' for w, n in [("ah","Albert Heijn"),("jumbo","Jumbo"),("lidl","Lidl"),("aldi","Aldi"),("plus","PLUS"),("dirk","Dirk"),("hoogvliet","Hoogvliet"),("dekamarkt","DekaMarkt"),("vomar","Vomar"),("spar","SPAR"),("poiesz","Poiesz")])
 nieuwsbrief = f"""<div class="panel"><h2 style="margin-top:0">📬 De beste aanbiedingen in je mail</h2>
-<p>Elke ochtend of elke maandag een korte mail met de aanbiedingen met de grootste korting. Alleen boodschappen, geen reclame. Afmelden kan met één klik onderaan elke mail.</p>
+<p>Elke maandag (of als je wilt elke ochtend) een korte mail met de aanbiedingen met de grootste korting. Alleen boodschappen, geen reclame. Afmelden kan met één klik onderaan elke mail.</p>
 <form id="nbform" class="nbform" novalidate>
 <label for="nbmail"><b>Je e-mailadres</b></label><input id="nbmail" type="email" autocomplete="email" required placeholder="naam@voorbeeld.nl">
-<fieldset><legend><b>Hoe vaak?</b></legend><label><input type="radio" name="nieuws" value="dag" checked> Elke ochtend</label> <label><input type="radio" name="nieuws" value="week"> Elke maandag</label></fieldset>
-<details><summary>Alleen bepaalde supermarkten (optioneel)</summary><div class="nbwinkels">{_nb_winkels}</div></details>
+<fieldset><legend><b>Hoe vaak?</b></legend><label><input type="radio" name="nieuws" value="week" checked> Elke maandag</label> <label><input type="radio" name="nieuws" value="dag"> Elke ochtend</label></fieldset>
+<fieldset><legend><b>Bij welke supermarkt(en) doe je boodschappen?</b> <span class="small">Dan krijg je alleen hún aanbiedingen. Niets aangevinkt = alle supermarkten.</span></legend><div class="nbwinkels">{_nb_winkels}</div></fieldset>
 <button class="btn" type="submit">Aanmelden</button><p id="nbuit" class="small" role="status" aria-live="polite"></p></form></div>
 <h2>Wat krijg je?</h2><ul><li>Hoogstens 12 aanbiedingen met de grootste korting, hoogstens 3 per winkel.</li><li>Met de prijs, de oude prijs en tot wanneer de actie loopt.</li><li>Een link naar <a href="/aanbiedingen/">alle aanbiedingen vergeleken</a>.</li></ul>
 <h2>Liever een mail over je eigen lijst?</h2><p>Zet producten op <a href="/#lijst">je boodschappenlijst</a> en zet daar de e-mailmeldingen aan. Dan krijg je een mail als iets van jouw lijst in de aanbieding is.</p>
 <h2>Privacy</h2><p>We bewaren alleen je e-mailadres en je keuzes, nergens anders voor gebruikt en nooit gedeeld. Na afmelden wissen we alles. Meer in de <a href="/privacy/">privacyverklaring</a>.</p>
 <script>
 (function(){{var f=document.getElementById("nbform"),u=document.getElementById("nbuit");
+try{{var mw=JSON.parse(localStorage.getItem("mijn-winkel")||"null");if(mw){{var c=f.querySelector("input[name=w][value='"+mw+"']");if(c)c.checked=true}}}}catch(x){{}}
 f.addEventListener("submit",async function(e){{e.preventDefault();var m=document.getElementById("nbmail").value.trim();
 if(!/^[^\\s@]+@[^\\s@]+\\.[a-z]{{2,}}$/i.test(m)){{u.textContent="Vul een geldig e-mailadres in.";return}}
-var n=(f.querySelector("input[name=nieuws]:checked")||{{}}).value||"dag",w=[].slice.call(f.querySelectorAll("input[name=w]:checked")).map(function(x){{return x.value}});
+var n=(f.querySelector("input[name=nieuws]:checked")||{{}}).value||"week",w=[].slice.call(f.querySelectorAll("input[name=w]:checked")).map(function(x){{return x.value}});
 u.textContent="Even geduld…";
 try{{var r=await fetch("/api/email",{{method:"POST",headers:{{"Content-Type":"application/json"}},body:JSON.stringify({{email:m,nieuws:n,winkels:w,termen:[]}})}}),j=await r.json();
 if(j.status==="wacht")u.textContent="Bijna klaar! We hebben je een mail gestuurd. Tik op de knop in die mail om je aanmelding te bevestigen.";

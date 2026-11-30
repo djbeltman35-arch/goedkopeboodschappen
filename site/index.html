@@ -77,7 +77,7 @@
 @media (max-width:920px){.list{position:static}}
 .list h2{margin:0 0 2px;font-size:22px;display:flex;align-items:baseline;gap:8px}
 .list h2 small{font-size:15px;color:var(--muted);font-weight:400;margin-left:auto}
-.welcome{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--green-soft);font-size:15px}
+.welcome{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--green-soft);font-size:15px}.nbkeus{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 8px;font-size:15px}.nbkeus select{padding:6px;border-radius:10px;font:inherit}.redenen{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.redenen .btn{padding:8px 12px;font-size:14px;width:auto}
 .welcome.up{background:var(--deal-soft)}
 .items{list-style:none;margin:12px 0 0;padding:0}
 .it{display:grid;grid-template-columns:28px minmax(0,1fr) auto 36px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
@@ -669,7 +669,7 @@ function search(fromUser){
   ${rest.length?`<details class="more"><summary>Andere producten bekijken (${rest.length})</summary><ul class="rows">${rest.map(p=>rowHtml(p,-1,q)).join("")}</ul></details>`:""}${S.demo?"":nbBlok()}`;
 }
 /* Kleine nieuwsbriefaanmelding onder de zoekresultaten; weg zodra je aangemeld bent of hem wegklikt. */
-function nbBlok(){if(store.get("nb-klaar")||S.mail?.nieuws)return "";return `<form class="nbblok" data-nbform><button type="button" class="nbweg" data-nbweg aria-label="Sluiten">×</button><p><b>📬 Elke ochtend de beste aanbiedingen in je mail</b><br><span>Gratis, afmelden met één klik.</span></p><div class="nbrij"><label class="sr" for="nbin">E-mailadres</label><input type="email" id="nbin" placeholder="jouw@email.nl" autocomplete="email" required><button type="submit" class="btn">Aanmelden</button></div><p class="nbuit" role="status"></p></form>`}
+function nbBlok(){if(store.get("nb-klaar")||S.mail?.nieuws)return "";return `<form class="nbblok" data-nbform><button type="button" class="nbweg" data-nbweg aria-label="Sluiten">×</button><p><b>📬 Elke maandag de beste aanbiedingen in je mail</b><br><span>Gratis, afmelden met één klik.</span></p><div class="nbkeus"><label>Van <select data-nbwinkel><option value="">alle supermarkten</option>${Object.entries({ah:"Albert Heijn",jumbo:"Jumbo",lidl:"Lidl",aldi:"Aldi",plus:"PLUS",dirk:"Dirk",hoogvliet:"Hoogvliet",dekamarkt:"DekaMarkt",vomar:"Vomar",spar:"SPAR",poiesz:"Poiesz"}).map(([id,n])=>`<option value="${id}"${id===S.mijn?" selected":""}>${n}</option>`).join("")}</select></label> <label><input type="checkbox" data-nbdag> elke ochtend</label></div><div class="nbrij"><label class="sr" for="nbin">E-mailadres</label><input type="email" id="nbin" placeholder="jouw@email.nl" autocomplete="email" required><button type="submit" class="btn">Aanmelden</button></div><p class="nbuit" role="status"></p></form>`}
 
 // Zoek je iets dat we verder hebben opgesplitst (cola zero, bier, broccoli)? Toon dan meteen de precieze keuzes.
 function kiesPrecies(q){
@@ -1359,8 +1359,8 @@ document.addEventListener("submit",async e=>{const f=e.target.closest("form[data
   gc("alarm/aan/"+k,"Prijsalarm aan");search()});
 document.addEventListener("submit",async e=>{const f=e.target.closest("form[data-nbform]");if(!f)return;e.preventDefault();const u=f.querySelector(".nbuit"),m=f.querySelector("input").value.trim(),b=f.querySelector("button[type=submit]");
   if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m)){u.textContent="Vul een geldig e-mailadres in.";return}b.disabled=true;u.textContent="Even geduld…";
-  try{const j=await (await fetch("/api/email",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:m,nieuws:"dag",winkels:[],termen:[]})})).json();
-    if(j.status==="wacht"||j.status==="bevestigd"){store.set("nb-klaar",1);gc("nieuwsbrief/zoek","Nieuwsbrief via zoekresultaten");f.querySelector(".nbrij").remove();u.textContent=j.status==="wacht"?"Bijna klaar! Tik op de knop in de mail die we je net stuurden.":"Gelukt: je krijgt de nieuwsbrief vanaf nu."}
+  try{const j=await (await fetch("/api/email",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:m,nieuws:f.querySelector("[data-nbdag]")?.checked?"dag":"week",winkels:(w=>w?[w]:[])(f.querySelector("[data-nbwinkel]")?.value),termen:[]})})).json();
+    if(j.status==="wacht"||j.status==="bevestigd"){store.set("nb-klaar",1);gc("nieuwsbrief/zoek","Nieuwsbrief via zoekresultaten");f.querySelector(".nbrij").remove();f.querySelector(".nbkeus")?.remove();u.textContent=j.status==="wacht"?"Bijna klaar! Tik op de knop in de mail die we je net stuurden.":"Gelukt: je krijgt de nieuwsbrief vanaf nu."}
     else{b.disabled=false;u.textContent=j.fout||"Dat lukte niet. Probeer het later nog eens."}}catch(x){b.disabled=false;u.textContent="Dat lukte niet. Controleer je internetverbinding."}});
 document.addEventListener("click",e=>{const w=e.target.closest("[data-nbweg]");if(!w)return;store.set("nb-klaar",1);gc("nieuwsbrief/weg","Nieuwsbriefblok weggeklikt");w.closest("form").remove()});
 document.addEventListener("submit",e=>{if(e.target.id==="mailf"){e.preventDefault();const b=e.target.querySelector("button");b.disabled=true;b.textContent="Even geduld…";mailAan($("mailin").value.trim())}});
@@ -1559,10 +1559,14 @@ startP.then(()=>Promise.all([prijzenLaden(),laadJson("aldi.json"),aanbLaden()]))
       if(sleutel&&oud&&!zelfde){await sub.unsubscribe();const reg=await navigator.serviceWorker.ready;sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64ToBytes(sleutel)})}}catch(e){}
     pushSync(sub)});
   mailStatus();
-  const em=sp.get("email"); if(em){const t={bevestigd:"<b>Gelukt!</b> Je krijgt voortaan een mail als iets van je lijst in de aanbieding komt of goedkoper wordt. Tip: zet de afzender in je contacten, dan komt de mail niet in je spam.",uit:"Je bent afgemeld. Je krijgt geen mails meer van ons.",onbekend:"Deze link is verlopen of al gebruikt. Meld je gerust opnieuw aan."}[em];
+  const em=sp.get("email"); if(em){const t={bevestigd:"<b>Gelukt!</b> Je krijgt voortaan een mail als iets van je lijst in de aanbieding komt of goedkoper wordt. Tip: zet de afzender in je contacten, dan komt de mail niet in je spam.","bevestigd-nb":"<b>Gelukt!</b> Je krijgt voortaan de nieuwsbrief met de beste aanbiedingen. Tip: zet de afzender in je contacten, dan komt de mail niet in je spam.",uit:"Je bent afgemeld. Je krijgt geen mails meer van ons.",onbekend:"Deze link is verlopen of al gebruikt. Meld je gerust opnieuw aan."}[em];
     if(t){$("welcome").innerHTML=`<div class="welcome">📧 ${t}</div>`;jump("lijst")} if(em==="uit")store.set("email-token",null);
-    const et=sp.get("t"); if(em==="bevestigd"&&/^[a-f0-9]{48}$/.test(et||"")){store.set("email-token",et);mailStatus()}
-    sp.delete("email");sp.delete("t");history.replaceState(null,"",location.pathname+(sp.toString()?"?"+sp:"")+location.hash)}
+    const rt=sp.get("r"); if(em==="uit"&&/^[a-f0-9]{48}$/.test(rt||"")){$("welcome").innerHTML=`<div class="welcome">📧 Je bent afgemeld. Je krijgt geen mails meer van ons.<br><b>Mag ik vragen waarom?</b> Eén tik, dan maken we het beter.<div class="redenen">${[["te-vaak","Te vaak"],["niet-mijn-winkel","Niet mijn supermarkt"],["niet-interessant","Aanbiedingen niet interessant"],["te-veel-mail","Ik krijg al te veel mail"],["anders","Iets anders"]].map(([k,l])=>`<button type="button" class="btn sec" data-reden="${k}">${l}</button>`).join("")}</div></div>`;
+      document.addEventListener("click",async e=>{const b=e.target.closest("[data-reden]");if(!b)return;const d=b.closest(".redenen");d.innerHTML="Bedankt!";try{await fetch("/api/email",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reden:b.dataset.reden,r:rt})})}catch(x){}})}
+    const et0=sp.get("t")||""; if(em==="weekvraag"&&/^[a-f0-9]{48}$/.test(et0)){$("welcome").innerHTML=`<div class="welcome">📧 <b>Liever één mail per week?</b> Dan krijg je de nieuwsbrief alleen nog op maandag.<div class="redenen"><button type="button" class="btn" data-naarweek>Ja, alleen op maandag</button></div></div>`;jump("lijst");
+      document.addEventListener("click",async e=>{const b=e.target.closest("[data-naarweek]");if(!b)return;const d=b.closest(".redenen");d.textContent="Even geduld…";try{const j=await (await fetch("/api/email",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:et0,nieuws:"week"})})).json();d.textContent=j.status==="onbekend"?"Deze link is verlopen. Meld je gerust opnieuw aan.":"Gelukt: je krijgt de nieuwsbrief voortaan alleen op maandag."}catch(x){d.textContent="Dat lukte niet. Probeer het later nog eens."}})}
+    const et=sp.get("t"); if((em==="bevestigd"||em==="bevestigd-nb")&&/^[a-f0-9]{48}$/.test(et||"")){store.set("email-token",et);mailStatus()}
+    sp.delete("email");sp.delete("t");sp.delete("r");history.replaceState(null,"",location.pathname+(sp.toString()?"?"+sp:"")+location.hash)}
   if(added){$("welcome").innerHTML=`<div class="welcome"><b>${added} ${added===1?"artikel":"artikelen"}</b> op je lijst gezet.</div>`;jump("lijst")}
   if(!S.snap||S.snap.day!==today) snapshot();
   if(S.offersUpdated) $("src").textContent=`Prijzen van de webshops van de supermarkten. Aanbiedingen bijgewerkt op ${dagLang(S.offersUpdated)}. De prijs aan de kassa is leidend.`;

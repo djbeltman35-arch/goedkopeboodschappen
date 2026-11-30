@@ -75,7 +75,20 @@ const FILTERS = {
 };
 const filterVan = v => FILTERS[v] ? v : 'alle';
 
-export function overzichtHtml(rijen, melding, filter) {
+const REDEN = { 'te-vaak': 'Te vaak', 'niet-mijn-winkel': 'Niet mijn supermarkt', 'niet-interessant': 'Aanbiedingen niet interessant', 'te-veel-mail': 'Al te veel mail', anders: 'Iets anders' };
+export function afmeldHtml(af) {
+  if (!af.length) return '';
+  const tel = {}; for (const r of af) { const k = r.reden || 'geen'; tel[k] = (tel[k] || 0) + 1; }
+  const dagen = af.filter(r => r.sinds).map(r => (Date.parse(r.uit) - Date.parse(r.sinds)) / DAG).sort((x, y) => x - y);
+  const med = dagen.length ? Math.round(dagen[Math.floor(dagen.length / 2)]) : null;
+  const week = af.filter(r => Date.parse(r.uit) > Date.now() - 7 * DAG).length;
+  return '<h2>Afmeldingen</h2><ul><li><span class="m">' + af.length + ' in totaal · ' + week + ' afgelopen 7 dagen</span><small>'
+    + (med != null ? 'Meestal na ' + med + ' dag' + (med === 1 ? '' : 'en') + ' afgemeld. ' : '')
+    + 'Waren dagelijks: ' + af.filter(r => r.nieuws === 'dag').length + ' · wekelijks: ' + af.filter(r => r.nieuws === 'week').length + '</small><div class="chips">'
+    + Object.entries(tel).sort((x, y) => y[1] - x[1]).map(([k, n]) => '<span class="chip ' + (k === 'geen' ? 'c-grijs' : 'c-lijst') + '">' + esc(REDEN[k] || 'Geen reden gegeven') + ' · ' + n + '</span>').join('') + '</div></li></ul>';
+}
+
+export function overzichtHtml(rijen, melding, filter, af = []) {
   filter = filterVan(filter);
   rijen = [...rijen].sort((x, y) => String(y.sinds || '').localeCompare(String(x.sinds || '')));
   const tel = k => rijen.filter(FILTERS[k].test);
@@ -118,7 +131,7 @@ export function overzichtHtml(rijen, melding, filter) {
     + '</div><div class="kop" id="lijst"><h2>' + esc(FILTERS[filter].naam) + ' · ' + lijst.length + '</h2>' + (filter !== 'alle' ? '<a href="?f=alle#lijst">× Toon alles</a>' : '') + '</div><ul>'
     + lijst.map(a => '<li><span class="m">' + esc(a.email) + '</span><div class="chips">' + chips(a) + '</div><small>Aangemeld ' + esc(datum(a.sinds)) + ' · '
       + (a.bevestigd ? '<span class="ok">bevestigd</span>' : '<span class="wacht">wacht op bevestiging</span>') + '</small>' + bewerk(a) + '</li>').join('')
-    + '</ul>' + (lijst.length ? '' : '<p class="leeg">Geen aanmeldingen in deze groep.</p>')
+    + '</ul>' + (lijst.length ? '' : '<p class="leeg">Geen aanmeldingen in deze groep.</p>') + afmeldHtml(af)
     + '<form method="post"><input type="hidden" name="actie" value="uitloggen"><button class="grijs">Uitloggen</button></form>';
 }
 
@@ -128,7 +141,12 @@ async function overzicht(melding, filter) {
     const a = await store.get(key, { type: 'json' }).catch(() => null);
     if (a?.email) rijen.push(a);
   }
-  return overzichtHtml(rijen, melding, filter);
+  const as = getStore('afmeldingen'), af = [];
+  for (const { key } of (await as.list({ prefix: 'r-' })).blobs) {
+    const r = await as.get(key, { type: 'json' }).catch(() => null);
+    if (r?.uit) af.push(r);
+  }
+  return overzichtHtml(rijen, melding, filter, af);
 }
 
 export default async req => {
