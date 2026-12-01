@@ -77,6 +77,7 @@
   "salade"
  ],
  "paprika": [
+  "aardappelgratin",
   "baktat",
   "cheetos",
   "chio",
@@ -95,6 +96,7 @@
   "fuet",
   "gegrild",
   "geroost",
+  "gratin",
   "gyros",
   "hula",
   "krokant",
@@ -104,6 +106,7 @@
   "mix",
   "noten",
   "olijven",
+  "ovenschotel",
   "pinda",
   "piquillo",
   "poeder",
@@ -334,13 +337,18 @@
   "chips"
  ],
  "gehakt": [
-  "vivera",
-  "kruim",
-  "vega",
-  "balletjes",
   "ballen",
+  "balletjes",
+  "bleu",
+  "burger",
+  "cordon",
   "kip",
-  "plantaardig"
+  "kruim",
+  "plantaardig",
+  "schnitzel",
+  "slavink",
+  "vega",
+  "vivera"
  ],
  "gehaktballen": [
   "sate",
@@ -1895,21 +1903,28 @@
   "saus"
  ],
  "pate": [
+  "alu",
+  "blik",
   "brit",
   "cesar",
   "felix",
+  "gevogelte",
   "gourmet",
   "hond",
   "honden",
   "kat",
   "katten",
   "kitten",
+  "konijn",
   "lam",
   "pluma",
   "premium",
   "profi",
+  "senior",
   "sheba",
-  "whiskas"
+  "whiskas",
+  "wild",
+  "zalm"
  ],
  "jonge kaas": [
   "belegen"
@@ -1917,5 +1932,29 @@
  "tarwebrood": [
   "rogge",
   "roggebrood"
+ ],
+ "cola": [
+  "berenburg",
+  "cherry",
+  "creamy",
+  "drop",
+  "haribo",
+  "holiday",
+  "ijsjes",
+  "pepper",
+  "pre-workout",
+  "rum",
+  "sour",
+  "trucks",
+  "twists",
+  "vanilla",
+  "vanille",
+  "whisk"
+ ],
+ "kerststol": [
+  "bord",
+  "schaal",
+  "serveerschaal",
+  "servies"
  ]
 }

@@ -1194,7 +1194,7 @@ _popchips_t = [t for t in ["halfvolle melk", "eieren", "kipfilet", "koffiebonen"
 POPCHIPS = ('<nav class="popchips" aria-label="Vaak gezocht"><span class="popk">Vaak gezocht:</span>' + "".join(f'<a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a>' for t in _popchips_t) + '</nav>') if _popchips_t else ""
 snel = ('<details class="subblok pop"><summary><h2 class="subnaam">Populair</h2></summary><div class="subin"><ul class="links">' + "".join(f'<li><a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a></li>' for t in pop) + '<li><a href="/vergelijk/">Alle producten</a></li></ul></div></details>')
 seo = (f'<section class="wrap seo" aria-labelledby="sh"><div class="seokaart"><h2 id="sh">Boodschappen vergelijken bij {AANTAL} supermarkten</h2>'
-       + '<ul class="seowinkels">' + "".join(f'<li>{esc(NAMEN[s])}</li>' for s in sorted([s for s in ACTIEF if s in NAMEN], key=lambda s: NAMEN[s].lower())) + '</ul>'
+       + '<ul class="seowinkels">' + "".join(f'<li>{esc(NAMEN[s])}' + ('' if s in ACTIEF else ' <small>(alleen acties)</small>') + '</li>' for s in sorted(set(ACTIEF) | {o["s"] for o in NU_GELDIG if o.get("s") in NAMEN}, key=lambda s: NAMEN[s].lower()) if s in NAMEN) + '</ul>'
        + (f'<a class="seowinnaar" href="/goedkoopste-supermarkt/"><span>🏆 Goedkoopst in {MAAND.split()[0]}</span><b>{esc(nm(PAK[0]["si"]))}</b><small>daarna {esc(nm(PAK[1]["si"]))} en {esc(nm(PAK[2]["si"]))} →</small></a>' if len(PAK) > 2 else "")
        + '</div>'
        + faq_html(faq) + "</section>")
@@ -2482,7 +2482,7 @@ try:
              '<li><a href="/prijsrapport/">Prijsrapport: wat werd de afgelopen 30 dagen duurder en goedkoper</a></li><li><a href="/goedkoopste-supermarkt/">Goedkoopste supermarkt van vandaag</a></li>'
              '<li><a href="/goedkoopste-supermarkt-in/">Goedkoopste supermarkt per stad</a></li><li><a href="/zo-vergelijken-wij/">Zo vergelijken wij</a></li></ul>'
              f'<h2>In de media</h2><ul class="links"><li><a href="/in-de-media/">Alle media-aandacht</a></li><li><a href="{HVN_URL}" target="_blank" rel="noopener">Hart van Nederland (SBS6), 16 november 2026</a></li><li><a href="{OOST_URL}" target="_blank" rel="noopener">RTV Oost, 16 november 2026</a></li></ul>'
-             '<h2>Contact voor de pers</h2><p>Erik Beltman, maker van boodschappenvergelijk.nl: <a href="mailto:goedkopeboodschappen@proton.me">goedkopeboodschappen@proton.me</a>. Graag beschikbaar voor een interview; schermafbeeldingen op aanvraag.</p>')
+             '<h2>Contact voor de pers</h2><p>Erik Beltman, maker van boodschappenvergelijk.nl: <a href="mailto:info@boodschappenvergelijk.nl">info@boodschappenvergelijk.nl</a>. Graag beschikbaar voor een interview; schermafbeeldingen op aanvraag.</p>')
     ch, cld = crumbs(("Pers", None))
     schrijf("/pers/", page("/pers/", f"Pers: cijfers over boodschappenprijzen {MAAND}", f"Persinformatie van boodschappenvergelijk.nl: een kant-en-klaar persbericht met de cijfers van vandaag, de prijsindex, media en contact.",
             ch + f'<h1>Pers</h1><p class="lead">Cijfers over boodschappenprijzen bij {AANTAL} supermarkten, elke dag bijgewerkt. Vrij te gebruiken met bronvermelding.</p>', _body,

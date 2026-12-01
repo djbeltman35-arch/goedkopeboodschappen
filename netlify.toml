@@ -80,6 +80,23 @@
 # Het oude netlify-adres stuurt door naar de eigen domeinnaam (alle pagina's, met behoud van het pad).
 # Browsers en apps vragen deze iconen standaard op in de hoofdmap.
 # Zolang de gewone Lidl-prijzen niet actueel zijn, is er geen Lidl-pagina met prijzen: stuur door naar de Lidl-aanbiedingen.
+# Prijsrapport: één vaste URL voor het actuele maandrapport; oude maand-URL's sturen daarheen.
+[[redirects]]
+  from = "/prijsrapport-*"
+  to = "/prijsrapport/"
+  status = 301
+
+[[redirects]]
+  from = "/prijsrapport/20*"
+  to = "/prijsrapport/"
+  status = 301
+
+# Kerststol: zolang er geen echte kerststol online staat (alleen een serveerschaal), geen lege pagina maar de kerstpagina.
+[[redirects]]
+  from = "/vergelijk/kerststol/"
+  to = "/kerst/"
+  status = 301
+
 # De steunpagina is weg: oude links gaan naar de startpagina.
 [[redirects]]
   from = "/steun/*"
