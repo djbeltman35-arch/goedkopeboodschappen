@@ -5,6 +5,8 @@ Alles gebeurt in de browser: er wordt niets bewaard of naar deze site gestuurd."
 CSS = """
 .iscan{background:#fff;border:1px solid var(--line,#dde3ea);border-radius:14px;padding:16px;margin:14px 0}
 .iscan .knoppen{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.iscan label.btn-line{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:2px solid var(--line,#dde3ea);border-radius:12px;background:#fff;font-weight:700;cursor:pointer;min-height:44px}
+.iscan .knoppen{align-items:center}
 .iscan video{width:100%;max-height:300px;border-radius:10px;background:#000;object-fit:cover}
 .iscan form{display:flex;gap:8px;margin-top:10px}.iscan input{flex:1;min-width:0;font:inherit;padding:10px;border:1px solid #c9d2dc;border-radius:10px}
 .iscan .msg{margin:8px 0 0;color:var(--muted,#555)}
