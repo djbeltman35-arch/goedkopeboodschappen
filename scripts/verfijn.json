@@ -347,7 +347,9 @@
   "plantaardig",
   "schnitzel",
   "slavink",
+  "stroganoff",
   "vega",
+  "verspakket",
   "vivera"
  ],
  "gehaktballen": [
@@ -1956,5 +1958,12 @@
   "schaal",
   "serveerschaal",
   "servies"
+ ],
+ "ham": [
+  "tortellini"
+ ],
+ "olijfolie": [
+  "becel",
+  "vloeibaar"
  ]
 }

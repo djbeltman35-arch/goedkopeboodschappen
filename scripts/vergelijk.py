@@ -418,7 +418,17 @@ BIO_WINKELS = {"ekoplaza"}
 def pakket_kosten(PAKKET=PAKKET, OMREKEN=OMREKEN, minimum=15, uitsluiten=BIO_WINKELS):
     tabel = {}
     for term, q, u in PAKKET:
-        rows = per_store(matches(term), term)
+        m = matches(term)
+        rows = per_store(m, term)
+        # Huismerken met een lange naam ("1 de Beste Appelmoes") vallen soms weg tegen een kort A-merk ("Hak Appelmoes").
+        # Zonder de huismerknaam even kort en per kilo/liter goedkoper? Dan telt het huismerk (zelfde winkel, zelfde eenheid).
+        kaal = lambda p: sum(1 for x in p[7] if not re.match(r"^[\d,.%+]+[a-z]*$", x) and x not in UNITW and x not in HUISMERK_W and x not in ("de", "beste"))
+        for si, p in list(rows.items()):
+            if eff_unit(p) is None or p[6] != u: continue
+            alt = [x for x in m if x[0] == si and x[6] == u and vergelijkbaar(term, x) and eff_unit(x) is not None
+                   and 0 < eff_unit(x) < eff_unit(p) * 0.8 and kaal(x) <= kaal(p) + 1
+                   and "met" not in x[7] and not any(w in y for y in x[7] for w in ("pakket", "tortellini", "vloeibaar", "maaltijd", "stroganoff"))]
+            if alt: rows[si] = min(alt, key=eff_unit)
         for si, p in rows.items():
             if not vergelijkbaar(term, p) or eff_unit(p) is None or not 0 < eff_unit(p) < 500: continue
             if p[6] == u: tabel.setdefault(term, {})[si] = (eff_unit(p) * q, p)
