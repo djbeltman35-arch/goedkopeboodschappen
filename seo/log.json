@@ -82,5 +82,47 @@
   "wat": "Daling na mediapiek gecontroleerd",
   "waarom": "klikken 21-27 nov 87 tegen 2.279 de week ervoor; vrijwel alles merkzoekopdrachten na de piek van 16-19 nov",
   "resultaat": "geen siteprobleem (Googlebot 200, sitemap 5.377)"
+ },
+ {
+  "datum": "2026-12-01",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "nieuwe maand: 0 productie-deploys op 1 december in de drie repo's",
+  "resultaat": "3 pushes naar main (45 credits); de wijzigingen van de branches 'verbeteringen' (29-30 nov) zijn meegenomen"
+ },
+ {
+  "datum": "2026-12-01",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Live gezet: FAQ beste aanbieding per product (29 nov) en netwerk.css in de pagina (30 nov)",
+  "waarom": "stonden klaar op branch verbeteringen wegens tegoed",
+  "resultaat": "gebouwd en getest (zoeken halfvolle melk, tegel Aanbiedingen, lijst, JSON-LD, 390 px, sitemap 5.374 = live)"
+ },
+ {
+  "datum": "2026-12-01",
+  "site": "bespaarvriend.nl",
+  "wat": "Zorgverzekering overstappen: titel 'Zorgverzekering overstappen: tot wanneer? Deadlines 2027', kop, tabel met deadlines, FAQ 'tot 1 februari aanpassen'",
+  "waarom": "pagina 492 vertoningen/28d op positie 80-93 voor 'overstappen zorgverzekering (tot wanneer/na 1 januari/tot 1 februari)'",
+  "resultaat": "getest (390 px, JSON-LD, 120 pagina's in sitemap gelijk); live"
+ },
+ {
+  "datum": "2026-12-01",
+  "site": "bespaarvriend.nl",
+  "wat": "Botblok: manifest, favicon en iconen uitgezonderd (alleen dat deel van branch verbeteringen; elektronica is naar eigen site verhuisd)",
+  "waarom": "Lighthouse Best practices 96 op home, huurtoeslag en zorg (403 op bespaarvriend-192.png)",
+  "resultaat": "live"
+ },
+ {
+  "datum": "2026-12-01",
+  "site": "stroomwekker.eu",
+  "wat": "/gasprijs-vandaag: FAQ 'Wat kost 1 m³ gas vandaag?' met dagprijs (ook JSON-LD), 'Wanneer is gas het goedkoopst?' toegevoegd aan JSON-LD; netwerk.css in de pagina (30 nov)",
+  "waarom": "zoekvraag 'wat kost 1 kuub gas momenteel in nederland' op positie 8",
+  "resultaat": "functie lokaal getest (200, JSON-LD geldig); live"
+ },
+ {
+  "datum": "2026-12-01",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd",
+  "waarom": "boodschappenvergelijk.nl 23-29 nov 71 klikken tegen 2.310 (16-22 nov): merkzoekopdrachten na mediapiek; bespaarvriend.nl stijgt (15.427 vertoningen tegen 967)",
+  "resultaat": "geen siteprobleem"
  }
 ]
