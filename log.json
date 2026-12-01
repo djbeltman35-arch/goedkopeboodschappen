@@ -623,5 +623,15 @@
   "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
   "stijl": "deals",
   "video": "boodschappenvergelijk-2026-11-30-avond-r2.mp4"
+ },
+ {
+  "datum": "2026-12-01",
+  "merk": "boodschappenvergelijk",
+  "slot": "13:00 extra (nieuwe ingrediëntenscanner)",
+  "onderwerp": "/ingredienten-scanner/",
+  "tekst": "Wat zit er écht in je boodschappen? 🔍",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "boodschappenvergelijk-2026-12-01-scanner.mp4"
  }
 ]
