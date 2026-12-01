@@ -32,6 +32,8 @@ python3 scripts/bouw_paginas.py "$OUT"
 python3 scripts/installeerknop.py "$OUT"
 # Het Bespaarvriend-netwerk: gedeelde maker/uitgever, inhoudelijke links naar de andere sites, footerlink
 python3 netwerk/netwerk.py "$OUT" boodschappen
+# netwerk.css (< 1 KB) direct in de pagina: een los stijlbestand blokkeert het tekenen (Lighthouse render-blocking)
+python3 netwerk/inline.py "$OUT"
 echo "klaar: $(find "$OUT" -type f | wc -l) bestanden in $OUT"
 
 # Snelheid: stijlblad verkleinen (commentaar en overbodige spaties weg)

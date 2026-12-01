@@ -334,6 +334,14 @@ for t, rows in PICKED.items():
     actie_html = (f'<h2>{esc(name)} in de aanbieding</h2><ul class="offers">' + "".join(offer_card(o) for o in acties) + "</ul>") if acties else ""
     faq = [(f"Waar is {t} het goedkoopst?", f"{name} is nu het goedkoopst bij {win}: {p0[1]} kost {eur(eff(p0))}" + (f", dat is {per(u0, e0)}" if u0 else "") + "."),
            (f"Wat kost {t} bij de supermarkt?", f"Bij {len(rows)} supermarkten kost het voordeligste product tussen {eur(min(eff(p) for _, p in rows))} en {eur(max(eff(p) for _, p in rows))}, afhankelijk van merk en verpakking." if len(rows) > 1 else f"{name} is op dit moment alleen bij {win} te koop, voor {eur(eff(p0))}.")]
+    # Zoekvraag "welke supermarkt heeft de beste aanbieding voor <product>": antwoord uit de acties van deze week (gesorteerd op prijs per kilo/liter).
+    if acties:
+        _b = acties[0]; _bw = NAMEN.get(_b["s"], _b["s"]); _ws = sorted({NAMEN.get(o["s"], o["s"]) for o in acties})
+        faq.append((f"Welke supermarkt heeft de beste aanbieding voor {t}?", f"Deze week {_bw}: {_b['n']}" + (f" ({_b['sz']})" if _b.get("sz") else "") + f" voor {eur(_b['p'])}"
+                    + (f", {per(_b['pp'], _b['eh'])}" if _b.get("pp") and _b.get("eh") else "") + (f", normaal {eur(_b['was'])}" if _b.get("was") else "") + (f", t/m {kortdag(_b['t'])}" if _b.get("t") else "") + "."
+                    + (f" Ook in de aanbieding bij {', '.join(x for x in _ws if x != _bw)}." if len(_ws) > 1 else "") + f" Acties van {DATUM}."))
+    else:
+        faq.append((f"Staat {t} deze week in de aanbieding?", f"In de weekacties die wij op {DATUM} vinden, staat {t} nergens in de aanbieding. Zonder actie is {t} nu het goedkoopst bij {win}: {p0[1]} voor {eur(eff(p0))}."))
     kt = kcal_txt(t); kp = kcal_pak(t, p0)
     if kt: faq.append((f"Hoeveel calorieën zitten er in {t}?", f"{name} bevat gemiddeld ongeveer {kt}" + (f". Het goedkoopste product, {p0[1]} ({p0[4] or 'per stuk'}), is in totaal ongeveer {format(kp, ',').replace(',', '.')} kcal" if kp else "") + ". Dat is een richtwaarde; de precieze waarde staat op de verpakking."))
     if besp >= 5: faq.append((f"Hoeveel bespaar je op {t}?", f"Per {eh} is {win} {besp}% goedkoper dan {loser} ({per(u0, e0)} tegen {per(uN, eN)})."))
