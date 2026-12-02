@@ -614,8 +614,9 @@ def offers_page(cur, lst):
         _wk = datetime.date.fromisoformat(VANDAAG).isocalendar()[1]
         title = (f"AH Bonus deze week (week {_wk}): {len(nu_)} aanbiedingen vergeleken" if cur == "ah" else f"{nm} aanbiedingen deze week: folder week {_wk} ({len(nu_)} acties)")
         if eind and len(title) <= 50: title += f" t/m {kortdag(eind)}"
-        desc = (f"Alle {len(nu_)} {naam_actie} van {nm}" + (f", zoals {beste['n']} voor {eur(beste['p'])}" if beste else "") + ". Per actie zie je of het elders goedkoper is"
-                + (f": {n_top} zijn de laagste prijs per kilo van alle supermarkten." if n_top else ".") + f" Prijzen van {DATUM}.")
+        # Losse korte zinnen: page() kort in op een hele zin, zo blijft er zoveel mogelijk van de omschrijving over (was vaak alleen de eerste zin).
+        desc = (f"Alle {len(nu_)} {'Bonusaanbiedingen' if cur == 'ah' else naam_actie} van {'Dirk van den Broek' if cur == 'dirk' else nm} in week {_wk}" + (f", zoals {beste['n']} voor {eur(beste['p'])}" if beste else "") + "."
+                + (f" {n_top} daarvan {'is' if n_top == 1 else 'zijn'} de laagste prijs per kilo van alle supermarkten." if n_top else "") + " Per actie zie je of het elders goedkoper is." + f" Prijzen van {DATUM}.")
         h1 = f"{'AH Bonus folder' if cur == 'ah' else nm + ' folder en aanbiedingen'} deze week (week {_wk})"
         if cur == "dirk":  # er wordt veel gezocht op "Dirk van den Broek aanbiedingen"
             title = f"Dirk van den Broek aanbiedingen deze week: folder week {_wk} ({len(nu_)} acties)"
@@ -868,6 +869,11 @@ for si, s in enumerate(stores):
     kern = (f"{nm_} staat op plek {rang} van de {len(PAK)} supermarkten: dezelfde boodschappen kosten er {eur(r['tot'])}" + (f", {eur(r['tot'] - PAK[0]['tot'])} meer dan bij {nm(PAK[0]['si'])}." if rang > 1 else ", de laagste prijs van allemaal.")) if r else (f"{nm_} verkoopt alleen biologische producten. Daarom staat {nm_} niet in de ranglijst met gewone supermarkten; per product kun je de prijzen wel vergelijken." if sid in BIO_WINKELS else f"Van {nm_} staan te weinig producten online voor een eerlijke vergelijking van het hele mandje.")
     title = f"Is {nm_} goedkoop? Prijzen en aanbiedingen vergeleken ({MAAND})"
     desc = f"{kern} Bekijk welke producten bij {nm_} het goedkoopst zijn" + (f" en alle {len(acties)} aanbiedingen van deze week." if acties else ".")
+    if not r and sid not in BIO_WINKELS:
+        # "Te weinig producten online" als hele omschrijving lokt niemand; noem wat er wel op de pagina staat (in korte zinnen, page() kort in op een hele zin).
+        desc = (f"{nm_} vergeleken met andere supermarkten" + (f": {len(acties)} aanbiedingen deze week" if acties else "")
+                + (f", {len(wint)} producten die bij {nm_} het goedkoopst zijn" if wint else "") + f". {s['count']:,} producten van {nm_} in de vergelijking.".replace(",", ".")
+                + f" Bijgewerkt op {DATUM}.")
     ch, cld = crumbs(("Goedkoopste supermarkt", "/goedkoopste-supermarkt/"), (nm_, None))
     head = ch + f"<h1>Is {esc(nm_)} goedkoop?</h1><p class=\"lead\">{esc(kern)}</p>"
     body = ""
