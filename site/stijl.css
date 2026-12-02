@@ -775,20 +775,15 @@ html body .seo .seowinnaar span{font-size:13px;color:var(--green-dark);font-weig
 html body .seo .seowinnaar b{font-size:18px}
 html body .seo .seowinnaar small{font-size:13px;color:var(--muted)}
 /* Drie stappen als smalle rij onder de zoekbalk */
-html body .hero .stapjes{list-style:none;display:flex;justify-content:space-between;gap:6px;margin:10px 0 0;padding:0}
-html body .hero .stapjes li{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.2;text-align:left}
-html body .hero .stapjes b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#ffd640;color:var(--ink);font-size:12.5px}
 /* Startpagina compacter, zodat "Goedkoop avondeten" met foto eerder in beeld komt */
 html body .hero{padding-top:12px!important}
 html body .hero .rustpromise{margin-bottom:12px;font-size:13.5px}
-html body .hero .stapjes{margin-top:8px}
 html body .hero .mystores{margin-top:8px}
 html body .hero .mystores summary{padding-top:7px!important;padding-bottom:7px!important}
 html body .quick.tegels .start .chip,html body .quick.tegels .start .chip.hot,html body .quick.tegels .start .chip.wm,html body .quick.tegels .start .chip.mt{min-height:58px!important;padding-top:6px!important;padding-bottom:6px!important}
 html body .wrap.maal{padding-top:12px!important;margin-top:0!important}
 html body .maal .maalkop h2{margin:0 0 8px!important}
 html body .maal .maalkop{margin:0!important}
-html body .hero .stapjes li{white-space:nowrap;font-size:12.5px}
 html body .maal .maalkop h2{font-size:20px!important;line-height:1.25}
 html body .maal .mgrid{margin-top:0!important;padding-top:2px!important}
 /* Rustige stijl op alle pagina's: compacte uitklapblokken zonder zware schaduw */
@@ -808,10 +803,6 @@ html body .hero .mystores summary{align-items:center!important}
 html body .hero .mystores summary>span:not(.ic){display:flex;align-items:center}
 html body .hero .mystores #mysub{display:block;margin:0!important;font-size:15px;font-weight:600;color:var(--ink);line-height:1.3}
 /* De 3 stappen als aan elkaar geplakte hokjes */
-html body .hero .stapjes{gap:0!important;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:8px}
-html body .hero .stapjes li{flex:1 1 0;justify-content:center;padding:8px 4px;font-size:12.5px;white-space:nowrap}
-html body .hero .stapjes li+li{border-left:1px solid var(--line)}
-html body .hero .stapjes b{width:20px;height:20px;font-size:12px}
 /* Blok "Boodschappen vergelijken bij 11 supermarkten" strakker */
 html body .seo .seokaart{padding:12px 14px!important}
 html body .seo .seokaart h2{font-size:15.5px!important;margin:0 0 6px!important}
@@ -841,7 +832,6 @@ html body .quick.tegels .start>*+*{border-left:1px solid var(--line)!important}
 html body .quick.tegels .start>.chip.chip+.chip.chip{border-left:1px solid var(--line)!important}
 /* Geen afgeronde hoeken meer, behalve bij de fotokaarten van de maaltijden (en ronde cijfertjes) */
 html body *:not(#_a):not(#_b):not(.mcard):not(.mcard *){border-radius:0!important}
-html body .hero .stapjes b:not(#_a):not(#_b):not(#_c){border-radius:50%!important}
 html body .hero .mystores summary::after,html body .hero .mystores summary::before{border-radius:0!important}
 /* Geen zichtbare schuifbalk onder de maaltijdkaarten (swipen werkt gewoon) */
 html body .maal .mgrid{scrollbar-width:none;-ms-overflow-style:none}
@@ -972,8 +962,6 @@ html body #quick.quick.tegels .start .chip,html body #quick.quick.tegels .start 
 html body .quick.tegels .start .chip .ic,html body #quick .start .chip .ic{font-size:17px}
 html body #quick .start .chip small{font-size:11px!important;display:none!important}
 /* Stappen 1-2-3 zonder gele rondjes: gewoon het cijfer */
-html body .hero .stapjes b{width:auto!important;height:auto!important;border-radius:0!important;background:none!important;color:var(--green-dark)!important;font-size:13px!important}
-html body .hero .stapjes b::after{content:"."}
 /* Zoekvak: dunnere groene rand */
 html body .hero form#f.search{border-width:1.5px!important;box-shadow:0 6px 16px rgba(8,80,47,.15)!important}
 /* Winkel- en categoriekeuze op de aanbiedingenpagina's: rustig, twee kolommen met gewone links */
@@ -999,7 +987,6 @@ html body .geldigrij .deel{margin:0;flex:none}
 .bocar a{background:var(--surface)!important;border-color:#b9dcc8!important;color:var(--ink)!important}
 .bocar b{font-weight:600!important;color:var(--green-dark)}
 
-.hero .scanlinks{display:flex;flex-wrap:nowrap;gap:8px;margin:8px 0 0}.hero .scanlinks a{display:block;flex:1 1 0;text-align:center;white-space:nowrap;padding:6px 10px;border:1px solid var(--line,#dde3ea);border-radius:99px;background:#fff;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink,#0F2340)}
 
 /* Tijdens herberekenen na een tik: resultaten even gedimd, zodat je ziet dat er iets gebeurt (INP, dec 2026) */
 #results[aria-busy=true]{opacity:.55;transition:opacity .15s .05s}
@@ -1009,3 +996,8 @@ html body .bespaarook{margin:0 0 10px;padding:8px 10px;border:2px solid var(--gr
 html body .bespaarook .bokop{color:var(--green-dark);font-weight:700}
 html body .bocar a{background:var(--surface)!important;border:1.5px solid var(--green)!important;color:var(--green-dark)!important}
 html body .bocar b{color:var(--green-dark)!important;font-weight:700!important}
+
+/* Rustiger bovenstuk (dec 2026): stappen 1-2-3 en scanlinks weg, meer ruimte tussen de blokken */
+html body .hero .popchips{margin-top:18px}
+html body .hero .mystores{margin-top:16px}
+html body .bespaarook{margin:6px 0 18px}
