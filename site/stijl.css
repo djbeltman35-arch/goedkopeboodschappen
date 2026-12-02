@@ -1004,3 +1004,6 @@ html body .geldigrij .deel{margin:0;flex:none}
 .hero .bocar b{font-weight:600!important;color:var(--green-dark)}
 
 .hero .scanlinks{display:flex;flex-wrap:nowrap;gap:8px;margin:8px 0 0}.hero .scanlinks a{display:block;flex:1 1 0;text-align:center;white-space:nowrap;padding:6px 10px;border:1px solid var(--line,#dde3ea);border-radius:99px;background:#fff;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink,#0F2340)}
+
+/* Tijdens herberekenen na een tik: resultaten even gedimd, zodat je ziet dat er iets gebeurt (INP, dec 2026) */
+#results[aria-busy=true]{opacity:.55;transition:opacity .15s .05s}

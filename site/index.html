@@ -863,7 +863,8 @@ function addOffer(o){
   S.list.push({term:o.n,s:o.s,si:S.sidx.get(o.s),name:o.n+(o.sz?" "+o.sz:""),link:o.u,price:o.p,offerTill:o.t||null});
   gc("lijst-actie/"+o.s,"Actie op lijst"); after();
 }
-function after(){S.sel=null;save();renderList();renderWhere();if(S.view)renderView();else if(S.lastQ)search();dock();renderNotify()}
+function after(){S.sel=null;save();renderList();naVerf(afterRest)}
+function afterRest(){renderWhere();if(S.view)renderView();else if(S.lastQ)search();dock();renderNotify()}
 function save(){S.maal=S.maal.filter(m=>S.list.some(x=>x.m===m.slug));store.set("lijst-v3",S.list);store.set("maal-v1",S.maal);pushLater();samenLater()}
 // Maaltijden op je lijst: calorieën per maaltijd en in totaal (blijft staan zolang er ingrediënten van op de lijst staan).
 function renderMaal(){
@@ -1285,7 +1286,14 @@ function erbijLaden(){let n=0;const erbij=store.get("lijst-erbij");if(Array.isAr
   }return n}
 // Maaltijden en losse pagina's zetten artikelen klaar in "lijst-erbij"; hier direct op de lijst zetten.
 document.addEventListener("erbij",()=>{if(!S.list)return;if(erbijLaden()){save();renderAll();const l=document.getElementById("lijst");if(l)l.scrollIntoView({behavior:"smooth"})}});
-function renderAll(){renderList();renderWhere();if(S.view)renderView();else search();dock();renderNotify()}
+// Snelheid (INP, dec 2026): na een tik eerst het scherm bijwerken (lijst, vinkje, knop), dan pas het zware rekenwerk.
+// Anders "bevriest" de telefoon tot alle prijzen opnieuw berekend zijn (winkel uit/aan of merkkeuze kostte > 1 s).
+const _later=new Set();let _laterBezig=false;
+function naVerf(f){_later.add(f);if(_laterBezig)return;_laterBezig=true;const r=$("results");if(r)r.setAttribute("aria-busy","true");
+  let klaar_=false;const go=()=>{if(klaar_)return;klaar_=true;clearTimeout(nood);_laterBezig=false;let fs=[..._later];if(fs.includes(renderAllRest))fs=fs.filter(g=>g!==afterRest);_later.clear();try{for(const g of fs)g()}finally{if(!_laterBezig)r?.removeAttribute("aria-busy")}};
+  const nood=setTimeout(go,150);requestAnimationFrame(()=>setTimeout(go,0))}
+function renderAll(){renderList();naVerf(renderAllRest)}
+function renderAllRest(){renderWhere();if(S.view)renderView();else search();dock();renderNotify()}
 
 document.addEventListener("click",e=>{
   // Sprong naar een kopje op dezelfde pagina: rijen buiten beeld hebben nog een geschatte hoogte (content-visibility),
@@ -1302,7 +1310,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-vastewinkel]")){e.preventDefault();const d=$("mystores");if(d){d.open=true;d.scrollIntoView({block:"start"});setTimeout(()=>{const sel=$("mijnsel");if(sel)sel.focus()},300)}return}
   if(e.target.closest("[data-toonalarm]")){e.preventDefault();const d=$("prijsalarm");if(d){d.hidden=!d.hidden;if(!d.hidden){d.scrollIntoView({block:"center"});const inp=d.querySelector("input");if(inp)inp.focus()}}return}
   if(e.target.closest("[data-startlijst]")){startLijst();return}
-  if(e.target.closest("[data-dieetopen]")){S.dieetOpen=!S.dieetOpen;if(S.view)renderView();else search();return}
+  if(e.target.closest("[data-dieetopen]")){S.dieetOpen=!S.dieetOpen;naVerf(()=>{if(S.view)renderView();else search()});return}
   if(e.target.closest("[data-mijnwijzig]")){const d=$("mystores");if(d){d.open=true;jump("mystores");setTimeout(()=>$("mijnsel")?.focus(),400)}return}
   const out=e.target.closest("[data-out]"); if(out){gc("naar/"+out.dataset.out,"Doorklik naar "+(STORENAMES[out.dataset.out]||out.dataset.out));return}
   const hd=e.target.closest("[data-handig]"); if(hd){const k=hd.dataset.handig;gc("handig/"+k,"Handig: "+k);
@@ -1311,7 +1319,7 @@ document.addEventListener("click",e=>{
     else if(k==="mail"){jump("notify")}
     else if(k==="alarm"){$("q").focus();$("q").scrollIntoView({behavior:"smooth",block:"center"});const r=$("results");if(r&&!r.querySelector(".alarm"))r.insertAdjacentHTML("afterbegin",'<p class="alarm on">⏰ <b>Prijsalarm</b>: zoek een product (bijvoorbeeld koffiebonen) en tik bij de resultaten op <b>Zet aan</b>. Je krijgt een mail als de prijs per kilo onder jouw grens komt.</p>')}
     return}
-  const au=e.target.closest("[data-alarm-uit]"); if(au){store.set("alarmen",(store.get("alarmen")||[]).filter(x=>x.k!==au.dataset.alarmUit));alarmSync();gc("alarm/uit","Prijsalarm uit");search();return}
+  const au=e.target.closest("[data-alarm-uit]"); if(au){store.set("alarmen",(store.get("alarmen")||[]).filter(x=>x.k!==au.dataset.alarmUit));alarmSync();gc("alarm/uit","Prijsalarm uit");naVerf(search);return}
   const sb=e.target.closest("[data-samen]"); if(sb){const k=sb.dataset.samen;if(k==="deel")samenDeel();else if(k==="stop"){samenStop("Je lijst is niet meer gedeeld. Hij staat nog wel op dit toestel.");gc("samen/stop","Samen gestopt")}else if(k==="eigen"){const oud=store.get("samen-eigen")||[];for(const x of oud)if(!S.list.some(y=>y.link===x.link))S.list.push({...x,si:S.sidx.get(x.s)??x.si});store.set("samen-eigen",null);after()}return}
   const ws=e.target.closest("[data-wissel]"); if(ws){const i=+ws.dataset.wissel,p=S.prods[+ws.dataset.p],x=S.list[i];if(p&&x){S.list[i]={...x,si:p[0],s:sid(p[0]),name:p[1]+(sizeTxt(p)?" "+sizeTxt(p):""),link:link(p),price:eff(p)};gc("bespaartip/wissel","Bespaartip gewisseld");after()}return}
   const a=e.target.closest("[data-add]"); if(a){addProduct(S.prods[+a.dataset.add],a.dataset.term);return}
@@ -1329,7 +1337,7 @@ document.addEventListener("click",e=>{
   const ml=e.target.closest("[data-mail]"); if(ml){ml.disabled=true;mailUit();return}
   const pu=e.target.closest("[data-push]"); if(pu){pu.disabled=true;pu.dataset.push==="aan"?pushAan():pushUit();return}
   const t=e.target.closest(".store"); if(t){S.sel=+t.dataset.si;renderWhere();return}
-  const tr=e.target.closest("[data-try]"); if(tr){e.preventDefault();$("q").value=tr.dataset.try;search(true);jump("results");return}
+  const tr=e.target.closest("[data-try]"); if(tr){e.preventDefault();$("q").value=tr.dataset.try;naVerf(()=>{search(true);jump("results")});return}
   const ro=e.target.closest("[data-route]"); if(ro){gc("route/"+ro.dataset.route,"Route Google Maps")}
   if(e.target.closest("[data-installeer]")){if(installVraag){installVraag.prompt();installVraag.userChoice.then(c=>{gc("installeer/"+c.outcome,"Installeren");if(c.outcome==="accepted")store.set("install-weg",1);installVraag=null;toonInstall()})}return}
   if(e.target.closest("[data-installweg]")){store.set("install-weg",1);$("installeer").hidden=true;gc("installeer/weg","Installatieknop weggeklikt");return}
