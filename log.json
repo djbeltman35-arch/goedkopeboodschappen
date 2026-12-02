@@ -1,777 +1,845 @@
 [
-  {
-    "datum": "2026-11-22",
-    "merk": "boodschappenvergelijk",
-    "slot": "12:00 tip",
-    "onderwerp": "/ (boodschappenlijst die uitrekent waar alles samen het goedkoopst is)",
-    "tekst": "Waar zijn al jouw boodschappen samen het goedkoopst? 🛒"
-  },
-  {
-    "datum": "2026-11-22",
-    "merk": "bespaarvriend",
-    "slot": "12:30",
-    "onderwerp": "/tandartsverzekering-2027/",
-    "tekst": "Tandartsverzekering in 2027: loont het nog? 🦷"
-  },
-  {
-    "datum": "2026-11-22",
-    "merk": "boodschappenvergelijk",
-    "slot": "17:00 aanbiedingen",
-    "onderwerp": "vandaag.json aanbiedingen",
-    "tekst": "Alvast voor volgende week 💰"
-  },
-  {
-    "datum": "2026-11-22",
-    "merk": "boodschappenvergelijk",
-    "slot": "19:30 avond",
-    "onderwerp": "vandaag.json avond",
-    "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
-  },
-  {
-    "datum": "2026-11-23",
-    "merk": "boodschappenvergelijk",
-    "slot": "12:00 tip",
-    "onderwerp": "/aanbiedingen/ (aanbiedingen van deze week)",
-    "tekst": "Alle supermarktaanbiedingen van deze week op één plek 🛒"
-  },
-  {
-    "datum": "2026-11-23",
-    "merk": "bespaarvriend",
-    "slot": "08:30",
-    "onderwerp": "/fysiotherapie-vergoeding-2027/",
-    "tekst": "Fysiotherapie in 2027: wat betaal je zelf? 🦵"
-  },
-  {
-    "datum": "2026-11-24",
-    "merk": "bespaarvriend",
-    "slot": "12:30",
-    "onderwerp": "/huurtoeslag-2027/",
-    "tekst": "Huurtoeslag 2027: wat verandert er? 🏠"
-  },
-  {
-    "datum": "2026-11-23",
-    "merk": "boodschappenvergelijk",
-    "slot": "21:00 tip (extra FB/IG)",
-    "onderwerp": "/maaltijden/weekmenu/ (weekmenu met boodschappenlijst)",
-    "tekst": "Geen zin om elke dag te bedenken wat je eet? 📅"
-  },
-  {
-    "datum": "2026-11-24",
-    "merk": "boodschappenvergelijk",
-    "slot": "12:00 tip",
-    "onderwerp": "/maaltijden/ (goedkope complete maaltijden)",
-    "tekst": "Waar kook je vanavond het goedkoopst? 🍲"
-  },
-  {
-    "datum": "2026-11-25",
-    "merk": "bespaarvriend",
-    "slot": "10:00",
-    "onderwerp": "bestaande posts aangevuld: Noodfonds Energie +YouTube, abonnementen opzeggen +TikTok",
-    "tekst": "(aanvulling, geen nieuwe video)"
-  },
-  {
-    "datum": "2026-11-23",
-    "merk": "stroomwekker",
-    "slot": "18:30",
-    "onderwerp": "/gids/dynamisch-energiecontract/",
-    "tekst": "Wat is een dynamisch energiecontract? ⚡"
-  },
-  {
-    "datum": "2026-11-23",
-    "merk": "stroomwekker",
-    "slot": "20:30",
-    "onderwerp": "/ en /hoe-werkt-het/",
-    "tekst": "Gebruik vanzelf stroom op de goedkoopste tijden ⏰"
-  },
-  {
-    "datum": "2026-11-24",
-    "merk": "stroomwekker",
-    "slot": "12:30",
-    "onderwerp": "/gids/saldering-stopt-2027/",
-    "tekst": "Zonnepanelen? Saldering stopt op 1 januari 2027 ☀️"
-  },
-  {
-    "datum": "2026-11-24",
-    "merk": "stroomwekker",
-    "slot": "19:00",
-    "onderwerp": "/zo-rekenen-wij/",
-    "tekst": "Hoe berekenen we de stroomprijs? 🧮"
-  },
-  {
-    "datum": "2026-11-25",
-    "merk": "stroomwekker",
-    "slot": "12:30",
-    "onderwerp": "/gids/thuisbatterij-dynamisch-contract/",
-    "tekst": "Thuisbatterij en een dynamisch contract 🔋"
-  },
-  {
-    "datum": "2026-11-25",
-    "merk": "stroomwekker",
-    "slot": "19:00",
-    "onderwerp": "/gids/action-slimme-stekker-koppelen/",
-    "tekst": "Slimme stekker van de Action automatisch laten schakelen 🔌"
-  },
-  {
-    "datum": "2026-11-23",
-    "merk": "boodschappenvergelijk",
-    "slot": "17:00 aanbiedingen",
-    "onderwerp": "vandaag.json aanbiedingen",
-    "tekst": "Nieuwe week, nieuwe aanbiedingen 💰"
-  },
-  {
-    "datum": "2026-11-23",
-    "merk": "boodschappenvergelijk",
-    "slot": "19:30 avond",
-    "onderwerp": "vandaag.json avond",
-    "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
-  },
-  {
-    "datum": "2026-11-26",
-    "merk": "bespaarvriend",
-    "slot": "12:30",
-    "onderwerp": "/zorgverzekering-overstappen/",
-    "tekst": "Zorgverzekering overstappen? Dat kan nog tot 31 december 🩺"
-  },
-  {
-    "datum": "2026-11-26",
-    "merk": "bespaarvriend",
-    "slot": "19:00",
-    "onderwerp": "/eigen-risico-2027/",
-    "tekst": "Eigen risico 2027: € 400 💊"
-  },
-  {
-    "datum": "2026-11-26",
-    "merk": "bespaarvriend",
-    "slot": "10:00",
-    "onderwerp": "bestaande post aangevuld: Salderen stopt +TikTok",
-    "tekst": "(aanvulling, geen nieuwe video)"
-  },
-  {
-    "datum": "2026-11-26",
-    "merk": "stroomwekker",
-    "slot": "12:30",
-    "onderwerp": "/gids/stroomprijs-per-kwartier/",
-    "tekst": "Waarom 96 stroomprijzen per dag? ⏱️"
-  },
-  {
-    "datum": "2026-11-26",
-    "merk": "stroomwekker",
-    "slot": "19:00",
-    "onderwerp": "/bespaarcheck/",
-    "tekst": "Is een dynamisch energiecontract goedkoper voor jou? 🧮"
-  },
-  {
-    "datum": "2026-11-25",
-    "merk": "boodschappenvergelijk",
-    "slot": "12:00 tip",
-    "onderwerp": "/goedkoopste-supermarkt/ (goedkoopste supermarkt)",
-    "tekst": "Welke supermarkt is het goedkoopst? 🛒"
-  },
-  {
-    "datum": "2026-11-24",
-    "merk": "boodschappenvergelijk",
-    "slot": "17:00 aanbiedingen",
-    "onderwerp": "vandaag.json aanbiedingen",
-    "tekst": "Goedkoop koken vandaag 💰"
-  },
-  {
-    "datum": "2026-11-24",
-    "merk": "boodschappenvergelijk",
-    "slot": "19:30 avond",
-    "onderwerp": "vandaag.json avond",
-    "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
-  },
-  {
-    "datum": "2026-11-27",
-    "merk": "bespaarvriend",
-    "slot": "12:30",
-    "onderwerp": "/zorgtoeslag-2027/",
-    "tekst": "Zorgtoeslag 2027: hogere toeslag, lagere vermogensgrens 💶"
-  },
-  {
-    "datum": "2026-11-27",
-    "merk": "bespaarvriend",
-    "slot": "19:00",
-    "onderwerp": "/energierekening-verlagen/",
-    "tekst": "Energierekening 2027: gemiddeld € 149 duurder ⚡"
-  },
-  {
-    "datum": "2026-11-26",
-    "merk": "boodschappenvergelijk",
-    "slot": "10:00 tip",
-    "onderwerp": "/goedkoopste-supermarkt-in/ (supermarkt per stad)",
-    "tekst": "Welke supermarkt is het goedkoopst in jouw stad? 📍"
-  },
-  {
-    "datum": "2026-11-25",
-    "merk": "boodschappenvergelijk",
-    "slot": "17:00 aanbiedingen",
-    "onderwerp": "vandaag.json aanbiedingen",
-    "tekst": "Voordelig ontbijt en lunch 💰"
-  },
-  {
-    "datum": "2026-11-25",
-    "merk": "boodschappenvergelijk",
-    "slot": "19:30 avond",
-    "onderwerp": "vandaag.json avond",
-    "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
-  },
-  {
-    "datum": "2026-11-27",
-    "merk": "stroomwekker",
-    "slot": "12:30",
-    "onderwerp": "/gids/wasmachine-slim-aansturen/",
-    "tekst": "Wasmachine, droger en vaatwasser slim aansturen 🧺"
-  },
-  {
-    "datum": "2026-11-27",
-    "merk": "stroomwekker",
-    "slot": "19:00",
-    "onderwerp": "/gids/negatieve-stroomprijs/",
-    "tekst": "Negatieve stroomprijs: wat betekent dat? ☀️"
-  },
-  {
-    "datum": "2026-11-27",
-    "merk": "boodschappenvergelijk",
-    "slot": "10:00 tip",
-    "onderwerp": "/dieet/ (dieet en leefstijl)",
-    "tekst": "Glutenvrij, vegan of halal eten? 🥗"
-  },
-  {
-    "datum": "2026-11-28",
-    "merk": "bespaarvriend",
-    "slot": "12:30",
-    "onderwerp": "/aanvullende-verzekering-2027/",
-    "tekst": "Aanvullende verzekering 2027: heb je het echt nodig? 🦷"
-  },
-  {
-    "datum": "2026-11-28",
-    "merk": "bespaarvriend",
-    "slot": "19:00",
-    "onderwerp": "/wegenbelasting-2027/",
-    "tekst": "Wegenbelasting 2027: wat verandert er? 🚗"
-  },
-  {
-    "datum": "2026-11-28",
-    "merk": "stroomwekker",
-    "slot": "12:30",
-    "onderwerp": "/over/",
-    "tekst": "Wie heeft tijd om elk kwartier naar de stroomprijs te kijken? ⏰"
-  },
-  {
-    "datum": "2026-11-28",
-    "merk": "stroomwekker",
-    "slot": "19:00",
-    "onderwerp": "/widget/",
-    "tekst": "De stroomprijs van nu op je eigen website? 🖥️"
-  },
-  {
-    "datum": "2026-11-26",
-    "merk": "boodschappenvergelijk",
-    "slot": "17:00 aanbiedingen",
-    "onderwerp": "vandaag.json aanbiedingen",
-    "tekst": "Grootste kortingen van vandaag 💰"
-  },
-  {
-    "datum": "2026-11-26",
-    "merk": "boodschappenvergelijk",
-    "slot": "19:30 avond",
-    "onderwerp": "vandaag.json avond",
-    "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
-  },
-  {
-    "datum": "2026-11-28",
-    "merk": "boodschappenvergelijk",
-    "slot": "10:00 tip",
-    "onderwerp": "/allergie/ (allergie)",
-    "tekst": "Boodschappen doen met een allergie? ⚠️"
-  },
-  {
-    "datum": "2026-11-29",
-    "merk": "bespaarvriend",
-    "slot": "12:30",
-    "onderwerp": "/kindgebonden-budget-2027/",
-    "tekst": "Kindgebonden budget 2027: minder bij een inkomen boven € 61.917 👨‍👩‍👧"
-  },
-  {
-    "datum": "2026-11-29",
-    "merk": "bespaarvriend",
-    "slot": "19:00",
-    "onderwerp": "/isde-subsidie-2027/",
-    "tekst": "ISDE-subsidie 2027: wat verandert er? 🏠"
-  },
-  {
-    "datum": "2026-11-29",
-    "merk": "stroomwekker",
-    "slot": "12:30",
-    "onderwerp": "/gasprijs-vandaag/",
-    "tekst": "Dynamisch gascontract: wanneer verandert de prijs? 🔥"
-  },
-  {
-    "datum": "2026-11-29",
-    "merk": "stroomwekker",
-    "slot": "19:00",
-    "onderwerp": "/stroomprijs/ (prijsarchief)",
-    "tekst": "Wat kostte stroom vorige week? 📊"
-  },
-  {
-    "datum": "2026-11-27",
-    "merk": "boodschappenvergelijk",
-    "slot": "17:00 aanbiedingen",
-    "onderwerp": "vandaag.json aanbiedingen",
-    "tekst": "Weekendboodschappen voor minder 💰"
-  },
-  {
-    "datum": "2026-11-27",
-    "merk": "boodschappenvergelijk",
-    "slot": "19:30 avond",
-    "onderwerp": "vandaag.json avond",
-    "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
-  },
-  {
-    "datum": "2026-11-27",
-    "merk": "boodschappenvergelijk",
-    "slot": "18:00 extra (op verzoek Erik)",
-    "onderwerp": "/aanbiedingen/nettorama/ (nu ook Nettorama)",
-    "tekst": "Nieuw: nu ook Nettorama-aanbiedingen 🆕"
-  },
-  {
-    "datum": "2026-11-28",
-    "merk": "boodschappenvergelijk",
-    "slot": "17:00 aanbiedingen",
-    "onderwerp": "vandaag.json aanbiedingen",
-    "tekst": "Zaterdag: dit is nu het goedkoopst 💰"
-  },
-  {
-    "datum": "2026-11-28",
-    "merk": "boodschappenvergelijk",
-    "slot": "19:30 avond",
-    "onderwerp": "vandaag.json avond",
-    "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
-  },
-  {
-    "datum": "2026-11-29",
-    "merk": "boodschappenvergelijk",
-    "slot": "10:00 tip",
-    "onderwerp": "/sinterklaas/ (feestdagen)",
-    "tekst": "Pepernoten en chocoladeletters: waar zijn ze het goedkoopst? 🎁"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "bespaarvriend",
-    "slot": "10:00",
-    "onderwerp": "bestaande post aangevuld: Noodfonds Energie +TikTok",
-    "tekst": "(aanvulling, geen nieuwe video)"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "bespaarvriend",
-    "slot": "12:30",
-    "onderwerp": "/kinderopvangtoeslag-2027/",
-    "tekst": "Kinderopvangtoeslag 2027: meer ouders krijgen het maximum 👶"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "bespaarvriend",
-    "slot": "19:00",
-    "onderwerp": "/huurverhoging-2027/",
-    "tekst": "Huurverhoging 2027: hoeveel mag je verhuurder vragen? 🏠"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "stroomwekker",
-    "slot": "12:30",
-    "onderwerp": "/gids/",
-    "tekst": "Nieuw met een dynamisch energiecontract? 📚"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "stroomwekker",
-    "slot": "19:00",
-    "onderwerp": "/hoe-werkt-het/ (welke stekkers)",
-    "tekst": "Welke slimme stekker werkt met Stroomwekker? 🔌"
-  },
-  {
-    "datum": "2026-11-29",
-    "merk": "boodschappenvergelijk",
-    "slot": "16:00 avond",
-    "onderwerp": "vandaag.json avond",
-    "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
-    "stijl": "deals"
-  },
-  {
-    "datum": "2026-11-29",
-    "merk": "boodschappenvergelijk",
-    "slot": "18:00 aanbiedingen",
-    "onderwerp": "vandaag.json aanbiedingen",
-    "tekst": "Alvast voor volgende week 💰",
-    "stijl": "deals"
-  },
-  {
-    "datum": "2026-11-29",
-    "merk": "bespaarvriend",
-    "slot": "16:00 (vervangen door r2)",
-    "onderwerp": "/isde-subsidie/",
-    "tekst": "ISDE-subsidie 2027: wat verandert er? 🏠",
-    "stijl": "telefoon",
-    "opening": "getal"
-  },
-  {
-    "datum": "2026-11-29",
-    "merk": "bespaarvriend",
-    "slot": "18:00 (vervangen door r2)",
-    "onderwerp": "/kindgebonden-budget/",
-    "tekst": "Kindgebonden budget 2027: minder bij een inkomen boven € 61.917 👨‍👩‍👧",
-    "stijl": "kaarten",
-    "opening": "woorden",
-    "video": "bespaarvriend-2026-11-29-1800-r2.mp4"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "bespaarvriend",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/noodfonds-energie/",
-    "tekst": "Is je energierekening te hoog voor je inkomen?",
-    "stijl": "groot",
-    "opening": "getal",
-    "video": "bespaarvriend-2026-11-30-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "bespaarvriend",
-    "slot": "16:00 (vervangen door r2)",
-    "onderwerp": "/huurverhoging/",
-    "tekst": "Huurverhoging 2027: hoeveel mag je verhuurder vragen? 🏠",
-    "stijl": "telefoon",
-    "opening": "woorden",
-    "video": "bespaarvriend-2026-11-30-1600-r2.mp4"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "bespaarvriend",
-    "slot": "18:00 (vervangen door r2)",
-    "onderwerp": "/kinderopvangtoeslag/",
-    "tekst": "Kinderopvangtoeslag 2027: meer ouders krijgen het maximum 👶",
-    "stijl": "kaarten",
-    "opening": "getal",
-    "video": "bespaarvriend-2026-11-30-1800-r2.mp4"
-  },
-  {
-    "datum": "2026-12-01",
-    "merk": "bespaarvriend",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/energierekening-verlagen/",
-    "tekst": "De energierekening wordt in 2027 gemiddeld € 149 duurder ⚡",
-    "stijl": "groot",
-    "opening": "woorden",
-    "video": "bespaarvriend-2026-12-01-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-02",
-    "merk": "bespaarvriend",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/salderen-2027/",
-    "tekst": "De goedkoopste oplossing voor het einde van salderen? Gratis 👇",
-    "stijl": "telefoon",
-    "opening": "getal",
-    "video": "bespaarvriend-2026-12-02-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-01",
-    "merk": "bespaarvriend",
-    "slot": "16:00",
-    "onderwerp": "/huurtoeslag-2027/",
-    "tekst": "Huurtoeslag 2027: telt het vermogen van je partner mee? 🏠",
-    "stijl": "kaarten",
-    "opening": "woorden",
-    "video": "bespaarvriend-2026-12-01-1600-r2.mp4"
-  },
-  {
-    "datum": "2026-12-01",
-    "merk": "bespaarvriend",
-    "slot": "18:00",
-    "onderwerp": "/kinderbijslag/",
-    "tekst": "Kinderbijslag 2027: wanneer staat het op je rekening? 👶",
-    "stijl": "groot",
-    "opening": "woorden",
-    "video": "bespaarvriend-2026-12-01-1800-r2.mp4"
-  },
-  {
-    "datum": "2026-11-29",
-    "merk": "stroomwekker",
-    "slot": "18:00 (vervangen door r2)",
-    "onderwerp": "/stroomprijs/ (prijsarchief)",
-    "tekst": "Wat kostte stroom vorige week? 📊",
-    "stijl": "kaarten",
-    "opening": "woorden",
-    "video": "stroomwekker-2026-11-29-1800-r2.mp4"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "stroomwekker",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/gids/",
-    "tekst": "Nieuw met een dynamisch energiecontract? 📚",
-    "stijl": "telefoon",
-    "opening": "getal",
-    "video": "stroomwekker-2026-11-30-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "stroomwekker",
-    "slot": "18:00 (vervangen door r2)",
-    "onderwerp": "/hoe-werkt-het/ (welke stekkers)",
-    "tekst": "Welke slimme stekker werkt met Stroomwekker? 🔌",
-    "stijl": "groot",
-    "opening": "woorden",
-    "video": "stroomwekker-2026-11-30-1800-r2.mp4"
-  },
-  {
-    "datum": "2026-12-01",
-    "merk": "stroomwekker",
-    "slot": "10:00",
-    "onderwerp": "/gids/dynamisch-energiecontract/",
-    "tekst": "Wat is een dynamisch energiecontract? ⚡",
-    "stijl": "telefoon",
-    "opening": "woorden",
-    "video": "stroomwekker-2026-12-01-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-01",
-    "merk": "stroomwekker",
-    "slot": "18:00",
-    "onderwerp": "/",
-    "tekst": "Stroom gebruiken als het goedkoop is, helemaal vanzelf 🔌",
-    "stijl": "kaarten",
-    "opening": "woorden",
-    "video": "stroomwekker-2026-12-01-1800-r2.mp4"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "boodschappenvergelijk",
-    "slot": "10:00 tip",
-    "onderwerp": "/voor-hulpverleners/ (voor hulpverleners en budgetcoaches)",
-    "tekst": "Werk je als budgetcoach of in de schuldhulpverlening? 🤝",
-    "stijl": "telefoon",
-    "opening": "woorden",
-    "video": "boodschappenvergelijk-2026-11-30-tip-r2.mp4"
-  },
-  {
-    "datum": "2026-12-02",
-    "merk": "bespaarvriend",
-    "slot": "16:00",
-    "onderwerp": "/veranderingen-2027/",
-    "tekst": "Wat verandert er op 1 januari 2027? 📅",
-    "stijl": "telefoon",
-    "opening": "getal",
-    "video": "bespaarvriend-2026-12-02-1600-r2.mp4"
-  },
-  {
-    "datum": "2026-12-02",
-    "merk": "bespaarvriend",
-    "slot": "18:00",
-    "onderwerp": "/tandartsverzekering/",
-    "tekst": "Tandartsverzekering 2027: loont het nog? 🦷",
-    "stijl": "kaarten",
-    "opening": "woorden",
-    "video": "bespaarvriend-2026-12-02-1800-r2.mp4"
-  },
-  {
-    "datum": "2026-12-02",
-    "merk": "stroomwekker",
-    "slot": "10:00",
-    "onderwerp": "/gids/saldering-stopt-2027/",
-    "tekst": "Nog 30 dagen, dan stopt het salderen ☀️",
-    "stijl": "groot",
-    "opening": "getal",
-    "video": "stroomwekker-2026-12-02-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-02",
-    "merk": "stroomwekker",
-    "slot": "18:00",
-    "onderwerp": "/zo-rekenen-wij/",
-    "tekst": "Wat betaal je echt per kWh? 🧮",
-    "stijl": "telefoon",
-    "opening": "woorden",
-    "video": "stroomwekker-2026-12-02-1800-r2.mp4"
-  },
-  {
-    "datum": "2026-12-01",
-    "merk": "boodschappenvergelijk",
-    "slot": "10:00 tip",
-    "onderwerp": "/nieuwsbrief/ (nieuwsbrief met aanbiedingen)",
-    "tekst": "De beste supermarktaanbiedingen gratis in je mail 📬",
-    "stijl": "kaarten",
-    "opening": "woorden",
-    "video": "boodschappenvergelijk-2026-12-01-tip-r2.mp4"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "boodschappenvergelijk",
-    "slot": "18:00 aanbiedingen",
-    "onderwerp": "vandaag.json aanbiedingen",
-    "tekst": "Nieuwe week, nieuwe aanbiedingen 💰",
-    "stijl": "deals",
-    "video": "boodschappenvergelijk-2026-11-30-aanbiedingen-r2.mp4"
-  },
-  {
-    "datum": "2026-11-30",
-    "merk": "boodschappenvergelijk",
-    "slot": "19:00 avond (16:00 gemist: prijsupdate pas om 17:07)",
-    "onderwerp": "vandaag.json avond",
-    "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
-    "stijl": "deals",
-    "video": "boodschappenvergelijk-2026-11-30-avond-r2.mp4"
-  },
-  {
-    "datum": "2026-12-01",
-    "merk": "boodschappenvergelijk",
-    "slot": "13:00 extra (nieuwe ingrediëntenscanner)",
-    "onderwerp": "/ingredienten-scanner/",
-    "tekst": "Wat zit er écht in je boodschappen? 🔍",
-    "stijl": "telefoon",
-    "opening": "woorden",
-    "video": "boodschappenvergelijk-2026-12-01-scanner.mp4"
-  },
-  {
-    "datum": "2026-12-03",
-    "merk": "stroomwekker",
-    "slot": "10:00",
-    "onderwerp": "/gids/boiler-warmtepomp-dynamisch/",
-    "tekst": "Je boiler opwarmen als stroom goedkoop is 🚿",
-    "stijl": "kaarten",
-    "opening": "getal",
-    "video": "stroomwekker-2026-12-03-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-03",
-    "merk": "stroomwekker",
-    "slot": "12:00 FB + 18:00 IG",
-    "onderwerp": "/gids/wat-kost-dynamisch-contract/",
-    "tekst": "Wat kost een dynamisch energiecontract echt? 💶",
-    "stijl": "groot",
-    "opening": "woorden",
-    "video": "stroomwekker-2026-12-03-1800-r2.mp4"
-  },
-  {
-    "datum": "2026-12-03",
-    "merk": "bespaarvriend",
-    "slot": "16:00",
-    "onderwerp": "/houtkachel-stoken/",
-    "tekst": "Bespaar je echt met een houtkachel? 🔥",
-    "stijl": "groot",
-    "opening": "woorden",
-    "video": "bespaarvriend-2026-12-03-1600-r2.mp4"
-  },
-  {
-    "datum": "2026-12-03",
-    "merk": "bespaarvriend",
-    "slot": "12:00 FB + 18:00",
-    "onderwerp": "/belastingen-2027/",
-    "tekst": "Belastingen 2027: wat verandert er voor jou? 📄",
-    "stijl": "telefoon",
-    "opening": "getal",
-    "video": "bespaarvriend-2026-12-03-1800-r2.mp4"
-  },
-  {
-    "datum": "2026-12-02",
-    "merk": "boodschappenvergelijk",
-    "slot": "10:00 tip",
-    "onderwerp": "/lidl-bon/ (Lidl-bon scannen)",
-    "tekst": "Help mee: scan je Lidl-bon 🧾",
-    "stijl": "groot",
-    "opening": "woorden",
-    "video": "boodschappenvergelijk-2026-12-02-tip-r2.mp4"
-  },
-  {
-    "datum": "2026-12-03",
-    "merk": "bespaarvriend",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/sim-only-overstappen/",
-    "tekst": "Te veel betalen voor je telefoonabonnement? Overstappen is makkelijker dan je denkt 📱",
-    "stijl": "kaarten",
-    "opening": "woorden",
-    "video": "bespaarvriend-2026-12-03-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-04",
-    "merk": "bespaarvriend",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/kindgebonden-budget/",
-    "tekst": "Herinnering: krijg je kindgebonden budget? Check je gegevens op toeslagen.nl vóór 8 december ⏰",
-    "stijl": "groot",
-    "opening": "getal",
-    "video": "bespaarvriend-2026-12-04-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-05",
-    "merk": "bespaarvriend",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/goedkoop-boodschappen-doen/",
-    "tekst": "Fijne pakjesavond! 🎁",
-    "stijl": "telefoon",
-    "opening": "woorden",
-    "video": "bespaarvriend-2026-12-05-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-06",
-    "merk": "bespaarvriend",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/aanvullende-verzekering/",
-    "tekst": "Betaal je elk jaar voor een aanvullende verzekering die je nauwelijks gebruikt? 🤔",
-    "stijl": "kaarten",
-    "opening": "getal",
-    "video": "bespaarvriend-2026-12-06-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-07",
-    "merk": "bespaarvriend",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/isde-subsidie/",
-    "tekst": "Denk je aan een warmtepomp? Let goed op de datum 📅",
-    "stijl": "groot",
-    "opening": "woorden",
-    "video": "bespaarvriend-2026-12-07-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-08",
-    "merk": "bespaarvriend",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/energiecontract-opzeggen/",
-    "tekst": "Wil je naar een goedkopere energieleverancier? ⚡",
-    "stijl": "telefoon",
-    "opening": "getal",
-    "video": "bespaarvriend-2026-12-08-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-09",
-    "merk": "bespaarvriend",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/huurtoeslag-2027/",
-    "tekst": "Eerder afgewezen voor huurtoeslag omdat je huur te hoog was? Kijk opnieuw 🏠",
-    "stijl": "kaarten",
-    "opening": "woorden",
-    "video": "bespaarvriend-2026-12-09-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-10",
-    "merk": "bespaarvriend",
-    "slot": "10:00 (vervangen door r2)",
-    "onderwerp": "/zorgverzekering-overstappen/",
-    "tekst": "Overstappen van zorgverzekering is simpeler dan je denkt ✅",
-    "stijl": "groot",
-    "opening": "getal",
-    "video": "bespaarvriend-2026-12-10-1000-r2.mp4"
-  },
-  {
-    "datum": "2026-12-01",
-    "merk": "boodschappenvergelijk",
-    "slot": "18:00 tip i.p.v. aanbiedingen (prijsupdate niet gedraaid; alleen YT, FB/IG al 2)",
-    "onderwerp": "/ (boodschappenlijst die uitrekent waar alles samen het goedkoopst is)",
-    "tekst": "Waar is jouw boodschappenlijst het goedkoopst? 🛒",
-    "stijl": "kaarten",
-    "opening": "getal",
-    "video": "boodschappenvergelijk-2026-12-01-1800-r2.mp4"
-  }
+ {
+  "datum": "2026-11-22",
+  "merk": "boodschappenvergelijk",
+  "slot": "12:00 tip",
+  "onderwerp": "/ (boodschappenlijst die uitrekent waar alles samen het goedkoopst is)",
+  "tekst": "Waar zijn al jouw boodschappen samen het goedkoopst? 🛒"
+ },
+ {
+  "datum": "2026-11-22",
+  "merk": "bespaarvriend",
+  "slot": "12:30",
+  "onderwerp": "/tandartsverzekering-2027/",
+  "tekst": "Tandartsverzekering in 2027: loont het nog? 🦷"
+ },
+ {
+  "datum": "2026-11-22",
+  "merk": "boodschappenvergelijk",
+  "slot": "17:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Alvast voor volgende week 💰"
+ },
+ {
+  "datum": "2026-11-22",
+  "merk": "boodschappenvergelijk",
+  "slot": "19:30 avond",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
+ },
+ {
+  "datum": "2026-11-23",
+  "merk": "boodschappenvergelijk",
+  "slot": "12:00 tip",
+  "onderwerp": "/aanbiedingen/ (aanbiedingen van deze week)",
+  "tekst": "Alle supermarktaanbiedingen van deze week op één plek 🛒"
+ },
+ {
+  "datum": "2026-11-23",
+  "merk": "bespaarvriend",
+  "slot": "08:30",
+  "onderwerp": "/fysiotherapie-vergoeding-2027/",
+  "tekst": "Fysiotherapie in 2027: wat betaal je zelf? 🦵"
+ },
+ {
+  "datum": "2026-11-24",
+  "merk": "bespaarvriend",
+  "slot": "12:30",
+  "onderwerp": "/huurtoeslag-2027/",
+  "tekst": "Huurtoeslag 2027: wat verandert er? 🏠"
+ },
+ {
+  "datum": "2026-11-23",
+  "merk": "boodschappenvergelijk",
+  "slot": "21:00 tip (extra FB/IG)",
+  "onderwerp": "/maaltijden/weekmenu/ (weekmenu met boodschappenlijst)",
+  "tekst": "Geen zin om elke dag te bedenken wat je eet? 📅"
+ },
+ {
+  "datum": "2026-11-24",
+  "merk": "boodschappenvergelijk",
+  "slot": "12:00 tip",
+  "onderwerp": "/maaltijden/ (goedkope complete maaltijden)",
+  "tekst": "Waar kook je vanavond het goedkoopst? 🍲"
+ },
+ {
+  "datum": "2026-11-25",
+  "merk": "bespaarvriend",
+  "slot": "10:00",
+  "onderwerp": "bestaande posts aangevuld: Noodfonds Energie +YouTube, abonnementen opzeggen +TikTok",
+  "tekst": "(aanvulling, geen nieuwe video)"
+ },
+ {
+  "datum": "2026-11-23",
+  "merk": "stroomwekker",
+  "slot": "18:30",
+  "onderwerp": "/gids/dynamisch-energiecontract/",
+  "tekst": "Wat is een dynamisch energiecontract? ⚡"
+ },
+ {
+  "datum": "2026-11-23",
+  "merk": "stroomwekker",
+  "slot": "20:30",
+  "onderwerp": "/ en /hoe-werkt-het/",
+  "tekst": "Gebruik vanzelf stroom op de goedkoopste tijden ⏰"
+ },
+ {
+  "datum": "2026-11-24",
+  "merk": "stroomwekker",
+  "slot": "12:30",
+  "onderwerp": "/gids/saldering-stopt-2027/",
+  "tekst": "Zonnepanelen? Saldering stopt op 1 januari 2027 ☀️"
+ },
+ {
+  "datum": "2026-11-24",
+  "merk": "stroomwekker",
+  "slot": "19:00",
+  "onderwerp": "/zo-rekenen-wij/",
+  "tekst": "Hoe berekenen we de stroomprijs? 🧮"
+ },
+ {
+  "datum": "2026-11-25",
+  "merk": "stroomwekker",
+  "slot": "12:30",
+  "onderwerp": "/gids/thuisbatterij-dynamisch-contract/",
+  "tekst": "Thuisbatterij en een dynamisch contract 🔋"
+ },
+ {
+  "datum": "2026-11-25",
+  "merk": "stroomwekker",
+  "slot": "19:00",
+  "onderwerp": "/gids/action-slimme-stekker-koppelen/",
+  "tekst": "Slimme stekker van de Action automatisch laten schakelen 🔌"
+ },
+ {
+  "datum": "2026-11-23",
+  "merk": "boodschappenvergelijk",
+  "slot": "17:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Nieuwe week, nieuwe aanbiedingen 💰"
+ },
+ {
+  "datum": "2026-11-23",
+  "merk": "boodschappenvergelijk",
+  "slot": "19:30 avond",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
+ },
+ {
+  "datum": "2026-11-26",
+  "merk": "bespaarvriend",
+  "slot": "12:30",
+  "onderwerp": "/zorgverzekering-overstappen/",
+  "tekst": "Zorgverzekering overstappen? Dat kan nog tot 31 december 🩺"
+ },
+ {
+  "datum": "2026-11-26",
+  "merk": "bespaarvriend",
+  "slot": "19:00",
+  "onderwerp": "/eigen-risico-2027/",
+  "tekst": "Eigen risico 2027: € 400 💊"
+ },
+ {
+  "datum": "2026-11-26",
+  "merk": "bespaarvriend",
+  "slot": "10:00",
+  "onderwerp": "bestaande post aangevuld: Salderen stopt +TikTok",
+  "tekst": "(aanvulling, geen nieuwe video)"
+ },
+ {
+  "datum": "2026-11-26",
+  "merk": "stroomwekker",
+  "slot": "12:30",
+  "onderwerp": "/gids/stroomprijs-per-kwartier/",
+  "tekst": "Waarom 96 stroomprijzen per dag? ⏱️"
+ },
+ {
+  "datum": "2026-11-26",
+  "merk": "stroomwekker",
+  "slot": "19:00",
+  "onderwerp": "/bespaarcheck/",
+  "tekst": "Is een dynamisch energiecontract goedkoper voor jou? 🧮"
+ },
+ {
+  "datum": "2026-11-25",
+  "merk": "boodschappenvergelijk",
+  "slot": "12:00 tip",
+  "onderwerp": "/goedkoopste-supermarkt/ (goedkoopste supermarkt)",
+  "tekst": "Welke supermarkt is het goedkoopst? 🛒"
+ },
+ {
+  "datum": "2026-11-24",
+  "merk": "boodschappenvergelijk",
+  "slot": "17:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Goedkoop koken vandaag 💰"
+ },
+ {
+  "datum": "2026-11-24",
+  "merk": "boodschappenvergelijk",
+  "slot": "19:30 avond",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
+ },
+ {
+  "datum": "2026-11-27",
+  "merk": "bespaarvriend",
+  "slot": "12:30",
+  "onderwerp": "/zorgtoeslag-2027/",
+  "tekst": "Zorgtoeslag 2027: hogere toeslag, lagere vermogensgrens 💶"
+ },
+ {
+  "datum": "2026-11-27",
+  "merk": "bespaarvriend",
+  "slot": "19:00",
+  "onderwerp": "/energierekening-verlagen/",
+  "tekst": "Energierekening 2027: gemiddeld € 149 duurder ⚡"
+ },
+ {
+  "datum": "2026-11-26",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/goedkoopste-supermarkt-in/ (supermarkt per stad)",
+  "tekst": "Welke supermarkt is het goedkoopst in jouw stad? 📍"
+ },
+ {
+  "datum": "2026-11-25",
+  "merk": "boodschappenvergelijk",
+  "slot": "17:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Voordelig ontbijt en lunch 💰"
+ },
+ {
+  "datum": "2026-11-25",
+  "merk": "boodschappenvergelijk",
+  "slot": "19:30 avond",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
+ },
+ {
+  "datum": "2026-11-27",
+  "merk": "stroomwekker",
+  "slot": "12:30",
+  "onderwerp": "/gids/wasmachine-slim-aansturen/",
+  "tekst": "Wasmachine, droger en vaatwasser slim aansturen 🧺"
+ },
+ {
+  "datum": "2026-11-27",
+  "merk": "stroomwekker",
+  "slot": "19:00",
+  "onderwerp": "/gids/negatieve-stroomprijs/",
+  "tekst": "Negatieve stroomprijs: wat betekent dat? ☀️"
+ },
+ {
+  "datum": "2026-11-27",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/dieet/ (dieet en leefstijl)",
+  "tekst": "Glutenvrij, vegan of halal eten? 🥗"
+ },
+ {
+  "datum": "2026-11-28",
+  "merk": "bespaarvriend",
+  "slot": "12:30",
+  "onderwerp": "/aanvullende-verzekering-2027/",
+  "tekst": "Aanvullende verzekering 2027: heb je het echt nodig? 🦷"
+ },
+ {
+  "datum": "2026-11-28",
+  "merk": "bespaarvriend",
+  "slot": "19:00",
+  "onderwerp": "/wegenbelasting-2027/",
+  "tekst": "Wegenbelasting 2027: wat verandert er? 🚗"
+ },
+ {
+  "datum": "2026-11-28",
+  "merk": "stroomwekker",
+  "slot": "12:30",
+  "onderwerp": "/over/",
+  "tekst": "Wie heeft tijd om elk kwartier naar de stroomprijs te kijken? ⏰"
+ },
+ {
+  "datum": "2026-11-28",
+  "merk": "stroomwekker",
+  "slot": "19:00",
+  "onderwerp": "/widget/",
+  "tekst": "De stroomprijs van nu op je eigen website? 🖥️"
+ },
+ {
+  "datum": "2026-11-26",
+  "merk": "boodschappenvergelijk",
+  "slot": "17:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Grootste kortingen van vandaag 💰"
+ },
+ {
+  "datum": "2026-11-26",
+  "merk": "boodschappenvergelijk",
+  "slot": "19:30 avond",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
+ },
+ {
+  "datum": "2026-11-28",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/allergie/ (allergie)",
+  "tekst": "Boodschappen doen met een allergie? ⚠️"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "bespaarvriend",
+  "slot": "12:30",
+  "onderwerp": "/kindgebonden-budget-2027/",
+  "tekst": "Kindgebonden budget 2027: minder bij een inkomen boven € 61.917 👨‍👩‍👧"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "bespaarvriend",
+  "slot": "19:00",
+  "onderwerp": "/isde-subsidie-2027/",
+  "tekst": "ISDE-subsidie 2027: wat verandert er? 🏠"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "stroomwekker",
+  "slot": "12:30",
+  "onderwerp": "/gasprijs-vandaag/",
+  "tekst": "Dynamisch gascontract: wanneer verandert de prijs? 🔥"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "stroomwekker",
+  "slot": "19:00",
+  "onderwerp": "/stroomprijs/ (prijsarchief)",
+  "tekst": "Wat kostte stroom vorige week? 📊"
+ },
+ {
+  "datum": "2026-11-27",
+  "merk": "boodschappenvergelijk",
+  "slot": "17:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Weekendboodschappen voor minder 💰"
+ },
+ {
+  "datum": "2026-11-27",
+  "merk": "boodschappenvergelijk",
+  "slot": "19:30 avond",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
+ },
+ {
+  "datum": "2026-11-27",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 extra (op verzoek Erik)",
+  "onderwerp": "/aanbiedingen/nettorama/ (nu ook Nettorama)",
+  "tekst": "Nieuw: nu ook Nettorama-aanbiedingen 🆕"
+ },
+ {
+  "datum": "2026-11-28",
+  "merk": "boodschappenvergelijk",
+  "slot": "17:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Zaterdag: dit is nu het goedkoopst 💰"
+ },
+ {
+  "datum": "2026-11-28",
+  "merk": "boodschappenvergelijk",
+  "slot": "19:30 avond",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/sinterklaas/ (feestdagen)",
+  "tekst": "Pepernoten en chocoladeletters: waar zijn ze het goedkoopst? 🎁"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "bespaarvriend",
+  "slot": "10:00",
+  "onderwerp": "bestaande post aangevuld: Noodfonds Energie +TikTok",
+  "tekst": "(aanvulling, geen nieuwe video)"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "bespaarvriend",
+  "slot": "12:30",
+  "onderwerp": "/kinderopvangtoeslag-2027/",
+  "tekst": "Kinderopvangtoeslag 2027: meer ouders krijgen het maximum 👶"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "bespaarvriend",
+  "slot": "19:00",
+  "onderwerp": "/huurverhoging-2027/",
+  "tekst": "Huurverhoging 2027: hoeveel mag je verhuurder vragen? 🏠"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "stroomwekker",
+  "slot": "12:30",
+  "onderwerp": "/gids/",
+  "tekst": "Nieuw met een dynamisch energiecontract? 📚"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "stroomwekker",
+  "slot": "19:00",
+  "onderwerp": "/hoe-werkt-het/ (welke stekkers)",
+  "tekst": "Welke slimme stekker werkt met Stroomwekker? 🔌"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "deals"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Alvast voor volgende week 💰",
+  "stijl": "deals"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "bespaarvriend",
+  "slot": "16:00 (vervangen door r2)",
+  "onderwerp": "/isde-subsidie/",
+  "tekst": "ISDE-subsidie 2027: wat verandert er? 🏠",
+  "stijl": "telefoon",
+  "opening": "getal"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "bespaarvriend",
+  "slot": "18:00 (vervangen door r2)",
+  "onderwerp": "/kindgebonden-budget/",
+  "tekst": "Kindgebonden budget 2027: minder bij een inkomen boven € 61.917 👨‍👩‍👧",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-11-29-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/noodfonds-energie/",
+  "tekst": "Is je energierekening te hoog voor je inkomen?",
+  "stijl": "groot",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-11-30-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "bespaarvriend",
+  "slot": "16:00 (vervangen door r2)",
+  "onderwerp": "/huurverhoging/",
+  "tekst": "Huurverhoging 2027: hoeveel mag je verhuurder vragen? 🏠",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-11-30-1600-r2.mp4"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "bespaarvriend",
+  "slot": "18:00 (vervangen door r2)",
+  "onderwerp": "/kinderopvangtoeslag/",
+  "tekst": "Kinderopvangtoeslag 2027: meer ouders krijgen het maximum 👶",
+  "stijl": "kaarten",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-11-30-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-01",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/energierekening-verlagen/",
+  "tekst": "De energierekening wordt in 2027 gemiddeld € 149 duurder ⚡",
+  "stijl": "groot",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-01-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/salderen-2027/",
+  "tekst": "De goedkoopste oplossing voor het einde van salderen? Gratis 👇",
+  "stijl": "telefoon",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-02-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-01",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/huurtoeslag-2027/",
+  "tekst": "Huurtoeslag 2027: telt het vermogen van je partner mee? 🏠",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-01-1600-r2.mp4"
+ },
+ {
+  "datum": "2026-12-01",
+  "merk": "bespaarvriend",
+  "slot": "18:00",
+  "onderwerp": "/kinderbijslag/",
+  "tekst": "Kinderbijslag 2027: wanneer staat het op je rekening? 👶",
+  "stijl": "groot",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-01-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-11-29",
+  "merk": "stroomwekker",
+  "slot": "18:00 (vervangen door r2)",
+  "onderwerp": "/stroomprijs/ (prijsarchief)",
+  "tekst": "Wat kostte stroom vorige week? 📊",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-11-29-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "stroomwekker",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/gids/",
+  "tekst": "Nieuw met een dynamisch energiecontract? 📚",
+  "stijl": "telefoon",
+  "opening": "getal",
+  "video": "stroomwekker-2026-11-30-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "stroomwekker",
+  "slot": "18:00 (vervangen door r2)",
+  "onderwerp": "/hoe-werkt-het/ (welke stekkers)",
+  "tekst": "Welke slimme stekker werkt met Stroomwekker? 🔌",
+  "stijl": "groot",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-11-30-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-01",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/dynamisch-energiecontract/",
+  "tekst": "Wat is een dynamisch energiecontract? ⚡",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-01-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-01",
+  "merk": "stroomwekker",
+  "slot": "18:00",
+  "onderwerp": "/",
+  "tekst": "Stroom gebruiken als het goedkoop is, helemaal vanzelf 🔌",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-01-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/voor-hulpverleners/ (voor hulpverleners en budgetcoaches)",
+  "tekst": "Werk je als budgetcoach of in de schuldhulpverlening? 🤝",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "boodschappenvergelijk-2026-11-30-tip-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/veranderingen-2027/",
+  "tekst": "Wat verandert er op 1 januari 2027? 📅",
+  "stijl": "telefoon",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-02-1600-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "bespaarvriend",
+  "slot": "18:00",
+  "onderwerp": "/tandartsverzekering/",
+  "tekst": "Tandartsverzekering 2027: loont het nog? 🦷",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-02-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/saldering-stopt-2027/",
+  "tekst": "Nog 30 dagen, dan stopt het salderen ☀️",
+  "stijl": "groot",
+  "opening": "getal",
+  "video": "stroomwekker-2026-12-02-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "stroomwekker",
+  "slot": "18:00",
+  "onderwerp": "/zo-rekenen-wij/",
+  "tekst": "Wat betaal je echt per kWh? 🧮",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-02-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-01",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/nieuwsbrief/ (nieuwsbrief met aanbiedingen)",
+  "tekst": "De beste supermarktaanbiedingen gratis in je mail 📬",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "boodschappenvergelijk-2026-12-01-tip-r2.mp4"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Nieuwe week, nieuwe aanbiedingen 💰",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-11-30-aanbiedingen-r2.mp4"
+ },
+ {
+  "datum": "2026-11-30",
+  "merk": "boodschappenvergelijk",
+  "slot": "19:00 avond (16:00 gemist: prijsupdate pas om 17:07)",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-11-30-avond-r2.mp4"
+ },
+ {
+  "datum": "2026-12-01",
+  "merk": "boodschappenvergelijk",
+  "slot": "13:00 extra (nieuwe ingrediëntenscanner)",
+  "onderwerp": "/ingredienten-scanner/",
+  "tekst": "Wat zit er écht in je boodschappen? 🔍",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "boodschappenvergelijk-2026-12-01-scanner.mp4"
+ },
+ {
+  "datum": "2026-12-03",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/boiler-warmtepomp-dynamisch/",
+  "tekst": "Je boiler opwarmen als stroom goedkoop is 🚿",
+  "stijl": "kaarten",
+  "opening": "getal",
+  "video": "stroomwekker-2026-12-03-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-03",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/gids/wat-kost-dynamisch-contract/",
+  "tekst": "Wat kost een dynamisch energiecontract echt? 💶",
+  "stijl": "groot",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-03-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-03",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/houtkachel-stoken/",
+  "tekst": "Bespaar je echt met een houtkachel? 🔥",
+  "stijl": "groot",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-03-1600-r2.mp4"
+ },
+ {
+  "datum": "2026-12-03",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/belastingen-2027/",
+  "tekst": "Belastingen 2027: wat verandert er voor jou? 📄",
+  "stijl": "telefoon",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-03-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/lidl-bon/ (Lidl-bon scannen)",
+  "tekst": "Help mee: scan je Lidl-bon 🧾",
+  "stijl": "groot",
+  "opening": "woorden",
+  "video": "boodschappenvergelijk-2026-12-02-tip-r2.mp4"
+ },
+ {
+  "datum": "2026-12-03",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/sim-only-overstappen/",
+  "tekst": "Te veel betalen voor je telefoonabonnement? Overstappen is makkelijker dan je denkt 📱",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-03-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-04",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/kindgebonden-budget/",
+  "tekst": "Herinnering: krijg je kindgebonden budget? Check je gegevens op toeslagen.nl vóór 8 december ⏰",
+  "stijl": "groot",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-04-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-05",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/goedkoop-boodschappen-doen/",
+  "tekst": "Fijne pakjesavond! 🎁",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-05-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-06",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/aanvullende-verzekering/",
+  "tekst": "Betaal je elk jaar voor een aanvullende verzekering die je nauwelijks gebruikt? 🤔",
+  "stijl": "kaarten",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-06-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-07",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/isde-subsidie/",
+  "tekst": "Denk je aan een warmtepomp? Let goed op de datum 📅",
+  "stijl": "groot",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-07-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-08",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/energiecontract-opzeggen/",
+  "tekst": "Wil je naar een goedkopere energieleverancier? ⚡",
+  "stijl": "telefoon",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-08-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-09",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/huurtoeslag-2027/",
+  "tekst": "Eerder afgewezen voor huurtoeslag omdat je huur te hoog was? Kijk opnieuw 🏠",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-09-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-10",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (vervangen door r2)",
+  "onderwerp": "/zorgverzekering-overstappen/",
+  "tekst": "Overstappen van zorgverzekering is simpeler dan je denkt ✅",
+  "stijl": "groot",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-10-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-01",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 tip i.p.v. aanbiedingen (prijsupdate niet gedraaid; alleen YT, FB/IG al 2)",
+  "onderwerp": "/ (boodschappenlijst die uitrekent waar alles samen het goedkoopst is)",
+  "tekst": "Waar is jouw boodschappenlijst het goedkoopst? 🛒",
+  "stijl": "kaarten",
+  "opening": "getal",
+  "video": "boodschappenvergelijk-2026-12-01-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-12-02-avond-r2.mp4"
+ },
+ {
+  "datum": "2026-12-02",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Voordelig ontbijt en lunch 💰",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-12-02-aanbiedingen-r2.mp4"
+ },
+ {
+  "datum": "2026-12-03",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/maaltijden/weekmenu/ (weekmenu met boodschappenlijst)",
+  "tekst": "Weet je niet wat je vanavond eet? 🍽️",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "boodschappenvergelijk-2026-12-03-tip-r2.mp4"
+ },
+ {
+  "datum": "2026-12-04",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/feestdagen-besparen/",
+  "tekst": "Feestdagen zonder krappe januari 🎄",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-04-1600-r2.mp4"
+ },
+ {
+  "datum": "2026-12-04",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/vaste-lasten-besparen/",
+  "tekst": "Tot € 649 per jaar verschil in zorgpremie 💶",
+  "stijl": "kaarten",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-04-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-04",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/elektrische-auto-slim-laden/",
+  "tekst": "Elektrische auto slim laden 🚗",
+  "stijl": "telefoon",
+  "opening": "getal",
+  "video": "stroomwekker-2026-12-04-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-04",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/gids/slimme-stekker-kiezen/",
+  "tekst": "Welke slimme stekker kies je? 🔌",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-04-1800-r2.mp4"
+ }
 ]
