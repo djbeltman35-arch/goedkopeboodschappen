@@ -918,25 +918,25 @@ html body li.offer{content-visibility:auto;contain-intrinsic-size:auto 190px}
 /* Bespaar ook op: carrousel naar Bespaarvriend (nov 2026) */
 html body .hero h1{margin-top:0}
 html body .hero .rustpromise{margin-bottom:10px}
-.hero .bespaarook{margin:0 0 14px}
-.hero .bokop{display:block;text-align:center;font-weight:800;font-size:15px;color:var(--green-dark,#08502f);text-decoration:underline;text-underline-offset:3px;margin:0 0 8px}
-.hero .bocar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.hero .bocar a{flex:0 0 auto;width:132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:#fff;border:2px solid #a9d6bb;border-radius:14px;box-shadow:0 3px 0 #cfe6d8;text-decoration:none;color:#10261a}
-.hero .bocar a:hover{border-color:#0e7c4a}
-.hero .bocar .bi{font-size:22px;line-height:1}
-.hero .bocar b{font-size:14.5px;line-height:1.2}
-.hero .bocar small{font-size:12.5px;color:var(--muted)}
-@media (prefers-color-scheme:dark){.hero .bocar a{background:#1a221c;color:#e9efe8}}
-.hero .bocar a{width:auto;min-width:0;max-width:200px;flex-direction:row;align-items:center;gap:8px;padding:8px 12px}
-.hero .bocar .bt{display:flex;flex-direction:column;min-width:0}
-.hero .bocar b,.hero .bocar small{white-space:nowrap}
-.hero .bocar{scroll-snap-type:none!important;scrollbar-width:none}.hero .bocar::-webkit-scrollbar{display:none}
-.hero .bocar{padding-bottom:6px}
-.hero .bocar a{padding:6px 12px;gap:6px;border-radius:999px;box-shadow:0 2px 0 #cfe6d8}
-.hero .bocar small{display:none}
-.hero .bocar .bi{font-size:18px}
-.hero .bocar b{font-size:14px}
-.hero .bokop{margin-bottom:6px}
+.bespaarook{margin:0 0 14px}
+.bokop{display:block;text-align:center;font-weight:800;font-size:15px;color:var(--green-dark,#08502f);text-decoration:underline;text-underline-offset:3px;margin:0 0 8px}
+.bocar{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.bocar a{flex:0 0 auto;width:132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:#fff;border:2px solid #a9d6bb;border-radius:14px;box-shadow:0 3px 0 #cfe6d8;text-decoration:none;color:#10261a}
+.bocar a:hover{border-color:#0e7c4a}
+.bocar .bi{font-size:22px;line-height:1}
+.bocar b{font-size:14.5px;line-height:1.2}
+.bocar small{font-size:12.5px;color:var(--muted)}
+@media (prefers-color-scheme:dark){.bocar a{background:#1a221c;color:#e9efe8}}
+.bocar a{width:auto;min-width:0;max-width:200px;flex-direction:row;align-items:center;gap:8px;padding:8px 12px}
+.bocar .bt{display:flex;flex-direction:column;min-width:0}
+.bocar b,.bocar small{white-space:nowrap}
+.bocar{scroll-snap-type:none!important;scrollbar-width:none}.bocar::-webkit-scrollbar{display:none}
+.bocar{padding-bottom:6px}
+.bocar a{padding:6px 12px;gap:6px;border-radius:999px;box-shadow:0 2px 0 #cfe6d8}
+.bocar small{display:none}
+.bocar .bi{font-size:18px}
+.bocar b{font-size:14px}
+.bokop{margin-bottom:6px}
 /* Zoekveld valt meer op (nov 2026) */
 html body .hero .search{background:#fff;border:3px solid #0e7c4a;border-radius:16px;padding:6px;gap:6px;box-shadow:0 4px 0 #08502f,0 10px 24px rgba(8,80,47,.22)}
 html body .hero .search input:not(#_a){border:0!important;box-shadow:none!important;outline:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e7c4a' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") no-repeat 12px 50%/24px;padding-left:46px!important;font-size:19px;font-weight:600;color:#10261a}
@@ -944,22 +944,22 @@ html body .hero .search input::placeholder{color:#3d5a48;font-weight:600;opacity
 html body .hero .search:focus-within{border-color:#ffd43b;box-shadow:0 4px 0 #08502f,0 0 0 4px rgba(255,212,59,.45)}
 html body .hero .search .btn:not(#_a):not(#_b):not(#_c){height:46px!important;border-radius:12px}
 /* carrousel via transform (geen herberekening van de pagina per beeldje) */
-.hero .bocar{display:block!important}
-.hero .bocar .botrack{display:flex;gap:10px;width:max-content;will-change:transform}
-.hero .bocar.loopt .botrack{animation:boloop 60s linear infinite}
-.hero .bocar.stil .botrack,.hero .bocar:hover .botrack{animation-play-state:paused}
+.bocar{display:block!important}
+.bocar .botrack{display:flex;gap:10px;width:max-content;will-change:transform}
+.bocar.loopt .botrack{animation:boloop 60s linear infinite}
+.bocar.stil .botrack,.bocar:hover .botrack{animation-play-state:paused}
 @keyframes boloop{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
 /* Snelheid: delen onder de vouw pas opbouwen als ze in beeld komen (nov 2026) */
 html body main>section.wrap.maal,html body main>section.wrap.seo{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .deelbesp{display:block;margin:6px 0 2px}
 /* Bespaar ook op: rustig, op één regel (label links, bewegende strook rechts) */
-.hero .bespaarook{display:flex;align-items:center;gap:8px;margin:12px 0 10px}
-.hero .bespaarook .bokop{flex:none;font-size:13px;font-weight:400;color:var(--muted)}
-.hero .bocar{flex:1;min-width:0;overflow:hidden;padding:0!important}
-.hero .bocar .botrack{gap:6px}
-.hero .bocar a{padding:3px 10px!important;gap:4px!important;box-shadow:none!important;border-width:1px!important;background:transparent!important;color:var(--muted)!important}
-.hero .bocar b{font-size:13px!important;font-weight:400!important}
-.hero .bocar .bi{font-size:14px!important}
+.bespaarook{display:flex;align-items:center;gap:8px;margin:12px 0 10px}
+.bespaarook .bokop{flex:none;font-size:13px;font-weight:400;color:var(--muted)}
+.bocar{flex:1;min-width:0;overflow:hidden;padding:0!important}
+.bocar .botrack{gap:6px}
+.bocar a{padding:3px 10px!important;gap:4px!important;box-shadow:none!important;border-width:1px!important;background:transparent!important;color:var(--muted)!important}
+.bocar b{font-size:13px!important;font-weight:400!important}
+.bocar .bi{font-size:14px!important}
 .hero .rustpromise{font-weight:700}
 /* Vaak gezocht: één rustige rij onder de zoekbalk */
 .popchips{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:10px 0 0;padding:2px 0 4px;-webkit-overflow-scrolling:touch}
@@ -967,11 +967,7 @@ html body main>section.wrap.maal,html body main>section.wrap.seo{content-visibil
 .popchips .popk{flex:none;font:600 14px var(--text);color:var(--muted)}
 .popchips a{flex:none;font:600 14px var(--text);color:var(--green);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
 
-/* Nieuw-balk boven de tegels (Nettorama-aanbiedingen) en lagere tegels Aanbiedingen/Weekmenu */
-#quick .nieuwbalk{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:10px 12px;border:2px solid var(--green);border-radius:12px;background:var(--green-soft);color:var(--green-dark);text-decoration:none;font-size:15px;line-height:1.25}
-#quick .nieuwbalk small{display:block;font-size:12.5px;font-weight:400;color:inherit;opacity:.85}
-#quick .nieuwbalk .nb-ic{font-size:22px}
-#quick .nieuwbalk .nb-pijl{margin-left:auto;font-size:24px;font-weight:700}
+/* Lagere tegels Aanbiedingen/Weekmenu */
 html body #quick.quick.tegels .start .chip,html body #quick.quick.tegels .start .chip.hot,html body #quick.quick.tegels .start .chip.wm{flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:6px!important;min-height:44px!important;height:auto!important;padding:4px 8px!important;font-size:14px!important;line-height:1.15!important}
 html body .quick.tegels .start .chip .ic,html body #quick .start .chip .ic{font-size:17px}
 html body #quick .start .chip small{font-size:11px!important;display:none!important}
@@ -999,11 +995,17 @@ html body .geldigrij{display:flex;align-items:center;justify-content:space-betwe
 html body .geldigrij .geldig{font:600 14.5px var(--text);color:var(--ink)}
 html body .geldigrij .deel{margin:0;flex:none}
 /* Bespaar ook op: een tikje meer opvallen (nov 2026) */
-.hero .bespaarook .bokop{color:var(--ink);font-weight:600}
-.hero .bocar a{background:var(--surface)!important;border-color:#b9dcc8!important;color:var(--ink)!important}
-.hero .bocar b{font-weight:600!important;color:var(--green-dark)}
+.bespaarook .bokop{color:var(--ink);font-weight:600}
+.bocar a{background:var(--surface)!important;border-color:#b9dcc8!important;color:var(--ink)!important}
+.bocar b{font-weight:600!important;color:var(--green-dark)}
 
 .hero .scanlinks{display:flex;flex-wrap:nowrap;gap:8px;margin:8px 0 0}.hero .scanlinks a{display:block;flex:1 1 0;text-align:center;white-space:nowrap;padding:6px 10px;border:1px solid var(--line,#dde3ea);border-radius:99px;background:#fff;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink,#0F2340)}
 
 /* Tijdens herberekenen na een tik: resultaten even gedimd, zodat je ziet dat er iets gebeurt (INP, dec 2026) */
 #results[aria-busy=true]{opacity:.55;transition:opacity .15s .05s}
+
+/* Bespaar ook op: groen blok boven de tegels (plek van de oude Nettorama-balk, dec 2026) */
+html body .bespaarook{margin:0 0 10px;padding:8px 10px;border:2px solid var(--green);border-radius:12px;background:var(--green-soft)}
+html body .bespaarook .bokop{color:var(--green-dark);font-weight:700}
+html body .bocar a{background:var(--surface)!important;border:1.5px solid var(--green)!important;color:var(--green-dark)!important}
+html body .bocar b{color:var(--green-dark)!important;font-weight:700!important}

@@ -1325,7 +1325,7 @@ def _tegels():
         if i >= 0: idx.append(i)
     idx += [i for i in range(len(gr)) if i not in idx]
     e = lambda s: str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
-    return ('<a class="nieuwbalk" href="/aanbiedingen/nettorama/"><span class="nb-ic">🆕</span><span><b>Nieuw: nu ook Nettorama-aanbiedingen</b><small>Elke week de acties uit de Nettorama-folder</small></span><span class="nb-pijl">›</span></a><div class="start"><button type="button" class="chip hot" data-view="deals" aria-pressed="false"><span class="ic">🔥</span>Aanbiedingen<small>' + (f"{n} acties deze week" if n else "deze week") + '</small></button>'
+    return ('<div class="start"><button type="button" class="chip hot" data-view="deals" aria-pressed="false"><span class="ic">🔥</span>Aanbiedingen<small>' + (f"{n} acties deze week" if n else "deze week") + '</small></button>'
             '<a class="chip wm" href="/maaltijden/weekmenu/"><span class="ic">📅</span>Weekmenu<small>met boodschappenlijst</small></a></div>'
             '<div class="klaprij"><details class="subblok catklap"><summary><h2 class="subnaam">Categorieën</h2></summary><div class="subin"><div class="cats">' + feest + tweede.replace("<small>boodschappen</small>", "") +
             "".join('<a class="chip" href="/dieet/"><span class="ic">🥗</span>Dieet en leefstijl</a>' if i < 0 else
