@@ -124,5 +124,54 @@
   "wat": "Dalingen gecontroleerd",
   "waarom": "boodschappenvergelijk.nl 23-29 nov 71 klikken tegen 2.310 (16-22 nov): merkzoekopdrachten na mediapiek; bespaarvriend.nl stijgt (15.427 vertoningen tegen 967)",
   "resultaat": "geen siteprobleem"
+ },
+ {
+  "datum": "2026-12-02",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "op 1 december al 43 productie-deploys (goedkopeboodschappen 5, bespaarvriend 33, stroomwekker 5) = ~645 credits op dag 1, plus de dagelijkse prijzen-deploy en foutcodezoeker/euroroadrules; doorgerekend ruim boven 2.700",
+  "resultaat": "niet naar main gepusht; alles op branch 'verbeteringen' (per repo 1 commit), Erik gevraagd of het live mag"
+ },
+ {
+  "datum": "2026-12-02",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd",
+  "waarom": "boodschappenvergelijk.nl 23-29 nov 71 klikken / 390 vertoningen tegen 2.310 / 3.243 (16-22 nov): merkzoekopdrachten na mediapiek; bespaarvriend.nl 15.427 vertoningen tegen 967 (stijging); stroomwekker.eu nog nauwelijks vertoningen (37/week)",
+  "resultaat": "geen siteprobleem (Googlebot 200 op home, robots.txt en sitemap op alle drie)"
+ },
+ {
+  "datum": "2026-12-02",
+  "site": "bespaarvriend.nl",
+  "wat": "Huurtoeslag 2027: titel 'Huurtoeslag 2027 omhoog? Vermogensgrens en rekenhulp' en nieuwe omschrijving (oude herhaalde de bedragen twee keer); vertalingen en/pl/tr/uk/ar bijgewerkt",
+  "waarom": "plek 9-11 voor 'huurtoeslag 2027 omhoog' (257 vert.), 'huurtoeslag 2027' (240), 'vermogen huurtoeslag 2027' (155), weinig klikken",
+  "resultaat": "gebouwd en getest (390 px, JSON-LD, audit gelijk aan main, sitemap 1.062); op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-02",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Omschrijving /supermarkt/<winkel>/ zonder ranglijst (Poiesz, Lidl): aanbiedingen, goedkoopste producten, aantal producten i.p.v. alleen 'te weinig producten online'",
+  "waarom": "'poiesz producten' plek 7, 'poiesz supermarkten' plek 23; oude omschrijving was negatief",
+  "resultaat": "gebouwd en getest; op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-02",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Omschrijving /aanbiedingen/<winkel>/ in korte zinnen met weeknummer en aantal acties met laagste kiloprijs; Dirk voluit 'Dirk van den Broek', AH 'Bonusaanbiedingen'",
+  "waarom": "tweede zin was te lang, Google kreeg alleen 'Alle 530 aanbiedingen van Dirk, zoals ...'; 'aanbiedingen dirk' plek ~50",
+  "resultaat": "gebouwd en getest (halfvolle melk 69 resultaten, tegel Aanbiedingen > Dirk 60 acties, op lijst zetten werkt, sitemap 5.378 = live); op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-02",
+  "site": "stroomwekker.eu",
+  "wat": "Homepage: aria-label van de Alexa-sticker weg (naam = zichtbare tekst)",
+  "waarom": "Lighthouse label-content-name-mismatch (spraakbediening vindt de link niet)",
+  "resultaat": "lokaal getest (Lighthouse audit geslaagd, 390 px, JSON-LD); op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-02",
+  "site": "alle",
+  "wat": "Lighthouse (mediaan van 3)",
+  "waarom": "dagelijkse meting",
+  "resultaat": "bespaarvriend.nl home/huurtoeslag/zorg 100x4; boodschappenvergelijk.nl home prestaties 98 (94/98/99), rest 100; stroomwekker.eu home prestaties 95 (100/94/95, FCP 1,3-2,3 s wisselt), rest 100"
  }
 ]
