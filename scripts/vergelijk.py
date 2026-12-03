@@ -36,7 +36,7 @@ def slug(t):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 def norm(s):
     s = unicodedata.normalize("NFD", str(s).lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
-    s = re.sub(r"[^a-z0-9,.]+", " ", s); s = re.sub(r"(\d)[,.](\d)", r"\1,\2", s); return s.split()
+    s = re.sub(r"[^a-z0-9,.]+", " ", s); s = re.sub(r",(?!\d)", " ", s); s = re.sub(r"(\d)[,.](\d)", r"\1,\2", s); return s.split()
 def eenheid(u): return {"kg": "kilo", "l": "liter", "st": "stuk"}.get(u, "")
 def per(v, u): return f"{eur(v)} per {eenheid(u)}" if v is not None and u else ""
 cap = lambda t: t[:1].upper() + t[1:]
@@ -93,12 +93,13 @@ def eff_unit(p):
     return p[5] * eff(p) / p[3] if p[5] is not None and p[3] else None
 
 # ---------- zoeken (gelijk aan de app) ----------
-ENDS = ["croissant","toetje","broodje","broodjes","flap","taart","koek","koeken","reep","repen","snack","snacks","mousse","tengels","wafels","chips","saus","drank","drink","tea","baguette","pizza","katreepjes","koekjes","salade","slaatje","hoef","loempia","servetten","carree","reiniger","muffin","muffins","kaas","mosterd"]
+ENDS = ["croissant","toetje","broodje","broodjes","flap","taart","koek","koeken","reep","repen","snack","snacks","mousse","tengels","wafels","chips","saus","drank","drink","tea","baguette","pizza","katreepjes","koekjes","salade","slaatje","hoef","loempia","servetten","carree","reiniger","muffin","muffins","kaas","mosterd","dip","spread"]
 STARTS = ["kat", "hond"]
 EXCL = set("soes soesjes soezen schijfjes fusilli kroket kroketten broodje breekbrood kaasschaaf vogelpindakaas vogelvoer vetbollen biscuit biscuits speltbiscuit seitan choco chocolade gekookte spinazie roasted americanos krieltjes salade saus smaak snack snacks reep koek koekjes chips drink mix aardbei vanille banaan zuigtabletten tabletten pastilles snoepjes gummies siroop limonade thee vla yoghurt ijs sorbet shampoo douchegel zeep geurkaars kaars luchtverfrisser wasmiddel rijstwafels wafels koeken speculaaskoeken bladerdeeg kaastengels kaasstengels tengels tapenade croissant broodjes pizzabroodjes bakmix thuisbakmix mueslireep repen rooibos kat katten kattenmousse kattenvoer hond hondenvoer pate servet design cola toetje toetjes vochtig vochtige dessert pudding cake taart soep spread dip crackers biscuit ontbijtkoek drinkyoghurt ijsthee bonbons bonen vega vegan vegetarisch rulstukjes hema muesli zonnebloem granola sheba felix whiskas gourmet sauce ajax lactosevrij lactosevrije lactose biologisch biologische bio houdbaar houdbare spaghetti macaroni penne pasta noedels mayonaise gevulde bakbananen bakbanaan glutenvrij proteine protein light zero suikervrij display".split())
-UNITW = set("g gr gram kg kilo l liter ml cl st stuk stuks per x ca pak pack fles blik zak naturel".split())
+UNITW = set("g gr gram kg kilo l liter ml cl st stuk stuks per x ca pak pack fles blik zak naturel inhoud".split())
 for p in prods:
-    p.append(norm(p[1] + " " + (p[4] or "")))  # p[7] = woorden
+    # "(aanbieding t/m 06-12)" achter de naam (Lidl) is geen deel van het product. Zelfde regel als in de app.
+    p.append(norm(re.sub(r"\s*\(aanbieding[^)]*\)", "", p[1], flags=re.I) + " " + (p[4] or "")))  # p[7] = woorden
 def words(p): return sum(1 for x in p[7] if not re.match(r"^[\d,.%+]+[a-z]*$", x) and x not in UNITW)
 # Woordindex: per woord de producten waarin het voorkomt (veel sneller dan alle 100.000 producten langslopen).
 WOORDINDEX = {}
@@ -218,9 +219,20 @@ def matches(term, basis=False):
     for i, pr in enumerate(paren):
         ids = set(WOORDINDEX.get(pr, ()))
         sets[i] |= ids; sets[i + 1] |= ids
+    # Een samengesteld zoekwoord dat in de productnaam als twee losse woorden staat telt ook (pitabroodjes = pita broodjes). Zelfde regel als in de app.
+    delen = []
+    for k, w in enumerate(t):
+        if len(w) < 7: continue
+        for i in range(3, len(w) - 2):
+            a, b = w[:i], w[i:]
+            if a not in WOORDINDEX or b not in WOORDINDEX: continue
+            for j in set(WOORDINDEX[a]) & set(WOORDINDEX[b]):
+                h = prods[j][7]
+                if any(h[q] == a and h[q + 1] == b for q in range(len(h) - 1)):
+                    sets[k].add(j); los[k].add(j); delen += [a, b]
     m = [prods[i] for i in sorted(set.intersection(*sets))]
     # Een zoekwoord met of zonder -e is geen ander product (biologisch/biologische, houdbaar/houdbare).
-    tv = t + tuple(a for a in map(els_alt, t) if a) + paren + tuple(w[:-1] if w.endswith("e") else w + "e" for w in t if len(w) >= 5)
+    tv = t + tuple(a for a in map(els_alt, t) if a) + paren + tuple(delen) + tuple(w[:-1] if w.endswith("e") else w + "e" for w in t if len(w) >= 5)
     clean0 = [p for p in m if not any(_vreemd_woord(x, tv) for x in p[7])]
     clean = [p for p in clean0 if not _erin(p[7], t, paren)]
     r = Treffers(_verfijn(clean or m, t))

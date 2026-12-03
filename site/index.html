@@ -291,10 +291,10 @@ const SITE=/(^|\.)netlify\.app$/.test(location.hostname)?"https://boodschappenve
 const STORENAMES={ah:"Albert Heijn",jumbo:"Jumbo",lidl:"Lidl",aldi:"Aldi",plus:"PLUS",dirk:"Dirk",hoogvliet:"Hoogvliet",dekamarkt:"DekaMarkt",ekoplaza:"Ekoplaza",vomar:"Vomar",spar:"SPAR",poiesz:"Poiesz",nettorama:"Nettorama"};
 const DATA=["/data/","https://raw.githubusercontent.com/djbeltman35-arch/goedkopeboodschappen/main/data/"];
 // Woorden die laten zien dat het een ander soort product is (kaascroissant, kattenvoer, roomtoetje) of een variant die je niet zocht (lactosevrij, bio).
-const ENDS=["croissant","toetje","broodje","broodjes","flap","taart","koek","koeken","reep","repen","snack","snacks","mousse","tengels","wafels","chips","saus","drank","drink","tea","baguette","pizza","katreepjes","koekjes","salade","slaatje","hoef","loempia","servetten","carree","reiniger","muffin","muffins","kaas","mosterd"];
+const ENDS=["croissant","toetje","broodje","broodjes","flap","taart","koek","koeken","reep","repen","snack","snacks","mousse","tengels","wafels","chips","saus","drank","drink","tea","baguette","pizza","katreepjes","koekjes","salade","slaatje","hoef","loempia","servetten","carree","reiniger","muffin","muffins","kaas","mosterd","dip","spread"];
 const STARTS=["kat","hond"];
 const EXCL=new Set("soes soesjes soezen schijfjes fusilli kroket kroketten broodje breekbrood kaasschaaf vogelpindakaas vogelvoer vetbollen biscuit biscuits speltbiscuit seitan choco chocolade gekookte spinazie roasted americanos krieltjes salade saus smaak snack snacks reep koek koekjes chips drink mix aardbei vanille banaan zuigtabletten tabletten pastilles snoepjes gummies siroop limonade thee vla yoghurt ijs sorbet shampoo douchegel zeep geurkaars kaars luchtverfrisser wasmiddel rijstwafels wafels koeken speculaaskoeken bladerdeeg kaastengels kaasstengels tengels tapenade croissant broodjes pizzabroodjes bakmix thuisbakmix mueslireep repen rooibos kat katten kattenmousse kattenvoer hond hondenvoer pate servet design cola toetje toetjes vochtig vochtige dessert pudding cake taart soep spread dip crackers biscuit ontbijtkoek drinkyoghurt ijsthee bonbons bonen vega vegan vegetarisch rulstukjes hema muesli zonnebloem granola sheba felix whiskas gourmet sauce ajax lactosevrij lactosevrije lactose biologisch biologische bio houdbaar houdbare spaghetti macaroni penne pasta noedels mayonaise gevulde bakbananen bakbanaan glutenvrij proteine protein light zero suikervrij display".split(" "));
-const UNITW=new Set(["g","gr","gram","kg","kilo","l","liter","ml","cl","st","stuk","stuks","per","x","ca","pak","pack","fles","blik","zak","naturel"]);
+const UNITW=new Set(["g","gr","gram","kg","kilo","l","liter","ml","cl","st","stuk","stuks","per","x","ca","pak","pack","fles","blik","zak","naturel","inhoud"]);
 
 const S={mijn:null,dieet:{gv:false,arm:false,lv:false,eiw:false},betwist:new Set(),merk:"alle",maal:[],edit:false,pick:new Set(),stores:[],prods:[],list:[],view:null,lastQ:"",offers:[],okey:new Map(),off:new Set(),sel:null,ofs:"alle",ofc:"alle",ofq:"",ofsort:"korting",ofn:60,ofsoon:false,snap:null};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
@@ -303,7 +303,7 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const eur=v=>"€ "+v.toFixed(2).replace(".",",");
 const tag=(v,cls="")=>`<span class="tag ${cls}"><span class="e">€</span>${v.toFixed(2).replace(".",",")}</span>`;
 // Accenten weghalen alleen als de tekst er heeft (de meeste productnamen niet): scheelt veel rekentijd bij het opstarten.
-const norm=s=>{s=String(s).toLowerCase();if(/[^\x00-\x7f]/.test(s))s=s.normalize("NFD").replace(/[̀-ͯ]/g,"");return s.replace(/[^a-z0-9,.]+/g," ").replace(/(\d)[,.](\d)/g,"$1,$2").trim()};
+const norm=s=>{s=String(s).toLowerCase();if(/[^\x00-\x7f]/.test(s))s=s.normalize("NFD").replace(/[̀-ͯ]/g,"");return s.replace(/[^a-z0-9,.]+/g," ").replace(/,(?!\d)/g," ").replace(/(\d)[,.](\d)/g,"$1,$2").replace(/ +/g," ").trim()};
 const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Amsterdam"}).format(new Date());
 const dagKort=d=>new Date(d+"T12:00:00").toLocaleDateString("nl-NL",{weekday:"short",day:"numeric",month:"short"}).replace(".","");
 const dagLang=t=>new Date(t).toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"});
@@ -446,15 +446,18 @@ function matches0(q,prefix=true,pool=S.prods,basis=false){klaar();
   const fit=(x,w,last,adj=!last)=>x===w||x===w+"."||(samenOk(w)&&x.endsWith(w))||(adj&&bijv(x,w))||(prefix&&last&&x.startsWith(w))||(!!elsAlt(w)&&x.endsWith(elsAlt(w)));
   // Twee zoekwoorden die in de productnaam aan elkaar staan tellen ook (vanille vla = vanillevla, kip filet = kipfilet). Zelfde regel als in vergelijk.py.
   const paren=t.slice(0,-1).map((w,i)=>w+t[i+1]),inPaar=(p,i,pre)=>[i-1,i].some(j=>j>=0&&j<paren.length&&p.hay.some(x=>x===paren[j]||(pre&&j===paren.length-1&&x.startsWith(paren[j]))));
-  let m=pool.filter(p=>on(p[0])&&merkOk(p)&&!S.betwist.has(p.lk)&&t.every((w,i)=>p.hay.some(x=>fit(x,w,i===t.length-1))||inPaar(p,i,prefix)));
+  // Een samengesteld zoekwoord dat in de productnaam als twee losse woorden staat telt ook (pitabroodjes = pita broodjes). Zelfde regel als in vergelijk.py.
+  const los2=(p,w)=>w.length>=7&&p.hay.some((x,j)=>x.length>=3&&j+1<p.hay.length&&p.hay[j+1].length>=3&&x+p.hay[j+1]===w);
+  let m=pool.filter(p=>on(p[0])&&merkOk(p)&&!S.betwist.has(p.lk)&&t.every((w,i)=>p.hay.some(x=>fit(x,w,i===t.length-1))||inPaar(p,i,prefix)||los2(p,w)));
   // Bij meer zoekwoorden telt ook het laatste woord met of zonder -e (roomboter biologisch = biologische roomboter).
-  if(prefix&&t[t.length-1].length>=6){const sterk=m.filter(p=>t.every((w,i)=>p.hay.some(x=>fit(x,w,false,t.length>1))||inPaar(p,i,false)));if(new Set(sterk.map(p=>p[0])).size>=3)m=sterk}
-  const tv=t.concat(t.map(elsAlt).filter(Boolean),paren,t.filter(w=>w.length>=5).map(w=>w.endsWith("e")?w.slice(0,-1):w+"e")),clean0=m.filter(p=>!p.hay.some(x=>vreemd(x,tv))),clean=clean0.filter(p=>!erin(p.hay,t,paren));
+  if(prefix&&t[t.length-1].length>=6){const sterk=m.filter(p=>t.every((w,i)=>p.hay.some(x=>fit(x,w,false,t.length>1))||inPaar(p,i,false)||los2(p,w)));if(new Set(sterk.map(p=>p[0])).size>=3)m=sterk}
+  const delen=[];for(const p of m)p.hay.forEach((x,j)=>{const y=p.hay[j+1];if(y&&t.includes(x+y)&&x.length>=3&&y.length>=3)delen.push(x,y)});
+  const tv=t.concat(t.map(elsAlt).filter(Boolean),paren,delen,t.filter(w=>w.length>=5).map(w=>w.endsWith("e")?w.slice(0,-1):w+"e")),clean0=m.filter(p=>!p.hay.some(x=>vreemd(x,tv))),clean=clean0.filter(p=>!erin(p.hay,t,paren));
   const r=verfijn(clean.length?clean:m,t);
   // Producten met het zoekwoord na "in" vallen af, maar tellen nog mee voor de gewone prijs per kilo/liter (zelfde uitkomst voor de rest).
   if(clean.length&&clean.length<clean0.length)r.ref=verfijn(clean0,t);
   // Alleen via aan elkaar geschreven woorden gevonden: telt als het aantal losse woorden (vanillevla = vanille vla) en bepaalt niet de kortste naam, zodat andere winkels niet wegvallen.
-  if(paren.length)r.paar=new Set((r.ref||r).filter(p=>t.some((w,i)=>!p.hay.some(x=>fit(x,w,i===t.length-1)))));
+  if(paren.length)r.paar=new Set((r.ref||r).filter(p=>t.some((w,i)=>!p.hay.some(x=>fit(x,w,i===t.length-1))&&!los2(p,w))));
   return r;
 }
 // Per zoekterm woorden die laten zien dat het iets anders is (tomaten ≠ tomatenketchup); zelfde lijst als de vergelijkingspagina's.
@@ -1423,7 +1426,9 @@ function linksKlaar(){const P=S.prods;for(;S.todoL<P.length;S.todoL++){const p=P
 // Zoekwoorden en merk per product: niet allemaal tegelijk bij het opstarten (dan hapert de telefoon even),
 // maar op de achtergrond in kleine porties. Zoekt iemand eerder, dan rekent klaar() de rest direct af.
 S.todo=0;S.todoA=0;
-function prep(p){p.hay=norm(p[1]+" "+(p[4]||"")).split(" ");p.merk=S.amerk?merkVan(p[1],sid(p[0])):""}
+// "(aanbieding t/m 06-12)" achter de naam (Lidl) is geen deel van het product. Zelfde regel als in vergelijk.py.
+const AANB_RE=/\s*\(aanbieding[^)]*\)/i;
+function prep(p){p.hay=norm(p[1].replace(AANB_RE,"")+" "+(p[4]||"")).split(" ");p.merk=S.amerk?merkVan(p[1],sid(p[0])):""}
 function prepA(o){o.merk=merkVan(o.n,o.s);o.hay=norm(o.n+" "+(o.sz||"")).split(" ")}
 function klaar(){linksKlaar();const P=S.prods;for(;S.todo<P.length;S.todo++)prep(P[S.todo])}
 // Zoekindex (snelheid, nov 2026): per woord uit de productnamen de producten waarin het staat. Zoeken bekijkt daardoor
@@ -1436,8 +1441,11 @@ const idxNog=()=>{idxReset();return IDX.n<S.prods.length&&IDX.n<S.todo};
 function idxEen(){const p=S.prods[IDX.n++];for(const x of new Set(p.hay)){let a=IDX.woord.get(x);if(!a)IDX.woord.set(x,a=[]);a.push(p)}}
 const idxKern=w=>w.length>=6?w.slice(0,-2):w.length>=5?w.slice(0,-1):w;
 function idxKandidaten(t){while(idxNog())idxEen();if(IDX.cacheN!==IDX.n){IDX.cache.clear();IDX.cacheN=IDX.n}let sel=null;
-  for(const w of t){const k=idxKern(w);let set=IDX.cache.get(k);
-    if(!set){set=new Set();for(const [x,a] of IDX.woord)if(x.includes(k))for(const p of a)set.add(p);IDX.cache.set(k,set)}
+  for(const w of t){const k=idxKern(w);let set=IDX.cache.get(w.length>=7?k+"|"+w:k);
+    if(!set){set=new Set();for(const [x,a] of IDX.woord)if(x.includes(k))for(const p of a)set.add(p);
+      // Samengesteld zoekwoord als twee losse woorden in de naam (pitabroodjes = pita broodjes).
+      if(w.length>=7)for(let i=3;i<=w.length-3;i++){const a=IDX.woord.get(w.slice(0,i)),b=IDX.woord.get(w.slice(i));if(a&&b){const bs=new Set(b);for(const p of a)if(bs.has(p))set.add(p)}}
+      IDX.cache.set(w.length>=7?k+"|"+w:k,set)}
     sel=sel?new Set([...sel].filter(p=>set.has(p))):set;if(!sel.size)break}
   return sel||new Set()}
 function klaarA(){const O=S.offers;for(;S.todoA<O.length;S.todoA++)prepA(O[S.todoA])}
