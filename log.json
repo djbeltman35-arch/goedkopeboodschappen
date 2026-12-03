@@ -859,5 +859,55 @@
   "tekst": "Grootste kortingen van vandaag 💰",
   "stijl": "deals",
   "video": "boodschappenvergelijk-2026-12-03-aanbiedingen-r2.mp4"
+ },
+ {
+  "datum": "2026-12-04",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/maaltijden/ (goedkope complete maaltijden)",
+  "tekst": "Wat eet je vanavond, en waar kook je het goedkoopst? 🍽️",
+  "stijl": "kaarten",
+  "opening": "getal",
+  "video": "boodschappenvergelijk-2026-12-04-tip-r2.mp4"
+ },
+ {
+  "datum": "2026-12-05",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/eigen-risico/",
+  "tekst": "Eigen risico 2027: € 400 🏥",
+  "stijl": "groot",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-05-1600-r2.mp4"
+ },
+ {
+  "datum": "2026-12-05",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/abonnementen-opzeggen/",
+  "tekst": "Betaal je nog voor een abonnement dat je niet gebruikt? ✂️",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-05-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-05",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/thuisbatterij-dynamisch-contract/",
+  "tekst": "Thuisbatterij en dynamisch contract: wanneer laden? 🔋",
+  "stijl": "groot",
+  "opening": "getal",
+  "video": "stroomwekker-2026-12-05-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-05",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/gids/home-assistant-homey-koppelen/",
+  "tekst": "Home Assistant, Homey of IFTTT? Koppel ze aan Stroomwekker 🏠",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-05-1800-r2.mp4"
  }
 ]
