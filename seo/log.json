@@ -173,5 +173,47 @@
   "wat": "Lighthouse (mediaan van 3)",
   "waarom": "dagelijkse meting",
   "resultaat": "bespaarvriend.nl home/huurtoeslag/zorg 100x4; boodschappenvergelijk.nl home prestaties 98 (94/98/99), rest 100; stroomwekker.eu home prestaties 95 (100/94/95, FCP 1,3-2,3 s wisselt), rest 100"
+ },
+ {
+  "datum": "2026-12-03",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "1-2 december al 51 productie-commits in de drie repo's (goedkopeboodschappen 8, bespaarvriend 37, stroomwekker 6) = ~765 credits in 2 dagen, plus foutcodezoeker/euroroadrules; doorgerekend ver boven 2.700",
+  "resultaat": "niet naar main gepusht; branches 'verbeteringen' bijgewerkt op main (gisteren + vandaag, per repo 1 commit per dag), Erik gevraagd of het live mag"
+ },
+ {
+  "datum": "2026-12-03",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd",
+  "waarom": "boodschappenvergelijk.nl 25 nov-1 dec 41 klikken / 356 vertoningen tegen 747 / 1.272 (18-24 nov): merkzoekopdrachten na mediapiek van 16-19 nov; bespaarvriend.nl 13.927 vertoningen tegen 5.334 (stijging; elektronica staat nu op eigen site); stroomwekker.eu nauwelijks vertoningen",
+  "resultaat": "geen siteprobleem (Googlebot 200 op home, robots.txt, sitemap en /gasprijs-vandaag)"
+ },
+ {
+  "datum": "2026-12-03",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Startpagina: FAQ 'Hoe vergelijk je supermarktprijzen?' en 'Welke supermarkten kun je vergelijken?' (lijst uit de data, Lidl 'vooral aanbiedingen'), ook in FAQPage-JSON-LD; /oud-en-nieuw/ titel 'Oud en nieuw 2026: oliebollen, champagne en bier vergelijken' (jaartal automatisch)",
+  "waarom": "'supermarkt vergelijken', 'prijsvergelijking supermarkten', 'supermarkt prijzen vergelijken' op plek 56-80; oud-en-nieuwtitel noemde 'oud en nieuw' niet terwijl de zoekvraag in december piekt",
+  "resultaat": "gebouwd en getest (halfvolle melk 69 resultaten, op lijst zetten werkt, tegel Aanbiedingen werkt, 390 px, JSON-LD geldig; Lighthouse home 97->98, oud-en-nieuw 96->97 lokaal); op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-03",
+  "site": "bespaarvriend.nl",
+  "wat": "Kennisbank: meta-omschrijving + ' Met voorbeeld, bespaartips en veelgestelde vragen.' als die korter dan 158 tekens blijft (39 van 104 begrippen); vertalingen en/pl/tr/uk/ar aangevuld, paginadatums.json bijgewerkt (datumregels ook vertaald)",
+  "waarom": "omschrijvingen vielen terug tot één korte zin (bv. alleen 'WA is ...' bij 'verschil wa casco allrisk', 65 vert. plek 84); kennisbankpagina's 35-70 vertoningen elk zonder klikken",
+  "resultaat": "volledige Netlify-build lokaal: 179 pagina's x 5 talen publiceerbaar, ontbrekende vertaalsegmenten 11 -> 7, sitemap 1.074 gelijk; 390 px en JSON-LD OK; Lighthouse gelijk (99/100/100/100); op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-03",
+  "site": "stroomwekker.eu",
+  "wat": "engine.js: Intl.DateTimeFormat één keer aanmaken en dagsgrenzen per dag onthouden (nlDayBounds/nlTime); app.js datumNL idem; sw-v62; Bespaarcheck: uitkomstkoppen h3 -> h2 (zelfde opmaak)",
+  "waarom": "Lighthouse home prestaties 93 (TBT 280 ms; profiel: nlDayBounds + nlTime ~380 ms CPU); /bespaarcheck toegankelijkheid 98 (heading-order)",
+  "resultaat": "zelfde uitkomst als live (prijs, beste blokken, zomer/wintertijd-dagen 23/25 uur); TBT-mediaan 347 -> 264 ms via proxy-meting; bespaarcheck toegankelijkheid 100; op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-03",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "dagelijkse meting",
+  "resultaat": "boodschappenvergelijk.nl home prestaties 97 (89/97/99), /categorie en /zo-vergelijken-wij 100x4; bespaarvriend.nl home/huurtoeslag/zorg prestaties 99, rest 100; stroomwekker.eu home prestaties 93-95, /gasprijs-vandaag 98, /bespaarcheck toegankelijkheid 98 (fix op branch)"
  }
 ]
