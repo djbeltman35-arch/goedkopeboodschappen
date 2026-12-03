@@ -1203,6 +1203,9 @@ app = open(os.path.join(ROOT, "site", "index.html")).read()
 pop = ["halfvolle melk", "eieren", "jonge kaas", "pindakaas", "hagelslag", "volkoren brood", "koffiebonen", "bananen", "kipfilet", "gehakt", "spaghetti", "rijst", "coca cola", "chips", "toiletpapier", "wasmiddel", "roomboter", "aardappelen", "tomaten", "olijfolie"]
 pop = [t for t in pop if t in PICKED]
 faq = [("Welke supermarkt is het goedkoopst?", f"In {MAAND} is {nm(PAK[0]['si'])} het goedkoopst voor een vast boodschappenmandje van {len(PAKTERMEN)} producten ({eur(PAK[0]['tot'])}), gevolgd door {nm(PAK[1]['si'])} ({eur(PAK[1]['tot'])})." if len(PAK) > 1 else "Dat verschilt per product. Zoek je boodschappen op en zie het meteen."),
+       # Zoekvragen als "supermarkt prijzen vergelijken" en "prijsvergelijking supermarkten" (startpagina nu op plek 50-80): leg in die woorden uit hoe het werkt.
+       ("Hoe vergelijk je supermarktprijzen?", f"Zoek een product op of zet je boodschappenlijst erin. Je ziet dan per supermarkt het voordeligste vergelijkbare product, met de prijs per kilo, liter of stuk, en het totaal van je hele lijst per supermarkt. Zo vergelijk je de prijzen van {AANTAL} supermarkten in één keer, inclusief de aanbiedingen van deze week."),
+       ("Welke supermarkten kun je vergelijken?", "Op dit moment: " + ", ".join(NAMEN[s] + ("" if s in ACTIEF and s != "lidl" else " (vooral aanbiedingen)" if s == "lidl" else " (alleen aanbiedingen)") for s in sorted(set(ACTIEF) | {o["s"] for o in NU_GELDIG if o.get("s") in NAMEN}, key=lambda s: NAMEN[s].lower()) if s in NAMEN) + "."),
        ("Is Boodschappenvergelijk gratis?", "Ja. Er is geen account nodig en er staat geen reclame op. Supermarkten betalen niet voor een plek."),
        ("Waarom staan Nettorama, Picnic en Crisp er niet bij?", "Nettorama heeft geen webwinkel; daarvan tonen we alleen de aanbiedingen uit de weekfolder, met het label 'Folderaanbieding'. Picnic en Crisp tonen hun prijzen alleen in hun eigen app, na inloggen. Zonder openbare prijzen kunnen we niet eerlijk vergelijken. Van Lidl tonen we alleen de aanbiedingen van deze week, met het label 'aanbieding'. Lidl zet de gewone prijzen van de meeste boodschappen niet online."),
        ("Hoe actueel zijn de prijzen?", "De prijzen en aanbiedingen worden elke dag automatisch opgehaald van de webshops van de supermarkten. De prijs aan de kassa is leidend."),
@@ -2157,9 +2160,11 @@ seizoenpagina("/kerst/", "Kerst", f"Kerstboodschappen {_KJ}: kerstdiner en kerst
      ("Wanneer komen de kerstaanbiedingen?", "De meeste supermarkten starten de kerstacties in de weken voor kerst; de grootste kortingen op vlees, vis en drank zie je meestal in de laatste week. Deze pagina werkt dagelijks bij.")],
     boven=_KM, lead_extra=_KM_LEAD, faq_voor=_KM_FAQ,
     extra='<h2>Kerstmenu met prijs per supermarkt</h2><p>Liever een compleet menu? Bekijk de <a href="/maaltijden/">complete maaltijden</a> of het <a href="/maaltijden/weekmenu/">goedkope weekmenu</a> met boodschappenlijst.</p>')
-seizoenpagina("/oud-en-nieuw/", "Oud en nieuw", "Oud en nieuw: oliebollen, champagne en krat bier vergelijken",
-    f"Oliebollen, champagne en krat bier: waar het goedkoopst? ({MAAND})",
-    "Oliebollen, appelflappen, champagne, cava, prosecco, krat bier, chips en borrelhapjes bij alle supermarkten naast elkaar.",
+# Jaartal van de jaarwisseling (in januari nog de vorige): mensen zoeken op "oud en nieuw 2026", "oliebollen 2026".
+_OJ = datetime.date.fromisoformat(VANDAAG).year - (1 if VANDAAG[5:7] == "01" else 0)
+seizoenpagina("/oud-en-nieuw/", "Oud en nieuw", f"Oud en nieuw {_OJ}: oliebollen, champagne en krat bier vergelijken",
+    f"Oud en nieuw {_OJ}: oliebollen, champagne en bier vergelijken",
+    f"Oud en nieuw {_OJ}: oliebollen, appelflappen, champagne, cava, prosecco, krat bier, chips en borrelhapjes bij alle supermarkten naast elkaar.",
     ["oliebollen", "appelflappen", "champagne", "cava", "prosecco", "pils krat 24 flesjes", "pils blikjes 33 cl tray 24", "chips naturel", "chips paprika", "nootjes", "bitterballen", "kaasstengels", "advocaat"],
     ["oliebol", "appelflap", "champagne", "cava", "prosecco", "krat", "bitterbal", "kaasstengel", "borrel"],
     [("Waar koop je oliebollen het goedkoopst?", "Oliebollen uit de supermarkt verschillen veel in prijs per stuk. Hierboven zie je per supermarkt de voordeligste zak; vlak voor oud en nieuw komen er vaak extra acties bij."),
