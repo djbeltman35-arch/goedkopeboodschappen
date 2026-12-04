@@ -250,5 +250,12 @@
   "wat": "7 pagina's (gidsen + /veiligheid/): titels <=60 en omschrijvingen <=160 tekens, in scripts/extra_paginas.py, scripts/paginas.py en de html",
   "waarom": "titels 61-68 en omschrijvingen 166-193 tekens werden door Google afgekapt",
   "resultaat": "390 px en JSON-LD OK, Lighthouse toegankelijkheid/SEO 100; op branch verbeteringen. Geprobeerd en NIET doorgevoerd: grafiek in eigen taak en zet() via requestAnimationFrame (A/B-meting: blokkeertijd hoger)"
+ },
+ {
+  "datum": "2026-12-04",
+  "site": "alle",
+  "wat": "Live gezet op verzoek van Erik: branches 'verbeteringen' (2-4 december) samengevoegd in main van goedkopeboodschappen, bespaarvriend en Stroomwekker",
+  "waarom": "Erik antwoordde 'Push'",
+  "resultaat": "3 productie-deploys (45 credits), alle drie ready; live gecontroleerd: halfvolle melk 69 resultaten, op lijst zetten en tegel Aanbiedingen werken, 390 px, JSON-LD geldig, sitemap 5.401; nieuwe titels en huurtoeslagvragen staan live"
  }
 ]
