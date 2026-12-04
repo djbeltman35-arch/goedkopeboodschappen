@@ -4,6 +4,7 @@ name: Supermarkten per stad
 on:
   schedule:
     - cron: "17 3 3 * *"
+    - cron: "47 14 17 * *"  # tweede keer halverwege de maand, voor als Overpass op de 3e overbelast was
   workflow_dispatch:
 
 permissions:
@@ -16,7 +17,7 @@ concurrency:
 jobs:
   steden:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: Ophalen

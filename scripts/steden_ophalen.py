@@ -10,7 +10,8 @@ import json, os, re, sys, time, urllib.request, urllib.parse, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UIT = os.path.join(ROOT, "data", "supermarkten-steden.json")
 Q = '[out:json][timeout:180];area["ISO3166-1"="NL"][admin_level=2]->.nl;nwr["shop"="supermarket"](area.nl);out tags center;'
-SERVERS = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+SERVERS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+           "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 
 KETENS = [  # (id, patroon op brand of name)
     ("ah", r"^albert heijn"), ("jumbo", r"^jumbo\b"), ("lidl", r"^lidl\b"), ("aldi", r"^aldi\b"), ("plus", r"^plus\b"),
@@ -27,18 +28,32 @@ def keten(tags):
             if re.search(pat, v): return k
     return None
 
+class OverpassFout(Exception): pass
+
 def haal(q=Q, servers=None, timeout=240):
+    """Vraag Overpass, probeer meerdere servers. Een leeg antwoord of een 'remark' met een fout telt als mislukt."""
     data = urllib.parse.urlencode({"data": q}).encode()
     fout = None
-    for s in (servers or SERVERS * 2):
+    rondes = servers or SERVERS * 3
+    for i, s in enumerate(rondes):
         try:
             req = urllib.request.Request(s, data=data, headers={"User-Agent": "boodschappenvergelijk.nl (stadspagina's; info@boodschappenvergelijk.nl)"})
-            return json.load(urllib.request.urlopen(req, timeout=timeout))
+            res = json.load(urllib.request.urlopen(req, timeout=timeout))
+            opm = res.get("remark") or ""
+            if re.search(r"error|timeout|out of memory", opm, re.I): raise OverpassFout(opm[:150])
+            if servers is None and not res.get("elements"): raise OverpassFout("leeg antwoord")
+            return res
         except Exception as e:
-            fout = e; print("overpass:", s, e); time.sleep(20 if servers is None else 3)
-    raise SystemExit(f"Overpass niet bereikbaar: {fout}")
+            fout = e; print("overpass:", s, e, flush=True)
+            time.sleep(3 if servers else min(30 + 15 * i, 120))
+    raise OverpassFout(f"Overpass niet bereikbaar: {fout}")
 
-els = haal()["elements"]
+try:
+    els = haal()["elements"]
+except OverpassFout as e:
+    # Overpass is een gratis dienst die soms overbelast is. Dan houden we de bestaande data en proberen we het later opnieuw.
+    print(f"::warning::{e} - bestaande data blijft staan, volgende keer opnieuw")
+    sys.exit(0)
 steden, zonder, pos = {}, 0, {}
 for e in els:
     t = e.get("tags", {}); k = keten(t)
@@ -49,7 +64,7 @@ for e in els:
     la, lo = e.get("lat") or (e.get("center") or {}).get("lat"), e.get("lon") or (e.get("center") or {}).get("lon")
     if la and lo: pos.setdefault(stad, []).append((la, lo))
 print(f"{len(els)} supermarkten in OSM, {sum(sum(v.values()) for v in steden.values())} van onze ketens met plaats, {zonder} zonder plaats, {len(steden)} plaatsen")
-if len(steden) < 500: raise SystemExit("te weinig plaatsen, niet opgeslagen")
+if len(steden) < 500: print(f"::warning::te weinig plaatsen ({len(steden)}), niet opgeslagen"); sys.exit(0)
 def bewaar():
     midden = {st: [round(sum(p[0] for p in ps) / len(ps), 4), round(sum(p[1] for p in ps) / len(ps), 4)] for st, ps in pos.items()}
     json.dump({"updated": datetime.date.today().isoformat(), "bron": "© OpenStreetMap-bijdragers (ODbL)", "steden": steden, "midden": midden}, open(UIT, "w"), ensure_ascii=False, sort_keys=True)
@@ -67,7 +82,7 @@ for st in json.load(open(os.path.join(ROOT, "scripts", "steden.json"))):
         q = (f'[out:json][timeout:90];area["name"="{o}"]["boundary"="administrative"]["admin_level"="{lvl}"]->.a;'
              f'(.a;)->.a;nwr["shop"="supermarket"](area.a);out tags;')
         try: res = haal(q, servers=SERVERS[:2], timeout=60)["elements"]
-        except SystemExit as e: print("overgeslagen:", o, lvl, e); res = None
+        except OverpassFout as e: print("overgeslagen:", o, lvl, e); res = None
         if res: break
         time.sleep(2)
     if not res: continue
