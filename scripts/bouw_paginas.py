@@ -319,6 +319,9 @@ for t, rows in PICKED.items():
     if len(_wk) >= 4: title = f"{name} prijs {', '.join(_wk[:3])} en {len(_wk) - 3} meer: vanaf {_p}"
     elif len(_wk) >= 2: title = f"{name} prijs bij {', '.join(_wk[:-1])} en {_wk[-1]}: vanaf {_p}"
     else: title = f"{name} prijs: {_p} bij {win} ({MAAND})"
+    # Max. ± 60 tekens (Google kort langere titels af): eerst minder winkels noemen, dan "vanaf" weglaten.
+    if len(title) > 60 and len(_wk) >= 4: title = f"{name} prijs {', '.join(_wk[:2])} en {len(_wk) - 2} meer: vanaf {_p}"
+    if len(title) > 60 and len(_wk) >= 2: title = title.replace(": vanaf ", ": ")
     desc = (f"{name} kost {vanaf} bij {win}" + (f" en {per(uN, eN)} bij {loser}" if uN and u0 and uN > u0 * 1.02 else "") +
             (f". Vergelijk {len(rows)} supermarkten" if len(rows) > 1 else f". Nu alleen te koop bij {win}") + (", inclusief de aanbiedingen van deze week" if any(offer_of(p) for _, p in rows) else "") + f". Prijzen van {DATUM}." + (f" Ongeveer {kcal_txt(t)}." if kcal_txt(t) else ""))
     c = CATOF.get(t)
@@ -618,8 +621,8 @@ def offers_page(cur, lst):
         desc = (f"Alle {len(nu_)} {'Bonusaanbiedingen' if cur == 'ah' else naam_actie} van {'Dirk van den Broek' if cur == 'dirk' else nm} in week {_wk}" + (f", zoals {beste['n']} voor {eur(beste['p'])}" if beste else "") + "."
                 + (f" {n_top} daarvan {'is' if n_top == 1 else 'zijn'} de laagste prijs per kilo van alle supermarkten." if n_top else "") + " Per actie zie je of het elders goedkoper is." + f" Prijzen van {DATUM}.")
         h1 = f"{'AH Bonus folder' if cur == 'ah' else nm + ' folder en aanbiedingen'} deze week (week {_wk})"
-        if cur == "dirk":  # er wordt veel gezocht op "Dirk van den Broek aanbiedingen"
-            title = f"Dirk van den Broek aanbiedingen deze week: folder week {_wk} ({len(nu_)} acties)"
+        if cur == "dirk":  # gezocht wordt vooral "dirk aanbiedingen" / "aanbiedingen dirk"; de volle naam staat in h1 en omschrijving (titel max. 60 tekens)
+            title = f"Dirk aanbiedingen deze week: folder week {_wk} ({len(nu_)} acties)"
             h1 = f"Dirk van den Broek folder en aanbiedingen deze week (week {_wk})"
         if cur == "nettorama":
             title = f"Nettorama folder deze week (week {_wk}): alle " + (f"{len(nu_)} " if nu_ else "") + "aanbiedingen"
@@ -2453,7 +2456,9 @@ try:
         prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": titel_, "url": BASE + path,
                    "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": round(lo, 2), "highPrice": round(hi, 2), "offerCount": len(rij),
                               "offers": [{"@type": "Offer", "price": round(eff(p_), 2), "priceCurrency": "EUR", "seller": {"@type": "Organization", "name": nm(p_[0])}, "url": plink(p_), "availability": "https://schema.org/InStock"} for p_ in rij]}}
-        schrijf(path, page(path, f"{titel_}: prijs vergelijken bij {len(rij)} supermarkten", f"{titel_} is vandaag het goedkoopst bij {wn} ({eur(lo)}). Vergelijk de prijs bij {', '.join(nm(p_[0]) for p_ in rij[:6])}. Elke dag bijgewerkt.",
+        _tt = f"{titel_}: prijs vergelijken bij {len(rij)} supermarkten"
+        if len(_tt) > 60: _tt = f"{titel_}: prijs bij {len(rij)} supermarkten"  # Google toont ± 60 tekens; de productnaam blijft heel
+        schrijf(path, page(path, _tt, f"{titel_} is vandaag het goedkoopst bij {wn} ({eur(lo)}). Vergelijk de prijs bij {', '.join(nm(p_[0]) for p_ in rij[:6])}. Elke dag bijgewerkt.",
                            ch + f"<h1>{esc(titel_)}</h1><p class=\"lead\">{verschil}</p>",
                            f'<div class="tblwrap"><table class="ptable"><tbody>{trs}</tbody></table></div>'
                            f'<p class="note">Prijzen van {DATUM}, uit de webwinkels van de supermarkten. Aanbiedingen tellen mee. <a href="/zo-vergelijken-wij/">Zo vergelijken wij</a></p>'
