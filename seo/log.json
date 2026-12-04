@@ -215,5 +215,40 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "dagelijkse meting",
   "resultaat": "boodschappenvergelijk.nl home prestaties 97 (89/97/99), /categorie en /zo-vergelijken-wij 100x4; bespaarvriend.nl home/huurtoeslag/zorg prestaties 99, rest 100; stroomwekker.eu home prestaties 93-95, /gasprijs-vandaag 98, /bespaarcheck toegankelijkheid 98 (fix op branch)"
+ },
+ {
+  "datum": "2026-12-04",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "1-4 december ~55 productie-commits in de drie repo's (goedkopeboodschappen 11, bespaarvriend 38, stroomwekker 6) = tot ~825 credits in 4 dagen, plus andere sites; doorgerekend ver boven 2.700",
+  "resultaat": "niet naar main gepusht; branches 'verbeteringen' bijgewerkt met main (merge-commit, geen force-push) + 1 commit per repo; Erik gevraagd of het live mag"
+ },
+ {
+  "datum": "2026-12-04",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd",
+  "waarom": "boodschappenvergelijk.nl 25 nov-1 dec 41 klikken / 356 vertoningen tegen 747 / 1.272: merkzoekopdrachten na mediapiek 16-19 nov; bespaarvriend.nl 13.927 vertoningen tegen 5.334 (stijging); stroomwekker.eu 36 tegen 2 vertoningen",
+  "resultaat": "geen siteprobleem; Googlebot 200 + index op home, sitemap en 26 pagina's stroomwekker.eu"
+ },
+ {
+  "datum": "2026-12-04",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Titels max. 60 tekens: /aanbiedingen/dirk/ 'Dirk aanbiedingen deze week: folder week N (X acties)' (was 'Dirk van den Broek aanbiedingen ...', 70+ tekens; volle naam blijft in h1 en omschrijving); /vergelijk/<product>/ bij 4+ winkels eerst 2 winkels noemen en daarna 'vanaf' weglaten als de titel >60 blijft (titels >60: 819 -> 95); /product/<merk>/ 'prijs bij N supermarkten' als 'prijs vergelijken bij' >60",
+  "waarom": "'aanbiedingen dirk' en 'dirk aanbiedingen' op plek 47-50; Google kapt titels boven ± 60 tekens af",
+  "resultaat": "gebouwd en getest (halfvolle melk 69 resultaten, op lijst zetten werkt, tegel Aanbiedingen werkt, 390 px, JSON-LD geldig, sitemap 5.401 gelijk; Lighthouse toegankelijkheid/SEO 100); op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-04",
+  "site": "bespaarvriend.nl",
+  "wat": "Huurtoeslag 2027: vraag 'Zijn de bedragen al bekend?' -> 'Is de vermogensgrens voor huurtoeslag 2027 al bekend?' en nieuwe vraag 'Wat zijn de voorwaarden voor huurtoeslag in 2027?' (alleen feiten die al op de site staan), ook in FAQPage-JSON-LD; vertaald en/pl/tr/uk/ar; paginadatums.json",
+  "waarom": "'vermogen huurtoeslag 2027 wanneer bekend' 147 vert. plek 11, 'voorwaarden huurtoeslag 2027' plek 10, 'vermogen huurtoeslag 2027' 155 vert. plek 10",
+  "resultaat": "volledige build: 179 pagina's x 5 talen, sitemap 1.075 (was 1.074), 390 px en JSON-LD OK, Lighthouse toegankelijkheid/SEO 100; op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-04",
+  "site": "stroomwekker.eu",
+  "wat": "7 pagina's (gidsen + /veiligheid/): titels <=60 en omschrijvingen <=160 tekens, in scripts/extra_paginas.py, scripts/paginas.py en de html",
+  "waarom": "titels 61-68 en omschrijvingen 166-193 tekens werden door Google afgekapt",
+  "resultaat": "390 px en JSON-LD OK, Lighthouse toegankelijkheid/SEO 100; op branch verbeteringen. Geprobeerd en NIET doorgevoerd: grafiek in eigen taak en zet() via requestAnimationFrame (A/B-meting: blokkeertijd hoger)"
  }
 ]
