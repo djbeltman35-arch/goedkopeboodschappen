@@ -10,8 +10,8 @@ import json, os, re, sys, time, urllib.request, urllib.parse, datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UIT = os.path.join(ROOT, "data", "supermarkten-steden.json")
 Q = '[out:json][timeout:180];area["ISO3166-1"="NL"][admin_level=2]->.nl;nwr["shop"="supermarket"](area.nl);out tags center;'
-SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
-           "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+SERVERS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+           "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 
 KETENS = [  # (id, patroon op brand of name)
     ("ah", r"^albert heijn"), ("jumbo", r"^jumbo\b"), ("lidl", r"^lidl\b"), ("aldi", r"^aldi\b"), ("plus", r"^plus\b"),
