@@ -909,5 +909,73 @@
   "stijl": "telefoon",
   "opening": "woorden",
   "video": "stroomwekker-2026-12-05-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-04",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-12-04-avond-r2.mp4"
+ },
+ {
+  "datum": "2026-12-04",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Weekendboodschappen voor minder 💰",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-12-04-aanbiedingen-r2.mp4"
+ },
+ {
+  "datum": "2026-12-05",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/goedkoopste-supermarkt/ (goedkoopste supermarkt)",
+  "tekst": "Welke supermarkt is het goedkoopst? 🛒",
+  "stijl": "groot",
+  "opening": "woorden",
+  "video": "boodschappenvergelijk-2026-12-05-tip-r2.mp4"
+ },
+ {
+  "datum": "2026-12-06",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/isoleren/",
+  "tekst": "Koud huis? Waar begin je met isoleren? 🏠",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-06-1600-r2.mp4"
+ },
+ {
+  "datum": "2026-12-06",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/zorgtoeslag/",
+  "tekst": "Zorgtoeslag 2027 gaat omhoog 💶",
+  "stijl": "groot",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-06-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-06",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/action-slimme-stekker-koppelen/",
+  "tekst": "Slimme stekker van de Action? Die werkt ook met Stroomwekker 🔌",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-06-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-06",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/gids/wasmachine-slim-aansturen/",
+  "tekst": "Wassen als stroom goedkoop is 🧺",
+  "stijl": "groot",
+  "opening": "getal",
+  "video": "stroomwekker-2026-12-06-1800-r2.mp4"
  }
 ]
