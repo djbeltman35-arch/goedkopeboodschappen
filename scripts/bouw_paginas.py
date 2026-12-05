@@ -833,6 +833,13 @@ if PAK:
         desc = f"Dezelfde {len(PAKTERMEN)} boodschappen kosten bij {nm(win['si'])} {eur(win['tot'])} en bij {nm(lose['si'])} {eur(lose['tot'])}. Bekijk per product wie goedkoper is. Prijzen van {DATUM}."
         ch, cld = crumbs(("Goedkoopste supermarkt", "/goedkoopste-supermarkt/"), (f"{nm(a)} of {nm(b)}", None))
         faq = [(f"Is {nm(a)} goedkoper dan {nm(b)}?", f"{'Ja' if win['si'] == a else 'Nee'}. Voor dezelfde {len(PAKTERMEN)} boodschappen betaal je bij {nm(win['si'])} {eur(win['tot'])} en bij {nm(lose['si'])} {eur(lose['tot'])}: {eur(diff)} ({pct}%) verschil.")]
+        # Zoekvraag "welke winkel is goedkoper, jumbo of albert heijn": per product tellen wie het goedkoopst is (uit dezelfde data als de notitie onderaan).
+        # Alleen boodschappen die bij allebei echt gevonden zijn (geen "niet gevonden"-schatting).
+        _bb = [(va, vb) for (_, va, _, ma), (_, vb, _, mb) in zip(ra["regels"], rb["regels"]) if not ma and not mb]
+        _pa = sum(1 for va, vb in _bb if va < vb - .005); _pb = sum(1 for va, vb in _bb if vb < va - .005); _pg = len(_bb) - _pa - _pb
+        if len(_bb) >= 5:
+            faq.append((f"Welke winkel is goedkoper: {nm(a)} of {nm(b)}?", f"In totaal {nm(win['si'])}. Per boodschap wisselt het: van de {len(_bb)} boodschappen die bij allebei te koop zijn, is {nm(a)} bij {_pa} goedkoper en {nm(b)} bij {_pb}"
+                        + (f"; bij {_pg} is de prijs gelijk" if _pg else "") + f". Van alle {len(PICKED)} producten op deze site is {nm(a)} bij {wins_a} de goedkoopste van alle supermarkten en {nm(b)} bij {wins_b}. Prijzen van {DATUM}."))
         _vs = sorted(((t, va, vb) for (t, va, _, _), (_, vb, _, _) in zip(ra["regels"], rb["regels"])), key=lambda x: -abs(x[1] - x[2]))[:3]
         _grootst = "".join(f"<li>{esc(cap(t))}: {eur(abs(va - vb))} goedkoper bij {esc(nm(a) if va < vb else nm(b))}</li>" for t, va, vb in _vs if abs(va - vb) >= .05)
         head = ch + f"<h1>{esc(nm(a))} of {esc(nm(b))}: wie is goedkoper?</h1><p class=\"lead\">{esc(nm(win['si']))} is {pct}% goedkoper: {eur(win['tot'])} tegen {eur(lose['tot'])} voor dezelfde {len(PAKTERMEN)} boodschappen" + (" (een klein verschil)" if pct <= 3 else "") + f". <span class=\"sub\">Prijzen van {DATUM}.</span></p>"
