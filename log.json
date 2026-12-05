@@ -995,5 +995,55 @@
   "tekst": "Zaterdag: dit is nu het goedkoopst 💰",
   "stijl": "deals",
   "video": "boodschappenvergelijk-2026-12-05-aanbiedingen-r2.mp4"
+ },
+ {
+  "datum": "2026-12-06",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/aanbiedingen/ (aanbiedingen van deze week)",
+  "tekst": "Alle aanbiedingen van deze week op één plek 🛒",
+  "stijl": "telefoon",
+  "opening": "getal",
+  "video": "boodschappenvergelijk-2026-12-06-tip-r2.mp4"
+ },
+ {
+  "datum": "2026-12-07",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/refurbished-telefoon-kopen/",
+  "tekst": "Refurbished telefoon kopen? Let hier op 📱",
+  "stijl": "telefoon",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-07-1600-r2.mp4"
+ },
+ {
+  "datum": "2026-12-07",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/fysiotherapie-vergoeding/",
+  "tekst": "Fysiotherapie in 2027: wat betaal je zelf? 💪",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-07-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-07",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/stroomprijs-per-kwartier/",
+  "tekst": "Stroom heeft nu 96 prijzen per dag ⏱️",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-07-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-07",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/bespaarcheck/",
+  "tekst": "Is een dynamisch contract goedkoper voor jou? 🧮",
+  "stijl": "kaarten",
+  "opening": "getal",
+  "video": "stroomwekker-2026-12-07-1800-r2.mp4"
  }
 ]
