@@ -257,5 +257,54 @@
   "wat": "Live gezet op verzoek van Erik: branches 'verbeteringen' (2-4 december) samengevoegd in main van goedkopeboodschappen, bespaarvriend en Stroomwekker",
   "waarom": "Erik antwoordde 'Push'",
   "resultaat": "3 productie-deploys (45 credits), alle drie ready; live gecontroleerd: halfvolle melk 69 resultaten, op lijst zetten en tegel Aanbiedingen werken, 390 px, JSON-LD geldig, sitemap 5.401; nieuwe titels en huurtoeslagvragen staan live"
+ },
+ {
+  "datum": "2026-12-05",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "1-4 december ~68 productie-commits op main in de drie repo's (goedkopeboodschappen 14, bespaarvriend 45, stroomwekker 9) = ~750-1.000 credits in 4 dagen; doorgerekend naar eind december ver boven 2.700",
+  "resultaat": "niet naar main gepusht; 1 commit per repo op branch 'verbeteringen' (vanaf main); Erik gevraagd of het live mag"
+ },
+ {
+  "datum": "2026-12-05",
+  "site": "bespaarvriend.nl",
+  "wat": "Daling onderzocht: vertoningen 27 nov-3 dec 9.031 tegen 10.338 (-13%), maar 2 en 3 december maar 69 en 41 (was 1.200-2.700/dag)",
+  "waarom": "elektronica is 1 december verhuisd (301 naar elektrovergelijk-nl.netlify.app): verklaart ~90% van de vertoningen. Ook de overige pagina's zakten 2-3 dec (huurtoeslag-2027 72 -> 1, kennisbank, tanken) van ~400 naar ~43 per dag",
+  "resultaat": "geen technische oorzaak gevonden: Googlebot krijgt 200, canonical klopt, geen noindex/X-Robots, robots.txt staat Googlebot toe, sitemap bereikbaar, botblok laat Googlebot door; mogelijk schommeling rond plek 10 of onvolledige GSC-dagen. Morgen opnieuw kijken"
+ },
+ {
+  "datum": "2026-12-05",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Dalingen gecontroleerd",
+  "waarom": "klikken 34 tegen 105 (-68%), vertoningen 322 tegen 457: merkzoekopdrachten na mediapiek 16-19 nov",
+  "resultaat": "geen siteprobleem (Googlebot 200 + index)"
+ },
+ {
+  "datum": "2026-12-05",
+  "site": "bespaarvriend.nl",
+  "wat": "/reisverzekering-doorlopend-of-kortlopend/: titel en h1 'Kortlopende reisverzekering of doorlopend: wat is goedkoper?' (60 tekens), omschrijving 158 tekens, vragen 'Wat is een kortlopende reisverzekering?' en 'Hoe sluit je een goedkope kortlopende reisverzekering af?' (alleen feiten van de pagina), ook FAQPage-JSON-LD; vertaald en/pl/tr/uk/ar; ontbrekende vertalingen van de huurtoeslagvragen (4 dec) aangevuld: 8.212/8.212",
+  "waarom": "'kortlopende reisverzekering' 70 vert. plek 22, 'reisverzekering kortlopend' plek 20, 'korte/kortdurende reisverzekering' plek 17-20; 0 klikken",
+  "resultaat": "volledige build 180 pagina's x 5 talen, sitemap 1.080 gelijk, 390 px/JS-fouten/JSON-LD OK (NL, EN, AR, huurtoeslag NL/PL), Lighthouse 100/100/100 live voor; na lokaal 99/100/100/100 (lokale server); op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-05",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "/vergelijk-supermarkten/<a>-of-<b>/ (sjabloon): vraag 'Welke winkel is goedkoper: X of Y?' met per boodschap wie goedkoper is (alleen boodschappen die bij allebei gevonden zijn) en hoe vaak elk de goedkoopste van alle supermarkten is; ook in FAQPage-JSON-LD",
+  "waarom": "zoekvragen als 'welke winkel is goedkoper jumbo of albert heijn' (plek 4), 'vomar price vergelijk met ah' (Bing), 'jumbo altijd goedkoper'",
+  "resultaat": "gebouwd: sitemap 5.401 gelijk, halfvolle melk geeft resultaten, op lijst zetten werkt, tegel Aanbiedingen werkt, 390 px, JSON-LD geldig, geen JS-fouten; Lighthouse live 100 alle vier; op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-05",
+  "site": "stroomwekker.eu",
+  "wat": "/gasprijs-vandaag: omschrijving begint met 'Wat kost 1 kuub gas vandaag?' (max. 160 tekens), in netlify/functions/prijspagina.mjs",
+  "waarom": "'wat kost 1 kuub gas momenteel in nederland?' plek 8; mensen zoeken op kuub",
+  "resultaat": "node --check OK, functie lokaal getest (zonder data: terugvaltekst); op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-05",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "alles 100 behalve prestaties boodschappenvergelijk.nl home 98, bespaarvriend.nl home 99,5, stroomwekker.eu home 99 en gasprijs-vandaag 99 (wisselende metingen vanaf cloudserver, losse metingen ook 100); toegankelijkheid, best practices en SEO overal 100"
  }
 ]
