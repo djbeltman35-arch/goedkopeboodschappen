@@ -433,6 +433,20 @@ def maal_links(items, kop):
         for m_ in MAAL_PER_TERM.get(t_, []):
             if m_ not in cm: cm.append(m_)
     return (f'<h2>{esc(kop)}</h2><ul class="links">' + "".join(f'<li><a href="/maaltijden/{m_["slug"]}/">{esc(m_["naam"])}</a></li>' for m_ in cm[:9]) + '</ul>') if cm else ""
+def cat_titel(naam, items):
+    # Titel noemt de winkels waar mensen op zoeken ("lidl vis", "aldi flesjes water"); alleen winkels die echt in deze categorie voorkomen.
+    _kort = {"ah": "AH", "dirk": "Dirk", "dekamarkt": "DekaMarkt"}; _voork = ["Lidl", "Aldi", "AH", "Jumbo", "Dirk", "PLUS", "Vomar", "Hoogvliet"]
+    wk = []
+    for t in items:
+        for si, _ in PICKED[t]:
+            _id = stores[si]["id"]; n = _kort.get(_id, NAMEN.get(_id, stores[si]["name"]))
+            if n not in wk: wk.append(n)
+    wk = sorted([w for w in wk if w in _voork], key=_voork.index)
+    for k in (3, 2):
+        if len(wk) > k:
+            t = f"{naam} bij {', '.join(wk[:k])} en meer: goedkoopste per product"
+            if len(t) <= 60: return t
+    return f"{naam}: goedkoopste supermarkt per product ({MAAND})" if len(naam) < 22 else f"{naam}: prijzen vergeleken ({MAAND})"
 GROEP_ITEMS = {}
 catpaths = []
 for g, gic in GROEPEN:
@@ -446,7 +460,7 @@ for g, gic in GROEPEN:
         path = f"/categorie/{slug(c[0])}/"
         top, n = winnaar(items)
         ch, cld = crumbs(("Categorieën", "/categorie/"), (g, gpath), (c[0], None))
-        title = f"{c[0]}: goedkoopste supermarkt per product ({MAAND})" if len(c[0]) < 22 else f"{c[0]}: prijzen vergeleken ({MAAND})"
+        title = cat_titel(c[0], items)
         desc = (f"Waar koop je {c[0].lower()} het goedkoopst? {len(items)} producten vergeleken bij {AANTAL} supermarkten: " + ", ".join(items[:4]) +
                 f". {NAMEN[stores[top]['id']]} is het vaakst de goedkoopste. Prijzen van {DATUM}.")
         head = ch + f"<h1>{c[1]} {esc(c[0])} vergelijken</h1><p class=\"lead\">Per product de goedkoopste supermarkt. {esc(NAMEN[stores[top]['id']])} is bij {n} van de {len(items)} producten het voordeligst.</p>"
@@ -461,7 +475,7 @@ for g, gic in GROEPEN:
     # hoofdgroep: alle subcategorieën onder elkaar
     top, n = winnaar(alle)
     ch, cld = crumbs(("Categorieën", "/categorie/"), (g, None))
-    title = f"{g}: goedkoopste supermarkt per product ({MAAND})" if len(g) < 22 else f"{g}: prijzen vergeleken ({MAAND})"
+    title = cat_titel(g, alle)
     desc = (f"{g} vergelijken: " + ", ".join(c[0].lower() for c, _ in subs[:5]) + f". {len(alle)} producten bij {AANTAL} supermarkten, "
             f"{NAMEN[stores[top]['id']]} is het vaakst de goedkoopste. Prijzen van {DATUM}.")
     head = (ch + f"<h1>{gic} {esc(g)} vergelijken</h1><p class=\"lead\">{len(alle)} producten in {len(subs)} groepen. {esc(NAMEN[stores[top]['id']])} is bij {n} producten het voordeligst. <span class=\"sub\">Prijzen van {DATUM}.</span></p>"
@@ -2557,6 +2571,34 @@ for _p, _ in made:
     _o = _oud.get(_p)
     _nieuw[_p] = [_h, _o[1] if _o and _o[0] == _h and _h else VANDAAG]
 json.dump(_nieuw, open(os.path.join(OUT, "data", "paginas.json"), "w"), separators=(",", ":"))
+# Vervallen productpagina's: valt een product uit de prijsdata, dan bestond /vergelijk/<product>/ gisteren nog wel
+# (Google kent het adres) maar vandaag niet meer -> 404. Stuur zo'n adres door naar het meest lijkende product
+# (of de lijst met alle producten). 302, want komt het product terug in de data, dan staat de pagina er weer
+# (een bestaand bestand gaat op Netlify altijd voor) en halen we het adres hier uit de lijst.
+# De lijst gaat van build naar build mee via de live site (/data/vervallen.json).
+try:
+    _verv = json.loads(urllib.request.urlopen(urllib.request.Request(BASE + "/data/vervallen.json", headers={"User-Agent": "bouw"}), timeout=20).read())
+except Exception as _e:
+    print("vorige lijst vervallen pagina's niet gevonden:", _e); _verv = {}
+# Al bekend als 404 in Search Console (6 december 2026), voordat deze lijst bestond.
+for _p in ("/vergelijk/tonijn-in-blik/", "/vergelijk/garnalenkroket/"): _verv.setdefault(_p, "")
+for _p in _oud:
+    if _p.startswith("/vergelijk/") and _p.count("/") == 3: _verv.setdefault(_p, "")
+_bestaat = lambda p: os.path.exists(os.path.join(OUT, p.strip("/"), "index.html"))
+_slugs = [slug(t) for t in PICKED]
+def _lijkt(oud):
+    s = oud.strip("/").split("/")[-1]; best, bs = "/vergelijk/", 3.9
+    for c in _slugs:
+        tk = [x for x in c.split("-") if len(x) >= 4]
+        if not tk: continue
+        sc = sum(len(x) for x in tk if x in s) - 0.5 * sum(len(x) for x in tk if x not in s)
+        if sc > bs or (sc == bs and best != "/vergelijk/" and len(c) < len(best)): best, bs = f"/vergelijk/{c}/", sc
+    return best
+_verv = {p: _lijkt(p) for p in _verv if not _bestaat(p)}
+json.dump(_verv, open(os.path.join(OUT, "data", "vervallen.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+with open(os.path.join(OUT, "_redirects"), "a") as _f:
+    _f.write("".join(f"{p} {d} 302\n{p.rstrip('/')} {d} 302\n" for p, d in sorted(_verv.items())))
+print(len(_verv), "vervallen productpagina's doorgestuurd:", ", ".join(f"{p} -> {d}" for p, d in list(sorted(_verv.items()))[:5]))
 print(sum(1 for v in _nieuw.values() if v[1] == VANDAAG), "van", len(_nieuw), "pagina's veranderd")
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
     "".join(f"  <url><loc>{BASE}{p}</loc><lastmod>{_nieuw[p][1]}</lastmod>{_beeld(p)}</url>\n" for p, pr in made) + "</urlset>\n")
