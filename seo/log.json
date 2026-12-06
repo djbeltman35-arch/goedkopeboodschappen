@@ -306,5 +306,61 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "alles 100 behalve prestaties boodschappenvergelijk.nl home 98, bespaarvriend.nl home 99,5, stroomwekker.eu home 99 en gasprijs-vandaag 99 (wisselende metingen vanaf cloudserver, losse metingen ook 100); toegankelijkheid, best practices en SEO overal 100"
+ },
+ {
+  "datum": "2026-12-06",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "1-6 december ~72 productie-commits op main in de drie repo's (goedkopeboodschappen 16, bespaarvriend 47, stroomwekker 9) = ~1.080 credits in 6 dagen; doorgerekend ver boven 2.700",
+  "resultaat": "niet naar main gepusht; 1 commit per repo op branch 'verbeteringen'; Erik gevraagd of het live mag"
+ },
+ {
+  "datum": "2026-12-06",
+  "site": "bespaarvriend.nl",
+  "wat": "Daling verder onderzocht (zonder elektronica)",
+  "waarom": "overige pagina's 26 nov-1 dec ~150-330 vertoningen/dag, 2-4 dec 33-50/dag; huurtoeslag-2027 72 -> 1 -> 0 -> 0, zorgverzekering-overstappen 5 -> 0, reisverzekering 32 -> 0-1; merkzoekopdracht 'bespaarvriend' blijft op plek 1-2",
+  "resultaat": "geen technische oorzaak: Googlebot (desktop/smartphone/InspectionTool) 200, Netlify-logs Googlebot 7 dagen alleen 200/301 (geen 403), canonical/hreflang/JSON-LD in orde, geen noindex/X-Robots, geen JS-doorverwijzing, geen kapotte interne links (1.080 sitemap-URL's). Valt samen met 1 dec: vertalingen in 5 talen (~900 nieuwe URL's), 15 nieuwe pagina's, veel partnertegels. Erik gevraagd URL-inspectie en 'Handmatige acties' in Search Console te bekijken"
+ },
+ {
+  "datum": "2026-12-06",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Dalingen gecontroleerd",
+  "waarom": "klikken 28 nov-4 dec 31 tegen 87 (-64%), vertoningen 318 tegen 407: merkzoekopdrachten na mediapiek 16-19 nov",
+  "resultaat": "geen siteprobleem"
+ },
+ {
+  "datum": "2026-12-06",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Vervallen productpagina's: /vergelijk/<product>/ die gisteren bestond (live /data/paginas.json) of in /data/vervallen.json staat en nu niet meer gebouwd wordt, krijgt een 302 naar het meest lijkende product (anders /vergelijk/); lijst gaat via /data/vervallen.json van build naar build mee. Nu: tonijn-in-blik -> /vergelijk/tonijn/, garnalenkroket -> /vergelijk/garnalen/",
+  "waarom": "/vergelijk/tonijn-in-blik/ gaf 404 terwijl Google hem toonde (13 vertoningen/28d voor 'tonijn lidl', 'tonijn in blik lidl')",
+  "resultaat": "gebouwd: sitemap 5.406 gelijk, halfvolle melk 140 resultaten, op lijst zetten werkt, tegel Aanbiedingen werkt, 390 px, JSON-LD geldig, geen JS-fouten; op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-06",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Categorietitels noemen de winkels die er echt in voorkomen: 'Vis bij Lidl, Aldi, AH en meer: goedkoopste per product' (max. 60 tekens, anders oude titel)",
+  "waarom": "zoekvragen als 'lidl vis', 'aldi flesjes water', 'koffiepads lidl prijs' komen op categoriepagina's (plek 40-70); productpagina's kregen dit op 4 dec al",
+  "resultaat": "96 categorieën, alle titels <= 65 tekens; op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-06",
+  "site": "stroomwekker.eu",
+  "wat": "Prijspagina's zonder slotstreep (/gasprijs-vandaag, /stroomprijs-vandaag, archief) 301 naar het adres met slotstreep (prijspagina.mjs)",
+  "waarom": "Search Console toonde /gasprijs-vandaag naast /gasprijs-vandaag/ (sitemap en canonical); beide gaven 200",
+  "resultaat": "functie lokaal getest: 301 met querystring behouden, sitemap-archief 200; op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-06",
+  "site": "stroomwekker.eu",
+  "wat": "JS-modules (app, engine, top3, opbrengst, bespaarcheck) bij het bouwen verkleind met esbuild 0.24.0 (devDependency; mislukt het, dan gewone bestanden)",
+  "waarom": "Lighthouse home: unminified JavaScript (7 KiB), prestaties 97 (98/95/97)",
+  "resultaat": "app.js 123 -> 98 KB, engine.js 18 -> 9 KB; exports en uitkomsten engine identiek (ook voor de functies); lokaal Lighthouse 92/94 tegen 92/92, geen JS-fouten, 390 px; op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-06",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "prestaties: boodschappenvergelijk.nl home 98, bespaarvriend.nl home 98 en huurtoeslag-2027 97, stroomwekker.eu home 97; rest 100. Toegankelijkheid, best practices en SEO overal 100"
  }
 ]
