@@ -25,6 +25,6 @@ export const config: Config = {
   // De functie draait ALLEEN als de user-agent op deze lijst past. Gewone bezoekers kosten dus niets extra.
   header: {
     "user-agent":
-      "(MJ12bot|SemrushBot|AhrefsBot|DotBot|PetalBot|DataForSeoBot|BLEXBot|Baiduspider|Reflectionbot|ShapBot|meta-externalagent|meta-webindexer|Amazonbot|Bytespider|CCBot|GPTBot|ClaudeBot|anthropic-ai|Google-Extended|Applebot-Extended|ImagesiftBot|Diffbot|HeadlessChrome|python-requests|python-httpx|aiohttp|Go-http-client|Scrapy|curl/|wget/|^Mozilla/5\\.0 \\(Windows NT 10\\.0; Win64; x64\\) AppleWebKit/537\\.36$|X11; Linux x86_64\\) AppleWebKit/537\\.36 \\(KHTML, like Gecko\\) Chrome/\\d+\\.0\\.0\\.0 Safari/537\\.36$)",
+      "(MJ12bot|SemrushBot|AhrefsBot|DotBot|PetalBot|DataForSeoBot|BLEXBot|Baiduspider|Reflectionbot|ShapBot|meta-externalagent|meta-webindexer|Amazonbot|Bytespider|CCBot|GPTBot|ClaudeBot|anthropic-ai|Google-Extended|Applebot-Extended|ImagesiftBot|Diffbot|ExaSearchBot|HeadlessChrome|python-requests|python-httpx|aiohttp|Go-http-client|Scrapy|curl/|wget/|^Mozilla/5\\.0 \\(Windows NT 10\\.0; Win64; x64\\) AppleWebKit/537\\.36$|X11; Linux x86_64\\) AppleWebKit/537\\.36 \\(KHTML, like Gecko\\) Chrome/\\d+\\.0\\.0\\.0 Safari/537\\.36$)",
   },
 };

@@ -1,4 +1,6 @@
 [build]
+  # Alleen bouwen bij de nachtelijke deploy of met [deploy] in het commitbericht (scheelt credits).
+  ignore = "sh .netlify-deploy.sh"
   command = "bash scripts/build.sh public"
   publish = "public"
 
@@ -50,7 +52,8 @@
 [[headers]]
   for = "/data/*"
   [headers.values]
-    Cache-Control = "public, max-age=600"
+    # Wordt nog maar één keer per dag bijgewerkt (nachtelijke deploy): langer bewaren scheelt dataverkeer.
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=86400"
 
 [[headers]]
   for = "/stijl.css"
