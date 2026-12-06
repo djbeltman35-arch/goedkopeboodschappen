@@ -1045,5 +1045,23 @@
   "stijl": "kaarten",
   "opening": "getal",
   "video": "stroomwekker-2026-12-07-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-06",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-12-06-avond-r2.mp4"
+ },
+ {
+  "datum": "2026-12-06",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Alvast voor volgende week 💰",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-12-06-aanbiedingen-r2.mp4"
  }
 ]
