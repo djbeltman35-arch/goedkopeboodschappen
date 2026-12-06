@@ -1063,5 +1063,55 @@
   "tekst": "Alvast voor volgende week 💰",
   "stijl": "deals",
   "video": "boodschappenvergelijk-2026-12-06-aanbiedingen-r2.mp4"
+ },
+ {
+  "datum": "2026-12-07",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/goedkoopste-supermarkt-in/ (supermarkt per stad)",
+  "tekst": "Welke supermarkt is het goedkoopst in jouw stad? 🛒",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "boodschappenvergelijk-2026-12-07-tip-r2.mp4"
+ },
+ {
+  "datum": "2026-12-08",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/regelingencheck/",
+  "tekst": "Waar heb jij recht op? 🔎",
+  "stijl": "groot",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-08-1600-r2.mp4"
+ },
+ {
+  "datum": "2026-12-08",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/welke-verzekeringen-heb-je-nodig/",
+  "tekst": "Welke verzekeringen heb je echt nodig? 🛡️",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-08-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-08",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/veiligheid/",
+  "tekst": "Wat doet Stroomwekker met je sleutels? 🔐",
+  "stijl": "groot",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-08-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-08",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/gids/negatieve-stroomprijs/",
+  "tekst": "Geld toe als je stroom gebruikt? ⚡",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-08-1800-r2.mp4"
  }
 ]
