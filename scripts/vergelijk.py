@@ -111,6 +111,7 @@ _VREEMD = {}
 SAMEN4 = {"soep"}
 def samen_ok(w): return len(w) >= 5 or w in SAMEN4
 def els_alt(w): return w[:-2] + "s" if len(w) >= 6 and w.endswith("elen") else None
+BIO = {"bio", "biologisch", "biologische"}
 def _vreemd_woord(x, t):
     k = (x, t)
     if k not in _VREEMD:
@@ -234,9 +235,14 @@ def matches(term, basis=False):
     # Een zoekwoord met of zonder -e is geen ander product (biologisch/biologische, houdbaar/houdbare).
     tv = t + tuple(a for a in map(els_alt, t) if a) + paren + tuple(delen) + tuple(w[:-1] if w.endswith("e") else w + "e" for w in t if len(w) >= 5)
     clean0 = [p for p in m if not any(_vreemd_woord(x, tv) for x in p[7])]
-    clean = [p for p in clean0 if not _erin(p[7], t, paren)]
+    clean1 = [p for p in clean0 if not _erin(p[7], t, paren)]
+    # Heeft een winkel het alleen biologisch (Dirk: Bio+ lijnzaad gebroken), dan telt de bio-versie voor die winkel toch mee. Zelfde regel als in site/index.html.
+    heeft = {p[0] for p in clean1}
+    bio_alt = [p for p in m if p[0] not in heeft and any(x in BIO and x not in tv for x in p[7])
+               and not any(x not in BIO and _vreemd_woord(x, tv) for x in p[7]) and not _erin(p[7], t, paren)] if clean1 else []
+    clean = clean1 + bio_alt
     r = Treffers(_verfijn(clean or m, t))
-    if clean and len(clean) < len(clean0): r.ref = _verfijn(clean0, t)
+    if clean1 and len(clean1) < len(clean0): r.ref = _verfijn(clean0 + bio_alt, t)
     # Alleen via aan elkaar geschreven woorden gevonden: telt als het aantal losse woorden (vanillevla = vanille vla). Zelfde regel als in de app.
     if paren: r.paar = {id(prods[i]) for i in set.intersection(*sets) - set.intersection(*los)}
     return r

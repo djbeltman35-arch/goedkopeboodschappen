@@ -452,10 +452,13 @@ function matches0(q,prefix=true,pool=S.prods,basis=false){klaar();
   // Bij meer zoekwoorden telt ook het laatste woord met of zonder -e (roomboter biologisch = biologische roomboter).
   if(prefix&&t[t.length-1].length>=6){const sterk=m.filter(p=>t.every((w,i)=>p.hay.some(x=>fit(x,w,false,t.length>1))||inPaar(p,i,false)||los2(p,w)));if(new Set(sterk.map(p=>p[0])).size>=3)m=sterk}
   const delen=[];for(const p of m)p.hay.forEach((x,j)=>{const y=p.hay[j+1];if(y&&t.includes(x+y)&&x.length>=3&&y.length>=3)delen.push(x,y)});
-  const tv=t.concat(t.map(elsAlt).filter(Boolean),paren,delen,t.filter(w=>w.length>=5).map(w=>w.endsWith("e")?w.slice(0,-1):w+"e")),clean0=m.filter(p=>!p.hay.some(x=>vreemd(x,tv))),clean=clean0.filter(p=>!erin(p.hay,t,paren));
+  const tv=t.concat(t.map(elsAlt).filter(Boolean),paren,delen,t.filter(w=>w.length>=5).map(w=>w.endsWith("e")?w.slice(0,-1):w+"e")),clean0=m.filter(p=>!p.hay.some(x=>vreemd(x,tv))),clean1=clean0.filter(p=>!erin(p.hay,t,paren));
+  // Heeft een winkel het alleen biologisch (Dirk: Bio+ lijnzaad gebroken), dan telt de bio-versie voor die winkel toch mee. Zelfde regel als in vergelijk.py.
+  const heeft=new Set(clean1.map(p=>p[0])),bioAlt=clean1.length?m.filter(p=>!heeft.has(p[0])&&p.hay.some(x=>BIO.has(x)&&!tv.includes(x))&&!p.hay.some(x=>!BIO.has(x)&&vreemd(x,tv))&&!erin(p.hay,t,paren)):[];
+  const clean=clean1.concat(bioAlt);
   const r=verfijn(clean.length?clean:m,t);
   // Producten met het zoekwoord na "in" vallen af, maar tellen nog mee voor de gewone prijs per kilo/liter (zelfde uitkomst voor de rest).
-  if(clean.length&&clean.length<clean0.length)r.ref=verfijn(clean0,t);
+  if(clean1.length&&clean1.length<clean0.length)r.ref=verfijn(clean0.concat(bioAlt),t);
   // Alleen via aan elkaar geschreven woorden gevonden: telt als het aantal losse woorden (vanillevla = vanille vla) en bepaalt niet de kortste naam, zodat andere winkels niet wegvallen.
   if(paren.length)r.paar=new Set((r.ref||r).filter(p=>t.some((w,i)=>!p.hay.some(x=>fit(x,w,i===t.length-1))&&!los2(p,w))));
   return r;
@@ -465,6 +468,7 @@ const VERFIJN={{VERFIJN}};
 const verfijn=(m,t)=>{const niet=(VERFIJN[t.join(" ")]||[]).filter(n=>!t.some(w=>w.includes(n)));return niet.length?m.filter(p=>!p.hay.some(x=>niet.some(n=>x.includes(n)))):m};
 // Woord dat laat zien dat het om een ander product of een variant gaat.
 // Woorden van 4 letters die als eind van een samengesteld woord hetzelfde soort product blijven (tomatensoep is soep).
+const BIO=new Set(["bio","biologisch","biologische"]);
 const SAMEN4=new Set(["soep"]),samenOk=w=>w.length>=5||SAMEN4.has(w),elsAlt=w=>w.length>=6&&w.endsWith("elen")?w.slice(0,-2)+"s":null;
 // Zoekwoord staat pas na "in" (tonijn in zonnebloemolie, bonen in tomatensaus): dan is het de saus of olie waar iets anders in zit. Zelfde regel als in vergelijk.py.
 const erin=(h,t,paren)=>{const hit=x=>paren.includes(x)||t.some(w=>x===w||(samenOk(w)&&x.endsWith(w)));const i=h.findIndex(hit);return i>=2&&h[i-1]==="in"};
