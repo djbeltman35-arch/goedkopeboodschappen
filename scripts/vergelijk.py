@@ -93,7 +93,7 @@ def eff_unit(p):
     return p[5] * eff(p) / p[3] if p[5] is not None and p[3] else None
 
 # ---------- zoeken (gelijk aan de app) ----------
-ENDS = ["croissant","toetje","broodje","broodjes","flap","taart","koek","koeken","reep","repen","snack","snacks","mousse","tengels","wafels","chips","saus","drank","drink","tea","baguette","pizza","katreepjes","koekjes","salade","slaatje","hoef","loempia","servetten","carree","reiniger","muffin","muffins","kaas","mosterd","dip","spread"]
+ENDS = ["croissant","toetje","broodje","broodjes","flap","taart","koek","koeken","reep","repen","snack","snacks","mousse","tengels","wafels","wafel","chips","saus","drank","drink","tea","baguette","pizza","katreepjes","koekjes","salade","slaatje","hoef","loempia","servetten","carree","reiniger","muffin","muffins","kaas","mosterd","dip","spread"]
 STARTS = ["kat", "hond"]
 EXCL = set("soes soesjes soezen schijfjes fusilli kroket kroketten broodje breekbrood kaasschaaf vogelpindakaas vogelvoer vetbollen biscuit biscuits speltbiscuit seitan choco chocolade gekookte spinazie roasted americanos krieltjes salade saus smaak snack snacks reep koek koekjes chips drink mix aardbei vanille banaan zuigtabletten tabletten pastilles snoepjes gummies siroop limonade thee vla yoghurt ijs sorbet shampoo douchegel zeep geurkaars kaars luchtverfrisser wasmiddel rijstwafels wafels koeken speculaaskoeken bladerdeeg kaastengels kaasstengels tengels tapenade croissant broodjes pizzabroodjes bakmix thuisbakmix mueslireep repen rooibos kat katten kattenmousse kattenvoer hond hondenvoer pate servet design cola toetje toetjes vochtig vochtige dessert pudding cake taart soep spread dip crackers biscuit ontbijtkoek drinkyoghurt ijsthee bonbons bonen vega vegan vegetarisch rulstukjes hema muesli zonnebloem granola sheba felix whiskas gourmet sauce ajax lactosevrij lactosevrije lactose biologisch biologische bio houdbaar houdbare spaghetti macaroni penne pasta noedels mayonaise gevulde bakbananen bakbanaan glutenvrij proteine protein light zero suikervrij display".split())
 UNITW = set("g gr gram kg kilo l liter ml cl st stuk stuks per x ca pak pack fles blik zak naturel inhoud".split())
@@ -172,6 +172,7 @@ VARNORM = {" ".join(norm(k)): v for k, v in VARIANT.items()}
 class Treffers(list):
     paar = frozenset()
     ref = None  # ook de producten met het zoekwoord na "in": tellen mee voor de gewone prijs per kilo/liter, maar worden niet gekozen
+    bio = ()  # bio-versies bij winkels die ook een gewone versie hebben
 def _variant(v):
     seen, uit = set(), Treffers()
     uit.paar = set()
@@ -243,6 +244,9 @@ def matches(term, basis=False):
     clean = clean1 + bio_alt
     r = Treffers(_verfijn(clean or m, t))
     if clean1 and len(clean1) < len(clean0): r.ref = _verfijn(clean0 + bio_alt, t)
+    # De bio-versie bij winkels die ook een gewone versie hebben: gaat alleen voor als die goedkoper is (zie per_store).
+    if clean1: r.bio = _verfijn([p for p in m if p[0] in heeft and any(x in BIO and x not in tv for x in p[7])
+                                 and not any(x not in BIO and _vreemd_woord(x, tv) for x in p[7]) and not _erin(p[7], t, paren)], t)
     # Alleen via aan elkaar geschreven woorden gevonden: telt als het aantal losse woorden (vanillevla = vanille vla). Zelfde regel als in de app.
     if paren: r.paar = {id(prods[i]) for i in set.intersection(*sets) - set.intersection(*los)}
     return r
@@ -272,6 +276,15 @@ def per_store(m, t=None):
     for si, arr in by.items():
         mn = min(words(p) for p in arr)
         res[si] = sorted([p for p in arr if words(p) <= mn + 1], key=key)[0]
+    # Is de bio-versie bij die winkel goedkoper per kilo/liter/stuk dan de gewone (Vomar: Bio+ gebroken lijnzaad), dan gaat die voor.
+    # Alleen met dezelfde eenheid, een even korte naam (plus het woord bio) en hooguit de helft goedkoper (anders klopt de maat niet). Zelfde regel als in site/index.html.
+    for p in getattr(m, "bio", ()):
+        q = res.get(p[0])
+        if q is None or id(q) in slecht or words(p) > words(q) + 1: continue
+        u, uq = vgl_unit(p), vgl_unit(q)
+        # Gewone versie zonder bekende inhoud (TastyBasics brood lijnzaad bij Jumbo): de bio-versie met inhoud is beter te vergelijken.
+        if u is not None and uq is None and vgl_eh(p) in ("kg", "l"): res[p[0]] = q = p; continue
+        if vgl_eh(p) == vgl_eh(q) and u is not None and uq is not None and uq / 2 <= u < uq: res[p[0]] = p
     # Prijs per stuk (of onbekende inhoud) is niet te vergelijken met prijs per kilo/liter: tellen de meeste winkels per kilo/liter, dan gaat die niet voor.
     v = [p for p in res.values() if id(p) not in slecht]
     gw = lambda p: vgl_unit(p) is not None and vgl_eh(p) in ("kg", "l")
