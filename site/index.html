@@ -148,8 +148,9 @@
 .sgrid label{display:flex;align-items:center;gap:7px;border:2px solid var(--line);border-radius:999px;padding:7px 13px;font-size:15px;font-weight:700;cursor:pointer;background:var(--surface)}
 .sgrid label:has(input:checked){border-color:var(--green)}
 .sgrid input{accent-color:var(--green);width:24px;height:24px;margin:0}
-.sall{display:flex;gap:8px;margin-top:10px}
+.sall{display:flex;gap:8px;margin:8px 0 10px}
 .sall button{padding:7px 12px;font-size:14px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .kies{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--green-dark);background:none;border:none;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
 .lbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .lbar button{padding:8px 12px;font-size:14px}
@@ -223,11 +224,10 @@
     </form>
     <!--POPCHIPS-->
     <details class="mystores" id="mystores"><summary><span class="ic" aria-hidden="true">🏪</span><span><span id="mysum">Mijn supermarkten</span><span class="sub" id="mysub">Kies uit {{AANTAL}} winkels</span></span></summary>
-      <div class="in"><div class="mijnkies"><label for="mijnsel"><b>⭐ Mijn vaste winkel</b></label><select id="mijnsel" data-mijn></select><p class="hint" style="margin:4px 0 0">Ga je meestal naar dezelfde supermarkt? Dan zie je bij elk product wat het dáár kost en hoeveel je elders bespaart.</p></div><p class="hint">Vink uit waar je nooit komt. Dan vergelijken we alleen de winkels die jij gebruikt, bij zoeken, je lijst en de aanbiedingen.</p><div class="sgrid" id="sgrid"></div>
+      <div class="in"><div class="mijnkies"><label for="mijnsel"><b>⭐ Mijn vaste winkel</b></label><select id="mijnsel" data-mijn></select><p class="hint" style="margin:4px 0 0">Ga je meestal naar dezelfde supermarkt? Dan zie je bij elk product wat het dáár kost en hoeveel je elders bespaart.</p></div><p class="hint">Kom je maar bij een paar winkels? Tik op <b>Alles uit</b> en vink daarna alleen jouw winkels aan. Dan vergelijken we alleen die, bij zoeken, je lijst en de aanbiedingen. We onthouden je keuze.</p><div class="sall"><button type="button" class="btn-line" data-sall="0">Alles uit</button><button type="button" class="btn-line" data-sall="1">Alles aan</button></div><div class="sgrid" id="sgrid"></div>
       <div class="buurt"><button type="button" class="btn-line" data-buurt>📍 Zoek winkels bij mij in de buurt</button><label><span class="sr">Afstand</span><select id="buurtkm"><option value="2">binnen 2 km</option><option value="5" selected>binnen 5 km</option><option value="10">binnen 10 km</option><option value="20">binnen 20 km</option></select></label>
       <p class="hint" id="buurtmsg" style="margin:6px 0 0">Je locatie gaat alleen naar OpenStreetMap om winkels op te zoeken. Wij bewaren hem niet.</p><div id="buurtlijst"></div></div>
-      <div class="sall"><button type="button" class="btn-line" data-sall="1">Alles aan</button><button type="button" class="btn-line" data-sall="0">Alles uit</button></div>
-      <p class="hint" style="margin-top:14px"><b>Merken</b>: vergelijk alles, of laat huismerken (zoals AH, Jumbo en 1 de Beste) juist weg of alleen zien. Groente en fruit zonder merk blijven altijd zichtbaar.</p>
+            <p class="hint" style="margin-top:14px"><b>Merken</b>: vergelijk alles, of laat huismerken (zoals AH, Jumbo en 1 de Beste) juist weg of alleen zien. Groente en fruit zonder merk blijven altijd zichtbaar.</p>
       <div class="chips merken" role="group" aria-label="Merken" id="merken"></div></div></details>
   </section>
 
@@ -452,10 +452,13 @@ function matches0(q,prefix=true,pool=S.prods,basis=false){klaar();
   // Bij meer zoekwoorden telt ook het laatste woord met of zonder -e (roomboter biologisch = biologische roomboter).
   if(prefix&&t[t.length-1].length>=6){const sterk=m.filter(p=>t.every((w,i)=>p.hay.some(x=>fit(x,w,false,t.length>1))||inPaar(p,i,false)||los2(p,w)));if(new Set(sterk.map(p=>p[0])).size>=3)m=sterk}
   const delen=[];for(const p of m)p.hay.forEach((x,j)=>{const y=p.hay[j+1];if(y&&t.includes(x+y)&&x.length>=3&&y.length>=3)delen.push(x,y)});
-  const tv=t.concat(t.map(elsAlt).filter(Boolean),paren,delen,t.filter(w=>w.length>=5).map(w=>w.endsWith("e")?w.slice(0,-1):w+"e")),clean0=m.filter(p=>!p.hay.some(x=>vreemd(x,tv))),clean=clean0.filter(p=>!erin(p.hay,t,paren));
+  const tv=t.concat(t.map(elsAlt).filter(Boolean),paren,delen,t.filter(w=>w.length>=5).map(w=>w.endsWith("e")?w.slice(0,-1):w+"e")),clean0=m.filter(p=>!p.hay.some(x=>vreemd(x,tv))),clean1=clean0.filter(p=>!erin(p.hay,t,paren));
+  // Heeft een winkel het alleen biologisch (Dirk: Bio+ lijnzaad gebroken), dan telt de bio-versie voor die winkel toch mee. Zelfde regel als in vergelijk.py.
+  const heeft=new Set(clean1.map(p=>p[0])),bioAlt=clean1.length?m.filter(p=>!heeft.has(p[0])&&p.hay.some(x=>BIO.has(x)&&!tv.includes(x))&&!p.hay.some(x=>!BIO.has(x)&&vreemd(x,tv))&&!erin(p.hay,t,paren)):[];
+  const clean=clean1.concat(bioAlt);
   const r=verfijn(clean.length?clean:m,t);
   // Producten met het zoekwoord na "in" vallen af, maar tellen nog mee voor de gewone prijs per kilo/liter (zelfde uitkomst voor de rest).
-  if(clean.length&&clean.length<clean0.length)r.ref=verfijn(clean0,t);
+  if(clean1.length&&clean1.length<clean0.length)r.ref=verfijn(clean0.concat(bioAlt),t);
   // Alleen via aan elkaar geschreven woorden gevonden: telt als het aantal losse woorden (vanillevla = vanille vla) en bepaalt niet de kortste naam, zodat andere winkels niet wegvallen.
   if(paren.length)r.paar=new Set((r.ref||r).filter(p=>t.some((w,i)=>!p.hay.some(x=>fit(x,w,i===t.length-1))&&!los2(p,w))));
   return r;
@@ -465,6 +468,7 @@ const VERFIJN={{VERFIJN}};
 const verfijn=(m,t)=>{const niet=(VERFIJN[t.join(" ")]||[]).filter(n=>!t.some(w=>w.includes(n)));return niet.length?m.filter(p=>!p.hay.some(x=>niet.some(n=>x.includes(n)))):m};
 // Woord dat laat zien dat het om een ander product of een variant gaat.
 // Woorden van 4 letters die als eind van een samengesteld woord hetzelfde soort product blijven (tomatensoep is soep).
+const BIO=new Set(["bio","biologisch","biologische"]);
 const SAMEN4=new Set(["soep"]),samenOk=w=>w.length>=5||SAMEN4.has(w),elsAlt=w=>w.length>=6&&w.endsWith("elen")?w.slice(0,-2)+"s":null;
 // Zoekwoord staat pas na "in" (tonijn in zonnebloemolie, bonen in tomatensaus): dan is het de saus of olie waar iets anders in zit. Zelfde regel als in vergelijk.py.
 const erin=(h,t,paren)=>{const hit=x=>paren.includes(x)||t.some(w=>x===w||(samenOk(w)&&x.endsWith(w)));const i=h.findIndex(hit);return i>=2&&h[i-1]==="in"};
@@ -808,8 +812,13 @@ function renderOffers(){klaarA();
   if(S.ofc!=="alle"&&!cats.has(S.ofc)){S.ofc="alle";return renderOffers()}
   // Vanuit de tegel: eerst de supermarkten in twee kolommen; één tik toont direct hun aanbiedingen.
   if(S.ofs==="alle"&&!S.ofalle&&!S.ofq&&!S.ofsoon){
-    const ws=[...by].sort((a,b)=>(STORENAMES[a[0]]||a[0]).localeCompare(STORENAMES[b[0]]||b[0]));
-    $("results").innerHTML=`${terugNav("Alle categorieën")}<h2>🔥 Aanbiedingen</h2><p class="meta">Kies je supermarkt:</p><div class="chips raster">${ws.map(([s,n])=>`<button type="button" class="chip" data-ofwinkel="${s}">${esc(STORENAMES[s]||s)} <small>(${n})</small></button>`).join("")}<button type="button" class="chip" data-ofwinkel="alle">Alle winkels samen</button></div>`;
+    // Maar één winkel gekozen? Dan meteen de acties van die winkel, zonder extra tik.
+    {const aan=winkelsAan();if(aan.length===1&&by.has(aan[0])){S.ofs=aan[0];return renderOffers()}}
+    // Vaste winkel en de laatst bekeken winkel bovenaan, de rest op alfabet.
+    const laatst=store.get("of-laatst"),voor=s=>s===S.mijn?0:s===laatst?1:2;
+    const ws=[...by].sort((a,b)=>voor(a[0])-voor(b[0])||(STORENAMES[a[0]]||a[0]).localeCompare(STORENAMES[b[0]]||b[0]));
+    const tot=[...by.values()].reduce((a,b)=>a+b,0);
+    $("results").innerHTML=`${terugNav("Alle categorieën")}<h2>🔥 Aanbiedingen</h2><p class="meta">${tot} acties deze week. Kies je supermarkt:</p><div class="chips raster">${ws.map(([s,n])=>`<button type="button" class="chip${voor(s)<2?" on":""}" data-ofwinkel="${s}">${s===S.mijn?"⭐ ":""}${esc(STORENAMES[s]||s)} <small>(${n})</small></button>`).join("")}<button type="button" class="chip" data-ofwinkel="alle">Alle winkels samen</button></div>${S.off.size?"":`<p class="hint" style="margin-top:10px">Kom je maar bij een paar winkels? <button type="button" class="linkbtn" data-openwinkels>Kies je supermarkten</button>, dan zie je alleen hun acties.</p>`}`;
     return;
   }
   $("results").innerHTML=`${terugNav("Alle categorieën")}<h2>🔥 Aanbiedingen${S.ofs!=="alle"?` bij ${esc(STORENAMES[S.ofs]||S.ofs)}`:""}</h2><p><button type="button" class="btn-line" data-ofwinkel="kies">‹ Andere supermarkt</button></p><div class="geldigrij"><span class="geldig">📅 ${(()=>{if(S.ofs==="alle")return"Aanbiedingen van deze week";const t=new Map();for(const o of pool)if(o.s===S.ofs&&o.t)t.set(o.t,(t.get(o.t)||0)+1);const e=[...t].sort((a,b)=>b[1]-a[1])[0];if(!e)return"Aanbiedingen van deze week";const v=new Date(e[0]+"T12:00:00");v.setDate(v.getDate()-6);return`Geldig ${dagKort(v.toISOString().slice(0,10))} t/m ${dagKort(e[0])}`})()}</span><p class="deel"><button type="button" class="btn-line deelknop" data-deelaanb>📤 Delen</button></p></div>${S.ofs==="alle"?dieetChips():""}
@@ -823,8 +832,9 @@ function renderOffers(){klaarA();
   ${list.length?(S.ofs!=="alle"?`<ul class="offers">${list.map(offerCard).join("")}</ul>`:ofSecties(list,f)):`<div class="empty">Geen aanbiedingen gevonden. Probeer een ander woord of kies “Alle winkels”.</div>`}
   ${f.length>list.length?`<button type="button" class="btn-line" data-ofmore style="margin-top:12px">Meer aanbiedingen tonen (${f.length-list.length})</button>`:""}`;
 }
+document.addEventListener("click",e=>{const k=e.target.closest&&e.target.closest("[data-openwinkels]");if(!k)return;const d=$("mystores");d.open=true;d.scrollIntoView({block:"start",behavior:"smooth"});gc("winkels/open-vanuit-aanbiedingen","Winkels kiezen vanuit aanbiedingen")});
 document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-ofwinkel]");if(!x)return;const w=x.dataset.ofwinkel;
-  if(w==="kies"){S.ofs="alle";S.ofalle=false;S.ofq=""}else if(w==="alle"){S.ofs="alle";S.ofalle=true}else{S.ofs=w;S.ofalle=false;gc("aanbiedingen/"+w,"Aanbiedingen per winkel")}
+  if(w==="kies"){S.ofs="alle";S.ofalle=false;S.ofq=""}else if(w==="alle"){S.ofs="alle";S.ofalle=true}else{S.ofs=w;S.ofalle=false;store.set("of-laatst",w);gc("aanbiedingen/"+w,"Aanbiedingen per winkel")}
   S.ofc="alle";S.ofn=60;renderOffers();$("results").scrollIntoView({block:"start"})});
 // Aanbiedingen in dezelfde indeling als de producten: per hoofdgroep, en binnen een groep per categorie (Bier, Wijn ...).
 document.addEventListener("change",e=>{const x=e.target.closest&&e.target.closest("[data-ofsel]");if(!x)return;if(x.dataset.ofsel==="s"){S.ofs=x.value;S.ofalle=x.value==="alle";gc("aanbiedingen/"+S.ofs,"Aanbiedingen per winkel")}else{S.ofc=x.value;gc("aanbiedingen/categorie/"+S.ofc,"Aanbiedingen per categorie")}S.ofn=60;renderOffers()});
@@ -1277,7 +1287,9 @@ function storesUi(){
 function jump(id){const el=$(id); if(el) requestAnimationFrame(()=>el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"}))}
 async function bijladen(){if(!S.perWinkel)return;const nodig=S.stores.filter(s=>s.count&&!S.off.has(s.id)&&s.id!=="aldi"&&!S.kern.has(s.id)).map(s=>s.id);if(!nodig.length)return;
   await laadWinkels(nodig,"kern");if(S.restGeladen)await laadWinkels(nodig,"rest");pickCache.clear();renderAll();if(S.view)renderView()}
-function winkelsGewijzigd(){bijladen();store.set("winkels-uit",[...S.off]);document.dispatchEvent(new Event("winkels"));pickCache.clear();storesUi();renderAll();pushLater();gc("winkels/"+winkelsAan().length,"Winkels gekozen")}
+// Bij elk vinkje direct de keuze tonen, maar het zware herberekenen pas als iemand even stopt met aanvinken (scheelt haperen op telefoons).
+// De statistiek telt alleen de uiteindelijke keuze, niet elke tussenstap.
+function winkelsGewijzigd(){bijladen();store.set("winkels-uit",[...S.off]);pickCache.clear();storesUi();clearTimeout(winkelsGewijzigd.r);winkelsGewijzigd.r=setTimeout(()=>{document.dispatchEvent(new Event("winkels"));renderAll();pushLater()},250);clearTimeout(winkelsGewijzigd.t);winkelsGewijzigd.t=setTimeout(()=>gc("winkelkeuze/"+winkelsAan().length,"Winkelkeuze (definitief)"),5000)}
 function erbijLaden(){let n=0;const erbij=store.get("lijst-erbij");if(Array.isArray(erbij)){
     for(const o of erbij){
       if(o.maal){if(!S.maal.some(m=>m.slug===o.maal.slug))S.maal.push(o.maal);continue}
@@ -1333,7 +1345,7 @@ document.addEventListener("click",e=>{
   const d=e.target.closest("[data-del]"); if(d){S.list.splice(+d.dataset.del,1);S.edit=false;after();return}
   const qb=e.target.closest("[data-q]"); if(qb){const x=S.list[+qb.dataset.q];if(x){const q=(x.q||1)+(+qb.dataset.d);if(q<1){S.list.splice(+qb.dataset.q,1)}else x.q=Math.min(q,99);after()}return}
   const ba=e.target.closest("[data-bar]"); if(ba){barAction(ba.dataset.bar);return}
-  const sa=e.target.closest("[data-sall]"); if(sa){if(sa.dataset.sall==="1")S.off.clear();else for(const s of S.stores)if(s.count)S.off.add(s.id);winkelsGewijzigd();return}
+  const sa=e.target.closest("[data-sall]"); if(sa){gc("winkels/"+(sa.dataset.sall==="1"?"alles-aan":"alles-uit"),"Knop alle winkels");if(sa.dataset.sall==="1")S.off.clear();else for(const s of S.stores)if(s.count)S.off.add(s.id);winkelsGewijzigd();return}
   if(e.target.closest("[data-kies]")){$("mystores").open=true;jump("mystores");return}
   const ml=e.target.closest("[data-mail]"); if(ml){ml.disabled=true;mailUit();return}
   const pu=e.target.closest("[data-push]"); if(pu){pu.disabled=true;pu.dataset.push==="aan"?pushAan():pushUit();return}
