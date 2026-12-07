@@ -559,12 +559,13 @@ const SYNONIEM={"wc papier":"toiletpapier","wcpapier":"toiletpapier","wc rol":"t
   "aardappel":"aardappelen","aardappels":"aardappelen","pieper":"aardappelen","piepers":"aardappelen","tomaat":"tomaten","banaan":"bananen","appel":"appels","peer":"peren","sinaasappel":"sinaasappels",
   "ui":"uien","uitjes":"uien","mandarijn":"mandarijnen","druif":"druiven","aardbei":"aardbeien","citroen":"citroenen","komkommers":"komkommer","paprika":"paprika rood","wortel":"winterpeen","wortels":"winterpeen","worteltjes":"bospeen",
   "gehaktbal":"gehaktballen","hamburger":"hamburgers","pannenkoek":"pannenkoeken","stroopwafel":"stroopwafels","koekje":"koekjes","boterham":"volkoren brood","brood":"volkoren brood",
-  "spa rood":"bruisend water","spa blauw":"water zonder prik","bronwater":"water zonder prik","mineraalwater":"water zonder prik","coca cola":"cola","cocacola":"cola","coke":"cola",
+  "spa rood":"bruisend water","spa blauw":"Spa Reine (zonder prik) fles 1,5 liter","bronwater":"water zonder prik","mineraalwater":"water zonder prik","coca cola":"cola","cocacola":"cola","coke":"cola",
   "pils":"Pils krat 24 flesjes","bier":"Pils krat 24 flesjes","biertje":"Pils krat 24 flesjes","wijntje":"rode wijn","koffiecup":"koffiecups","koffiepad":"koffiepads","senseo":"koffiepads","nespresso":"koffiecups",
   "luier":"luiers","pamper":"luiers","pampers":"luiers","tandpasta's":"tandpasta","shampo":"shampoo","wasverzachter":"wasverzachter","wasmiddel":"wasmiddel vloeibaar","vaatwasser tabletten":"vaatwastabletten",
   "afwastabletten":"vaatwastabletten","pindasaus":"satesaus","satésaus":"satesaus","mayo":"mayonaise","ketsjup":"ketchup","sambal oelek":"sambal","choco":"chocoladepasta","nutella":"hazelnootpasta",
   "kattenbak":"kattenbakvulling","hondenbrok":"hondenbrokken","kattenbrok":"kattenbrokken",
-  "sojamelk":"sojadrink","havermelk":"haverdrink","winterwortel":"winterpeen","winterwortels":"winterpeen","winter wortel":"winterpeen","winter wortels":"winterpeen","closetpapier":"toiletpapier","barbecue sauce":"barbecuesaus","clementines":"mandarijnen","clementine mandarijnen":"mandarijnen","cristal clear":"crystal clear","ranja":"vruchtensiroop","raak ranja":"raak vruchtensiroop"};
+  "sojamelk":"sojadrink","havermelk":"haverdrink","winterwortel":"winterpeen","winterwortels":"winterpeen","winter wortel":"winterpeen","winter wortels":"winterpeen","closetpapier":"toiletpapier","barbecue sauce":"barbecuesaus","clementines":"mandarijnen","clementine mandarijnen":"mandarijnen","cristal clear":"crystal clear","ranja":"vruchtensiroop","raak ranja":"raak vruchtensiroop",
+  "banketstaaf":"amandelstaaf","banket staaf":"amandelstaaf","gehakt h.o.h":"gehakt half om half","h.o.h gehakt":"half om half gehakt","gehakt hoh":"gehakt half om half","hoh gehakt":"half om half gehakt","triple karmeliet":"tripel karmeliet"};
 let VOCAB=null;
 function woordenlijst(){klaar();if(VOCAB&&VOCAB.n===S.prods.length)return VOCAB;const m=new Map();for(const p of S.prods)for(const w of p.hay)if(w.length>=3&&!/\d/.test(w))m.set(w,(m.get(w)||0)+1);VOCAB={m,n:S.prods.length};return VOCAB}
 function bewerkAfstand(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let v=Array.from({length:b.length+1},(_,i)=>i);
@@ -572,10 +573,13 @@ function bewerkAfstand(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;
 function verbeter(q){
   const n=norm(q); if(SYNONIEM[n]) return SYNONIEM[n];
   const ws=n.split(" ").filter(Boolean); if(!ws.length) return "";
+  // maat of aantal in de zoekterm (notenmix 500 gram, chocomel 1 ltr): zonder die maat zoeken
+  const MAATW=/^(g|gr|gram|grams|kg|kilo|kilogram|l|lt|ltr|liter|liters|ml|cl|st|stuk|stuks|x|pak|pack)$/,maat=(w,i)=>/^\d+([,.]\d+)?(g|gr|gram|kg|kilo|l|ltr|liter|ml|cl|st|x)?$/.test(w)||(MAATW.test(w)&&i>0&&/\d/.test(ws[i-1]));
+  if(ws.length>1&&ws.some(maat)){const rest=ws.filter((w,i)=>!maat(w,i)).join(" ");if(rest)return verbeter(rest)||rest}
   const V=woordenlijst().m; let veranderd=false;
   const uit=ws.map(w=>{if(V.has(w)||w.length<4||/\d/.test(w))return w;
     // enkelvoud/meervoud
-    for(const k of [w+"en",w+"s",w+"n",w.replace(/(en|s)$/,""),w.replace(/([^aeiou])\1en$/,"$1en")]) if(k!==w&&V.has(k)){veranderd=true;return k}
+    for(const k of [w+"en",w+"s",w+"n",w.replace(/(en|s)$/,""),w.replace(/([^aeiou])\1en$/,"$1en"),w.replace(/([^aeiou])\1en$/,"$1")]) if(k!==w&&V.has(k)){veranderd=true;return k}
     // tikfout: meest voorkomende woord op 1 (of bij lange woorden 2) letters afstand
     const max=w.length>=8?2:1;let best=null,bc=0,bd=9;
     for(const [x,c] of V){if(Math.abs(x.length-w.length)>max)continue;const d=bewerkAfstand(w,x,max);if(d<=max&&(d<bd||(d===bd&&c>bc))){best=x;bc=c;bd=d}}
