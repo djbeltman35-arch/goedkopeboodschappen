@@ -3,7 +3,7 @@
 Gebruik: python3 scripts/bouw_paginas.py <uitmap>
 Het rekenwerk (data laden, producten zoeken, basispakket) staat in scripts/vergelijk.py.
 """
-import sys, os
+import sys, os, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vergelijk import *
 from vergelijk import json, re, html, datetime, itertools, statistics, quote, quote_plus
@@ -1003,12 +1003,28 @@ if PAK and os.path.exists(STEDEN_PAD):
         STADPAGINAS.append((naam, slug(naam), regio, rijen, tel, osmnaam))
     # Plaatsen in de buurt (op afstand tussen de middens van de winkels in OpenStreetMap).
     _mid = _sd.get("midden", {})
+    # Search Console (dec 2026): de ruim 340 losse plaatspagina's kregen samen nul vertoningen (te veel bijna gelijke pagina's).
+    # Nu: een eigen pagina alleen voor de vaste lijst (Twente en grote steden); alle andere plaatsen staan op een sterke pagina
+    # per provincie, en hun oude adres stuurt daarheen door (301).
+    _PROV = json.load(open(os.path.join(ROOT, "scripts", "provincies.json"), encoding="utf-8"))
+    def _prov(osmnaam):
+        if osmnaam in _PROV: return _PROV[osmnaam]
+        if osmnaam not in _mid: return ""
+        la, lo = _mid[osmnaam]  # onbekende plaats: provincie van de dichtstbijzijnde bekende plaats
+        kand = sorted((((_mid[x][0] - la) * 111) ** 2 + ((_mid[x][1] - lo) * 68) ** 2, x) for x in _PROV if x in _mid)
+        return _PROV[kand[0][1]] if kand else ""
+    PROVSLUG = lambda pv: "provincie-" + slug(pv)
+    STAD_PROV = {x[1]: _prov(x[5]) for x in STADPAGINAS}
+    EIGEN = {x[1] for x in STADPAGINAS if x[5] in _vast}
+    STAD_DOOR = {x[1]: PROVSLUG(STAD_PROV[x[1]]) for x in STADPAGINAS if x[1] not in EIGEN and STAD_PROV[x[1]]}
+    _stadlink = lambda sl_, n_: (f'/goedkoopste-supermarkt-in/{sl_}/' if sl_ in EIGEN else f'/goedkoopste-supermarkt-in/{STAD_DOOR.get(sl_, "")}/#{sl_}'.replace("//#", "/#"))
     def _buren(osmnaam, n=6):
         if osmnaam not in _mid: return []
         la, lo = _mid[osmnaam]
-        kand = [(((_mid[x[5]][0] - la) * 111) ** 2 + ((_mid[x[5]][1] - lo) * 68) ** 2, x) for x in STADPAGINAS if x[5] != osmnaam and x[5] in _mid]
+        kand = [(((_mid[x[5]][0] - la) * 111) ** 2 + ((_mid[x[5]][1] - lo) * 68) ** 2, x) for x in STADPAGINAS if x[5] != osmnaam and x[5] in _mid and x[1] in EIGEN]
         return [x for d2, x in sorted(kand, key=lambda t: t[0])[:n] if d2 < 40 ** 2]
     for naam, sl, regio, rijen, tel, osmnaam in STADPAGINAS:
+        if sl not in EIGEN: continue
         path = f"/goedkoopste-supermarkt-in/{sl}/"
         w, l = rijen[0], rijen[-1]; vers = l["tot"] - w["tot"]; n_fil = sum(tel.values())
         title = f"Goedkoopste supermarkt in {naam} ({_maand}): {nm(w['si'])}"
@@ -1032,6 +1048,8 @@ if PAK and os.path.exists(STEDEN_PAD):
                 f'<h2>Aanbiedingen deze week in {esc(naam)}</h2><ul class="links">' + "".join(f'<li><a href="/aanbiedingen/{stores[r["si"]]["id"]}/">{"AH Bonus" if stores[r["si"]]["id"] == "ah" else esc(nm(r["si"])) + " aanbiedingen"}</a></li>' for r in rijen if stores[r["si"]]["id"] in winkels_o) + '</ul>'
                 + ((lambda bb: f'<h2>Supermarkten in de buurt van {esc(naam)}</h2><ul class="links">' + "".join(f'<li><a href="/goedkoopste-supermarkt-in/{x[1]}/">Goedkoopste supermarkt in {esc(x[0])}</a></li>' for x in bb) + '</ul>' if bb else "")(_buren(osmnaam)))
                 + f'<p class="note">Prijzen van {DATUM}, gelijk aan de prijzen in de webwinkel van elke keten; in een enkele winkel kan de prijs afwijken. Welke supermarkten er in {esc(naam)} zitten, komt uit OpenStreetMap (© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-bijdragers</a>). Mist er een winkel? <a href="/tips/">Laat het weten</a>. <a href="/goedkoopste-supermarkt/">Ranglijst van heel Nederland</a> · <a href="/goedkoopste-supermarkt-in/">Alle steden</a></p>')
+        if STAD_PROV.get(sl):
+            body = body.replace('<p class="note">Prijzen van', f'<p><a class="cta" href="/goedkoopste-supermarkt-in/{PROVSLUG(STAD_PROV[sl])}/">Goedkoopste supermarkt in de provincie {esc(STAD_PROV[sl])}</a></p><p class="note">Prijzen van', 1)
         faq = [(f"Wat is de goedkoopste supermarkt in {naam}?", f"In {_maand} is {nm(w['si'])} de goedkoopste supermarkt in {naam}: {len(PAKTERMEN)} vaste boodschappen kosten daar {eur(w['tot'])}." + (f" Daarna volgt {nm(rijen[1]['si'])} ({eur(rijen[1]['tot'])})." if len(rijen) > 1 else "")),
                (f"Welke supermarkten zitten er in {naam}?", f"Van de ketens die wij vergelijken zitten in {naam}: " + ", ".join(f"{nm(r['si'])} ({tel[stores[r['si']]['id']]})" for r in rijen) + "."),
                (f"Hoeveel bespaar je in {naam} bij de goedkoopste supermarkt?", f"Wie dezelfde {len(PAKTERMEN)} boodschappen bij {nm(w['si'])} haalt in plaats van bij {nm(l['si'])}, betaalt {eur(vers)} minder. Bij één keer per week boodschappen is dat ongeveer {eur(vers * 52)} per jaar."),
@@ -1046,14 +1064,68 @@ if PAK and os.path.exists(STEDEN_PAD):
                            og_title=f"Goedkoopste supermarkt in {naam}: {nm(w['si'])}", extra_css=".kort ul{margin:0;padding-left:20px}.kort li{margin:4px 0}"))
         made.append((path, "0.6"))
     if STADPAGINAS:
+        _PVOLG = ["Groningen", "Friesland", "Drenthe", "Overijssel", "Flevoland", "Gelderland", "Utrecht", "Noord-Holland", "Zuid-Holland", "Zeeland", "Noord-Brabant", "Limburg"]
+        PROVPAGINAS = []
+        for pv in _PVOLG:
+            plaatsen = sorted([x for x in STADPAGINAS if STAD_PROV.get(x[1]) == pv], key=lambda x: x[0].lower().lstrip("'"))
+            if not plaatsen: continue
+            # Ketens in de provincie: aantal winkels opgeteld over de plaatsen die we kennen
+            ptel = {}
+            for x in plaatsen:
+                for k_, n_ in x[4].items(): ptel[k_] = ptel.get(k_, 0) + n_
+            prijen = sorted((r for r in PAK if stores[r["si"]]["id"] in ptel), key=lambda r: r["tot"])
+            if len(prijen) < 2: continue
+            psl = PROVSLUG(pv); path = f"/goedkoopste-supermarkt-in/{psl}/"
+            w, l = prijen[0], prijen[-1]; vers = l["tot"] - w["tot"]
+            winst = collections.Counter(nm(x[3][0]["si"]) for x in plaatsen)
+            top_naam, top_n = winst.most_common(1)[0]
+            title = f"Goedkoopste supermarkt in {pv} ({_maand}): per plaats"
+            desc = (f"Welke supermarkt is het goedkoopst in {pv}? Ranglijst voor {len(plaatsen)} plaatsen in {pv}, op een vast mandje van {len(PAKTERMEN)} boodschappen. "
+                    f"In {top_n} van de {len(plaatsen)} plaatsen is {top_naam} het goedkoopst.")
+            trs = "".join(f'<tr{" class=win" if i == 0 else ""}><td><b>{i + 1}. <a href="/supermarkt/{stores[r["si"]]["id"]}/">{esc(nm(r["si"]))}</a></b>'
+                          f'<span class=sub>{ptel[stores[r["si"]]["id"]]} {"vestiging" if ptel[stores[r["si"]]["id"]] == 1 else "vestigingen"} in {esc(pv)}</span></td>'
+                          f'<td class="p">{tag(r["tot"])}</td><td class="p">{"" if i == 0 else "+ " + eur(r["tot"] - w["tot"])}</td></tr>' for i, r in enumerate(prijen))
+            prs = "".join(f'<tr id="{x[1]}"><td><b>' + (f'<a href="/goedkoopste-supermarkt-in/{x[1]}/">{esc(x[0])}</a>' if x[1] in EIGEN else esc(x[0])) + f'</b>'
+                          f'<span class=sub>{sum(x[4].values())} winkels, {len(x[3])} ketens: ' + ", ".join(esc(nm(r["si"])) for r in x[3]) + '</span></td>'
+                          f'<td class="p"><b>{esc(nm(x[3][0]["si"]))}</b><span class=sub>{eur(x[3][0]["tot"])}</span></td>'
+                          f'<td class="p">{eur(x[3][-1]["tot"] - x[3][0]["tot"])}<span class=sub>{esc(nm(x[3][-1]["si"]))} {eur(x[3][-1]["tot"])}</span></td></tr>' for x in plaatsen)
+            ch, cld = crumbs(("Goedkoopste supermarkt", "/goedkoopste-supermarkt/"), ("Per stad", "/goedkoopste-supermarkt-in/"), (pv, None))
+            head = (ch + f'<h1>Goedkoopste supermarkt in {esc(pv)}</h1><p class="lead">We vergeleken een vast mandje van {len(PAKTERMEN)} boodschappen in {len(plaatsen)} plaatsen in {esc(pv)}. '
+                    f'In <b>{top_n} van de {len(plaatsen)}</b> plaatsen is <b>{esc(top_naam)}</b> het goedkoopst. Zoek hieronder je eigen plaats.</p>')
+            kort = (f'<div class="panel kort"><h2 style="margin-top:0">In het kort</h2><ul>'
+                    f'<li><b>Goedkoopste keten in {esc(pv)}:</b> {esc(nm(w["si"]))} ({eur(w["tot"])} voor {len(PAKTERMEN)} vaste boodschappen)</li>'
+                    f'<li><b>Duurste:</b> {esc(nm(l["si"]))} ({eur(l["tot"])}), {eur(vers)} duurder</li>'
+                    f'<li><b>Besparing per jaar:</b> ongeveer {eur(vers * 52)} bij één keer per week boodschappen</li>'
+                    f'<li><b>Meest gekozen als goedkoopste per plaats:</b> {esc(top_naam)} ({top_n}×)</li>'
+                    f'<li><b>Bijgewerkt:</b> {DATUM}</li></ul></div>')
+            body = (kort + f'<h2>Ketens in {esc(pv)} van goedkoop naar duur</h2><div class="tblwrap"><table class="ptable"><thead><tr><th>Supermarkt</th><th class="p">Mandje</th><th class="p">Verschil</th></tr></thead><tbody>{trs}</tbody></table></div>'
+                    f'<h2>Goedkoopste supermarkt per plaats in {esc(pv)}</h2><p>Per plaats tellen alleen de ketens die daar een winkel hebben. Rechts zie je wat je meer betaalt bij de duurste keten in die plaats.</p>'
+                    f'<div class="tblwrap"><table class="ptable"><thead><tr><th>Plaats</th><th class="p">Goedkoopst</th><th class="p">Scheelt</th></tr></thead><tbody>{prs}</tbody></table></div>'
+                    f'<p>Het goedkoopst is niet voor elk product dezelfde winkel. <a href="/">Zet je eigen boodschappenlijst erin</a> en kies de supermarkten bij jou in de buurt.</p>'
+                    '<h2>Andere provincies</h2><ul class="links">' + "".join(f'<li><a href="/goedkoopste-supermarkt-in/{PROVSLUG(q)}/">Goedkoopste supermarkt in {esc(q)}</a></li>' for q in _PVOLG if q != pv) + '</ul>'
+                    f'<p class="note">Prijzen van {DATUM}, gelijk aan de prijzen in de webwinkel van elke keten. Winkels per plaats uit OpenStreetMap (© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-bijdragers</a>). Mist er een plaats of winkel? <a href="/tips/">Laat het weten</a>.</p>')
+            faq = [(f"Wat is de goedkoopste supermarkt in {pv}?", f"Van de ketens met winkels in {pv} is {nm(w['si'])} het goedkoopst: {len(PAKTERMEN)} vaste boodschappen kosten daar {eur(w['tot'])} ({_maand}). Per plaats kan dat anders zijn, omdat niet elke keten overal zit."),
+                   (f"In hoeveel plaatsen in {pv} is {top_naam} het goedkoopst?", f"In {top_n} van de {len(plaatsen)} plaatsen in {pv} die we vergelijken."),
+                   (f"Hoeveel bespaar je in {pv} bij de goedkoopste supermarkt?", f"Wie dezelfde boodschappen bij {nm(w['si'])} haalt in plaats van bij {nm(l['si'])}, betaalt {eur(vers)} minder per keer, ongeveer {eur(vers * 52)} per jaar.")]
+            body += faq_html(faq)
+            ld_p = {"@context": "https://schema.org", "@type": "WebPage", "name": f"Goedkoopste supermarkt in {pv}", "url": BASE + path, "inLanguage": "nl-NL", "dateModified": VANDAAG,
+                    "about": {"@type": "AdministrativeArea", "name": pv, "containedInPlace": {"@type": "Country", "name": "Nederland"}},
+                    "publisher": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE + "/"}}
+            schrijf(path, page(path, title, desc, head, body, [cld, ld_p, faq_ld(faq)], actief="/goedkoopste-supermarkt/",
+                               og_title=f"Goedkoopste supermarkt in {pv}", extra_css=".kort ul{margin:0;padding-left:20px}.kort li{margin:4px 0}tr:target{outline:2px solid #f5c518}"))
+            made.append((path, "0.7")); PROVPAGINAS.append((pv, psl, len(plaatsen), top_naam))
+        # Oude plaatsadressen zonder eigen pagina: blijvend (301) naar hun provinciepagina
+        with open(os.path.join(OUT, "_redirects"), "a") as _f:
+            _f.write("".join(f"/goedkoopste-supermarkt-in/{sl_}/ /goedkoopste-supermarkt-in/{d_}/ 301\n/goedkoopste-supermarkt-in/{sl_} /goedkoopste-supermarkt-in/{d_}/ 301\n" for sl_, d_ in sorted(STAD_DOOR.items())))
         def _blok(titel, lijst): return f"<h2>{titel}</h2><ul class=\"links\">" + "".join(f'<li><a href="/goedkoopste-supermarkt-in/{s2}/">{esc(n2)}</a> <span class="muted">· {esc(nm(r_[0]["si"]))}</span></li>' for n2, s2, _, r_, _, _ in lijst) + "</ul>"
-        tw = [x for x in STADPAGINAS if x[2] in ("Twente", "Overijssel")]; gr = sorted([x for x in STADPAGINAS if x[5] in _vast and x not in tw], key=lambda x: x[0])
-        ov = sorted([x for x in STADPAGINAS if x[5] not in _vast], key=lambda x: x[0].lower())
+        tw = [x for x in STADPAGINAS if x[1] in EIGEN and x[2] in ("Twente", "Overijssel")]; gr = sorted([x for x in STADPAGINAS if x[1] in EIGEN and x not in tw], key=lambda x: x[0])
         ch, cld = crumbs(("Goedkoopste supermarkt", "/goedkoopste-supermarkt/"), ("Per stad", None))
-        head = ch + f'<h1>Goedkoopste supermarkt per stad</h1><p class="lead">Niet elke supermarkt zit in elke stad. Kies je stad en zie welke supermarkt daar het goedkoopst is, op een vast mandje van {len(PAKTERMEN)} boodschappen.</p>'
-        body = _blok("Twente en Overijssel", tw) + _blok("Grote steden", gr) + _blok("Alle andere plaatsen", ov) + f'<p class="note">Winkels per stad uit OpenStreetMap (© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-bijdragers</a>). Prijzen van {DATUM}.</p>'
-        schrijf("/goedkoopste-supermarkt-in/", page("/goedkoopste-supermarkt-in/", f"Goedkoopste supermarkt per stad ({_maand}) | Boodschappenvergelijk", f"Welke supermarkt is het goedkoopst in jouw stad? Ranglijsten voor {len(STADPAGINAS)} steden, van Rijssen en Enschede tot Amsterdam en Rotterdam.", head, body, [cld], actief="/goedkoopste-supermarkt/"))
+        head = ch + f'<h1>Goedkoopste supermarkt per stad en provincie</h1><p class="lead">Niet elke supermarkt zit in elke plaats. Kies je provincie of stad en zie welke supermarkt daar het goedkoopst is, op een vast mandje van {len(PAKTERMEN)} boodschappen.</p>'
+        body = ('<h2>Per provincie</h2><ul class="links">' + "".join(f'<li><a href="/goedkoopste-supermarkt-in/{psl}/">{esc(pv)}</a> <span class="muted">· {n_} plaatsen · meestal {esc(tn)}</span></li>' for pv, psl, n_, tn in PROVPAGINAS) + '</ul>'
+                + _blok("Twente en Overijssel", tw) + _blok("Grote steden", gr) + f'<p class="note">Winkels per plaats uit OpenStreetMap (© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-bijdragers</a>). Prijzen van {DATUM}.</p>')
+        schrijf("/goedkoopste-supermarkt-in/", page("/goedkoopste-supermarkt-in/", f"Goedkoopste supermarkt per stad en provincie ({_maand})", f"Welke supermarkt is het goedkoopst bij jou in de buurt? Ranglijsten voor alle 12 provincies en {len(STADPAGINAS)} plaatsen, van Rijssen en Enschede tot Amsterdam en Rotterdam.", head, body, [cld], actief="/goedkoopste-supermarkt/"))
         made.append(("/goedkoopste-supermarkt-in/", "0.7"))
+        print("provinciepagina's:", len(PROVPAGINAS), "| eigen stadspagina's:", len(EIGEN), "| doorgestuurd:", len(STAD_DOOR))
     print("stadspagina's:", len(STADPAGINAS))
 
 # ---------- over en privacy ----------
