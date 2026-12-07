@@ -291,7 +291,7 @@ const SITE=/(^|\.)netlify\.app$/.test(location.hostname)?"https://boodschappenve
 const STORENAMES={ah:"Albert Heijn",jumbo:"Jumbo",lidl:"Lidl",aldi:"Aldi",plus:"PLUS",dirk:"Dirk",hoogvliet:"Hoogvliet",dekamarkt:"DekaMarkt",ekoplaza:"Ekoplaza",vomar:"Vomar",spar:"SPAR",poiesz:"Poiesz",nettorama:"Nettorama"};
 const DATA=["/data/","https://raw.githubusercontent.com/djbeltman35-arch/goedkopeboodschappen/main/data/"];
 // Woorden die laten zien dat het een ander soort product is (kaascroissant, kattenvoer, roomtoetje) of een variant die je niet zocht (lactosevrij, bio).
-const ENDS=["croissant","toetje","broodje","broodjes","flap","taart","koek","koeken","reep","repen","snack","snacks","mousse","tengels","wafels","chips","saus","drank","drink","tea","baguette","pizza","katreepjes","koekjes","salade","slaatje","hoef","loempia","servetten","carree","reiniger","muffin","muffins","kaas","mosterd","dip","spread"];
+const ENDS=["croissant","toetje","broodje","broodjes","flap","taart","koek","koeken","reep","repen","snack","snacks","mousse","tengels","wafels","wafel","chips","saus","drank","drink","tea","baguette","pizza","katreepjes","koekjes","salade","slaatje","hoef","loempia","servetten","carree","reiniger","muffin","muffins","kaas","mosterd","dip","spread"];
 const STARTS=["kat","hond"];
 const EXCL=new Set("soes soesjes soezen schijfjes fusilli kroket kroketten broodje breekbrood kaasschaaf vogelpindakaas vogelvoer vetbollen biscuit biscuits speltbiscuit seitan choco chocolade gekookte spinazie roasted americanos krieltjes salade saus smaak snack snacks reep koek koekjes chips drink mix aardbei vanille banaan zuigtabletten tabletten pastilles snoepjes gummies siroop limonade thee vla yoghurt ijs sorbet shampoo douchegel zeep geurkaars kaars luchtverfrisser wasmiddel rijstwafels wafels koeken speculaaskoeken bladerdeeg kaastengels kaasstengels tengels tapenade croissant broodjes pizzabroodjes bakmix thuisbakmix mueslireep repen rooibos kat katten kattenmousse kattenvoer hond hondenvoer pate servet design cola toetje toetjes vochtig vochtige dessert pudding cake taart soep spread dip crackers biscuit ontbijtkoek drinkyoghurt ijsthee bonbons bonen vega vegan vegetarisch rulstukjes hema muesli zonnebloem granola sheba felix whiskas gourmet sauce ajax lactosevrij lactosevrije lactose biologisch biologische bio houdbaar houdbare spaghetti macaroni penne pasta noedels mayonaise gevulde bakbananen bakbanaan glutenvrij proteine protein light zero suikervrij display".split(" "));
 const UNITW=new Set(["g","gr","gram","kg","kilo","l","liter","ml","cl","st","stuk","stuks","per","x","ca","pak","pack","fles","blik","zak","naturel","inhoud"]);
@@ -410,7 +410,7 @@ function merkVan(naam,winkel){const n=String(naam).toLowerCase(),f=(n.match(/^[a
 const merkOk=p=>S.merk==="alle"||!p.merk||(S.merk==="zonder"?p.merk!=="h":p.merk!=="a");
 // Filter "Alleen glutenvrij" (glutenvrij in de productnaam) en "Alleen caloriearm" (de soort is laag in calorieën).
 const dieetOk=(naam,kt,t)=>(!S.dieet.gv||GV_RE.test(naam||""))&&(!S.dieet.lv||LV_RE.test(naam||""))&&(!S.dieet.vg||isVegan(naam))&&(!S.dieet.hl||HALAL_RE.test(naam||""))&&(!S.dieet.arm||kcalArm(kt))&&(!S.dieet.eiw||eiwitrijk(t,kt));
-function matches(q,...rest){const r=matches0(q,...rest);if(!(S.dieet.gv||S.dieet.arm||S.dieet.lv||S.dieet.eiw||S.dieet.vg||S.dieet.hl))return r;const ok=p=>dieetOk(p[1],KCAL[String(q).toLowerCase()],String(q)),f=r.filter(ok);f.paar=r.paar;if(r.ref)f.ref=r.ref.filter(ok);return f}
+function matches(q,...rest){const r=matches0(q,...rest);if(!(S.dieet.gv||S.dieet.arm||S.dieet.lv||S.dieet.eiw||S.dieet.vg||S.dieet.hl))return r;const ok=p=>dieetOk(p[1],KCAL[String(q).toLowerCase()],String(q)),f=r.filter(ok);f.paar=r.paar;if(r.ref)f.ref=r.ref.filter(ok);if(r.bio)f.bio=r.bio.filter(ok);return f}
 const dieetAan=()=>["gv","lv","vg","hl","arm","eiw"].filter(k=>S.dieet[k]).length;
 // Alleen filters tonen die bij deze producten iets uitmaken (bij bier of wasmiddel dus geen "eiwitrijk").
 const DIEET_K=["gv","lv","vg","hl","arm","eiw"], DIEET_TXT={gv:"glutenvrij",lv:"lactosevrij",vg:"vegan",hl:"halal",arm:"caloriearm",eiw:"eiwitrijk"};
@@ -459,6 +459,8 @@ function matches0(q,prefix=true,pool=S.prods,basis=false){klaar();
   const r=verfijn(clean.length?clean:m,t);
   // Producten met het zoekwoord na "in" vallen af, maar tellen nog mee voor de gewone prijs per kilo/liter (zelfde uitkomst voor de rest).
   if(clean1.length&&clean1.length<clean0.length)r.ref=verfijn(clean0.concat(bioAlt),t);
+  // De bio-versie bij winkels die ook een gewone versie hebben: gaat alleen voor als die goedkoper is (zie perStore).
+  if(clean1.length)r.bio=verfijn(m.filter(p=>heeft.has(p[0])&&p.hay.some(x=>BIO.has(x)&&!tv.includes(x))&&!p.hay.some(x=>!BIO.has(x)&&vreemd(x,tv))&&!erin(p.hay,t,paren)),t);
   // Alleen via aan elkaar geschreven woorden gevonden: telt als het aantal losse woorden (vanillevla = vanille vla) en bepaalt niet de kortste naam, zodat andere winkels niet wegvallen.
   if(paren.length)r.paar=new Set((r.ref||r).filter(p=>t.some((w,i)=>!p.hay.some(x=>fit(x,w,i===t.length-1))&&!los2(p,w))));
   return r;
@@ -497,6 +499,12 @@ function perStore(m){
   {const c=full.filter(p=>wq(p)<=gmin+2),cl=c.filter(p=>!m.paar?.has(p));redden(c,gmin,wq,cl.length?cl:c)}
   const res=new Map();
   for(const [si,arr] of by){const mn=Math.min(...arr.map(wq));res.set(si,arr.filter(p=>wq(p)<=mn+1).sort((a,b)=>rank(a)-rank(b))[0])}
+  // Is de bio-versie bij die winkel goedkoper per kilo/liter/stuk dan de gewone (Vomar: Bio+ gebroken lijnzaad), dan gaat die voor.
+  // Alleen met dezelfde eenheid, een even korte naam (plus het woord bio) en hooguit de helft goedkoper (anders klopt de maat niet). Zelfde regel als in vergelijk.py.
+  {const eh=p=>p.lit?"l":p[6];for(const p of m.bio||[]){const q=res.get(p[0]);if(!q||q.bad||wq(p)>wq(q)+1)continue;const u=vglUnit(p),uq=vglUnit(q);
+    // Gewone versie zonder bekende inhoud (TastyBasics brood lijnzaad bij Jumbo): de bio-versie met inhoud is beter te vergelijken.
+    if(u!=null&&uq==null&&(eh(p)==="kg"||eh(p)==="l")){p.bad=false;res.set(p[0],p);continue}
+    if(eh(p)===eh(q)&&u!=null&&uq!=null&&u>=uq/2&&u<uq){p.bad=false;res.set(p[0],p)}}}
   // Prijs per stuk is niet te vergelijken met prijs per kilo of liter: tellen de meeste winkels per kilo/liter, dan gaat een stukprijs (of onbekende inhoud) niet voor.
   {const v=[...res.values()].filter(p=>!p.bad),gw=p=>vglUnit(p)!=null&&(p.lit||p[6]==="kg"||p[6]==="l"),nG=v.filter(gw).length;
    if(nG>=3&&nG>v.length-nG)for(const p of v)if(!gw(p))p.bad=true}

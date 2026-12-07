@@ -1,0 +1,35 @@
+name: Nachtelijke deploy
+# Bundelt alle wijzigingen van de dag in één Netlify-deploy (15 credits per deploy).
+# Netlify bouwt alleen commits met [deploy] in het bericht (zie .netlify-deploy.sh).
+# Commits met [skip netlify] tellen niet als wijziging. Is er niets nieuws, dan gebeurt er niets.
+# Meteen live zetten? Start deze workflow met de hand (Run workflow) of zet [deploy] in je commitbericht.
+on:
+  schedule:
+    - cron: "40 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nachtdeploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 300
+      - name: Deploy als er sinds de vorige deploy iets is veranderd
+        run: |
+          nieuw=0
+          for c in $(git rev-list HEAD); do
+            m="$(git log -1 --format=%B "$c")"
+            case "$m" in *"[deploy]"*) break ;; esac
+            case "$m" in *"[skip netlify]"*|*"[skip ci]"*|*"[ci skip]"*) continue ;; esac
+            nieuw=1; break
+          done
+          if [ "$nieuw" = 0 ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then echo "Niets nieuws, geen deploy."; exit 0; fi
+          git config user.name "deploy-bot"
+          git config user.email "deploy-bot@users.noreply.github.com"
+          git commit --allow-empty -m "Nachtelijke deploy $(TZ=Europe/Amsterdam date +%F) [deploy]"
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 10; done
+          exit 1
