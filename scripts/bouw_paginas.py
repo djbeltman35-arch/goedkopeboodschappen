@@ -461,8 +461,15 @@ for g, gic in GROEPEN:
         top, n = winnaar(items)
         ch, cld = crumbs(("Categorieën", "/categorie/"), (g, gpath), (c[0], None))
         title = cat_titel(c[0], items)
-        desc = (f"Waar koop je {c[0].lower()} het goedkoopst? {len(items)} producten vergeleken bij {AANTAL} supermarkten: " + ", ".join(items[:4]) +
-                f". {NAMEN[stores[top]['id']]} is het vaakst de goedkoopste. Prijzen van {DATUM}.")
+        # Omschrijving binnen 160 tekens houden, anders kort page() hem af na het eerste product en valt de winnaar weg.
+        # Zoveel voorbeelden noemen als er passen (4, 3, 2, 1 of geen).
+        for _k in (4, 3, 2, 1, 0):
+            _vb = items[:_k]
+            _vbt = (", zoals " + (", ".join(_vb[:-1]) + " en " + _vb[-1] if len(_vb) > 1 else _vb[0])) if _vb else ""
+            desc = (f"Waar koop je {c[0].lower()} het goedkoopst? {len(items)} producten bij {AANTAL} supermarkten{_vbt}."
+                    f" {NAMEN[stores[top]['id']]} is het vaakst de goedkoopste. Prijzen van {DATUM}.")
+            if len(desc) <= 160: break
+        if len(desc) > 160: desc = f"Waar koop je {c[0].lower()} het goedkoopst? {len(items)} producten bij {AANTAL} supermarkten. {NAMEN[stores[top]['id']]} is het vaakst de goedkoopste."
         head = ch + f"<h1>{c[1]} {esc(c[0])} vergelijken</h1><p class=\"lead\">Per product de goedkoopste supermarkt. {esc(NAMEN[stores[top]['id']])} is bij {n} van de {len(items)} producten het voordeligst.</p>"
         broers = [x for x, _ in subs if x is not c]
         _ct = cat_tabel(items)
@@ -893,6 +900,13 @@ for si, s in enumerate(stores):
     kern = (f"{nm_} staat op plek {rang} van de {len(PAK)} supermarkten: dezelfde boodschappen kosten er {eur(r['tot'])}" + (f", {eur(r['tot'] - PAK[0]['tot'])} meer dan bij {nm(PAK[0]['si'])}." if rang > 1 else ", de laagste prijs van allemaal.")) if r else (f"{nm_} verkoopt alleen biologische producten. Daarom staat {nm_} niet in de ranglijst met gewone supermarkten; per product kun je de prijzen wel vergelijken." if sid in BIO_WINKELS else f"Van {nm_} staan te weinig producten online voor een eerlijke vergelijking van het hele mandje.")
     title = f"Is {nm_} goedkoop? Prijzen en aanbiedingen vergeleken ({MAAND})"
     desc = f"{kern} Bekijk welke producten bij {nm_} het goedkoopst zijn" + (f" en alle {len(acties)} aanbiedingen van deze week." if acties else ".")
+    if r:
+        # Korte zinnen, zodat de omschrijving binnen 160 tekens blijft en het aanbod (zoekvragen als "hoogvliet assortiment") erin staat.
+        _k1 = f"{nm_} staat op plek {rang} van {len(PAK)}: hetzelfde mandje kost er {eur(r['tot'])}" + (f" ({eur(r['tot'] - PAK[0]['tot'])} meer dan {nm(PAK[0]['si'])})." if rang > 1 else ", het laagst van allemaal.")
+        _k2 = f" {len(acties):,} aanbiedingen deze week.".replace(",", ".") if acties else ""
+        _k3 = f" {s['count']:,} producten vergeleken.".replace(",", ".")
+        for _d in (_k1 + _k2 + _k3, _k1 + _k2, _k1 + _k3, _k1):
+            if len(_d) <= 160: desc = _d; break
     if not r and sid not in BIO_WINKELS:
         # "Te weinig producten online" als hele omschrijving lokt niemand; noem wat er wel op de pagina staat (in korte zinnen, page() kort in op een hele zin).
         desc = (f"{nm_} vergeleken met andere supermarkten" + (f": {len(acties)} aanbiedingen deze week" if acties else "")
@@ -1970,17 +1984,19 @@ try:
             v = [x for d, x in zip(_dg, _reeks[t]) if x and d[:7] == m]
             return statistics.mean(v) if v else None
         _ehn = {"kg": "kilo", "l": "liter", "st": "stuk"}
+        # Alleen linken naar productpagina's die echt gebouwd worden (anders 404, bv. paprika, thee, cola, wasmiddel).
+        _pilink = lambda t: f'<a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a>' if t in PICKED else esc(cap(t))
         prows = ""
         for t, _ in _bt:
             vals = [_pm(t, m) for m in _mk]
             ch_ = f'{pct_nl((vals[-1] / vals[0] - 1) * 100)}' if vals[0] and vals[-1] and len(_mk) > 1 and not _br else ""
-            prows += (f'<tr><td><a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a> <small>per {_ehn.get(_eh.get(t), _eh.get(t) or "stuk")}</small></td>'
+            prows += (f'<tr><td>{_pilink(t)} <small>per {_ehn.get(_eh.get(t), _eh.get(t) or "stuk")}</small></td>'
                       + "".join(f'<td class="p">{eur(v) if v else "–"}</td>' for v in vals) + f'<td class="p">{ch_}</td></tr>')
         ptabel = (f'<h2>Prijs per product per maand</h2><div class="tblwrap"><table class="ptable"><caption class="sr">Gemiddelde middelste prijs per kilo, liter of stuk van {len(_bt)} basisboodschappen</caption><thead><tr><th>Product</th>'
                   + "".join(f'<th style="text-align:right">{MN[int(m[5:]) - 1][:3]} {m[2:4]}</th>' for m in _mk) + '<th style="text-align:right">Verschil</th></tr></thead><tbody>' + prows + '</tbody></table></div>'
                   f'<p class="note">Per product de middelste gewone prijs (zonder aanbiedingen) van alle supermarkten, gemiddeld over de maand. Bron: boodschappenvergelijk.nl, overnemen mag met bronvermelding en link. Zie ook <a href="/zo-vergelijken-wij/">zo vergelijken wij</a>.</p>')
         PI_STAND = {"n": len(_bt), "laatst": laatst, "verschil": verschil, "sinds": _sinds}
-        lijstje = lambda xs: "".join(f'<li><a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a>: <b>{pct_nl(c * 100, 0)}</b></li>' for t, c in xs)
+        lijstje = lambda xs: "".join(f'<li>{_pilink(t)}: <b>{pct_nl(c * 100, 0)}</b></li>' for t, c in xs)
         richting = ("duurder" if verschil > 0.5 else "goedkoper" if verschil < -0.5 else "ongeveer even duur") if verschil is not None else ""
         ch, cld = crumbs(("Besparen", "/besparen/"), ("Prijsindex", None))
         faq = [("Worden boodschappen duurder?", (f"Ons vaste mandje van {len(_bt)} basisboodschappen kost nu gemiddeld {eur(laatst)}{_vtxt}. Boodschappen zijn in die periode dus {richting} geworden." if verschil is not None else f"Ons vaste mandje van {len(_bt)} basisboodschappen kost nu gemiddeld {eur(laatst)}. Omdat we kort geleden meer producten zijn gaan vergelijken, is de periode daarna nog te kort voor een betrouwbare trend.")),
