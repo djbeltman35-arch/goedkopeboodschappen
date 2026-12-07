@@ -2431,6 +2431,7 @@ exec(open(os.path.join(ROOT, "scripts", "kennisbank.py")).read())
 # ---------- Merkproducten: hetzelfde product (merk, naam, inhoud) naast elkaar bij alle supermarkten ----------
 # Alleen producten die bij minstens 3 supermarkten met actuele prijzen te koop zijn. Huismerken vallen af (die verschillen per winkel).
 MERK_N = 0
+MERK_MIN_INDEX = 5  # pas vanaf zoveel supermarkten in Google
 import collections
 try:
     _HUIS = re.compile(r"^(ah|albert heijn|jumbo|plus|dirk|1 de beste|hoogvliet|deka|dekamarkt|spar|poiesz|vomar|lidl|aldi|ekoplaza|perfekt|everyday|excellent|basic|delicieux|smaakt)\b")
@@ -2495,13 +2496,20 @@ try:
                               "offers": [{"@type": "Offer", "price": round(eff(p_), 2), "priceCurrency": "EUR", "seller": {"@type": "Organization", "name": nm(p_[0])}, "url": plink(p_), "availability": "https://schema.org/InStock"} for p_ in rij]}}
         _tt = f"{titel_}: prijs vergelijken bij {len(rij)} supermarkten"
         if len(_tt) > 60: _tt = f"{titel_}: prijs bij {len(rij)} supermarkten"  # Google toont ± 60 tekens; de productnaam blijft heel
-        schrijf(path, page(path, _tt, f"{titel_} is vandaag het goedkoopst bij {wn} ({eur(lo)}). Vergelijk de prijs bij {', '.join(nm(p_[0]) for p_ in rij[:6])}. Elke dag bijgewerkt.",
+        _mhtml = page(path, _tt, f"{titel_} is vandaag het goedkoopst bij {wn} ({eur(lo)}). Vergelijk de prijs bij {', '.join(nm(p_[0]) for p_ in rij[:6])}. Elke dag bijgewerkt.",
                            ch + f"<h1>{esc(titel_)}</h1><p class=\"lead\">{verschil}</p>",
                            f'<div class="tblwrap"><table class="ptable"><tbody>{trs}</tbody></table></div>'
                            f'<p class="note">Prijzen van {DATUM}, uit de webwinkels van de supermarkten. Aanbiedingen tellen mee. <a href="/zo-vergelijken-wij/">Zo vergelijken wij</a></p>'
                            + faq_html(faq) + f'<p><a class="cta" rel="nofollow" href="/?q={quote(naam)}">Zet het op je boodschappenlijst</a></p>',
-                           [cld, prod_ld, faq_ld(faq)]))
-        made.append((path, "0.4"))
+                           [cld, prod_ld, faq_ld(faq)])
+        # Search Console (dec 2026): ruim 3.400 pagina's "Gevonden – momenteel niet geïndexeerd" na de komst van 2.378 merkpagina's.
+        # Merkproducten bij 3 of 4 supermarkten zijn te dun voor Google: wel voor bezoekers, niet in de sitemap en noindex.
+        # Zo gaat Google's crawltijd naar de pagina's met echt veel te vergelijken.
+        if len(rij) < MERK_MIN_INDEX:
+            _mhtml = _mhtml.replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex,follow">', 1)
+            schrijf(path, _mhtml)
+        else:
+            schrijf(path, _mhtml); made.append((path, "0.4"))
     MERK_N = len(_merklijst)
     # Overzicht per beginletter
     _perl = {}
