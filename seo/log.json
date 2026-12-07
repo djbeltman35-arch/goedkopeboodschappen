@@ -362,5 +362,75 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "prestaties: boodschappenvergelijk.nl home 98, bespaarvriend.nl home 98 en huurtoeslag-2027 97, stroomwekker.eu home 97; rest 100. Toegankelijkheid, best practices en SEO overal 100"
+ },
+ {
+  "datum": "2026-12-07",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "sinds 6 december bouwt Netlify alleen nog bij de nachtelijke deploy (max. 1 per repo per dag) of met [deploy]; 1-6 dec ~1.100 credits voor deze drie repo's, euroroadrules 2 deploys, foutcodezoeker 0; slechtste geval eind december ~2.350-2.550",
+  "resultaat": "onder 2.700: branches 'verbeteringen' (2-7 dec) naar main gepusht en de nachtelijke deploy met de hand gestart (1 deploy per repo, die vandaag toch al zou draaien)"
+ },
+ {
+  "datum": "2026-12-07",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (29 nov-5 dec tegen 22-28 nov)",
+  "waarom": "boodschappenvergelijk.nl klikken 25 tegen 79 (-68%), vertoningen 290 tegen 408: merkzoekopdrachten na mediapiek; bespaarvriend.nl vertoningen 4.522 tegen 14.832 (-70%), klikken 34 tegen 69: elektronica verhuisd + overige pagina's sinds 2 dec 38-69/dag; stroomwekker.eu bijna geen vertoningen",
+  "resultaat": "Googlebot (smartphone) 200 op home, robots.txt en sitemap van alle drie, geen noindex/X-Robots, canonical goed; geen kapotte interne links (boodschappen na fix 0, bespaarvriend 0, stroomwekker 0)"
+ },
+ {
+  "datum": "2026-12-07",
+  "site": "bespaarvriend.nl",
+  "wat": "/kinderbijslag/: titel 'Kinderbijslag 2027: betaaldata, bedragen en hoeveel omhoog', omschrijving 146 tekens begint met betaaldata (was 200+ tekens)",
+  "waarom": "'betaaldata kinderbijslag 2027' plek 9,4 en 'data/datum/uitbetaling kinderbijslag 2027' plek 9-10, 0 klikken",
+  "resultaat": "gebouwd, 390 px/JSON-LD/geen JS-fouten (NL, AR, PL); live"
+ },
+ {
+  "datum": "2026-12-07",
+  "site": "bespaarvriend.nl",
+  "wat": "/kennisbank/risicoklasse/: titel 'Risicoklasse hypotheek berekenen: zo werkt LTV' en vraag 'Hoe bereken je de risicoklasse van je hypotheek?' (met het rekenvoorbeeld dat al op de pagina stond), vertaald in 5 talen",
+  "waarom": "'risicoklasse hypotheek' plek 18,8 en 'risicoklasse hypotheek berekenen' plek 16",
+  "resultaat": "Lighthouse live 99/100/100/100, lokaal na 99/100/100/100; live"
+ },
+ {
+  "datum": "2026-12-07",
+  "site": "bespaarvriend.nl",
+  "wat": "/zorgverzekering-overstappen/: titel 61 -> 56 tekens, omschrijving ingekort tot 142 tekens zodat hij niet halverwege wordt afgekapt (was 97 tekens na afkappen); alle 85 ontbrekende vertaalsegmenten aangevuld (o.a. /autoverzekering-vergelijken/ nu in 5 talen)",
+  "waarom": "titel werd afgekapt; vertalingen liepen achter op main",
+  "resultaat": "8.311/8.311 segmenten in alle talen, 181 pagina's x 6 talen, sitemap 1.081 -> 1.086; live"
+ },
+ {
+  "datum": "2026-12-07",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Sjabloon /supermarkt/<winkel>/: omschrijving in korte zinnen met plek, mandprijs, aantal aanbiedingen en aantal producten (bv. Hoogvliet: plek 2 van 9, 180 aanbiedingen, 8.528 producten); was afgekapt tot alleen de eerste zin",
+  "waarom": "'hoogvliet assortiment', 'hoogvliet producten', 'assortiment hoogvliet' plek 38-59",
+  "resultaat": "gebouwd: sitemap 5.408 (live 5.406), halfvolle melk geeft resultaten, op lijst zetten en tegel Aanbiedingen werken (zelfde als live), 390 px, JSON-LD geldig, geen JS-fouten; live"
+ },
+ {
+  "datum": "2026-12-07",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Sjabloon /categorie/<x>/: omschrijving binnen 160 tekens (zoveel voorbeelden als passen) zodat de winnaar en datum erin blijven",
+  "waarom": "page() kapte af na het eerste product: 'Waar koop je water het goedkoopst? 35 producten ...: Spa Reine (zonder prik) fles 1,5 liter.'",
+  "resultaat": "96 categorieën; live"
+ },
+ {
+  "datum": "2026-12-07",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "/prijsindex/ linkt alleen naar productpagina's die gebouwd worden",
+  "waarom": "4 kapotte interne links (paprika, thee, cola, wasmiddel)",
+  "resultaat": "0 kapotte interne links in 5.625 pagina's; live"
+ },
+ {
+  "datum": "2026-12-07",
+  "site": "stroomwekker.eu",
+  "wat": "prijspagina.mjs: Netlify-CDN-cache 'durable' (gedeeld door alle randservers) voor prijspagina's en archief-sitemap; 404 in het prijsarchief met lang, viewport en noindex",
+  "waarom": "Lighthouse /gasprijs-vandaag/: server-responstijd 1,39 s bij een cache-miss",
+  "resultaat": "functie lokaal getest (404, sitemap, archief: juiste headers); live"
+ },
+ {
+  "datum": "2026-12-07",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "prestaties: boodschappenvergelijk.nl home 97, bespaarvriend.nl home 99 en huurtoeslag-2027 99, stroomwekker.eu home 99 en gasprijs-vandaag 99; /zo-vergelijken-wij, /categorie, /zorgverzekering-overstappen, /stroomprijs-vandaag 100. Toegankelijkheid, best practices en SEO overal 100"
  }
 ]
