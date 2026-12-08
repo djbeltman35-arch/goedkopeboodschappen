@@ -1,67 +1,900 @@
 {
- "typemap": "Fd={Query:{autoCompleteLocation:{},autoCompleteSearchProducts:{},batchOffers:{date:`DateTime`,offerIds:`UUID`},batchPublications:{query:`BatchPublicationsQueryInput`},batchRecipes:{query:`BatchRecipesQueryInput`},batchStores:{endDate:`Date`,startDate:`Date`,storeIds:`UUID`},filterOffers:{date:`DateTime`},filterPublications:{query:`FilterPublicationsQueryInput`},filterRecipes:{query:`FilterRecipesQueryInput`},filterStores:{},geocodeLocation:{},getThemeList:{},giftcardBalance:{},listProducts:{},listSingleProduct:{},listWebGroupProducts:{},listWebSubGroupProducts:{},newSearchProducts:{query:`NewSearchQueryInput`},offersBySection:{date:`DateTime`,sectionIds:`UUID`},product:{},productAssortment:{},productAssortmentByDate:{priceDate:`DateTime`},productFilters:{features:`FeaturesInput`},productNumberAssortment:{},products:{},productsAssortment:{},productsByDate:{priceDate:`DateTime`},recipe:{query:`GetRecipeQueryInput`},redirectUrl:{},searchProducts:{},shoppingListItems:{input:`GetShoppingListItems_QueryInput`},webGroups:{}},Mutation:{addFavoriteProduct:{command:`AddFavoriteProduct_CommandInput`},addOrUpdateProducts:{command:`AddOrUpdateProductsCommandInput`},addShoppingListItem:{command:`AddShoppingListItem_CommandInput`},addShoppingListTerms:{command:`AddShoppingListTermsCommandInput`},changePassword:{command:`ChangePasswordCommandInput`},clearShoppingList:{command:`ClearShoppingListCommandInput`},confirmEmail:{command:`ConfirmEmailCommandInput`},createPaymentGiftcard:{amount:`Decimal`},createProfile:{command:`CreateProfileCommandInput`},createShoppingList:{command:`CreateShoppingList_CommandInput`},deleteFavoriteProduct:{command:`DeleteFavoriteProduct_CommandInput`},deleteShoppingList:{command:`DeleteShoppingList_CommandInput`},deleteShoppingListItem:{command:`DeleteShoppingListItem_CommandInput`},disableProfile:{command:`DisableProfileCommandInput`},editProfile:{command:`EditProfileCommandInput`},forgotPassword:{command:`ForgotPasswordCommandInput`},mergeShoppingListProducts:{command:`MergeShoppingListProductsCommandInput`},mergeShoppingLists:{command:`MergeShoppingListsCommandInput`},resendActivationEmail:{command:`ResendActivationEmailCommandInput`},resetPassword:{command:`ResetPasswordCommandInput`},sendToNewsletterCampaign:{command:`SendToNewsletterCampaignCommandInput`},strikeShoppingListItem:{command:`StrikeShoppingListItem_CommandInput`},updateShoppingList:{command:`UpdateShoppingList_CommandInput`},updateShoppingListItem:{command:`UpdateShoppingListItem_CommandInput`}},Subscription:{listTotals:{}},GetProductResponse:{productAssortment:{}},ListProductsResponse:{productAssortment:{}},ListWebGroupProductsResponse:{productAssortment:{}},ProductDto:{productAssortment:{}},AddFavoriteProduct_CommandInput:{},AddOrUpdateProductsCommandInput:{id:`UUID`,products:`ProductInput`},AddShoppingListItem_CommandInput:{item:`ShoppingListItem_Dto_CommandInput`,shoppingListId:`UUID`},AddShoppingListTermsCommandInput:{shoppingListId:`UUID`},BatchPublicationsQueryInput:{publicationIds:`UUID`},BatchRecipesQueryInput:{recipeIds:`UUID`},ChangePasswordCommandInput:{},ClearShoppingListCommandInput:{shoppingListId:`UUID`},ConfirmEmailCommandInput:{},CreateProfileCommandInput:{},CreateShoppingList_CommandInput:{},DeleteFavoriteProduct_CommandInput:{},DeleteShoppingList_CommandInput:{shoppingListId:`UUID`},DeleteShoppingListItem_CommandInput:{itemId:`UUID`,shoppingListId:`UUID`},DisableProfileCommandInput:{},EditProfileCommandInput:{storeId:`UUID`},FeaturesInput:{featureId:`UUID`,filterId:`UUID`},FilterPublicationsQueryInput:{typeIds:`UUID`},FilterRecipesQueryInput:{courseIds:`UUID`,kitchenIds:`UUID`,tagIds:`UUID`},ForgotPasswordCommandInput:{},GetRecipeQueryInput:{id:`UUID`},GetShoppingListItems_QueryInput:{shoppingListId:`UUID`},MergeShoppingListProductsCommandInput:{originShoppingListId:`UUID`,targetShoppingListId:`UUID`},MergeShoppingListsCommandInput:{originShoppingListId:`UUID`,targetShoppingListId:`UUID`},NewSearchQueryInput:{},ProductInput:{},ResendActivationEmailCommandInput:{},ResetPasswordCommandInput:{},SendToNewsletterCampaignCommandInput:{},ShoppingListItem_Dto_CommandInput:{quantityIncrement:`Decimal`},StrikeShoppingListItem_CommandInput:{itemId:`UUID`,shoppingListId:`UUID`},UpdateShoppingList_CommandInput:{shoppingListId:`UUID`},UpdateShoppingListItem_CommandInput:{item:`ShoppingListItem_Dto_CommandInput`,itemId:`UUID`,shoppingListId:`UUID`},ApplyPolicy:`enum`,CommandStatus:`enum`,SelectionFieldTypesDto:`enum`,DateTime:`scalar.DateTime`,UUID:`scalar.UUID`,Date:`scalar.Date`,Decimal:`scalar.Decimal`,TimeSpan:`scalar.TimeSpan`,URL:`scalar.URL`,ID:`scalar.ID`},Id={authorize:{apply:`ApplyPolicy`,policy:`String`,roles:`String`},Query:{autoCompleteLocation:`AutoCompleteLocationResponse`,autoCompleteSearchProducts:`AutoCompleteSearchProductsResponse`,basketId:`GetBasketIdResponse`,batchOffers:`BatchOfferDto`,batchPublications:`BatchPublicationsDto`,batchRecipes:`BatchRecipeDto`,batchStores:`BatchStoresDto`,captchaChallenge:`GetCaptchaChallengeResponse`,check:`String`,filterOffers:`UUID`,filterPublications:`FilterPublicationsDto`,filterRecipes:`FilterRecipeDto`,filterStores:`UUID`,geocodeLocation:`GeocodeLocationResponse`,getThemeList:`GetThemeListResponse`,giftcardBalance:`GetGiftcardBalanceResponse`,listDepartments:`ListDepartmentsResponse`,listProducts:`ListProductsResponse`,listSingleProduct:`ProductDto`,listWebGroupProducts:`ListWebGroupProductsResponse`,listWebSubGroupProducts:`ListWebGroupProductsResponse`,newSearchProducts:`NewSearchResponseDto`,offersBySection:`SectionOffersDto`,product:`GetProductResponse`,productAssortment:`GetProductAssortment_Response`,productAssortmentByDate:`GetProductAssortment_Response`,productFilters:`GetProductFiltersResponse`,productNumberAssortment:`GetProductAssortment_Response`,products:`GetProductAssortment_Response`,productsAssortment:`GetProductAssortment_Response`,productsByDate:`GetProductAssortment_Response`,profile:`ProfileDto`,recipe:`RecipeDetailDto`,redire",
- "offerHits": [
-  "t t();return{api_key:e.public.gatewayApiKey,...e.public.gatewayFeature&&{digital:e.public.gatewayFeature},\"content-type\":`application/json`,...n&&{Authorization:`Bearer ${n}`}}}}},Fd={Query:{autoCompleteLocation:{},autoCompleteSearchProducts:{},batchOffers:{date:`DateTime`,offerIds:`UUID`},batchPublications:{query:`BatchPublicationsQueryInput`},batchRecipes:{query:`BatchRecipesQueryInput`},batchStores:{endDate:`Date`,startDate:`Date`,storeIds:`UUID`},filterOffers:{date:`DateTime`},filterPublications:",
-  "erRecipes:{query:`FilterRecipesQueryInput`},filterStores:{},geocodeLocation:{},getThemeList:{},giftcardBalance:{},listProducts:{},listSingleProduct:{},listWebGroupProducts:{},listWebSubGroupProducts:{},newSearchProducts:{query:`NewSearchQueryInput`},offersBySection:{date:`DateTime`,sectionIds:`UUID`},product:{},productAssortment:{},productAssortmentByDate:{priceDate:`DateTime`},productFilters:{features:`FeaturesInput`},productNumberAssortment:{},products:{},productsAssortment:{},productsByDate:{price",
-  "ar.URL`,ID:`scalar.ID`},Id={authorize:{apply:`ApplyPolicy`,policy:`String`,roles:`String`},Query:{autoCompleteLocation:`AutoCompleteLocationResponse`,autoCompleteSearchProducts:`AutoCompleteSearchProductsResponse`,basketId:`GetBasketIdResponse`,batchOffers:`BatchOfferDto`,batchPublications:`BatchPublicationsDto`,batchRecipes:`BatchRecipeDto`,batchStores:`BatchStoresDto`,captchaChallenge:`GetCaptchaChallengeResponse`,check:`String`,filterOffers:`UUID`,filterPublications:`FilterPublicationsDto`,filterR"
- ],
- "runtime": [
-  "=()=>{let e=Tr(),{getToken:t}=tv();return{headers:async()=>{let n=await t();return{api_key:e.public.gatewayApiKey,...e.public.gatewayFeature&&{digital:e.public.gatewayFeature},\"content-type\":`application/json`,...n&&{Authorization:`Bearer ${n}`}}}}},Fd={Query:{autoCompleteLocation:{},autoCompleteSearchProducts:{},batchOffers:{date:`DateTime`,offerIds:`UUID`},batchPublications:{query:`BatchPublicationsQueryInpu"
- ],
- "cfg": [
-  "\",imageBase:\"https://web-fileserver.dirk.nl/static-images/dirk/web/\",accountUrl:\"https://account.dirk.nl/\",customerApi:\"https://customers-api.dirk.nl/gateway/accounts\",clientId:\"dirk_site\",storeId:66,gatewayApiKey:\"6d3a42a3-6d93-4f98-838d-bcc0ab2307fd\",gatewayFeature:\"\",kanskoopjesSectionId:\"01a22ba8-30c2-7c4d-b600-bc271898d7e3\",enableMatomo:true,chatbaseEnabled:true,chatbaseRoutes:[\"/contact\"],cognito:{userPoolId:\"eu-central-1_fdKtVZ6rh\",clientId:\"210k75jgat0jhk6kn731fmooeg\"},device:{defaultUserAgent:\"Mozil"
- ],
- "nuxtData": "[[\"ShallowReactive\",1],{\"data\":2,\"state\":6660,\"once\":19743,\"_errors\":19745,\"serverRendered\":10,\"path\":7},[\"ShallowReactive\",3],{\"offers-category\":4,\"offers-currentOffers\":328},{\"id\":5,\"name\":6,\"link\":7,\"metaTitle\":8,\"metaDescription\":9,\"isShown\":10,\"categoryStyleId\":11,\"categoryTypeId\":12,\"breadcrumbs\":13,\"custom\":20,\"sections\":21,\"openGraphKeys\":327},6503,\"Aanbiedingen\",\"\\u002Faanbiedingen\",\"Dirk aanbiedingen\",\"Bekijk hier alle nieuwe aanbiedingen van Dirk. Zo vind je hier iedere week zeer scherpe acties. Van ons huismerk tot A-merken.\",true,220,1,[14,18],{\"link\":15,\"name\":16,\"type\":17},\"\",\"Home\",\"Category\",{\"link\":19,\"name\":6,\"type\":17},\"aanbiedingen\",[],[22,25],{\"name\":23,\"items\":24},\"headerImage\",[],{\"name\":26,\"items\":27},\"uitgelicht\",[28,96,119,142,165,188,211,234,257,280,303],{\"id\":29,\"name\":30,\"link\":7,\"type\":31,\"date\":32,\"created\":32,\"modified\":32,\"hideAuthor\":10,\"hideModifier\":10,\"hideNavigation\":10,\"publication\":33,\"templateId\":34,\"template\":35},169946,\"Aardappelen, groente & fruit\",18,\"2022-10-12T15:24:59.947\",{\"start\":32},170,{\"id\":34,\"name\":36,\"controls\":37},\"Afdeling aanbieding\",[38,52,57,61,65,70,74,79,84,88,92],{\"id\":39,\"name\":40,\"alias\":41,\"type\":42,\"value\":43,\"values\":44},1373,\"Aanbiedings type\",\"type\",9,\"4793\",[45,49],{\"id\":46,\"name\":47,\"dataType\":48,\"isSelected\":10},4793,\"Afdeling\",\"string\",{\"id\":50,\"name\":51,\"dataType\":48},4792,\"Sectie\",{\"id\":53,\"name\":54,\"alias\":55,\"type\":12,\"value\":56},1372,\"ID (let op: is verplicht bij afdeling!)\",\"departmentId\",\"1\",{\"id\":58,\"name\":59,\"alias\":60,\"type\":12,\"value\":30},1366,\"Titel\",\"title\",{\"id\":62,\"name\":63,\"alias\":64,\"type\":12,\"value\":30},1367,\"Titel mobiel\",\"titleMobile\",{\"id\":66,\"name\":67,\"alias\":68,\"type\":69},1368,\"Afbeelding\",\"image\",13,{\"id\":71,\"name\":72,\"alias\":73,\"type\":69},1369,\"Afbeelding mobiel\",\"imageMobile\",{\"id\":75,\"name\":76,\"alias\":77,\"type\":12,\"value\":78},1370,\"Tekst voor URL\",\"urlText\",\"Bekijk de hele afdeling\",{\"id\":80,\"name\":81,\"alias\":82,\"type\":12,\"value\":83},1371,\"URL\",\"url\",\"https:\\u002F\\u002Fwww.dirk.nl\\u002Fboodschappen\\u002Faardappelen-groente-fruit\",{\"id\":85,\"name\":86,\"alias\":87,\"type\":69},1374,\"Afbeelding achterste blok\",\"secondImage\",{\"id\":89,\"name\":90,\"alias\":91,\"type\":12},1375,\"Tekst voor achterste URL\",\"secondUrlText\",{\"id\":93,\"name\":94,\"alias\":95,\"type\":12},1376,\"Achterste URL\",\"secondUrl\",{\"id\":97,\"name\":98,\"link\":7,\"type\":31,\"date\":99,\"created\":99,\"modified\":99,\"hideAuthor\":10,\"hideModifier\":10,\"hideNavigation\":10,\"publication\":100,\"templateId\":34,\"template\":101},169947,\"Vlees, vis & vega\",\"2022-10-12T15:28:30.34\",{\"start\":99},{\"id\":34,\"name\":36,\"controls\":102},[103,107,109,110,111,112,113,114,116,117,118],{\"id\":39,\"name\":40,\"alias\":41,\"type\":42,\"value\":43,\"values\":104},[105,106],{\"id\":46,\"name\":47,\"dataType\":48,\"isSelected\":10},{\"id\":50,\"name\":51,\"dataType\":48},{\"id\":53,\"name\":54,\"alias\":55,\"type\":12,\"value\":108},\"2\",{\"id\":58,\"name\":59,\"alias\":60,\"type\":12,\"value\":98},{\"id\":62,\"name\":63,\"alias\":64,\"type\":12,\"value\":98},{\"id\":66,\"name\":67,\"alias\":68,\"type\":",
- "htmlOffer": [
-  "s\":331},\"01a22ba6-568a-7555-b950-109018fa343f\",[332,368,610,633,659,683,702,720,743,760,782,805,823,844,864,887,909,932,953,972,990,1010,1026,1045],{\"offerId\":333,\"promotionId\":334,\"description\":335,\"packagingDescription\":336,\"bannerText\":337,\"minPrice\":338,\"maxPrice\":339,\"actionPrice\":340,\"elsewherePrice\":337,\"imageFilename\":341,\"disclaimerStartDate\":342,\"disclaimerEndDate\":343,\"embargoDate\":344,\"articl",
-  ",1.35,0,0.99,\"offers\\u002F43625eaf-00b4-4141-b1bd-460310171401.png\",\"2026-12-02\",\"2026-12-08\",\"2026-11-27T18:00:00.000+01:00\",[346],{\"productId\":347,\"offerPrice\":340,\"normalPrice\":338,\"productInformation\":348},113449,{\"headerText\":349,\"packaging\":350,\"image\":351,\"brand\":352,\"department\":30,\"webgroup\":353,\"logos\":354},\"1 de Beste Bistro minikrieltjes\",\"700 g\",\"artikelen\\u002F208581_1_472577_63869502957225302",
-  "9,{\"description\":360,\"image\":361,\"position\":358},\"NUTRI-SCORE C = GEEL\",\"logos\\u002F0653e3f9-8265-4171-9ac0-1492f7ff1c9f.png\",[363],{\"productId\":347,\"offerPrice\":340,\"normalPrice\":338,\"productInformation\":364},{\"headerText\":349,\"packaging\":350,\"image\":351,\"brand\":352,\"department\":30,\"webgroup\":353,\"logos\":365},[366,367],{\"description\":356,\"image\":357,\"position\":358},{\"description\":360,\"image\":361,\"position\"",
-  ":358},{\"offerId\":369,\"promotionId\":370,\"description\":371,\"packagingDescription\":372,\"bannerText\":373,\"minPrice\":374,\"maxPrice\":375,\"actionPrice\":376,\"elsewherePrice\":337,\"imageFilename\":377,\"disclaimerStartDate\":342,\"disclaimerEndDate\":343,\"embargoDate\":344,\"articl",
-  "rs\\u002Ffea2e823-3942-4c85-8ad4-7af0237df810.png\",[379,392,400,408,417,426,434,441,447,454,462,470,477,483,491,498,506,514,521,528],{\"productId\":380,\"offerPrice\":376,\"normalPrice\":381,\"productInformation\":382},59498,2.19,{\"headerText\":383,\"packaging\":384,\"image\":385,\"brand\":386,\"department\":30,\"webgroup\":387,\"logos\":388},\"Hak Rode kool met stukjes appel\",\"355 g\",\"artikelen\\u002F413096_2026-12-08_03-04-40-17",
-  "onserven\",[389],{\"description\":390,\"image\":391,\"position\":358},\"Planet proof\",\"logos\\u002F6257fbfa-2afa-4d40-bf19-c5a8037652a5.png\",{\"productId\":393,\"offerPrice\":376,\"normalPrice\":374,\"productInformation\":394},5526,{\"headerText\":395,\"packaging\":396,\"image\":397,\"brand\":386,\"department\":30,\"webgroup\":387,\"logos\":398},\"Hak Sperziebonen fijn gebroken\",\"340 g\",\"artikelen\\u002F335710_2026-12-08_03-01-08-156_d237e",
-  "13d-2fc8-46c3-b27d-6eb79dcdd9aa.png\",[399],{\"description\":390,\"image\":391,\"position\":358},{\"productId\":401,\"offerPrice\":376,\"normalPrice\":402,\"productInformation\":403},3111,1.99,{\"headerText\":404,\"packaging\":384,\"image\":405,\"brand\":386,\"department\":30,\"webgroup\":406,\"logos\":407},\"Hak Appelmoes extra kwaliteit\",\"artikelen\\u002F226244_2026-12-08_03-03-31-215_08156a0b-",
-  "8f68-4417-a991-b5138c0d6493.png\",\"Fruitconserven\",[],{\"productId\":409,\"offerPrice\":376,\"normalPrice\":410,\"productInformation\":411},13056,1.87,{\"headerText\":412,\"packaging\":413,\"image\":414,\"brand\":386,\"department\":30,\"webgroup\":387,\"logos\":415},\"Hak Hollandse bruine bonen\",\"370 g\",\"artikelen\\u002F366482_2026-12-08_03-02-25-970_952"
- ],
- "nchunks": 42,
- "chunkHits": [
+ "st": 200,
+ "heeft": true,
+ "len": 19747,
+ "n": 135,
+ "voorbeeld": [
   {
-   "c": "B7jw4cD8.js",
-   "m": [
-    "e.productInformation?.webgroup}/${encodeURIComponent(e.productInformation?.headerText??``)}/${e.productId}`)??``;return{image:n,headerText:e.productInformation?.headerText??``,packaging:e.productInformation?.packaging??``,multi:!1,productId:e.productId??0,url:i,logos:e.productInformation?.logos??[],department:e.productInformation?.department??``,webgroup:e.productInformation?.webgroup??``,brand:e.productInformation?.brand??``,price:{offerPrice:e.offerPrice??0,normalPrice:e.normalPrice??0,priceToShow:e.offerPrice||e.normalPrice,textPriceSign:r,elsewherePrice:mi(e.offers?.[0]?.elsewherePrice),isOffer:!!e.offerPrice}}},gi=e=>!(e.offerPrice>0||e.normalPrice>0),_i=(e,t)=>{let n=e.products??[],r=yi(e.bannerT",
-    "p(e=>({id:e.id,...Q(e)})):[]),f=J(`popupData`),p=y(()=>f.value?f.value?.map(e=>({id:e.id,...Q(e)})):[]),m=J(`departmentsData`);return{menuData:o,menu:s,socialsData:c,socials:l,footerImagesData:u,footerImages:d,basketOpen:r,menuOpen:n,searchOpen:i,overlayOpen:a,popupData:f,popups:p,departmentsData:m,departments:y(()=>{if(!m.value)return[];let t=[11,12,13,14,15];return m.value?.filter(e=>!t.includes(e.id))?.map(t=>({...t,slug:ii(t.description),url:`/boodschappen/${ii(t.description)}`,image:`${e.public.imageBase}afdelingen/${t.id}.png?width=410`,webGroups:t.webGroups?.map(e=>({...e,slug:ii(e.description)}))}))??[]})}}x(),z();function Da(){let{basketOpen:e}=Ea(),{isMobile:t}=Y(),n=M(0),r=J(`hasScrolledDown`",
-    "e.strike).sort((e,t)=>e.content?.localeCompare(t.content))??[]:[]),T=y(()=>[...v.value].sort((e,t)=>e.productInformation?.headerText?.localeCompare(t.productInformation?.headerText)).reduce((e,t)=>{let n=t.productInformation?.department,r=e.find(e=>e.department===n);return r?r.items.push(t):e.push({department:n,items:[t]}),e},[])?.sort((e,t)=>e.department?.localeCompare(t.department))??[]),{listItemObserved:E}=Oa(r.value.productLines.length,!0),D=()=>{t(`delete_shopping_list`,{items_on_shopping_list:r.value.productLines.length,itemcount_on_shopping_list:i.value,discount_on_shopping_list:r.value.discount,total_value_of_shopping_list:r.value.total})},O=null,ee=()=>{O&&clearTimeout(O),m.value=!0,O=setTime",
-    "b]]):S(``,!0)]),_:3})])}}}),Ds=t({default:()=>Os}),Os=Object.assign(o(Es,[[`__scopeId`,`data-v-f083b0e0`]]),{__name:`DirkBottomSheet`});z(),x(),V();var ks={key:0,class:`breadcrumbs container`},As=L({__name:`breadcrumbs`,setup(e){let t=[`Meer`,`Recept`,`Gang`,`Keuken`,`Tag`],{category:n}=Ht(),r=X(),{departments:i}=Ea(),a=y(()=>{let e=[{name:`Home`,link:``},{name:`Winkels`,link:`winkels`}];return r.params.search?.[0]&&e.push({name:si(r.params.search[0]),link:`winkels/${r.params.search[0]}`}),r.params.search?.[1]&&e.push({name:si(r.params.search[1]),link:r.fullPath.slice(1)}),e}),o=y(()=>{let e=[{name:`Home`,link:``},{name:`Boodschappen`,link:`boodschappen`}],t=r.params.department?i.value?.find(e=>e.slug=="
+   "offerId": "01a22ba8-282d-7a07-a041-590fe8828e9d",
+   "promotionId": "174218",
+   "description": "Bistro minikrieltjes",
+   "packagingDescription": "Zak 700 gram.",
+   "bannerText": null,
+   "minPrice": 1.35,
+   "maxPrice": 0,
+   "actionPrice": 0.99,
+   "elsewherePrice": null,
+   "imageFilename": "offers/43625eaf-00b4-4141-b1bd-460310171401.png",
+   "disclaimerStartDate": "2026-12-02",
+   "disclaimerEndDate": "2026-12-08",
+   "embargoDate": "2026-11-27T18:00:00.000+01:00",
+   "articles": [
+    {
+     "productId": 113449,
+     "offerPrice": 0.99,
+     "normalPrice": 1.35,
+     "productInformation": {
+      "headerText": "1 de Beste Bistro minikrieltjes",
+      "packaging": "700 g",
+      "image": "artikelen/208581_1_472577_638695029572253027.png",
+      "brand": "1 de Beste",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Aardappelen",
+      "logos": [
+       {
+        "description": "1 DE BESTE (VERSIE 2018) ",
+        "image": "logos/81054b94-68db-4d5d-9ca0-392e8070401e.png",
+        "position": 99
+       },
+       {
+        "description": "NUTRI-SCORE C = GEEL",
+        "image": "logos/0653e3f9-8265-4171-9ac0-1492f7ff1c9f.png",
+        "position": 99
+       }
+      ]
+     }
+    }
+   ],
+   "products": [
+    {
+     "productId": 113449,
+     "offerPrice": 0.99,
+     "normalPrice": 1.35,
+     "productInformation": {
+      "headerText": "1 de Beste Bistro minikrieltjes",
+      "packaging": "700 g",
+      "image": "artikelen/208581_1_472577_638695029572253027.png",
+      "brand": "1 de Beste",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Aardappelen",
+      "logos": [
+       {
+        "description": "1 DE BESTE (VERSIE 2018) ",
+        "image": "logos/81054b94-68db-4d5d-9ca0-392e8070401e.png",
+        "position": 99
+       },
+       {
+        "description": "NUTRI-SCORE C = GEEL",
+        "image": "logos/0653e3f9-8265-4171-9ac0-1492f7ff1c9f.png",
+        "position": 99
+       }
+      ]
+     }
+    }
    ]
   },
   {
-   "c": "BlZLuuhh.js",
-   "m": [
-    "n as f}from\"./C7HOleNQ.js\";import{ht as p,ut as m,v as h,x as g}from\"#entry\";import{$i as _,Ki as v,Na as y,Vr as b,Z as x,ba as S,un as C,xa as w}from\"./B7jw4cD8.js\";u(),r();var T={class:`container`},E={class:`mobile-padding`},D={key:0,class:`loading`},O=t(l({__name:`index`,async setup(t){let r,l,{departments:u}=S(),O=m(),{listWebGroupProducts:k}=b(),A=p(),{getPage:j}=h(),M=u.value?.find(e=>e.slug===O.params.department)?.webGroups?.find(e=>e.slug===O.params.webgroup),{data:N,status:P,error:F}=([r,l]=e(async()=>g(`webGroupProducts${M?.webGroupId}`,async()=>{if(!M?.webGroupId)return;let[e,t]=await Promise.all([k(M?.webGroupId),j(`/${O.fullPath}`,{shouldHandleError:!1,skipRedirect:!0})]);return{products:e"
+   "offerId": "01a22ba8-282d-7e5d-aaf7-7d82158f726e",
+   "promotionId": "173275",
+   "description": "Hak groente of appelmoes",
+   "packagingDescription": "Pot 330 - 370 gram.",
+   "bannerText": "STUNTPRIJS",
+   "minPrice": 1.85,
+   "maxPrice": 2.85,
+   "actionPrice": 0.89,
+   "elsewherePrice": null,
+   "imageFilename": "offers/fea2e823-3942-4c85-8ad4-7af0237df810.png",
+   "disclaimerStartDate": "2026-12-02",
+   "disclaimerEndDate": "2026-12-08",
+   "embargoDate": "2026-11-27T18:00:00.000+01:00",
+   "articles": [
+    {
+     "productId": 59498,
+     "offerPrice": 0.89,
+     "normalPrice": 2.19,
+     "productInformation": {
+      "headerText": "Hak Rode kool met stukjes appel",
+      "packaging": "355 g",
+      "image": "artikelen/413096_2026-12-08_03-04-40-174_cf9c0a13-ada2-4858-b915-8cc353e5d5aa.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5526,
+     "offerPrice": 0.89,
+     "normalPrice": 1.85,
+     "productInformation": {
+      "headerText": "Hak Sperziebonen fijn gebroken",
+      "packaging": "340 g",
+      "image": "artikelen/335710_2026-12-08_03-01-08-156_d237e13d-2fc8-46c3-b27d-6eb79dcdd9aa.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 3111,
+     "offerPrice": 0.89,
+     "normalPrice": 1.99,
+     "productInformation": {
+      "headerText": "Hak Appelmoes extra kwaliteit",
+      "packaging": "355 g",
+      "image": "artikelen/226244_2026-12-08_03-03-31-215_08156a0b-8f68-4417-a991-b5138c0d6493.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Fruitconserven",
+      "logos": []
+     }
+    },
+    {
+     "productId": 13056,
+     "offerPrice": 0.89,
+     "normalPrice": 1.87,
+     "productInformation": {
+      "headerText": "Hak Hollandse bruine bonen",
+      "packaging": "370 g",
+      "image": "artikelen/366482_2026-12-08_03-02-25-970_952fb66c-21e0-4591-9db7-f02b607be380.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5332,
+     "offerPrice": 0.89,
+     "normalPrice": 1.95,
+     "productInformation": {
+      "headerText": "Hak Doperwtjes met worteltjes extra fijn",
+      "packaging": "350 g",
+      "image": "artikelen/67437_1_333808_638305525661772240.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5326,
+     "offerPrice": 0.89,
+     "normalPrice": 2.35,
+     "productInformation": {
+      "headerText": "Hak Witte bonen in tomatensaus",
+      "packaging": "360 g",
+      "image": "artikelen/333800_2026-12-08_03-01-19-573_f11edde1-eed8-4275-8a79-5edb41caab6b.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": []
+     }
+    },
+    {
+     "productId": 5330,
+     "offerPrice": 0.89,
+     "normalPrice": 2.35,
+     "productInformation": {
+      "headerText": "Hak Doperwten extra fijn",
+      "packaging": "350 g",
+      "image": "artikelen/67435_1_333806_638305525650410894.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5323,
+     "offerPrice": 0.89,
+     "normalPrice": 2.19,
+     "productInformation": {
+      "headerText": "Hak Rabarbercompote",
+      "packaging": "360 g",
+      "image": "artikelen/333795_2026-12-08_03-04-02-886_334d3c3e-06ef-4056-be23-c937387858c1.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Fruitconserven",
+      "logos": []
+     }
+    },
+    {
+     "productId": 9906,
+     "offerPrice": 0.89,
+     "normalPrice": 2.35,
+     "productInformation": {
+      "headerText": "Hak Rode bieten sticks zoetzuur",
+      "packaging": "355 g",
+      "image": "artikelen/143681_1_362845_638436898207429335.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 6363,
+     "offerPrice": 0.89,
+     "normalPrice": 2.85,
+     "productInformation": {
+      "headerText": "Hak Spinazie met room",
+      "packaging": "345 g",
+      "image": "artikelen/229322_1_344810_638859207548642865.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 66472,
+     "offerPrice": 0.89,
+     "normalPrice": 2.29,
+     "productInformation": {
+      "headerText": "Hak Rode kool met stukjes peer en kaneel",
+      "packaging": "355 g",
+      "image": "artikelen/198335_1_413104_638602590542939834.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5654,
+     "offerPrice": 0.89,
+     "normalPrice": 1.99,
+     "productInformation": {
+      "headerText": "Hak Rode bieten schijven",
+      "packaging": "355 g",
+      "image": "artikelen/178828_1_337481_638399586503153437.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 3109,
+     "offerPrice": 0.89,
+     "normalPrice": 2.19,
+     "productInformation": {
+      "headerText": "Hak Appelmoes met een vleugje kaneel",
+      "packaging": "360 g",
+      "image": "artikelen/67383_1_226240_638305525523782386.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Fruitconserven",
+      "logos": []
+     }
+    },
+    {
+     "productId": 5328,
+     "offerPrice": 0.89,
+     "normalPrice": 1.95,
+     "productInformation": {
+      "headerText": "Hak Kapucijners",
+      "packaging": "365 g",
+      "image": "artikelen/67433_1_333802_638305525639868151.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 18898,
+     "offerPrice": 0.89,
+     "normalPrice": 2.29,
+     "productInformation": {
+      "headerText": "Hak Gesneden bonen",
+      "packaging": "340 g",
+      "image": "artikelen/238503_1_376366_638895711167921996.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5525,
+     "offerPrice": 0.89,
+     "normalPrice": 2.45,
+     "productInformation": {
+      "headerText": "Hak Malse veldertjes",
+      "packaging": "355 g",
+      "image": "artikelen/238465_1_335709_638895594997797314.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 95057,
+     "offerPrice": 0.89,
+     "normalPrice": 2.35,
+     "productInformation": {
+      "headerText": "Hak Spinazie",
+      "packaging": "330 g",
+      "image": "artikelen/452153_2026-12-03_14-40-03-101_0f3828dd-c61c-4f90-9db2-ff71dee7dd98.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 59650,
+     "offerPrice": 0.89,
+     "normalPrice": 1.99,
+     "productInformation": {
+      "headerText": "Hak Rode kool",
+      "packaging": "355 g",
+      "image": "artikelen/67410_1_413092_638305527213839512.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5333,
+     "offerPrice": 0.89,
+     "normalPrice": 1.87,
+     "productInformation": {
+      "headerText": "Hak Wortelen extra fijn",
+      "packaging": "350 g",
+      "image": "artikelen/67391_1_333809_638305525671324691.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 7011,
+     "offerPrice": 0.89,
+     "normalPrice": 1.99,
+     "productInformation": {
+      "headerText": "Hak Witte bonen",
+      "packaging": "365 g",
+      "image": "artikelen/67397_1_350233_638305525802715869.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": []
+     }
+    }
+   ],
+   "products": [
+    {
+     "productId": 59498,
+     "offerPrice": 0.89,
+     "normalPrice": 2.19,
+     "productInformation": {
+      "headerText": "Hak Rode kool met stukjes appel",
+      "packaging": "355 g",
+      "image": "artikelen/413096_2026-12-08_03-04-40-174_cf9c0a13-ada2-4858-b915-8cc353e5d5aa.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5526,
+     "offerPrice": 0.89,
+     "normalPrice": 1.85,
+     "productInformation": {
+      "headerText": "Hak Sperziebonen fijn gebroken",
+      "packaging": "340 g",
+      "image": "artikelen/335710_2026-12-08_03-01-08-156_d237e13d-2fc8-46c3-b27d-6eb79dcdd9aa.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 3111,
+     "offerPrice": 0.89,
+     "normalPrice": 1.99,
+     "productInformation": {
+      "headerText": "Hak Appelmoes extra kwaliteit",
+      "packaging": "355 g",
+      "image": "artikelen/226244_2026-12-08_03-03-31-215_08156a0b-8f68-4417-a991-b5138c0d6493.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Fruitconserven",
+      "logos": []
+     }
+    },
+    {
+     "productId": 13056,
+     "offerPrice": 0.89,
+     "normalPrice": 1.87,
+     "productInformation": {
+      "headerText": "Hak Hollandse bruine bonen",
+      "packaging": "370 g",
+      "image": "artikelen/366482_2026-12-08_03-02-25-970_952fb66c-21e0-4591-9db7-f02b607be380.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5332,
+     "offerPrice": 0.89,
+     "normalPrice": 1.95,
+     "productInformation": {
+      "headerText": "Hak Doperwtjes met worteltjes extra fijn",
+      "packaging": "350 g",
+      "image": "artikelen/67437_1_333808_638305525661772240.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5326,
+     "offerPrice": 0.89,
+     "normalPrice": 2.35,
+     "productInformation": {
+      "headerText": "Hak Witte bonen in tomatensaus",
+      "packaging": "360 g",
+      "image": "artikelen/333800_2026-12-08_03-01-19-573_f11edde1-eed8-4275-8a79-5edb41caab6b.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": []
+     }
+    },
+    {
+     "productId": 5330,
+     "offerPrice": 0.89,
+     "normalPrice": 2.35,
+     "productInformation": {
+      "headerText": "Hak Doperwten extra fijn",
+      "packaging": "350 g",
+      "image": "artikelen/67435_1_333806_638305525650410894.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5323,
+     "offerPrice": 0.89,
+     "normalPrice": 2.19,
+     "productInformation": {
+      "headerText": "Hak Rabarbercompote",
+      "packaging": "360 g",
+      "image": "artikelen/333795_2026-12-08_03-04-02-886_334d3c3e-06ef-4056-be23-c937387858c1.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Fruitconserven",
+      "logos": []
+     }
+    },
+    {
+     "productId": 9906,
+     "offerPrice": 0.89,
+     "normalPrice": 2.35,
+     "productInformation": {
+      "headerText": "Hak Rode bieten sticks zoetzuur",
+      "packaging": "355 g",
+      "image": "artikelen/143681_1_362845_638436898207429335.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 6363,
+     "offerPrice": 0.89,
+     "normalPrice": 2.85,
+     "productInformation": {
+      "headerText": "Hak Spinazie met room",
+      "packaging": "345 g",
+      "image": "artikelen/229322_1_344810_638859207548642865.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 66472,
+     "offerPrice": 0.89,
+     "normalPrice": 2.29,
+     "productInformation": {
+      "headerText": "Hak Rode kool met stukjes peer en kaneel",
+      "packaging": "355 g",
+      "image": "artikelen/198335_1_413104_638602590542939834.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5654,
+     "offerPrice": 0.89,
+     "normalPrice": 1.99,
+     "productInformation": {
+      "headerText": "Hak Rode bieten schijven",
+      "packaging": "355 g",
+      "image": "artikelen/178828_1_337481_638399586503153437.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 3109,
+     "offerPrice": 0.89,
+     "normalPrice": 2.19,
+     "productInformation": {
+      "headerText": "Hak Appelmoes met een vleugje kaneel",
+      "packaging": "360 g",
+      "image": "artikelen/67383_1_226240_638305525523782386.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Fruitconserven",
+      "logos": []
+     }
+    },
+    {
+     "productId": 5328,
+     "offerPrice": 0.89,
+     "normalPrice": 1.95,
+     "productInformation": {
+      "headerText": "Hak Kapucijners",
+      "packaging": "365 g",
+      "image": "artikelen/67433_1_333802_638305525639868151.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 18898,
+     "offerPrice": 0.89,
+     "normalPrice": 2.29,
+     "productInformation": {
+      "headerText": "Hak Gesneden bonen",
+      "packaging": "340 g",
+      "image": "artikelen/238503_1_376366_638895711167921996.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5525,
+     "offerPrice": 0.89,
+     "normalPrice": 2.45,
+     "productInformation": {
+      "headerText": "Hak Malse veldertjes",
+      "packaging": "355 g",
+      "image": "artikelen/238465_1_335709_638895594997797314.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 95057,
+     "offerPrice": 0.89,
+     "normalPrice": 2.35,
+     "productInformation": {
+      "headerText": "Hak Spinazie",
+      "packaging": "330 g",
+      "image": "artikelen/452153_2026-12-03_14-40-03-101_0f3828dd-c61c-4f90-9db2-ff71dee7dd98.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 59650,
+     "offerPrice": 0.89,
+     "normalPrice": 1.99,
+     "productInformation": {
+      "headerText": "Hak Rode kool",
+      "packaging": "355 g",
+      "image": "artikelen/67410_1_413092_638305527213839512.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 5333,
+     "offerPrice": 0.89,
+     "normalPrice": 1.87,
+     "productInformation": {
+      "headerText": "Hak Wortelen extra fijn",
+      "packaging": "350 g",
+      "image": "artikelen/67391_1_333809_638305525671324691.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": [
+       {
+        "description": "Planet proof",
+        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
+        "position": 99
+       }
+      ]
+     }
+    },
+    {
+     "productId": 7011,
+     "offerPrice": 0.89,
+     "normalPrice": 1.99,
+     "productInformation": {
+      "headerText": "Hak Witte bonen",
+      "packaging": "365 g",
+      "image": "artikelen/67397_1_350233_638305525802715869.png",
+      "brand": "Hak",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Groenteconserven",
+      "logos": []
+     }
+    }
+   ]
+  },
+  {
+   "offerId": "01a22ba8-282e-7157-b2ee-94360a3ee544",
+   "promotionId": "175406",
+   "description": "Pruimen",
+   "packagingDescription": "Los.",
+   "bannerText": "500 GRAM",
+   "minPrice": 1.89,
+   "maxPrice": 0,
+   "actionPrice": 0.99,
+   "elsewherePrice": null,
+   "imageFilename": "offers/30574142-62b1-4fd4-b71e-5fd13c877d19.png",
+   "disclaimerStartDate": "2026-12-02",
+   "disclaimerEndDate": "2026-12-08",
+   "embargoDate": "2026-11-27T18:00:00.000+01:00",
+   "articles": [
+    {
+     "productId": 19672,
+     "offerPrice": 1.98,
+     "normalPrice": 3.78,
+     "productInformation": {
+      "headerText": "Pruimen los",
+      "packaging": "1 kg",
+      "image": "artikelen/218599_1_246550_638765985761506756.png",
+      "brand": "",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Fruit",
+      "logos": []
+     }
+    }
+   ],
+   "products": [
+    {
+     "productId": 19672,
+     "offerPrice": 1.98,
+     "normalPrice": 3.78,
+     "productInformation": {
+      "headerText": "Pruimen los",
+      "packaging": "1 kg",
+      "image": "artikelen/218599_1_246550_638765985761506756.png",
+      "brand": "",
+      "department": "Aardappelen, groente & fruit",
+      "webgroup": "Fruit",
+      "logos": []
+     }
+    }
    ]
   }
  ],
- "hv https://www.hoogvliet.com/graphql": {
-  "st": 200,
-  "t": "{\"errors\":[{\"message\":\"Must provide query string.\",\"extensions\":{\"code\":\"BAD_REQUEST\"}}]}"
- },
- "hv https://www.hoogvliet.com/api/promotions": {
-  "st": 404,
-  "t": "<!DOCTYPE html><html lang=\"nl\" class=\"__variable_bf230d __variable_63e22d\" data-critters-container><head><meta charset=\"utf-8\" data-next-head><link rel=\"preload\" as=\"image\" type=\"image/svg+xml\" href=\"/_next/static/media/mainLogo.c7501e3c.svg\" media=\"(min-width: 1024px)\" data-next-head><link rel=\"preload\" as=\"image\" type=\"image/svg+xml\" href=\"/_next/static/media/secondaryLogo.38df43fd.svg\" media=\"("
- },
- "hv https://www.hoogvliet.com/aanbiedingen?_rsc=1": {
-  "st": 200,
-  "t": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta\n      http-equiv=\"Content-Security-Policy\"\n      content=\"default-src 'self'; img-src 'self' data:; media-src 'self' data:; object-src 'none'; style-src 'self' 'sha256-o4vzfmmUENEg4chMjjRP9EuW9ucGnGIGVdbl8d0SHQQ='; script-src 'self' 'sha256-a9bHdQGvRzDwDVzx8m+Rzw+0FHZad8L0zjtBwkxOIz4=';\"\n    />\n    <link\n      href=\"/_fs-ch-1T1wmsGaOgGaSxcX/asset"
- },
- "hv https://hoogvliet.com/aanbiedingen": {
-  "st": 200,
-  "t": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta\n      http-equiv=\"Content-Security-Policy\"\n      content=\"default-src 'self'; img-src 'self' data:; media-src 'self' data:; object-src 'none'; style-src 'self' 'sha256-o4vzfmmUENEg4chMjjRP9EuW9ucGnGIGVdbl8d0SHQQ='; script-src 'self' 'sha256-a9bHdQGvRzDwDVzx8m+Rzw+0FHZad8L0zjtBwkxOIz4=';\"\n    />\n    <link\n      href=\"/_fs-ch-1T1wmsGaOgGaSxcX/asset"
- },
- "hv https://www.hoogvliet.com/sitemap.xml": {
-  "st": 200,
-  "t": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta\n      http-equiv=\"Content-Security-Policy\"\n      content=\"default-src 'self'; img-src 'self' data:; media-src 'self' data:; object-src 'none'; style-src 'self' 'sha256-o4vzfmmUENEg4chMjjRP9EuW9ucGnGIGVdbl8d0SHQQ='; script-src 'self' 'sha256-a9bHdQGvRzDwDVzx8m+Rzw+0FHZad8L0zjtBwkxOIz4=';\"\n    />\n    <link\n      href=\"/_fs-ch-1T1wmsGaOgGaSxcX/asset"
- },
- "hv https://www.hoogvliet.com/robots.txt": {
-  "st": 200,
-  "t": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta\n      http-equiv=\"Content-Security-Policy\"\n      content=\"default-src 'self'; img-src 'self' data:; media-src 'self' data:; object-src 'none'; style-src 'self' 'sha256-o4vzfmmUENEg4chMjjRP9EuW9ucGnGIGVdbl8d0SHQQ='; script-src 'self' 'sha256-a9bHdQGvRzDwDVzx8m+Rzw+0FHZad8L0zjtBwkxOIz4=';\"\n    />\n    <link\n      href=\"/_fs-ch-1T1wmsGaOgGaSxcX/asset"
- }
+ "sleutels": [
+  "offerId",
+  "promotionId",
+  "description",
+  "packagingDescription",
+  "bannerText",
+  "minPrice",
+  "maxPrice",
+  "actionPrice",
+  "elsewherePrice",
+  "imageFilename",
+  "disclaimerStartDate",
+  "disclaimerEndDate",
+  "embargoDate",
+  "articles",
+  "products"
+ ]
 }
