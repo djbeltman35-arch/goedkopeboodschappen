@@ -462,7 +462,49 @@ async function detailresult(id, gateway, winkel, link) {
   if (!uit.size) throw new Error(`geen ${id}-aanbiedingen gevonden`);
   return [...uit.values()];
 }
-const dirk = () => detailresult('dirk', 'https://web-gateway.dirk.nl/graphql', 66, (naam, id) => id ? `https://www.dirk.nl/boodschappen/x/x/${slug(naam)}/${id}` : 'https://www.dirk.nl/aanbiedingen');
+// Dirk: sinds eind november 2026 kent de gateway listOffers niet meer. De acties staan ook in de openbare pagina
+// dirk.nl/aanbiedingen (Nuxt-payload __NUXT_DATA__); die lezen we uit, net als een browser die de pagina opent.
+function dirkActies(html) {
+  const m = html.match(/<script[^>]*id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+  if (!m) return [];
+  const a = JSON.parse(m[1]), memo = new Map();
+  const WRAP = new Set(['Reactive', 'ShallowReactive', 'Ref', 'ShallowRef', 'EmptyRef', 'Set', 'Map', 'Date']);
+  const rev = (i, d = 0) => {
+    if (typeof i !== 'number' || d > 14) return i;
+    if (memo.has(i)) return memo.get(i);
+    const v = a[i];
+    if (Array.isArray(v)) { if (typeof v[0] === 'string' && WRAP.has(v[0])) return rev(v[1], d + 1); const o = v.map(x => rev(x, d + 1)); memo.set(i, o); return o; }
+    if (v && typeof v === 'object') { const o = {}; memo.set(i, o); for (const k in v) o[k] = rev(v[k], d + 1); return o; }
+    return v;
+  };
+  const uit = [];
+  a.forEach((v, i) => { if (v && typeof v === 'object' && !Array.isArray(v) && 'offerId' in v && 'actionPrice' in v) uit.push(rev(i)); });
+  return uit;
+}
+async function dirk() {
+  const offers = dirkActies(await haal('https://www.dirk.nl/aanbiedingen', {}, 'text'));
+  const vdag = vandaag(), uit = new Map();
+  const link = (naam, id) => id ? `https://www.dirk.nl/boodschappen/x/x/${slug(naam)}/${id}` : 'https://www.dirk.nl/aanbiedingen';
+  for (const o of offers) {
+    const start = o.disclaimerStartDate ? String(o.disclaimerStartDate).slice(0, 10) : null;
+    const eind = o.disclaimerEndDate ? String(o.disclaimerEndDate).slice(0, 10) : null;
+    const arts = (o.articles?.length ? o.articles : o.products) || [];
+    const eigen = arts.filter(p => p && p.offerPrice > 0 && p.offerPrice < (p.normalPrice || 1e9) - .004);
+    // Geen product met een eigen actieprijs (bijvoorbeeld 2 voor 3,00): dan tonen we de actie zelf.
+    const ps = eigen.length ? eigen : arts.length === 1 ? arts : [{ productId: null, offerPrice: o.actionPrice, normalPrice: o.minPrice, productInformation: { headerText: o.description, packaging: o.packagingDescription } }];
+    for (const p of ps) {
+      const prijs = p.offerPrice > 0 ? p.offerPrice : o.actionPrice;
+      const was = p.normalPrice > prijs ? p.normalPrice : o.minPrice;
+      if (!(prijs > 0)) continue;
+      const naam = p.productInformation?.headerText || o.description;
+      uit.set(o.offerId + ':' + p.productId, { s: 'dirk', n: naam, sz: p.productInformation?.packaging || String(o.packagingDescription || '').replace(/\.$/, ''), p: r2(prijs), was: was > prijs + .004 ? r2(was) : null,
+        lbl: o.bannerText || null, u: link(naam, p.productId), t: eind, v: start && start > vdag ? start : null, k: p.productId ? String(p.productId) : null,
+        sc: [p.productInformation?.department, p.productInformation?.webgroup].filter(Boolean).join(' ') });
+    }
+  }
+  if (!uit.size) throw new Error('geen dirk-aanbiedingen gevonden op dirk.nl/aanbiedingen');
+  return [...uit.values()];
+}
 // DekaMarkt-productlinks werken niet los; daarom naar de actiepagina.
 const dekamarkt = () => detailresult('dekamarkt', 'https://web-deka-gateway.dekamarkt.nl/graphql', 283, () => 'https://www.dekamarkt.nl/aanbiedingen');
 
