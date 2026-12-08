@@ -734,7 +734,8 @@ def offers_page(cur, lst):
         _vnaam = "AH Bonus" if cur == "ah" else f"{NAMEN[cur]} folder"
         vch, vcld = crumbs(("Aanbiedingen", "/aanbiedingen/"), (NAMEN[cur], path), ("Volgende week", None))
         if straks:
-            vtitle = f"{_vnaam} volgende week (week {vwk}): {len(straks)} aanbiedingen vanaf {kortdag(vbeg)}"
+            vtitle = f"{_vnaam} volgende week: {len(straks)} aanbiedingen vanaf {kortdag(vbeg)}"
+            if len(vtitle) > 60: vtitle = vtitle.replace(" aanbiedingen vanaf ", " acties vanaf ")  # Google kort na ± 60 tekens af
             vdesc = f"De {len(straks)} aanbiedingen van {NAMEN[cur]} die vanaf {kortdag(vbeg)} beginnen, de grootste korting eerst, zoals {straks[0]['n'][:50]} voor {eur(straks[0]['p'])}. Nu al bekijken en op je lijst zetten."
         else:
             vtitle = f"{_vnaam} volgende week (week {vwk}): alle aanbiedingen"
@@ -749,7 +750,24 @@ def offers_page(cur, lst):
                  + (f'<p class="note">De folder zelf bekijken: <a href="{FOLDER_LINK[cur]}" rel="nofollow noopener" target="_blank">folders op de site van {esc(NAMEN[cur])}</a>.</p>' if cur in FOLDER_LINK else "")
                  + f'<p class="note">Acties die bij {esc(NAMEN[cur])} al bekend zijn en binnenkort beginnen. Prijzen kunnen nog wijzigen; elke ochtend bijgewerkt.</p>'
                  + f'<p><a href="{path}">{esc(NAMEN[cur])} aanbiedingen van deze week</a> · <a href="/aanbiedingen/">Alle supermarkten</a></p>')
-        schrijf(vpath, page(vpath, vtitle, vdesc, vch + f"<h1>{esc(_vnaam)} volgende week</h1><p class=\"lead\">" + (f"Week {vwk}: {len(straks)} acties die vanaf {kortdag(vbeg)} beginnen, de grootste korting eerst." if straks else f"Week {vwk}: de nieuwe acties verschijnen hier zodra {esc(NAMEN[cur])} ze bekendmaakt.") + "</p>" + deel_html(f"{NAMEN[cur]} aanbiedingen volgende week", vpath), vbody, [vcld], actief="/aanbiedingen/"))
+        # Veelgestelde vragen voor zoekvragen als "aldi folder volgende week" en "nieuwe folder dekamarkt": alleen feiten uit WINKEL_FAQ of uit de acties zelf.
+        _DAGN = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]
+        _eindd = {}
+        for o in nu_:
+            if o.get("t"): _wd = datetime.date.fromisoformat(o["t"]).weekday(); _eindd[_wd] = _eindd.get(_wd, 0) + 1
+        _vact = "Bonusaanbiedingen" if cur == "ah" else "aanbiedingen"
+        vfaq = [q for q in WINKEL_FAQ.get(cur, []) if "volgende week" in q[0]]
+        if not vfaq and _eindd:
+            _ed = max(_eindd, key=_eindd.get)
+            vfaq.append((f"Wanneer beginnen de {NAMEN[cur]} {_vact} van volgende week?", f"De meeste weekacties van {NAMEN[cur]} lopen nu tot en met {_DAGN[_ed]}; de nieuwe {_vact} beginnen dus op {_DAGN[(_ed + 1) % 7]}. Zodra {NAMEN[cur]} ze online zet, staan ze op deze pagina. Die werkt elke ochtend bij."))
+        if straks:
+            _vt = max(straks, key=lambda o: o["pct"])
+            vfaq.append((f"Hoeveel aanbiedingen heeft {NAMEN[cur]} volgende week?", f"Nu al bekend ({DATUM}): {len(straks)} acties die vanaf {kortdag(vbeg)} beginnen."
+                         + (f" De grootste korting: {_vt['n']} voor {eur(_vt['p'])}" + (f" in plaats van {eur(_vt['was'])}" if _vt.get("was") else "") + f" ({round(_vt['pct'] * 100)}% korting)." if _vt.get("pct") else "")))
+        else:
+            vfaq.append((f"Staan de {NAMEN[cur]} {_vact} van volgende week er al?", f"Nog niet (stand {DATUM}). Zodra {NAMEN[cur]} de nieuwe acties online zet, verschijnen ze hier. Tot die tijd zie je op deze pagina de beste acties van deze week, met de einddatum erbij."))
+        vbody += faq_html(vfaq)
+        schrijf(vpath, page(vpath, vtitle, vdesc, vch + f"<h1>{esc(_vnaam)} volgende week</h1><p class=\"lead\">" + (f"Week {vwk}: {len(straks)} acties die vanaf {kortdag(vbeg)} beginnen, de grootste korting eerst." if straks else f"Week {vwk}: de nieuwe acties verschijnen hier zodra {esc(NAMEN[cur])} ze bekendmaakt.") + "</p>" + deel_html(f"{NAMEN[cur]} aanbiedingen volgende week", vpath), vbody, [vcld, faq_ld(vfaq)], actief="/aanbiedingen/"))
         made.append((vpath, "0.7"))
     body += '<h2>Aanbiedingen per product</h2><ul class="links">' + "".join(f'<li><a href="/aanbieding/{s_}/">{n_} aanbieding</a></li>' for s_, n_ in AP_LINKS) + "</ul>" + '<h2>Populaire merken in de aanbieding</h2><ul class="links">' + "".join(f'<li><a href="/aanbieding/{s_}/">{esc(n_)} aanbieding</a></li>' for s_, n_ in AP_MERKEN) + "</ul>" + '<h2>Feestdagen</h2><ul class="links"><li><a href="/sinterklaas/">🎁 Sinterklaas: pepernoten en chocoladeletters</a></li><li><a href="/kerst/">🎄 Kerst: gourmet, wild en bubbels</a></li><li><a href="/oud-en-nieuw/">🎆 Oud en nieuw: oliebollen en champagne</a></li></ul>'
     # Links: van wanneer tot wanneer de acties gelden (afgeleid uit de meest voorkomende einddatum); rechts: delen.
