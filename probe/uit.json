@@ -1,0 +1,56 @@
+{
+ "dirk400": {
+  "st": 400,
+  "body": "{\"errors\":[{\"message\":\"The field `listOffers` does not exist on the type `Query`.\",\"locations\":[{\"line\":1,\"column\":2}],\"extensions\":{\"type\":\"Query\",\"field\":\"listOffers\",\"responseName\":\"listOffers\",\"specifiedBy\":\"http://spec.graphql.org/October2021/#sec-Field-Selections-on-Objects-Interfaces-and-Unions-Types\"}}]}",
+  "h": {
+   "connection": "keep-alive",
+   "content-type": "application/graphql-response+json; charset=utf-8",
+   "date": "Tue, 08 Dec 2026 07:49:24 GMT",
+   "server": "Kestrel",
+   "strict-transport-security": "max-age=31536000",
+   "transfer-encoding": "chunked"
+  }
+ },
+ "deka": {
+  "st": 200,
+  "body": "{\"data\":{\"listOffers\":{\"currentOffers\":[{\"offerId\":138662,\"headerText\":\"Cocktail Trostomaten of Snacktomaten\",\"packaging\":\"\",\"offerPrice\":2.4900,\"normalPrice\":3.1900,\"startDate\":\"2026-12-08T00:00:00.000Z\",\"endDate\":\"2026-12-15T00:00:00.000Z\"},{\"offerId\":138663,\"headerText\":\"Grote Mandarijnen\",\"packaging\":\"\",\"offerPrice\":3.2900,\"normalPrice\":4.3900,\"startDate\":\"2026-12-08T00:00:00.000Z\",\"endDate\":\"2026-12-15T00:00:00.000Z\"},{\"offerId\":138664,\"headerText\":\"Hollandse Witlof\",\"packaging\":\"\",\"offerPr"
+ },
+ "dirkSchema": {
+  "st": 400,
+  "body": "{\"errors\":[{\"message\":\"Introspection is not allowed for the current request.\",\"locations\":[{\"line\":1,\"column\":2}],\"extensions\":{\"field\":\"__schema\",\"code\":\"HC0046\"}}]}"
+ },
+ "dirkHtmlSt": 200,
+ "dirkHtmlLen": 1237261,
+ "dirkGateways": [
+  "https://web-gateway.dirk.nl/graphql",
+  "https://customers-api.dirk.nl/gateway/accounts",
+  "https://cms-api.dirk.nl/api/v1/"
+ ],
+ "dirkKeys": [
+  "ApiKey:\"AIzaSyAQirnb5jLXhoS7k5Y14p2CtBgs6_TTPr8",
+  "ApiKey:\"6d3a42a3-6d93-4f98-838d-bcc0ab2307fd"
+ ],
+ "dirkScripts": [
+  "src=\"/_nuxt/ksPmT412.js\""
+ ],
+ "dirkHtmlHead": "<!DOCTYPE html><html  lang=\"nl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\"><title>Dirk aanbiedingen | Dirk</title><script type=\"importmap\">{\"imports\":{\"#entry\":\"/_nuxt/ksPmT412.js\"}}</script><style data-hid=\"chatbase-visibility\">body:not(.chatbase-widget-visible) #chatbase-bubble-button,\nbody:not(.chatbase-widget-visible) #chatbase-bubble-window,\nbody:not(.chatbase-widget-visible) #chatbase-bubble-label {\n  display: none !important;\n}</style><style data-hid=\"chatbase-position\">@media (max-width: 959px) {\n  #chatbase-bubble-button,\n  #chatbase-bubble-label {\n    bottom: calc(var(--bottom-bar-height) + 1.2rem) !important;\n  }\n}</style><style>@keyframes shimmer-0fa2e4d5{0%{background-position:100% 0,0 0}to{background-position:-100% 0,0 0}}[data-v-0fa2e4d5]:root{--border-radius:.3rem;--color-white:#fff;--color-black:#221e1f;--color-grey:#9b9b9b;--color-grey-a:#aeb0b7;--color-grey-b:#bcbec3;--color-grey-c:#777;--color-grey-d:#f1efef;--color-grey-e:#e3e3e3;--color-grey-f:#d9d9d9;--color-grey-g:#ccc;--color-grey-h:#f2f2f2;--color-grey-i:#555;--color-darkgrey:#646464;--color-darkgrey-rgb:100, 100, 100;--color-mediumgrey:#878787;--color-lightgrey:#c8c7c7;--color-red:#e30613;--color-darkred:#ad141a;--color-lightred:red;--color-yellow:#ffed00;--color-darkyellow:#eddc00;--color-lightyellow:#feff00;--color-yellowshadow:#d1c201;--color-green:#199e63;--container-max-width:142rem;--desktop-spacing:0;--mobile-spacing:1.2rem;--header-height:12rem;--header-height-collapsed:6.4rem;--more-menu-margin-top:6.4rem;--bottom-bar-height:calc(5.6rem + env(safe-area-inset-bottom));--search-bar-height:5.6rem}@media (width>=960px){[data-v-0fa2e4d5]:root{--desktop-spacing:3rem;--mobile-spacing:0;--bottom-bar-height:0;--header-height-collapsed:8.2rem}}.color-red[data-v-0fa2e4d5]{color:var(--color-red)}.fire-works-container[data-v-0fa2e4d5]{z-index:1000;pointer-events:none;width:100dvw;height:100dvh;position:fixed;top:0;left:0}</style><style>@keyframes shimmer-f28e7a85{0%{background-position:100% 0,0 0}to{background-position:-100% 0,0 0}}[data-v-f28e7a85]:root{--border-radius:.3rem;--color-white:#fff;--color-black:#221e1f;--color-grey:#9b9b9b;--color-grey-a:#aeb0b7;--color-grey-b:#bcbec3;--color-grey-c:#777;--color-grey-d:#f1efef;--color-grey-e:#e3e3e3;--color-grey-f:#d9d9d9;--color-grey-g:#ccc;--color-grey-h:#f2f2f2;--color-grey-i:#555;--color-darkgrey:#646464;--color-darkgrey-rgb:100, 100, 100;--color-mediumgrey:#878787;--color-lightgrey:#c8c7c7;--color-red:#e30613;--color-darkred:#ad141a;--color-lightred:red;--color-yellow:#ffed00;--color-darkyellow:#eddc00;--color-lightyellow:#feff00;--color-yellowshadow:#d1c201;--color-green:#199e63;--container-max-width:142rem;--desktop-spacing:0;--mobile-spacing:1.2rem;--header-height:12rem;--header-height-collapsed:6.4rem;--more-menu-margin-top:6.4rem;--bottom-bar-height:calc(5.6rem + env(safe-area-inset-bottom));--search-bar-height:5.6rem}.color-red[data-v-f28e7a85]",
+ "scriptHits": [
+  {
+   "u": "https://www.dirk.nl/_nuxt/ksPmT412.js",
+   "m": [
+    "{deep:!0}),r}var Nd=()=>({basketIdCookie:Md(`basketId`,{default:()=>null,maxAge:7776e3})}),Pd=()=>{let e=Tr(),{getToken:t}=tv();return{headers:async()=>{let n=await t();return{api_key:e.public.gatewayApiKey,...e.public.gatewayFeature&&{digital:e.public.gatewayFeature},\"content-type\":`application/json`,...n&&{Authorization:`Bearer ${n}`}}}}},Fd={Query:{autoCompleteLocation:{},autoCompleteSearchProducts:{},batchOffers:{date:`DateTime`,offerIds:`UUID`},batchPublications:{query:`BatchPublicationsQueryInpu",
+    "ut got ${Rd(e.id)}`);if(!e.id)throw Error(`\"${e.type}\" message requires a non-empty 'id' property`);if(!Bd(e.payload))throw Error(`\"${e.type}\" message expects the 'payload' property to be an array of GraphQL errors, but got ${JSON.stringify(e.payload)}`);break;case`complete`:if(typeof e.id!=`string`)throw Error(`\"${e.type}\" message expects the 'id' property to be a string, but got ${Rd(e.id)}`);if(!e.id)throw Error(`\"${e.type}\" message requires a non-empty 'id' property`);break;default:throw Error(`Inv",
+    "]=await(S??=new Promise((e,r)=>(async()=>{if(T){if(await u(E),!C)return S=void 0,r({code:1e3,reason:`All Subscriptions Gone`});E++}b.emit(`connecting`,T);let i=new y(typeof t==`function`?await t():t,`graphql-transport-ws`),a,l;function d(){isFinite(o)&&o>0&&(clearTimeout(l),l=setTimeout(()=>{i.readyState===y.OPEN&&(i.send(Kd({type:Ud.Ping})),b.emit(`ping`,!1,void 0))},o))}x(e=>{S=void 0,clearTimeout(a),clearTimeout(l),r(e),e instanceof Jd&&(i.close(4499,`Terminated`),i.onerror=null,i.onclose=null)}),i.",
+    "1013,1014].includes(e)&&e>=1e3&&e<=1999}function Zd(e){return typeof e==`function`&&`constructor`in e&&`CLOSED`in e&&`CLOSING`in e&&`CONNECTING`in e&&`OPEN`in e}var Qd=`https://a1-web-gateway.dirk.nl/graphql/`,$d={},ef=e=>{let t=qd({url:String(e[0]),connectionParams:Object.fromEntries(new Headers(e[1]?.headers).entries())}),n=new Proxy({close:()=>t.dispose()},{get(e,t){if(t===`close`)return e.close;throw Error(`Unimplemented property '${String(t)}', only 'close()' is available.`)}});return e=>{let r,i,",
+    "`)}}`;if(!l)return`${o} ${m}${p} ${h}`;let g=u.map(e=>`${e.name}: ${e.graphQLType}`).join(`, `);return`${o} ${m}${p}${g?`(${g})`:``} ${h}`};return a},af=(e,t)=>(n,r)=>(i,a)=>{let o={...t,...r};return e(lf(n,i,{operationOptions:a,scalars:o?.scalars}),a?.variables).then(e=>o?.scalars?ff({response:e,initialOp:n,initialZeusQuery:i,returns:Id,scalars:o.scalars,ops:Ld}):e)},of=(..",
+    "eof i==`string`||!i?i:Object.entries(i).map(([e,t])=>[e,n(e,t,[...a,_f(e)])]).reduce((e,[t,n])=>(e[t]=n,e),{})};return n},mf=class extends Error{response;constructor(e){super(e.errors?.[0]?.message||`GraphQL Response Error`),this.response=e,console.error(e)}toString(){return`GraphQL Response Error`}},hf=(e,t)=>{if(e.length===0)return;let n=t[e[0]];if(typeof n==`object`){let r=n[e[1]];return r?hf([r,...e.slice(2)],t):void 0}return n},gf=({ops:e,returns:t})=>{let n=(r,i,a,o=[],s=[],c=!0)=>{if(!a)return;i"
+   ]
+  }
+ ],
+ "hvSt": 200,
+ "hvLen": 3036,
+ "hvNext": false,
+ "hvHead": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta\n      http-equiv=\"Content-Security-Policy\"\n      content=\"default-src 'self'; img-src 'self' data:; media-src 'self' data:; object-src 'none'; style-src 'self' 'sha256-o4vzfmmUENEg4chMjjRP9EuW9ucGnGIGVdbl8d0SHQQ='; script-src 'self' 'sha256-a9bHdQGvRzDwDVzx8m+Rzw+0FHZad8L0zjtBwkxOIz4=';\"\n    />\n    <link\n      href=\"/_fs-ch-1T1wmsGaOgGaSxcX/assets/inter-var.woff2\"\n      rel=\"preload\"\n      as=\"font\"\n      type=\"font/woff2\"\n      crossorigin\n    />\n    <link href=\"/_fs-ch-1T1wmsGaOgGaSxcX/assets/styles.css\" rel=\"stylesheet\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Client Challenge</title>\n    <style>\n      #loading-error {\n        font-size: 16px;\n        font-family: 'Inter', sans-serif;\n        margin-top: 10px;\n        margin-left: 10px;\n        display: none;\n      }\n    </style>\n  </head>\n  <body>\n    <noscript>\n      <div class=\"noscript-container\">\n        <div class=\"noscript-content\">\n          <img\n            src=\"/_fs-ch-1T1wmsGaOgGaSxcX/assets/errorIcon.svg\"\n            alt=\"\"\n            role=\"presentation\"\n            class=\"error-icon\"\n          />\n          <span class=\"noscript-span\"\n            >JavaScript is disabled in your browser.</span\n          >\n          <p>Please enable JavaScript to proceed.</p>\n        </div>\n      </div>\n    </noscript>\n    <div id=\"loading-error\" role=\"alert\" aria-live=\"polite\">\n      A required part of this site couldn’t load. This may be due to a browser\n      extension, network issues, or browser settings. Please check your\n      connection, disable any ad blockers, or try using a different browser.\n    </div>\n    <script>\n      function loadScript(src) {\n        return new Promise((resolve, reject) => {\n          const script = document.createElement('script');\n          script.onload = resolve;\n          script.onerror = (event) => {\n            console.error('Script load error event:', event);\n            document.getElementById('loading-error').style.display = 'block';\n            reject(\n              new Error(\n                `Failed to load script: ${src}, Please contact the service administrator.`\n              )\n            );\n          };\n          script.src = src;\n          document.body.appendChild(script);\n        });\n      }\n\n      loadScript('/_fs-ch-1T1wmsGaOgGaSxcX/errors.js')\n        .then(() => {\n          const script = document.createElement('script');\n          script.src = '/_fs-ch-1T1wmsGaOgGaSxcX/script.js?reload=true';\n          script.onerror = (event) => {\n            console.error('Script load error event:', event);\n            const errorMsg = new Error(\n              `Failed to load script: ${script.src}. Please contact the service administrator.`\n            );\n            console.error(errorMsg);\n            handleScriptError();\n          };\n          document.body.appendChild(script);\n        })\n        .catch((error) => {\n          console.error(error);\n        ",
+ "hvFlight": 0,
+ "hvPromo": []
+}
