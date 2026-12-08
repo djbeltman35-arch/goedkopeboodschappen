@@ -1181,5 +1181,73 @@
   "tekst": "Nieuwe week, nieuwe aanbiedingen 💰",
   "stijl": "deals",
   "video": "boodschappenvergelijk-2026-12-07-aanbiedingen-r2.mp4"
+ },
+ {
+  "datum": "2026-12-08",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-12-08-avond-r2.mp4"
+ },
+ {
+  "datum": "2026-12-08",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Goedkoop koken vandaag 💰",
+  "stijl": "deals",
+  "video": "boodschappenvergelijk-2026-12-08-aanbiedingen-r2.mp4"
+ },
+ {
+  "datum": "2026-12-09",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/allergie/ (allergie)",
+  "tekst": "Boodschappen bij een allergie? 🌾",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "boodschappenvergelijk-2026-12-09-tip-r2.mp4"
+ },
+ {
+  "datum": "2026-12-10",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/kwijtschelding-gemeentelijke-belastingen/",
+  "tekst": "Afvalstoffenheffing niet betalen? Dat kan soms 🗑️",
+  "stijl": "telefoon",
+  "opening": "woorden",
+  "video": "bespaarvriend-2026-12-10-1600-r2.mp4"
+ },
+ {
+  "datum": "2026-12-10",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/alleenstaande-ouder/",
+  "tekst": "Alleenstaande ouder? Laat geen geld liggen 👨‍👧",
+  "stijl": "groot",
+  "opening": "getal",
+  "video": "bespaarvriend-2026-12-10-1800-r2.mp4"
+ },
+ {
+  "datum": "2026-12-10",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/saldering-stopt-2027/",
+  "tekst": "Nog 22 dagen, dan stopt salderen ☀️",
+  "stijl": "telefoon",
+  "opening": "getal",
+  "video": "stroomwekker-2026-12-10-1000-r2.mp4"
+ },
+ {
+  "datum": "2026-12-10",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/gids/dynamisch-energiecontract/",
+  "tekst": "Wat is een dynamisch energiecontract? ⚡",
+  "stijl": "kaarten",
+  "opening": "woorden",
+  "video": "stroomwekker-2026-12-10-1800-r2.mp4"
  }
 ]
