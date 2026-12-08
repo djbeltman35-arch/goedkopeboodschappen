@@ -601,6 +601,16 @@ OFFJS = '''<script>document.addEventListener("change",e=>{const s=e.target.close
 per_winkel = {}
 for o in OFFERS: per_winkel.setdefault(o["s"], []).append(o)
 per_winkel.setdefault("nettorama", [])  # pagina bestaat altijd (homepage linkt ernaar), ook in een week zonder uitgelezen folder
+# Ook als het ophalen bij een winkel een tijd mislukt en de acties verlopen zijn: de pagina blijft bestaan (geen 404),
+# met een eerlijke melding en een link naar de folder op de site van de winkel zelf.
+try: OPHAAL_STATUS = json.load(open(os.path.join(ROOT, "data", "status.json")))
+except Exception: OPHAAL_STATUS = {}
+for _s in OPHAAL_STATUS:
+    if _s in NAMEN: per_winkel.setdefault(_s, [])
+WINKEL_FOLDER = {"ah": "https://www.ah.nl/bonus", "jumbo": "https://www.jumbo.com/aanbiedingen/nu", "lidl": "https://www.lidl.nl/c/service-contact-folders/s10008124",
+                 "aldi": "https://www.aldi.nl/aanbiedingen.html", "plus": "https://www.plus.nl/aanbiedingen", "dirk": "https://www.dirk.nl/aanbiedingen",
+                 "dekamarkt": "https://www.dekamarkt.nl/aanbiedingen", "hoogvliet": "https://www.hoogvliet.com/aanbiedingen", "poiesz": "https://www.poiesz-supermarkten.nl/aanbiedingen",
+                 "nettorama": "https://www.nettorama.nl/actiefolder"}
 winkels_o = sorted(per_winkel, key=lambda s: NAMEN[s])
 def chips_o(cur):
     return '<nav class="chips raster" aria-label="Supermarkten">' + f'<a class="chip{" on" if not cur else ""}" href="/aanbiedingen/">Alle winkels</a>' + "".join(f'<a class="chip{" on" if cur == s else ""}" href="/aanbiedingen/{s}/">{esc(NAMEN[s])}</a>' for s in winkels_o) + "</nav>"
@@ -645,17 +655,24 @@ def offers_page(cur, lst):
         if cur == "dirk":  # gezocht wordt vooral "dirk aanbiedingen" / "aanbiedingen dirk"; de volle naam staat in h1 en omschrijving (titel max. 60 tekens)
             title = f"Dirk aanbiedingen deze week: folder week {_wk} ({len(nu_)} acties)"
             h1 = f"Dirk van den Broek folder en aanbiedingen deze week (week {_wk})"
+        if not nu_ and cur != "nettorama":
+            # Geen acties (ophalen lukt tijdelijk niet): geen "(0 acties)" in Google, wel eerlijk zeggen wat er aan de hand is.
+            title = f"{'AH Bonus' if cur == 'ah' else nm + ' aanbiedingen'} deze week (week {_wk})"
+            desc = f"De aanbiedingen van {'Dirk van den Broek' if cur == 'dirk' else nm} konden we tijdelijk niet ophalen. Bekijk de folder op de site van {nm} of vergelijk de gewone prijzen bij ons."
         if cur == "nettorama":
             title = f"Nettorama folder deze week (week {_wk}): alle " + (f"{len(nu_)} " if nu_ else "") + "aanbiedingen"
             desc = (f"De Nettorama folder van week {_wk} als lijst: {len(nu_)} aanbiedingen" + (f", zoals {beste['n']} voor {eur(beste['p'])}" if beste else "") + ". Met prijs per kilo en vergeleken met andere supermarkten. Elke week vernieuwd.")
             h1 = f"Nettorama folder en aanbiedingen deze week (week {_wk})"
         lead = (f"<span id=\"cnt\">{len(nu_)}</span> acties van {esc(nm)}, de grootste korting eerst." + (f" Plus {len(straks)} acties die binnenkort beginnen." if straks else "")
                 + (f" Wij vergelijken elke actie met de andere supermarkten: <b>{n_top}</b> {'is' if n_top == 1 else 'zijn'} de laagste prijs per kilo van allemaal" + (f", bij {n_let} is een vergelijkbaar product zonder actie al goedkoper" if n_let else "") + "." if n_top or n_let else ""))
+        if not nu_ and cur != "nettorama":
+            lead = f"De acties van {esc(nm)} staan hier normaal elke dag bijgewerkt, met de grootste korting eerst en per actie of het elders goedkoper is." + (f" Wel al bekend: {len(straks)} acties die binnenkort beginnen." if straks else "")
     else:
-        title = f"Supermarkt aanbiedingen week {datetime.date.fromisoformat(VANDAAG).isocalendar()[1]}: {len(nu_)} acties bij {len(winkels_o)} winkels"
-        desc = f"De aanbiedingen van {', '.join(NAMEN[s] for s in winkels_o[:-1])} en {NAMEN[winkels_o[-1]]} op één plek, de grootste korting eerst. Prijzen van {DATUM}." if winkels_o else "Supermarktaanbiedingen van deze week."
+        _met = [s_ for s_ in winkels_o if any(o["s"] == s_ for o in nu_)]  # alleen winkels met acties tellen mee
+        title = f"Supermarkt aanbiedingen week {datetime.date.fromisoformat(VANDAAG).isocalendar()[1]}: {len(nu_)} acties bij {len(_met)} winkels"
+        desc = f"De aanbiedingen van {', '.join(NAMEN[s] for s in _met[:-1])} en {NAMEN[_met[-1]]} op één plek, de grootste korting eerst. Prijzen van {DATUM}." if len(_met) > 1 else "Supermarktaanbiedingen van deze week."
         h1 = "Alle supermarktaanbiedingen van deze week"
-        lead = f"<span id=\"cnt\">{len(nu_)}</span> acties van {len(winkels_o)} supermarkten. Eerst de beste aanbiedingen, daarna alles met de grootste korting bovenaan."
+        lead = f"<span id=\"cnt\">{len(nu_)}</span> acties van {len(_met)} supermarkten. Eerst de beste aanbiedingen, daarna alles met de grootste korting bovenaan."
     cnt = {}
     for o in nu_: cnt[o.get("c") or "Overig"] = cnt.get(o.get("c") or "Overig", 0) + 1
     # De aanbiedingen zijn ingedeeld in de hoofdgroepen (groepen.json), niet in de subcategorieën.
@@ -694,6 +711,11 @@ def offers_page(cur, lst):
     if cur == "nettorama":
         beste_html = ('<p class="note kort">Nettorama heeft alleen een folder; wij zetten de acties hier als lijst, met prijs per kilo. Nieuwe folder: vrijdag vanaf 17.00 uur.'
                       + ('' if nu_ else ' <b>De acties van deze week worden nu uitgelezen en staan hier binnenkort.</b>') + '</p>') + beste_html
+    if cur and cur != "nettorama" and not nu_:
+        _fl = WINKEL_FOLDER.get(cur)
+        beste_html = ('<p class="note kort"><b>De aanbiedingen van ' + esc(NAMEN[cur]) + ' konden we de laatste dagen niet ophalen.</b> We werken eraan. '
+                      + (f'Bekijk ze zolang <a href="{_fl}" rel="nofollow noopener" target="_blank">op de site van {esc(NAMEN[cur])}</a>, of ' if _fl else 'Je kunt wel ')
+                      + 'vergelijk <a href="/goedkoopste-supermarkt/">de gewone prijzen</a> en <a href="/aanbiedingen/">de acties van de andere supermarkten</a>.</p>') + beste_html
     # Aanbiedingen direct in beeld: winkel- en categoriekeuze ingeklapt erboven, uitleg (Nettorama) eronder.
     _uitleg = beste_html if cur == "nettorama" and nu_ else ""
     if _uitleg: beste_html = ""

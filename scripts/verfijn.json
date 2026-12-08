@@ -881,7 +881,8 @@
   "thee",
   "drank",
   "ijs",
-  "sinaasappel"
+  "sinaasappel",
+  "mango"
  ],
  "paddenstoelen": [
   "risotto",
@@ -1445,7 +1446,8 @@
   "tonic"
  ],
  "safari": [
-  "nuggets"
+  "nuggets",
+  "taksi"
  ],
  "witte chocolade": [
   "roomijsjes",
@@ -1969,5 +1971,58 @@
  "kipshoarma": [
   "wrap",
   "pizza"
+ ],
+ "ansjovis": [
+  "olijven",
+  "olijf"
+ ],
+ "wasabi": [
+  "patatas",
+  "fritas",
+  "chips",
+  "noten",
+  "pinda",
+  "crackers",
+  "mayo",
+  "zeewier"
+ ],
+ "ras el hanout": [
+  "hoemoes",
+  "humus"
+ ],
+ "italiaanse kruiden": [
+  "salami",
+  "worst",
+  "kaas"
+ ],
+ "koriander": [
+  "naan",
+  "hummus",
+  "hoemoes"
+ ],
+ "saus mix": [
+  "pedigree",
+  "hond",
+  "whiskas",
+  "kat"
+ ],
+ "espresso": [
+  "ijskoffie",
+  "latte",
+  "tripleshot",
+  "martini",
+  "concentrate",
+  "drink"
+ ],
+ "rum": [
+  "vla",
+  "rozijn",
+  "pear",
+  "cola",
+  "rozijnen"
+ ],
+ "butter chicken": [
+  "tilda",
+  "rijst"
  ]
 }
