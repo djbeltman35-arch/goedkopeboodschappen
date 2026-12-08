@@ -1928,7 +1928,16 @@
   "sheba",
   "whiskas",
   "wild",
-  "zalm"
+  "zalm",
+  "met",
+  "luxe",
+  "adult",
+  "puppy",
+  "rund",
+  "kitchen",
+  "topping",
+  "kalkoen",
+  "400"
  ],
  "jonge kaas": [
   "belegen"
@@ -2024,5 +2033,17 @@
  "butter chicken": [
   "tilda",
   "rijst"
+ ],
+ "zalmfilet": [
+  "schotel",
+  "westland"
+ ],
+ "gourmetschotel": [
+  "plantaardig",
+  "vega"
+ ],
+ "oliebollen": [
+  "koopmans",
+  "mix"
  ]
 }

@@ -2278,7 +2278,7 @@ if len(KERST) >= 3:
     _hoev = lambda t: f"{str(_kq[t][0]).replace('.', ',')} {'liter' if _kq[t][1] == 'l' else 'kilo' if _kq[t][1] == 'kg' else 'stuks'}"
     _rijen = "".join(f'<tr><td>{i + 1}</td><td><a href="/supermarkt/{stores[r["si"]]["id"]}/">{esc(nm(r["si"]))}</a></td><td class="p">{tag(r["tot"])}</td><td>{"goedkoopst" if i == 0 else "+ " + eur(r["tot"] - _kw["tot"])}</td></tr>' for i, r in enumerate(KERST))
     _inh = "".join(f'<li>{esc(cap({"pate": "paté"}.get(t, t)))} ({_hoev(t)}): {esc(p[1])}, {eur(c)}</li>' for t, c, p, _ in _kw["regels"])
-    _KM = (f'<h2>Ons kerstmandje: kerstdiner voor 4 personen</h2>'
+    _KM = (f'<h2 id="kerstmandje">Ons kerstmandje: kerstdiner voor 4 personen</h2>'
            f'<p>{len(KERSTTERMEN)} vaste kerstboodschappen, van soep en pasteitjes tot zalm, cava en glühwein. Meerdere keren per week opnieuw doorgerekend bij {len(KERST)} supermarkten, steeds met het goedkoopste vergelijkbare product. Aanbiedingen tellen mee.</p>'
            f'<div class="tblwrap"><table class="ptable"><thead><tr><th>#</th><th>Supermarkt</th><th>Kerstmandje</th><th>Verschil</th></tr></thead><tbody>{_rijen}</tbody></table></div>'
            f'<p>Bij {esc(nm(_kw["si"]))} betaal je {eur(_kd["tot"] - _kw["tot"])} minder dan bij {esc(nm(_kd["si"]))}. Per persoon is dat vanaf {eur(_kw["tot"] / 4)}.</p>'
@@ -2302,16 +2302,37 @@ if len(KERST) >= 3:
                 "Daaronder alle kersthapjes, gourmet, wild en bubbels per supermarkt.")
     _KM_FAQ = ((f"Wat kost een kerstdiner voor 4 personen?", f"Ons kerstmandje met {len(KERSTTERMEN)} vaste boodschappen (soep, paté, pasteitjes met ragout, zalm, kipfilet, krieltjes, appelmoes, slagroom, cava en glühwein) kost op {DATUM} {eur(_kw['tot'])} bij {nm(_kw['si'])}, dat is {eur(_kw['tot'] / 4)} per persoon. Bij {nm(_kd['si'])} kost hetzelfde mandje {eur(_kd['tot'])}."),
                ("Welke supermarkt is het goedkoopst met kerst?", f"Voor ons kerstmandje is dat op {DATUM} {nm(_kw['si'])} ({eur(_kw['tot'])}), gevolgd door {nm(KERST[1]['si'])} ({eur(KERST[1]['tot'])}) en {nm(KERST[2]['si'])} ({eur(KERST[2]['tot'])}). De volgorde kan elke dag veranderen door aanbiedingen."))
+# Kerstmenu: feestelijke hoofdgerechten uit de complete maaltijden (recept op de originele site), met de goedkoopste supermarkt.
+_KH = ["stoofvlees", "hachee-met-rode-kool", "runderstoof-spek-knolselderij", "procureur-stoofschotel", "kogelbiefstuk-romige-aardappeltjes",
+       "kalkoenfilet-groene-groenten", "zalm-broccoli-krieltjes", "varkenshaas-pasta-pesto", "vegan-linzenstoof-spinazie"]
+_kh = [m for s_ in _KH for m in MAAL if m["slug"] == s_ and m.get("rang")]
+_KERSTMENU = ('<h2>Kerstmenu: feestelijke hoofdgerechten met prijs</h2>'
+              '<p>Wat kost het hoofdgerecht voor 4 personen? Per gerecht de goedkoopste supermarkt, met alle ingrediënten doorgerekend. Het recept staat op de originele receptensite.</p>'
+              '<ul class="links">' + "".join(f'<li><a href="/maaltijden/{m["slug"]}/"><b>{esc(m["naam"])}</b></a> <span class="sub">{eur(m["rang"][0][1]["tot"])} voor 4 personen bij {esc(nm(m["rang"][0][0]))}'
+                                             + "".join(f', {eur(r_[1]["tot"])} bij {esc(nm(r_[0]))}' for r_ in [r_ for r_ in m["rang"][1:] if stores[r_[0]]["id"] not in BIO_WINKELS][-1:]) + '</span></li>' for m in _kh) + '</ul>'
+              '<p class="note">Voorgerecht en dessert: tomatensoep, pasteitjes met ragout en slagroom zitten in <a href="#kerstmandje">ons kerstmandje</a> hierboven. '
+              'Meer gerechten: <a href="/maaltijden/">alle complete maaltijden</a> · <a href="/maaltijden/weekmenu/">goedkoop weekmenu</a>.</p>') if len(_kh) >= 3 else (
+              '<h2>Kerstmenu met prijs per supermarkt</h2><p>Liever een compleet menu? Bekijk de <a href="/maaltijden/">complete maaltijden</a> of het <a href="/maaltijden/weekmenu/">goedkope weekmenu</a> met boodschappenlijst.</p>')
+_kerstdag = datetime.date(_KJ, 12, 25); _nog = (_kerstdag - datetime.date.fromisoformat(VANDAAG)).days
+_KM_LEAD_NU = (_KM_LEAD + (f" Nog {_nog} dagen tot kerst." if 1 < _nog <= 40 else " Morgen is het kerst." if _nog == 1 else "")) if _KM_LEAD else ""
+# Gourmetten per persoon: uitgerekend met de goedkoopste gourmetschotel van vandaag (150 tot 200 gram vlees per persoon).
+_gs = PICKED.get("gourmetschotel")
+_gpk = vgl_unit(_gs[0][1]) if _gs and vgl_eh(_gs[0][1]) == "kg" and id(_gs[0][1]) not in SLECHT.get("gourmetschotel", ()) else None
+_GOURMET_A = ((f"Reken op 150 tot 200 gram vlees per persoon. De voordeligste gourmetschotel kost op {DATUM} {eur(_gpk)} per kilo bij {nm(_gs[0][0])}; "
+               f"dat is {eur(_gpk * .15)} tot {eur(_gpk * .2)} per persoon. Daar komen sauzen, stokbrood en salade nog bij.") if _gpk else
+              "Reken op 150 tot 200 gram vlees per persoon. Hierboven zie je per supermarkt de voordeligste gourmetschotel, met de prijs per kilo.")
 seizoenpagina("/kerst/", "Kerst", f"Kerstboodschappen {_KJ}: kerstdiner en kersthapjes per supermarkt vergelijken",
     f"Kerstboodschappen {_KJ}: goedkoop kerstdiner per supermarkt",
     "Gourmetschotels, rollade, hertenbiefstuk, kaasfondue, zalm, garnalen, kerststol en bubbels bij alle supermarkten naast elkaar.",
     ["gourmetschotel", "rollade", "hertenbiefstuk", "kaasfondue", "zalmfilet", "garnalen", "paté", "kerststol", "amandelstaaf", "oliebollen", "appelflappen",
      "champagne", "cava", "prosecco", "glühwein", "advocaat"],
     ["kerst", "gourmet", "fondue", "rollade", "hert", "wild", "kalkoen", "stol", "champagne", "cava", "prosecco", "glühwein", "oliebol"],
-    [("Wat kost gourmetten per persoon?", "Een gourmetschotel kost bij de supermarkt meestal tussen de 4 en 8 euro per persoon. Hierboven zie je per supermarkt de voordeligste schotel."),
-     ("Wanneer komen de kerstaanbiedingen?", "De meeste supermarkten starten de kerstacties in de weken voor kerst; de grootste kortingen op vlees, vis en drank zie je meestal in de laatste week. Deze pagina werkt dagelijks bij.")],
-    boven=_KM, lead_extra=_KM_LEAD, faq_voor=_KM_FAQ,
-    extra='<h2>Kerstmenu met prijs per supermarkt</h2><p>Liever een compleet menu? Bekijk de <a href="/maaltijden/">complete maaltijden</a> of het <a href="/maaltijden/weekmenu/">goedkope weekmenu</a> met boodschappenlijst.</p>')
+    [("Wat kost gourmetten per persoon?", _GOURMET_A),
+     ("Wanneer komen de kerstaanbiedingen?", "De meeste supermarkten starten de kerstacties in de weken voor kerst; de grootste kortingen op vlees, vis en drank zie je meestal in de laatste week. Deze pagina werkt dagelijks bij."),
+     ("Wanneer kun je kerstboodschappen het beste doen?", "Houdbare dingen (wijn, cava, blikken, paté, kerststol) kun je nu al kopen als ze in de aanbieding zijn. Vlees, vis en verse groente koop je liever pas een paar dagen voor kerst; in de laatste week voor kerst is het in de winkel vaak het drukst."),
+     (f"Zijn supermarkten open met kerst {_KJ}?", f"Eerste kerstdag ({kortdag(_kerstdag.isoformat())}) en tweede kerstdag zijn veel supermarkten dicht of korter open, maar steeds meer filialen zijn wel open. Dat verschilt per winkel en per gemeente; kijk in de winkelzoeker op de site van je eigen supermarkt. Op kerstavond sluiten veel winkels eerder.")],
+    boven=_KM, lead_extra=_KM_LEAD_NU, faq_voor=_KM_FAQ,
+    extra=_KERSTMENU)
 # Jaartal van de jaarwisseling (in januari nog de vorige): mensen zoeken op "oud en nieuw 2026", "oliebollen 2026".
 _OJ = datetime.date.fromisoformat(VANDAAG).year - (1 if VANDAAG[5:7] == "01" else 0)
 seizoenpagina("/oud-en-nieuw/", "Oud en nieuw", f"Oud en nieuw {_OJ}: oliebollen, champagne en krat bier vergelijken",
