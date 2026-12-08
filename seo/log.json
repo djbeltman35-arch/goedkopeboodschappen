@@ -432,5 +432,47 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "prestaties: boodschappenvergelijk.nl home 97, bespaarvriend.nl home 99 en huurtoeslag-2027 99, stroomwekker.eu home 99 en gasprijs-vandaag 99; /zo-vergelijken-wij, /categorie, /zorgverzekering-overstappen, /stroomprijs-vandaag 100. Toegankelijkheid, best practices en SEO overal 100"
+ },
+ {
+  "datum": "2026-12-08",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "1-7 dec ~1.175 credits voor deze drie repo's (tot 6 dec ~1.100, daarna 5 deploys) + euroroadrules 2; sinds 6 dec max. 1 deploy per repo per dag: slechtste geval eind december ~2.300-2.400",
+  "resultaat": "onder 2.700: naar main gepusht (goedkopeboodschappen, bespaarvriend) en de dagelijkse deploy met de hand gestart (zou vandaag toch draaien); stroomwekker geen wijziging, niet gepusht"
+ },
+ {
+  "datum": "2026-12-08",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (30 nov-6 dec tegen 23-29 nov)",
+  "waarom": "boodschappenvergelijk.nl klikken 20 tegen 71 (-72%), vertoningen 292 tegen 390 (-25%): merkzoekopdrachten na mediapiek; bespaarvriend.nl vertoningen 3.116 tegen 15.427 (-80%), klikken 28 tegen 72: elektronica verhuisd 1 dec + overige pagina's sinds 2 dec 38-69/dag; stroomwekker.eu 0-4 vertoningen/dag",
+  "resultaat": "Googlebot (smartphone) 200 op home, robots.txt en sitemap van alle drie, geen noindex; stroomwekker alle 27 sitemap-adressen 200 met juiste canonical; geen siteprobleem"
+ },
+ {
+  "datum": "2026-12-08",
+  "site": "bespaarvriend.nl",
+  "wat": "Kindgebonden budget, toeslagen, zorgtoeslag, kennisbank vermogensgrens: deadline '8 december' tijdsbestendig ('zo snel mogelijk doorgeven'; wat vóór 8 december is doorgegeven zit in het voorschot); blokjes '8 dec' vervangen door vermogensgrenzen van de site; homepagetegel 'Minder boven € 61.917'",
+  "waarom": "de deadline verloopt vandaag; morgen zou de site een verlopen datum als advies tonen",
+  "resultaat": "gebouwd, 390 px/JSON-LD/geen JS-fouten (NL, EN, AR, PL), sitemap 1.086 = 1.086; Lighthouse lokaal gelijk/beter; live"
+ },
+ {
+  "datum": "2026-12-08",
+  "site": "bespaarvriend.nl",
+  "wat": "Alle 58 ontbrekende vertaalsegmenten aangevuld (o.a. 45 titels na de titelwijziging van 7 dec, houtkachel, toeslagen) in en/pl/tr/uk/ar; paginadatums.json bijgewerkt (ook /houtkachel-stoken/)",
+  "waarom": "vertalingen liepen 58 segmenten achter; build waarschuwde voor houtkachelpagina zonder bijgewerkte datum",
+  "resultaat": "8.352/8.352 segmenten in alle talen, 0 afgekeurd; live"
+ },
+ {
+  "datum": "2026-12-08",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Sjabloon /aanbiedingen/<winkel>/volgende-week/ (10 winkels): veelgestelde vragen + FAQPage-JSON-LD (wanneer beginnen de nieuwe acties, afgeleid uit de einddatums; hoeveel acties al bekend + grootste korting; Lidl/Nettorama vaste winkelfeiten) en titel max. 60 tekens ('acties' i.p.v. 'aanbiedingen' als het te lang wordt)",
+  "waarom": "Bing 'aldi folder volgende week' 36 vertoningen; Google 'nieuwe folder dekamarkt', 'deka folder volgende week' op deze pagina's; DekaMarkt-titel was 62 tekens; pagina's hadden geen FAQ",
+  "resultaat": "gebouwd: sitemap gelijk, halfvolle melk 77 lijstknoppen, op lijst zetten en tegel Aanbiedingen werken, 390 px, JSON-LD geldig, geen JS-fouten; Lighthouse lokaal voor/na gelijk; live"
+ },
+ {
+  "datum": "2026-12-08",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "boodschappenvergelijk.nl home 99/100/100/100 (91/99/99), /zo-vergelijken-wij en /categorie 100; bespaarvriend.nl home en /zorgverzekering-overstappen 100, /huurtoeslag-2027 prestaties 96 (97/85/96; wisselende blokkeertijd, lokaal 96-99, Style & Layout ~500 ms door de grote gedeelde CSS); stroomwekker.eu home 99 (FCP 1,6-1,9 s), /gasprijs-vandaag en /stroomprijs-vandaag 100. Toegankelijkheid, best practices en SEO overal 100"
  }
 ]
