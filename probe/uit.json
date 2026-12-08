@@ -1,900 +1,151 @@
 {
- "st": 200,
- "heeft": true,
- "len": 19747,
- "n": 135,
+ "log": "dirk {\"ok\":true,\"aanbiedingen\":442,\"tijd\":\"2026-12-08T10:07:47.562Z\",\"sec\":2}\nklaar: 6810 aanbiedingen, Aldi-assortiment niet bijgewerkt\ncategorieën {\"Groente en aardappelen\":305,\"Fruit\":228,\"Soep, conserven en bakken\":256,\"Sauzen, olie en kruiden\":265,\"Zuivel en eieren\":197,\"Pasta, rijst en wereldkeuken\":168,\"Koek en snoep\":411,\"Huishouden\":475,\"Vleeswaren en tapas\":177,\"Brood en ontbijt\":253,\"Vlees en vis\":342,\"Overig\":1031,\"Broodbeleg\":110,\"Verzorging en baby\":728,\"Kaas\":196,\"Koffie en thee\":409,\"Frisdrank en sap\":365,\"Chips en noten\":231,\"Bier en wijn\":497,\"Diepvries\":112,\"Huisdieren\":54}\n",
+ "status": {
+  "ok": true,
+  "aanbiedingen": 442,
+  "tijd": "2026-12-08T10:07:47.562Z",
+  "sec": 2
+ },
+ "n": 442,
  "voorbeeld": [
   {
-   "offerId": "01a22ba8-282d-7a07-a041-590fe8828e9d",
-   "promotionId": "174218",
-   "description": "Bistro minikrieltjes",
-   "packagingDescription": "Zak 700 gram.",
-   "bannerText": null,
-   "minPrice": 1.35,
-   "maxPrice": 0,
-   "actionPrice": 0.99,
-   "elsewherePrice": null,
-   "imageFilename": "offers/43625eaf-00b4-4141-b1bd-460310171401.png",
-   "disclaimerStartDate": "2026-12-02",
-   "disclaimerEndDate": "2026-12-08",
-   "embargoDate": "2026-11-27T18:00:00.000+01:00",
-   "articles": [
-    {
-     "productId": 113449,
-     "offerPrice": 0.99,
-     "normalPrice": 1.35,
-     "productInformation": {
-      "headerText": "1 de Beste Bistro minikrieltjes",
-      "packaging": "700 g",
-      "image": "artikelen/208581_1_472577_638695029572253027.png",
-      "brand": "1 de Beste",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Aardappelen",
-      "logos": [
-       {
-        "description": "1 DE BESTE (VERSIE 2018) ",
-        "image": "logos/81054b94-68db-4d5d-9ca0-392e8070401e.png",
-        "position": 99
-       },
-       {
-        "description": "NUTRI-SCORE C = GEEL",
-        "image": "logos/0653e3f9-8265-4171-9ac0-1492f7ff1c9f.png",
-        "position": 99
-       }
-      ]
-     }
-    }
-   ],
-   "products": [
-    {
-     "productId": 113449,
-     "offerPrice": 0.99,
-     "normalPrice": 1.35,
-     "productInformation": {
-      "headerText": "1 de Beste Bistro minikrieltjes",
-      "packaging": "700 g",
-      "image": "artikelen/208581_1_472577_638695029572253027.png",
-      "brand": "1 de Beste",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Aardappelen",
-      "logos": [
-       {
-        "description": "1 DE BESTE (VERSIE 2018) ",
-        "image": "logos/81054b94-68db-4d5d-9ca0-392e8070401e.png",
-        "position": 99
-       },
-       {
-        "description": "NUTRI-SCORE C = GEEL",
-        "image": "logos/0653e3f9-8265-4171-9ac0-1492f7ff1c9f.png",
-        "position": 99
-       }
-      ]
-     }
-    }
-   ]
+   "s": "dirk",
+   "n": "1 de Beste Bistro minikrieltjes",
+   "sz": "700 g",
+   "p": 0.99,
+   "was": 1.35,
+   "lbl": null,
+   "u": "https://www.dirk.nl/boodschappen/x/x/1-de-beste-bistro-minikrieltjes/113449",
+   "t": "2026-12-08",
+   "k": "113449",
+   "pp": 1.41,
+   "eh": "kg",
+   "c": "Groente en aardappelen"
   },
   {
-   "offerId": "01a22ba8-282d-7e5d-aaf7-7d82158f726e",
-   "promotionId": "173275",
-   "description": "Hak groente of appelmoes",
-   "packagingDescription": "Pot 330 - 370 gram.",
-   "bannerText": "STUNTPRIJS",
-   "minPrice": 1.85,
-   "maxPrice": 2.85,
-   "actionPrice": 0.89,
-   "elsewherePrice": null,
-   "imageFilename": "offers/fea2e823-3942-4c85-8ad4-7af0237df810.png",
-   "disclaimerStartDate": "2026-12-02",
-   "disclaimerEndDate": "2026-12-08",
-   "embargoDate": "2026-11-27T18:00:00.000+01:00",
-   "articles": [
-    {
-     "productId": 59498,
-     "offerPrice": 0.89,
-     "normalPrice": 2.19,
-     "productInformation": {
-      "headerText": "Hak Rode kool met stukjes appel",
-      "packaging": "355 g",
-      "image": "artikelen/413096_2026-12-08_03-04-40-174_cf9c0a13-ada2-4858-b915-8cc353e5d5aa.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5526,
-     "offerPrice": 0.89,
-     "normalPrice": 1.85,
-     "productInformation": {
-      "headerText": "Hak Sperziebonen fijn gebroken",
-      "packaging": "340 g",
-      "image": "artikelen/335710_2026-12-08_03-01-08-156_d237e13d-2fc8-46c3-b27d-6eb79dcdd9aa.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 3111,
-     "offerPrice": 0.89,
-     "normalPrice": 1.99,
-     "productInformation": {
-      "headerText": "Hak Appelmoes extra kwaliteit",
-      "packaging": "355 g",
-      "image": "artikelen/226244_2026-12-08_03-03-31-215_08156a0b-8f68-4417-a991-b5138c0d6493.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Fruitconserven",
-      "logos": []
-     }
-    },
-    {
-     "productId": 13056,
-     "offerPrice": 0.89,
-     "normalPrice": 1.87,
-     "productInformation": {
-      "headerText": "Hak Hollandse bruine bonen",
-      "packaging": "370 g",
-      "image": "artikelen/366482_2026-12-08_03-02-25-970_952fb66c-21e0-4591-9db7-f02b607be380.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5332,
-     "offerPrice": 0.89,
-     "normalPrice": 1.95,
-     "productInformation": {
-      "headerText": "Hak Doperwtjes met worteltjes extra fijn",
-      "packaging": "350 g",
-      "image": "artikelen/67437_1_333808_638305525661772240.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5326,
-     "offerPrice": 0.89,
-     "normalPrice": 2.35,
-     "productInformation": {
-      "headerText": "Hak Witte bonen in tomatensaus",
-      "packaging": "360 g",
-      "image": "artikelen/333800_2026-12-08_03-01-19-573_f11edde1-eed8-4275-8a79-5edb41caab6b.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": []
-     }
-    },
-    {
-     "productId": 5330,
-     "offerPrice": 0.89,
-     "normalPrice": 2.35,
-     "productInformation": {
-      "headerText": "Hak Doperwten extra fijn",
-      "packaging": "350 g",
-      "image": "artikelen/67435_1_333806_638305525650410894.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5323,
-     "offerPrice": 0.89,
-     "normalPrice": 2.19,
-     "productInformation": {
-      "headerText": "Hak Rabarbercompote",
-      "packaging": "360 g",
-      "image": "artikelen/333795_2026-12-08_03-04-02-886_334d3c3e-06ef-4056-be23-c937387858c1.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Fruitconserven",
-      "logos": []
-     }
-    },
-    {
-     "productId": 9906,
-     "offerPrice": 0.89,
-     "normalPrice": 2.35,
-     "productInformation": {
-      "headerText": "Hak Rode bieten sticks zoetzuur",
-      "packaging": "355 g",
-      "image": "artikelen/143681_1_362845_638436898207429335.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 6363,
-     "offerPrice": 0.89,
-     "normalPrice": 2.85,
-     "productInformation": {
-      "headerText": "Hak Spinazie met room",
-      "packaging": "345 g",
-      "image": "artikelen/229322_1_344810_638859207548642865.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 66472,
-     "offerPrice": 0.89,
-     "normalPrice": 2.29,
-     "productInformation": {
-      "headerText": "Hak Rode kool met stukjes peer en kaneel",
-      "packaging": "355 g",
-      "image": "artikelen/198335_1_413104_638602590542939834.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5654,
-     "offerPrice": 0.89,
-     "normalPrice": 1.99,
-     "productInformation": {
-      "headerText": "Hak Rode bieten schijven",
-      "packaging": "355 g",
-      "image": "artikelen/178828_1_337481_638399586503153437.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 3109,
-     "offerPrice": 0.89,
-     "normalPrice": 2.19,
-     "productInformation": {
-      "headerText": "Hak Appelmoes met een vleugje kaneel",
-      "packaging": "360 g",
-      "image": "artikelen/67383_1_226240_638305525523782386.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Fruitconserven",
-      "logos": []
-     }
-    },
-    {
-     "productId": 5328,
-     "offerPrice": 0.89,
-     "normalPrice": 1.95,
-     "productInformation": {
-      "headerText": "Hak Kapucijners",
-      "packaging": "365 g",
-      "image": "artikelen/67433_1_333802_638305525639868151.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 18898,
-     "offerPrice": 0.89,
-     "normalPrice": 2.29,
-     "productInformation": {
-      "headerText": "Hak Gesneden bonen",
-      "packaging": "340 g",
-      "image": "artikelen/238503_1_376366_638895711167921996.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5525,
-     "offerPrice": 0.89,
-     "normalPrice": 2.45,
-     "productInformation": {
-      "headerText": "Hak Malse veldertjes",
-      "packaging": "355 g",
-      "image": "artikelen/238465_1_335709_638895594997797314.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 95057,
-     "offerPrice": 0.89,
-     "normalPrice": 2.35,
-     "productInformation": {
-      "headerText": "Hak Spinazie",
-      "packaging": "330 g",
-      "image": "artikelen/452153_2026-12-03_14-40-03-101_0f3828dd-c61c-4f90-9db2-ff71dee7dd98.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 59650,
-     "offerPrice": 0.89,
-     "normalPrice": 1.99,
-     "productInformation": {
-      "headerText": "Hak Rode kool",
-      "packaging": "355 g",
-      "image": "artikelen/67410_1_413092_638305527213839512.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5333,
-     "offerPrice": 0.89,
-     "normalPrice": 1.87,
-     "productInformation": {
-      "headerText": "Hak Wortelen extra fijn",
-      "packaging": "350 g",
-      "image": "artikelen/67391_1_333809_638305525671324691.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 7011,
-     "offerPrice": 0.89,
-     "normalPrice": 1.99,
-     "productInformation": {
-      "headerText": "Hak Witte bonen",
-      "packaging": "365 g",
-      "image": "artikelen/67397_1_350233_638305525802715869.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": []
-     }
-    }
-   ],
-   "products": [
-    {
-     "productId": 59498,
-     "offerPrice": 0.89,
-     "normalPrice": 2.19,
-     "productInformation": {
-      "headerText": "Hak Rode kool met stukjes appel",
-      "packaging": "355 g",
-      "image": "artikelen/413096_2026-12-08_03-04-40-174_cf9c0a13-ada2-4858-b915-8cc353e5d5aa.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5526,
-     "offerPrice": 0.89,
-     "normalPrice": 1.85,
-     "productInformation": {
-      "headerText": "Hak Sperziebonen fijn gebroken",
-      "packaging": "340 g",
-      "image": "artikelen/335710_2026-12-08_03-01-08-156_d237e13d-2fc8-46c3-b27d-6eb79dcdd9aa.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 3111,
-     "offerPrice": 0.89,
-     "normalPrice": 1.99,
-     "productInformation": {
-      "headerText": "Hak Appelmoes extra kwaliteit",
-      "packaging": "355 g",
-      "image": "artikelen/226244_2026-12-08_03-03-31-215_08156a0b-8f68-4417-a991-b5138c0d6493.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Fruitconserven",
-      "logos": []
-     }
-    },
-    {
-     "productId": 13056,
-     "offerPrice": 0.89,
-     "normalPrice": 1.87,
-     "productInformation": {
-      "headerText": "Hak Hollandse bruine bonen",
-      "packaging": "370 g",
-      "image": "artikelen/366482_2026-12-08_03-02-25-970_952fb66c-21e0-4591-9db7-f02b607be380.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5332,
-     "offerPrice": 0.89,
-     "normalPrice": 1.95,
-     "productInformation": {
-      "headerText": "Hak Doperwtjes met worteltjes extra fijn",
-      "packaging": "350 g",
-      "image": "artikelen/67437_1_333808_638305525661772240.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5326,
-     "offerPrice": 0.89,
-     "normalPrice": 2.35,
-     "productInformation": {
-      "headerText": "Hak Witte bonen in tomatensaus",
-      "packaging": "360 g",
-      "image": "artikelen/333800_2026-12-08_03-01-19-573_f11edde1-eed8-4275-8a79-5edb41caab6b.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": []
-     }
-    },
-    {
-     "productId": 5330,
-     "offerPrice": 0.89,
-     "normalPrice": 2.35,
-     "productInformation": {
-      "headerText": "Hak Doperwten extra fijn",
-      "packaging": "350 g",
-      "image": "artikelen/67435_1_333806_638305525650410894.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5323,
-     "offerPrice": 0.89,
-     "normalPrice": 2.19,
-     "productInformation": {
-      "headerText": "Hak Rabarbercompote",
-      "packaging": "360 g",
-      "image": "artikelen/333795_2026-12-08_03-04-02-886_334d3c3e-06ef-4056-be23-c937387858c1.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Fruitconserven",
-      "logos": []
-     }
-    },
-    {
-     "productId": 9906,
-     "offerPrice": 0.89,
-     "normalPrice": 2.35,
-     "productInformation": {
-      "headerText": "Hak Rode bieten sticks zoetzuur",
-      "packaging": "355 g",
-      "image": "artikelen/143681_1_362845_638436898207429335.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 6363,
-     "offerPrice": 0.89,
-     "normalPrice": 2.85,
-     "productInformation": {
-      "headerText": "Hak Spinazie met room",
-      "packaging": "345 g",
-      "image": "artikelen/229322_1_344810_638859207548642865.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 66472,
-     "offerPrice": 0.89,
-     "normalPrice": 2.29,
-     "productInformation": {
-      "headerText": "Hak Rode kool met stukjes peer en kaneel",
-      "packaging": "355 g",
-      "image": "artikelen/198335_1_413104_638602590542939834.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5654,
-     "offerPrice": 0.89,
-     "normalPrice": 1.99,
-     "productInformation": {
-      "headerText": "Hak Rode bieten schijven",
-      "packaging": "355 g",
-      "image": "artikelen/178828_1_337481_638399586503153437.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 3109,
-     "offerPrice": 0.89,
-     "normalPrice": 2.19,
-     "productInformation": {
-      "headerText": "Hak Appelmoes met een vleugje kaneel",
-      "packaging": "360 g",
-      "image": "artikelen/67383_1_226240_638305525523782386.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Fruitconserven",
-      "logos": []
-     }
-    },
-    {
-     "productId": 5328,
-     "offerPrice": 0.89,
-     "normalPrice": 1.95,
-     "productInformation": {
-      "headerText": "Hak Kapucijners",
-      "packaging": "365 g",
-      "image": "artikelen/67433_1_333802_638305525639868151.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 18898,
-     "offerPrice": 0.89,
-     "normalPrice": 2.29,
-     "productInformation": {
-      "headerText": "Hak Gesneden bonen",
-      "packaging": "340 g",
-      "image": "artikelen/238503_1_376366_638895711167921996.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5525,
-     "offerPrice": 0.89,
-     "normalPrice": 2.45,
-     "productInformation": {
-      "headerText": "Hak Malse veldertjes",
-      "packaging": "355 g",
-      "image": "artikelen/238465_1_335709_638895594997797314.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 95057,
-     "offerPrice": 0.89,
-     "normalPrice": 2.35,
-     "productInformation": {
-      "headerText": "Hak Spinazie",
-      "packaging": "330 g",
-      "image": "artikelen/452153_2026-12-03_14-40-03-101_0f3828dd-c61c-4f90-9db2-ff71dee7dd98.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 59650,
-     "offerPrice": 0.89,
-     "normalPrice": 1.99,
-     "productInformation": {
-      "headerText": "Hak Rode kool",
-      "packaging": "355 g",
-      "image": "artikelen/67410_1_413092_638305527213839512.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 5333,
-     "offerPrice": 0.89,
-     "normalPrice": 1.87,
-     "productInformation": {
-      "headerText": "Hak Wortelen extra fijn",
-      "packaging": "350 g",
-      "image": "artikelen/67391_1_333809_638305525671324691.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": [
-       {
-        "description": "Planet proof",
-        "image": "logos/6257fbfa-2afa-4d40-bf19-c5a8037652a5.png",
-        "position": 99
-       }
-      ]
-     }
-    },
-    {
-     "productId": 7011,
-     "offerPrice": 0.89,
-     "normalPrice": 1.99,
-     "productInformation": {
-      "headerText": "Hak Witte bonen",
-      "packaging": "365 g",
-      "image": "artikelen/67397_1_350233_638305525802715869.png",
-      "brand": "Hak",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Groenteconserven",
-      "logos": []
-     }
-    }
-   ]
+   "s": "dirk",
+   "n": "Hak Rode kool met stukjes appel",
+   "sz": "355 g",
+   "p": 0.89,
+   "was": 2.19,
+   "lbl": "Stuntprijs",
+   "u": "https://www.dirk.nl/boodschappen/x/x/hak-rode-kool-met-stukjes-appel/59498",
+   "t": "2026-12-08",
+   "k": "59498",
+   "pp": 2.51,
+   "eh": "kg",
+   "c": "Fruit"
   },
   {
-   "offerId": "01a22ba8-282e-7157-b2ee-94360a3ee544",
-   "promotionId": "175406",
-   "description": "Pruimen",
-   "packagingDescription": "Los.",
-   "bannerText": "500 GRAM",
-   "minPrice": 1.89,
-   "maxPrice": 0,
-   "actionPrice": 0.99,
-   "elsewherePrice": null,
-   "imageFilename": "offers/30574142-62b1-4fd4-b71e-5fd13c877d19.png",
-   "disclaimerStartDate": "2026-12-02",
-   "disclaimerEndDate": "2026-12-08",
-   "embargoDate": "2026-11-27T18:00:00.000+01:00",
-   "articles": [
-    {
-     "productId": 19672,
-     "offerPrice": 1.98,
-     "normalPrice": 3.78,
-     "productInformation": {
-      "headerText": "Pruimen los",
-      "packaging": "1 kg",
-      "image": "artikelen/218599_1_246550_638765985761506756.png",
-      "brand": "",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Fruit",
-      "logos": []
-     }
-    }
-   ],
-   "products": [
-    {
-     "productId": 19672,
-     "offerPrice": 1.98,
-     "normalPrice": 3.78,
-     "productInformation": {
-      "headerText": "Pruimen los",
-      "packaging": "1 kg",
-      "image": "artikelen/218599_1_246550_638765985761506756.png",
-      "brand": "",
-      "department": "Aardappelen, groente & fruit",
-      "webgroup": "Fruit",
-      "logos": []
-     }
-    }
-   ]
+   "s": "dirk",
+   "n": "Hak Sperziebonen fijn gebroken",
+   "sz": "340 g",
+   "p": 0.89,
+   "was": 1.85,
+   "lbl": "Stuntprijs",
+   "u": "https://www.dirk.nl/boodschappen/x/x/hak-sperziebonen-fijn-gebroken/5526",
+   "t": "2026-12-08",
+   "k": "5526",
+   "pp": 2.62,
+   "eh": "kg",
+   "c": "Groente en aardappelen"
+  },
+  {
+   "s": "dirk",
+   "n": "Hak Appelmoes extra kwaliteit",
+   "sz": "355 g",
+   "p": 0.89,
+   "was": 1.99,
+   "lbl": "Stuntprijs",
+   "u": "https://www.dirk.nl/boodschappen/x/x/hak-appelmoes-extra-kwaliteit/3111",
+   "t": "2026-12-08",
+   "k": "3111",
+   "pp": 2.51,
+   "eh": "kg",
+   "c": "Soep, conserven en bakken"
+  },
+  {
+   "s": "dirk",
+   "n": "Hak Hollandse bruine bonen",
+   "sz": "370 g",
+   "p": 0.89,
+   "was": 1.87,
+   "lbl": "Stuntprijs",
+   "u": "https://www.dirk.nl/boodschappen/x/x/hak-hollandse-bruine-bonen/13056",
+   "t": "2026-12-08",
+   "k": "13056",
+   "pp": 2.41,
+   "eh": "kg",
+   "c": "Groente en aardappelen"
+  },
+  {
+   "s": "dirk",
+   "n": "Hak Doperwtjes met worteltjes extra fijn",
+   "sz": "350 g",
+   "p": 0.89,
+   "was": 1.95,
+   "lbl": "Stuntprijs",
+   "u": "https://www.dirk.nl/boodschappen/x/x/hak-doperwtjes-met-worteltjes-extra-fijn/5332",
+   "t": "2026-12-08",
+   "k": "5332",
+   "pp": 2.54,
+   "eh": "kg",
+   "c": "Groente en aardappelen"
+  },
+  {
+   "s": "dirk",
+   "n": "Hak Witte bonen in tomatensaus",
+   "sz": "360 g",
+   "p": 0.89,
+   "was": 2.35,
+   "lbl": "Stuntprijs",
+   "u": "https://www.dirk.nl/boodschappen/x/x/hak-witte-bonen-in-tomatensaus/5326",
+   "t": "2026-12-08",
+   "k": "5326",
+   "pp": 2.47,
+   "eh": "kg",
+   "c": "Sauzen, olie en kruiden"
+  },
+  {
+   "s": "dirk",
+   "n": "Hak Doperwten extra fijn",
+   "sz": "350 g",
+   "p": 0.89,
+   "was": 2.35,
+   "lbl": "Stuntprijs",
+   "u": "https://www.dirk.nl/boodschappen/x/x/hak-doperwten-extra-fijn/5330",
+   "t": "2026-12-08",
+   "k": "5330",
+   "pp": 2.54,
+   "eh": "kg",
+   "c": "Groente en aardappelen"
   }
  ],
- "sleutels": [
-  "offerId",
-  "promotionId",
-  "description",
-  "packagingDescription",
-  "bannerText",
-  "minPrice",
-  "maxPrice",
-  "actionPrice",
-  "elsewherePrice",
-  "imageFilename",
-  "disclaimerStartDate",
-  "disclaimerEndDate",
-  "embargoDate",
-  "articles",
-  "products"
- ]
+ "eind": [
+  "2026-12-08",
+  "2026-12-12"
+ ],
+ "cats": {
+  "Groente en aardappelen": 25,
+  "Fruit": 16,
+  "Soep, conserven en bakken": 13,
+  "Sauzen, olie en kruiden": 25,
+  "Zuivel en eieren": 29,
+  "Pasta, rijst en wereldkeuken": 18,
+  "Koek en snoep": 14,
+  "Huishouden": 10,
+  "Vleeswaren en tapas": 28,
+  "Brood en ontbijt": 28,
+  "Vlees en vis": 24,
+  "Overig": 8,
+  "Broodbeleg": 12,
+  "Verzorging en baby": 17,
+  "Kaas": 30,
+  "Koffie en thee": 41,
+  "Frisdrank en sap": 33,
+  "Chips en noten": 15,
+  "Bier en wijn": 24,
+  "Diepvries": 22,
+  "Huisdieren": 10
+ }
 }
