@@ -208,6 +208,25 @@ def fout_knop(t, si, p):
 # ---------- prijsgeschiedenis ----------
 try: HIST = json.load(open(os.path.join(ROOT, "data", "historie.json")))
 except Exception: HIST = {"dagen": [], "termen": {}, "eenheid": {}}
+def _bron_vanaf(h):
+    """Eerste meetdag na de laatste bronwissel. Op zo'n dag verspringt het hele mandje (middelste prijs per product over alle
+    supermarkten) met meer dan 2,5%, omdat we andere of meer prijsbronnen zijn gaan gebruiken (bv. 29 november 2026: eigen
+    prijzen uit de webwinkels in plaats van het open prijzenbestand). Metingen daarvóór zijn niet te vergelijken met die erna."""
+    dg, tm = h.get("dagen", []), h.get("termen", {})
+    mand, laatst = [], {}
+    pk = [(t, q) for t, q, u in PAKKET if t in tm]
+    # Producten die nooit bij minstens 3 supermarkten gemeten zijn, tellen niet mee (zelfde regel als de prijsindex).
+    pk = [(t, q) for t, q in pk if any(sum(1 for x in tm[t].values() if i < len(x) and x[i]) >= 3 for i in range(len(dg)))]
+    for i in range(len(dg)):
+        for t, q in pk:
+            v = sorted(x[i] for x in tm[t].values() if i < len(x) and x[i])
+            if len(v) >= 3: laatst[t] = statistics.median(v)
+        mand.append(sum(laatst[t] * q for t, q in pk) if len(laatst) == len(pk) else None)
+    br = [i for i in range(1, len(mand)) if mand[i] and mand[i - 1] and abs(mand[i] / mand[i - 1] - 1) > .025]
+    return br[-1] if br else 0
+try: HIST_VANAF = _bron_vanaf(HIST)
+except Exception as _e: HIST_VANAF = 0; print("bronwissel niet bepaald:", _e)
+print("prijsgeschiedenis vergelijkbaar vanaf:", HIST["dagen"][HIST_VANAF] if HIST.get("dagen") else "-")
 # Klein bestand voor de app: per product en winkel de laagste gewone prijs per eenheid van de bewaarde dagen (zonder vandaag).
 if len(HIST["dagen"]) >= 30:
     laagste = {"sinds": HIST["dagen"][0], "eh": HIST["eenheid"], "t": {}}
@@ -552,7 +571,7 @@ _TERMPROD = {}
 def _historie_check(o, term):
     """Is het een echte aanbieding? Vergeleken met de prijzen van dezelfde soort bij dezelfde winkel van de afgelopen weken."""
     if not o.get("pp") or o.get("ds") == "duur" or HIST.get("eenheid", {}).get(term) != o.get("eh"): return
-    r = HIST.get("termen", {}).get(term, {}).get(o.get("s")) or []
+    r = (HIST.get("termen", {}).get(term, {}).get(o.get("s")) or [])[HIST_VANAF:]  # alleen metingen sinds de laatste bronwissel
     oud = [v for v in r[:-1] if v is not None]
     if len(oud) < 10: return
     eh = {"kg": "kilo", "l": "liter", "st": "stuk"}.get(o["eh"], o["eh"])
@@ -561,7 +580,7 @@ def _historie_check(o, term):
     if not (normaal * .3 < o["pp"] < normaal * 3): return  # andere maat of soort: niets zeggen
     zes = [v for v in oud[-42:]]
     if o["pp"] < min(oud) * .99 and o.get("ds") != "top":
-        o["ds"], o["dt"] = "top", f"Echte korting: goedkoper dan de gewone prijs van alle {term} bij {wn} sinds {kortdatum(HIST['dagen'][0])}"
+        o["ds"], o["dt"] = "top", f"Echte korting: goedkoper dan de gewone prijs van alle {term} bij {wn} sinds {kortdatum(HIST['dagen'][HIST_VANAF])}"
     elif o["pp"] >= normaal and o.get("ds") != "top":
         o["ds"], o["dt"] = "let", f"Let op: bij {wn} is {term} zonder actie al te koop vanaf {eur(normaal)} per {eh}"
     elif zes and o["pp"] > min(zes) * 1.05 and o.get("ds") is None:
@@ -2136,6 +2155,15 @@ try:
                   + "".join(f'<th style="text-align:right">{MN[int(m[5:]) - 1][:3]} {m[2:4]}</th>' for m in _mk) + '<th style="text-align:right">Verschil</th></tr></thead><tbody>' + prows + '</tbody></table></div>'
                   f'<p class="note">Per product de middelste gewone prijs (zonder aanbiedingen) van alle supermarkten, gemiddeld over de maand. Bron: boodschappenvergelijk.nl, overnemen mag met bronvermelding en link. Zie ook <a href="/zo-vergelijken-wij/">zo vergelijken wij</a>.</p>')
         PI_STAND = {"n": len(_bt), "laatst": laatst, "verschil": verschil, "sinds": _sinds}
+        # Open cijfers voor andere sites (o.a. Bespaarvriend): stand van het mandje, sinds de laatste bronwissel.
+        try:
+            os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
+            json.dump({"bijgewerkt": _mand[-1][0], "producten": len(_bt), "mand": round(laatst, 2),
+                       "verschil_pct": round(verschil, 1) if verschil is not None else None, "sinds": _seg[0][0],
+                       "bronwissels": [_mand[i][0] for i in _br], "reeks": [[d, round(v, 2)] for d, v in _seg],
+                       "bron": BASE + "/prijsindex/", "licentie": "Overnemen mag met bronvermelding en link naar boodschappenvergelijk.nl"},
+                      open(os.path.join(OUT, "data", "prijsindex.json"), "w"), ensure_ascii=False)
+        except Exception as _e: print("prijsindex.json overgeslagen:", _e)
         lijstje = lambda xs: "".join(f'<li>{_pilink(t)}: <b>{pct_nl(c * 100, 0)}</b></li>' for t, c in xs)
         richting = ("duurder" if verschil > 0.5 else "goedkoper" if verschil < -0.5 else "ongeveer even duur") if verschil is not None else ""
         ch, cld = crumbs(("Besparen", "/besparen/"), ("Prijsindex", None))
