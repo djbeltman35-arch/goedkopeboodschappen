@@ -474,5 +474,40 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "boodschappenvergelijk.nl home 99/100/100/100 (91/99/99), /zo-vergelijken-wij en /categorie 100; bespaarvriend.nl home en /zorgverzekering-overstappen 100, /huurtoeslag-2027 prestaties 96 (97/85/96; wisselende blokkeertijd, lokaal 96-99, Style & Layout ~500 ms door de grote gedeelde CSS); stroomwekker.eu home 99 (FCP 1,6-1,9 s), /gasprijs-vandaag en /stroomprijs-vandaag 100. Toegankelijkheid, best practices en SEO overal 100"
+ },
+ {
+  "datum": "2026-12-09",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "1-8 dec ~1.265 credits (drie repo's + euroroadrules). De 'nachtelijke' deploy draait door GitHub-vertraging pas 's avonds (17-19 uur UTC); de handmatige ochtenddeploys van deze ronde kwamen daar bovenop (2 per repo per dag op 7 en 8 dec). Zonder handmatige ochtenddeploy: eind december ~2.100-2.300",
+  "resultaat": "onder 2.700: naar main gepusht. goedkopeboodschappen zonder [deploy] (gaat vanavond mee met de geplande deploy, geen extra credits); stroomwekker met [deploy] (15 credits, die de avonddeploy anders ook had gekost); bespaarvriend geen wijziging"
+ },
+ {
+  "datum": "2026-12-09",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (1-7 dec tegen 24-30 nov)",
+  "waarom": "boodschappenvergelijk.nl klikken 20 tegen 48 (-58%), vertoningen 287 tegen 352 (-18%): merkzoekopdrachten na mediapiek; bespaarvriend.nl vertoningen 1.484 tegen 15.496 (-90%), klikken 25 tegen 67: elektronica verhuisd + huurtoeslag-2027, zorgverzekering-overstappen en reisverzekering sinds 2 dec vrijwel 0 (huurtoeslag 72 -> 1 -> 0); stroomwekker.eu 1-4 vertoningen/dag",
+  "resultaat": "Googlebot 200, canonical en hreflang in orde, geen noindex (home, huurtoeslag-2027, robots, sitemap); 53 bespaarvriend- en 27 stroomwekkerpagina's op 390 px zonder JS-fouten, scrollen of JSON-LD-fouten. Bespaarvriend: nog steeds geen technische oorzaak; Erik moet in Search Console 'Handmatige acties' en URL-inspectie van /huurtoeslag-2027/ bekijken"
+ },
+ {
+  "datum": "2026-12-09",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Sjabloon /categorie/<x>/ (96 subcategorieën + hoofdgroepen): veelgestelde vragen + FAQPage-JSON-LD: 'Waar koop je <x> het goedkoopst?' (winnaar + 3 voorbeelden met prijs per eenheid), 'Bij welke supermarkten vergelijk je <x>?' (aantal producten per winkel), 'Zijn er aanbiedingen voor <x>?' (alleen als er acties zijn)",
+  "waarom": "categoriepagina's hadden geen FAQ; zoekvragen als 'goedkope thee' (plek 30), 'lidl vis', 'makreel lidl prijs', 'spiering kopen supermarkt', 'welke supermarkt heeft de lekkerste oliebollen' op /categorie/vis/, /thee/, /bakken/ op plek 30-80",
+  "resultaat": "gebouwd: sitemap 2.881 (live 2.883; -2 merkproducten door de prijsdata, niet door deze wijziging), 193 JSON-LD-blokken geldig, halfvolle melk 70 lijstknoppen, op lijst zetten en tegel Aanbiedingen werken (zelfde als live), 390 px zonder scrollen, geen JS-fouten; Lighthouse lokaal voor/na gelijk (vis 96/95, toegankelijkheid/BP/SEO 100); op main, live met de geplande deploy vanavond"
+ },
+ {
+  "datum": "2026-12-09",
+  "site": "stroomwekker.eu",
+  "wat": "netlify/lib/data.mjs refreshPrices: bij een storing van EnergyZero (gas) of Open-Meteo de bewaarde gasprijzen (laatste 45 dagen) en temperatuur houden in plaats van overschrijven met leeg",
+  "waarom": "/gasprijs-vandaag/ en 'Gas vandaag' op /stroomprijs-vandaag/ toonden '–' (8 dec middag en 9 dec ochtend): EnergyZero gaf 503 'no healthy upstream' en de kwartiercheck (elke 15 min) wiste dan de bewaarde gasprijzen; ook het 30-dagengemiddelde viel weg",
+  "resultaat": "lokaal getest met nagebootste storing: gasprijs en gemiddelde blijven staan, pagina-titel weer 'Gasprijs vandaag: € x per m³ (9 december)'; prijsarchief-omschrijving 161 -> 156 tekens; live (deploy met [deploy])"
+ },
+ {
+  "datum": "2026-12-09",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "prestaties 99: boodschappenvergelijk.nl home en /zo-vergelijken-wij, bespaarvriend.nl home en /huurtoeslag-2027, stroomwekker.eu home; 100: /categorie, /zorgverzekering-overstappen, /gasprijs-vandaag, /stroomprijs-vandaag. Toegankelijkheid, best practices en SEO overal 100. Stroomwekker na deploy: 27 pagina's op 390 px zonder fouten; /gasprijs-vandaag toont nog '–' tot EnergyZero weer antwoordt (daarna blijft de prijs bewaard)"
  }
 ]
