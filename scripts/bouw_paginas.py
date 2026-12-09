@@ -427,6 +427,32 @@ def winnaar(items):
     winst = {}
     for t in items: winst[PICKED[t][0][0]] = winst.get(PICKED[t][0][0], 0) + 1
     top = max(winst, key=winst.get); return top, winst[top]
+def cat_faq(naam, items):
+    # Veelgestelde vragen per categorie, alleen uit de prijsdata van vandaag ("goedkope thee", "lidl vis", "makreel lidl prijs").
+    nl = naam.lower(); top, n = winnaar(items)
+    vb = []
+    for t in items[:3]:
+        si, p = PICKED[t][0]; pu = per(*toon_unit(p))
+        vb.append(f"{cap(t)} bij {NAMEN.get(stores[si]['id'], stores[si]['name'])} ({pu or eur(eff(p))})")
+    faq = [(f"Waar koop je {nl} het goedkoopst?",
+            f"{NAMEN.get(stores[top]['id'], stores[top]['name'])} is bij {n} van de {len(items)} producten het goedkoopst. Per product verschilt het, bijvoorbeeld: " + "; ".join(vb) + f". Prijzen van {DATUM}.")]
+    tel = {}
+    for t in items:
+        for si, _ in PICKED[t]:
+            w = NAMEN.get(stores[si]["id"], stores[si]["name"]); tel[w] = tel.get(w, 0) + 1
+    if len(tel) >= 2:
+        lijst = sorted(tel.items(), key=lambda kv: (-kv[1], kv[0]))
+        faq.append((f"Bij welke supermarkten vergelijk je {nl}?",
+                    f"We vergelijken {len(items)} producten {nl} bij {len(tel)} supermarkten. Tussen haakjes hoeveel daarvan elke winkel heeft: " + ", ".join(f"{w} ({k})" for w, k in lijst) + "."))
+    acties = []
+    for t in items:
+        for si, p in PICKED[t]:
+            o = offer_of(p)
+            if o: acties.append((cap(t), NAMEN.get(stores[si]["id"], stores[si]["name"]), o)); break
+    if acties:
+        faq.append((f"Zijn er aanbiedingen voor {nl}?",
+                    f"Deze week {'is' if len(acties) == 1 else 'zijn'} {len(acties)} van de {len(items)} producten ergens in de aanbieding: " + "; ".join(f"{a} bij {w} ({o.get('lbl') or 'aanbieding'}, nu {eur(o['p'])})" for a, w, o in acties[:3]) + "."))
+    return faq
 def maal_links(items, kop):
     cm = []
     for t_ in items:
@@ -476,7 +502,8 @@ for g, gic in GROEPEN:
         body = (('<h2>Prijzen per verpakking</h2>' if _ct.startswith('<h3') else '') + _ct + (f'<h2>Meer in {esc(g.lower())}</h2><ul class="chips">' + "".join(f'<li><a href="/categorie/{slug(x[0])}/">{x[1]} {esc(x[0])}</a></li>' for x in broers) + "</ul>" if broers else "")
                 + maal_links(items, f"Complete maaltijden met {c[0].lower()}") + f'<p><a href="{gpath}">Alles in {esc(g.lower())}</a> · <a href="/categorie/">Alle categorieën</a></p>'
                 + '<a class="cta" href="/aanbiedingen/">Bekijk de aanbiedingen van deze week</a>')
-        ld = [cld, {"@context": "https://schema.org", "@type": "ItemList", "name": c[0], "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/vergelijk/{slug(t)}/", "name": cap(t)} for i, t in enumerate(items)]}]
+        _faq = cat_faq(c[0], items); body += faq_html(_faq)
+        ld = [cld, faq_ld(_faq), {"@context": "https://schema.org", "@type": "ItemList", "name": c[0], "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/vergelijk/{slug(t)}/", "name": cap(t)} for i, t in enumerate(items)]}]
         schrijf(path, page(path, title, desc, head, body, ld, actief="/categorie/"))
         catpaths.append((c, path, items)); made.append((path, "0.7"))
     # hoofdgroep: alle subcategorieën onder elkaar
@@ -491,7 +518,8 @@ for g, gic in GROEPEN:
             if len(subs) > 1 else "".join(cat_tabel(items) for c, items in subs))
     body += (maal_links(alle, f"Complete maaltijden met {g.lower()}") + '<h2>Andere categorieën</h2><ul class="links">' +
              "".join(f'<li><a href="/categorie/{slug(x)}/">{xi} {esc(x)}</a></li>' for x, xi in GROEPEN if x != g) + '</ul><a class="cta" href="/aanbiedingen/">Bekijk de aanbiedingen van deze week</a>')
-    ld = [cld, {"@context": "https://schema.org", "@type": "ItemList", "name": g, "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/vergelijk/{slug(t)}/", "name": cap(t)} for i, t in enumerate(alle)]}]
+    _faq = cat_faq(g, alle); body += faq_html(_faq)
+    ld = [cld, faq_ld(_faq), {"@context": "https://schema.org", "@type": "ItemList", "name": g, "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/vergelijk/{slug(t)}/", "name": cap(t)} for i, t in enumerate(alle)]}]
     schrijf(gpath, page(gpath, title, desc, head, body, ld, actief="/categorie/"))
     made.append((gpath, "0.8"))
 head = crumbs(("Categorieën", None))[0] + "<h1>Boodschappen vergelijken per categorie</h1><p class=\"lead\">Kies een categorie en zie per product welke supermarkt het goedkoopst is.</p>"
