@@ -1002,3 +1002,5 @@ html body .bocar b{color:var(--green-dark)!important;font-weight:700!important}
 html body .hero .popchips{margin-top:18px}
 html body .hero .mystores{margin-top:16px}
 html body .bespaarook{margin:6px 0 18px}
+/* Telefoon: menu rechtsboven past op één regel (Kerstboodschappen niet afgekapt) */
+@media(max-width:640px){html body .nav.rustig.drie .emo{display:none}html body .nav.rustig.drie a{font-size:clamp(11.5px,3.2vw,15px)!important}html body .nav.rustig.drie a.nbpil{padding-left:9px!important;padding-right:9px!important}}
