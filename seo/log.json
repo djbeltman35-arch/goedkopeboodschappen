@@ -509,5 +509,54 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "prestaties 99: boodschappenvergelijk.nl home en /zo-vergelijken-wij, bespaarvriend.nl home en /huurtoeslag-2027, stroomwekker.eu home; 100: /categorie, /zorgverzekering-overstappen, /gasprijs-vandaag, /stroomprijs-vandaag. Toegankelijkheid, best practices en SEO overal 100. Stroomwekker na deploy: 27 pagina's op 390 px zonder fouten; /gasprijs-vandaag toont nog '–' tot EnergyZero weer antwoordt (daarna blijft de prijs bewaard)"
+ },
+ {
+  "datum": "2026-12-10",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "1-9 dec ~1.325 credits (drie repo's + euroroadrules); sinds 6 dec alleen de nachtelijke deploy (3 x 15 per dag): eind december ~2.300",
+  "resultaat": "onder 2.700: naar main gepusht zonder [deploy] (gaat mee met de geplande nachtdeploy, geen extra credits); stroomwekker geen wijziging"
+ },
+ {
+  "datum": "2026-12-10",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (1-7 dec tegen 24-30 nov)",
+  "waarom": "boodschappenvergelijk.nl klikken 20 tegen 48 (-58%), vertoningen 287 tegen 352: merkzoekopdrachten na mediapiek; bespaarvriend.nl vertoningen 1.484 tegen 15.496 (-90%), klikken 25 tegen 67 (sinds 2 dec 38-69/dag); stroomwekker.eu 1-4/dag. Windsor.ai-proef geeft maar 30 dagen historie",
+  "resultaat": "Googlebot 200, canonical in orde, geen noindex (home, huurtoeslag-2027, robots, sitemap van alle drie); geen technische oorzaak, bespaarvriend blijft voor Erik: Search Console 'Handmatige acties' en URL-inspectie"
+ },
+ {
+  "datum": "2026-12-10",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Spellingvarianten samengevoegd: /vergelijk/kippendijfilet/ en /vergelijk/kippenvleugels/ (1 winkel, noindex) niet meer gebouwd, 301 naar /vergelijk/kipdijfilet/ (9 winkels) en /vergelijk/kipvleugels/ (DUBBEL in vergelijk.py)",
+  "waarom": "Google toonde 'kipdijfilet' (18x, plek 93) op de dunne variant met alleen Jumbo",
+  "resultaat": "sitemap 2.859 = 2.859; halfvolle melk 70 lijstknoppen, op lijst zetten en tegel Aanbiedingen werken, 390 px, JSON-LD geldig, geen JS-fouten; op main, live met de nachtdeploy. Niet gedaan: curry saus/currysaus, kaas blokjes/kaasblokjes, kerrie saus/kerriesaus zijn ook dubbel maar staan allebei in de sitemap"
+ },
+ {
+  "datum": "2026-12-10",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Sjabloon /aanbiedingen/<winkel>/volgende-week/ zonder bekende acties: omschrijving 'Nieuwe Aldi aanbiedingen van week 51 beginnen op maandag: hier zodra Aldi ze online zet. Tot dan de 222 acties van deze week, met einddatum.' (dag afgeleid uit de einddatums, zelfde als de FAQ; max. 160 tekens)",
+  "waarom": "Bing 'aldi folder volgende week' 106 vertoningen, 1 klik; oude omschrijving zei alleen 'zodra Aldi ze online zet'",
+  "resultaat": "gebouwd en getest (zie hierboven); Lighthouse lokaal 97/100/100/100"
+ },
+ {
+  "datum": "2026-12-10",
+  "site": "bespaarvriend.nl",
+  "wat": "LAZY_JS: externe energievergelijker (Daisycon) laadt eerst alleen als hij echt in beeld staat; na de eerste scroll/tik/toets weer 600 px vooruit",
+  "waarom": "vergelijker staat ±1.300 px van boven en laadde bij elke paginaweergave: /isde-subsidie/ live 89/97/93/100 (blokkeertijd, contrast in de widget, consolefouten)",
+  "resultaat": "lokaal /isde-subsidie/ en /energie/ 88/97/96 -> 99/100/100/100; met Playwright: na scrollen laadt de vergelijker gewoon (726 elementen), geen JS-fouten"
+ },
+ {
+  "datum": "2026-12-10",
+  "site": "bespaarvriend.nl",
+  "wat": "/isde-subsidie/: vraag 'Krijg ik in 2027 nog ISDE-subsidie voor triple glas?' (alleen wat al op de pagina stond) + alle 160 ontbrekende vertaalsegmenten (nieuws, bespaarbrief, actueel-blokken) in en/pl/tr/uk/ar",
+  "waarom": "'subsidie triple glas 2027' plek 89; vertalingen liepen 160 segmenten achter",
+  "resultaat": "8.509/8.509 segmenten, 0 afgekeurd, 185 pagina's publiceerbaar (was 181), sitemap 1.099 -> 1.114; 390 px/JSON-LD/geen JS-fouten (NL, EN, AR, PL); live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-10",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "boodschappenvergelijk.nl home 98, /zo-vergelijken-wij 99, /categorie 100; bespaarvriend.nl home 99, /huurtoeslag-2027 98, /zorgverzekering-overstappen 100; stroomwekker.eu home 98, /gasprijs-vandaag en /stroomprijs-vandaag 100. Toegankelijkheid, best practices en SEO overal 100"
  }
 ]
