@@ -1,6 +1,6 @@
 {
  "stijl": "polaroid",
- "haakbeeld": "pexels/p3171134.jpg",
+ "haakbeeld": "media/p3171134.jpg",
  "haak": {
   "boven": "KERST",
   "groot": "Kerstdiner zonder dure verrassing"
@@ -8,15 +8,15 @@
  "items": [
   {
    "punt": "Maak je kerstlijst op tijd",
-   "beeld": "pexels/p33366967.jpg"
+   "beeld": "media/p33366967.jpg"
   },
   {
    "punt": "Vergelijk de kerstaanbiedingen van alle supermarkten",
-   "beeld": "pexels/p9127737.jpg"
+   "beeld": "media/p9127737.jpg"
   },
   {
    "punt": "Zie waar je hele lijst het goedkoopst is",
-   "beeld": "pexels/p7345419.jpg"
+   "beeld": "media/p7345419.jpg"
   }
  ],
  "slot": {

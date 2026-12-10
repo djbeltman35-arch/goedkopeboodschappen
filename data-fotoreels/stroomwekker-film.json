@@ -1,6 +1,6 @@
 {
  "stijl": "film",
- "haakbeeld": "pexels/v9788591.mp4",
+ "haakbeeld": "media/v9788591.mp4",
  "haak": {
   "boven": "DYNAMISCH CONTRACT",
   "groot": "Stroom gebruiken als hij goedkoop is"
@@ -8,15 +8,15 @@
  "items": [
   {
    "punt": "Met een dynamisch contract verandert de stroomprijs door de dag heen",
-   "beeld": "pexels/p316177.jpg"
+   "beeld": "media/p316177.jpg"
   },
   {
    "punt": "Stroomwekker zet je slimme stekker vanzelf aan op de goedkope momenten",
-   "beeld": "pexels/v9788638.mp4"
+   "beeld": "media/v9788638.mp4"
   },
   {
    "punt": "Jij hoeft niet steeds zelf naar de prijzen te kijken",
-   "beeld": "pexels/p30470954.jpg"
+   "beeld": "media/p30470954.jpg"
   }
  ],
  "slot": {

@@ -1,6 +1,6 @@
 {
  "stijl": "polaroid",
- "haakbeeld": "pexels/p39593853.jpg",
+ "haakbeeld": "media/p39593853.jpg",
  "haak": {
   "boven": "SLIM SCHAKELEN",
   "groot": "Zet apparaten aan als stroom goedkoop is"
@@ -8,15 +8,15 @@
  "items": [
   {
    "punt": "De wasmachine draaien op een goedkoop moment",
-   "beeld": "pexels/p7282378.jpg"
+   "beeld": "media/p7282378.jpg"
   },
   {
    "punt": "Je elektrische auto laden als de prijs laag is",
-   "beeld": "pexels/v9788638.mp4"
+   "beeld": "media/v9788638.mp4"
   },
   {
    "punt": "Warm water maken als stroom goedkoop is",
-   "beeld": "pexels/p7976722.jpg"
+   "beeld": "media/p7976722.jpg"
   }
  ],
  "slot": {

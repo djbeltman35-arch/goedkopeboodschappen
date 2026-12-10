@@ -1,0 +1,869 @@
+{
+ "uitleg": "Rechtenvrije beelden (Pexels-licentie: gratis, ook commercieel, geen naamsvermelding nodig) voor tools/fotoreel.py. Per merk kiezen op tags; niet twee dagen achter elkaar hetzelfde beeld. Nieuwe beelden alleen van Pexels of Pixabay, geen herkenbare logo's, geen dollars.",
+ "beelden": [
+  {
+   "bestand": "media/v8799885.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "supermarkt",
+    "winkelwagen",
+    "gangpad"
+   ],
+   "bron": "pexels.com video 8799885"
+  },
+  {
+   "bestand": "media/v4081583.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "supermarkt",
+    "man",
+    "winkelwagen"
+   ],
+   "bron": "pexels.com video 4081583"
+  },
+  {
+   "bestand": "media/v4251604.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "supermarkt",
+    "eten",
+    "schappen"
+   ],
+   "bron": "pexels.com video 4251604"
+  },
+  {
+   "bestand": "media/v4334323.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "supermarkt",
+    "winkelwagen",
+    "gangpad"
+   ],
+   "bron": "pexels.com video 4334323"
+  },
+  {
+   "bestand": "media/v8801819.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "groente",
+    "supermarkt"
+   ],
+   "bron": "pexels.com video 8801819"
+  },
+  {
+   "bestand": "media/v7456506.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "paprika",
+    "groente"
+   ],
+   "bron": "pexels.com video 7456506"
+  },
+  {
+   "bestand": "media/v7199052.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "groente",
+    "bos"
+   ],
+   "bron": "pexels.com video 7199052"
+  },
+  {
+   "bestand": "media/v8064833.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "gezin",
+    "koken",
+    "bakken",
+    "kinderen"
+   ],
+   "bron": "pexels.com video 8064833"
+  },
+  {
+   "bestand": "media/v8803792.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "groente",
+    "kopen",
+    "markt"
+   ],
+   "bron": "pexels.com video 8803792"
+  },
+  {
+   "bestand": "media/v9015595.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "boodschappen",
+    "doen",
+    "vrouw"
+   ],
+   "bron": "pexels.com video 9015595"
+  },
+  {
+   "bestand": "media/v9474086.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "fruit",
+    "markt"
+   ],
+   "bron": "pexels.com video 9474086"
+  },
+  {
+   "bestand": "media/v6540258.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "afrekenen",
+    "kassa",
+    "betalen"
+   ],
+   "bron": "pexels.com video 6540258"
+  },
+  {
+   "bestand": "media/v6210387.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "kerstdiner",
+    "tafel",
+    "kerst"
+   ],
+   "bron": "pexels.com video 6210387"
+  },
+  {
+   "bestand": "media/v5757797.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "brood",
+    "bakker"
+   ],
+   "bron": "pexels.com video 5757797"
+  },
+  {
+   "bestand": "media/v7126552.mp4",
+   "merk": "boodschappen",
+   "soort": "video",
+   "tags": [
+    "paprika",
+    "supermarkt"
+   ],
+   "bron": "pexels.com video 7126552"
+  },
+  {
+   "bestand": "media/p5498219.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "groente",
+    "supermarkt"
+   ],
+   "bron": "pexels.com foto 5498219"
+  },
+  {
+   "bestand": "media/p5498225.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "aanbieding",
+    "prijskaartjes",
+    "supermarkt"
+   ],
+   "bron": "pexels.com foto 5498225"
+  },
+  {
+   "bestand": "media/p7129126.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "groente",
+    "kopen",
+    "supermarkt"
+   ],
+   "bron": "pexels.com foto 7129126"
+  },
+  {
+   "bestand": "media/p36096911.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "groente",
+    "uitstalling"
+   ],
+   "bron": "pexels.com foto 36096911"
+  },
+  {
+   "bestand": "media/p5425795.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "verse",
+    "groente"
+   ],
+   "bron": "pexels.com foto 5425795"
+  },
+  {
+   "bestand": "media/p4262004.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "gezin",
+    "koken",
+    "tafel"
+   ],
+   "bron": "pexels.com foto 4262004"
+  },
+  {
+   "bestand": "media/p4261783.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "vader",
+    "zoon",
+    "koken"
+   ],
+   "bron": "pexels.com foto 4261783"
+  },
+  {
+   "bestand": "media/p31898590.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "boodschappentas",
+    "ingredienten"
+   ],
+   "bron": "pexels.com foto 31898590"
+  },
+  {
+   "bestand": "media/p7345419.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "boodschappen",
+    "tassen",
+    "vrouw"
+   ],
+   "bron": "pexels.com foto 7345419"
+  },
+  {
+   "bestand": "media/p34523107.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "fruit",
+    "kopen"
+   ],
+   "bron": "pexels.com foto 34523107"
+  },
+  {
+   "bestand": "media/p4959926.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "kassabon",
+    "betalen"
+   ],
+   "bron": "pexels.com foto 4959926"
+  },
+  {
+   "bestand": "media/p3171134.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "kerstdiner",
+    "kerst"
+   ],
+   "bron": "pexels.com foto 3171134"
+  },
+  {
+   "bestand": "media/p29718953.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "feestdiner",
+    "kerst",
+    "tafel"
+   ],
+   "bron": "pexels.com foto 29718953"
+  },
+  {
+   "bestand": "media/p33366967.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "meloen",
+    "fruit",
+    "winkelmand"
+   ],
+   "bron": "pexels.com foto 33366967"
+  },
+  {
+   "bestand": "media/p9127737.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "vader",
+    "kind",
+    "fruit",
+    "kopen"
+   ],
+   "bron": "pexels.com foto 9127737"
+  },
+  {
+   "bestand": "media/p7129129.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "paprika",
+    "mandje",
+    "supermarkt"
+   ],
+   "bron": "pexels.com foto 7129129"
+  },
+  {
+   "bestand": "media/p12586599.jpg",
+   "merk": "boodschappen",
+   "soort": "foto",
+   "tags": [
+    "ontbijtgranen",
+    "schap",
+    "supermarkt"
+   ],
+   "bron": "pexels.com foto 12586599"
+  },
+  {
+   "bestand": "media/v4836355.mp4",
+   "merk": "bespaarvriend",
+   "soort": "video",
+   "tags": [
+    "euro",
+    "biljet",
+    "geld"
+   ],
+   "bron": "pexels.com video 4836355"
+  },
+  {
+   "bestand": "media/v8926978.mp4",
+   "merk": "bespaarvriend",
+   "soort": "video",
+   "tags": [
+    "schrijven",
+    "budget",
+    "administratie"
+   ],
+   "bron": "pexels.com video 8926978"
+  },
+  {
+   "bestand": "media/v7477071.mp4",
+   "merk": "bespaarvriend",
+   "soort": "video",
+   "tags": [
+    "ouderen",
+    "administratie",
+    "budget"
+   ],
+   "bron": "pexels.com video 7477071"
+  },
+  {
+   "bestand": "media/v5487376.mp4",
+   "merk": "bespaarvriend",
+   "soort": "video",
+   "tags": [
+    "moeder",
+    "kind",
+    "bank",
+    "warm",
+    "winter"
+   ],
+   "bron": "pexels.com video 5487376"
+  },
+  {
+   "bestand": "media/v10756221.mp4",
+   "merk": "bespaarvriend",
+   "soort": "video",
+   "tags": [
+    "openhaard",
+    "winter",
+    "warm"
+   ],
+   "bron": "pexels.com video 10756221"
+  },
+  {
+   "bestand": "media/v15501200.mp4",
+   "merk": "bespaarvriend",
+   "soort": "video",
+   "tags": [
+    "woonkamer",
+    "gezellig"
+   ],
+   "bron": "pexels.com video 15501200"
+  },
+  {
+   "bestand": "media/v7821798.mp4",
+   "merk": "bespaarvriend",
+   "soort": "video",
+   "tags": [
+    "formulier",
+    "invullen",
+    "documenten"
+   ],
+   "bron": "pexels.com video 7821798"
+  },
+  {
+   "bestand": "media/v7735908.mp4",
+   "merk": "bespaarvriend",
+   "soort": "video",
+   "tags": [
+    "contract",
+    "tekenen",
+    "verzekering"
+   ],
+   "bron": "pexels.com video 7735908"
+  },
+  {
+   "bestand": "media/v7055539.mp4",
+   "merk": "bespaarvriend",
+   "soort": "video",
+   "tags": [
+    "typen",
+    "laptop"
+   ],
+   "bron": "pexels.com video 7055539"
+  },
+  {
+   "bestand": "media/p8872344.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "munten",
+    "geld"
+   ],
+   "bron": "pexels.com foto 8872344"
+  },
+  {
+   "bestand": "media/p7111553.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "rekenmachine"
+   ],
+   "bron": "pexels.com foto 7111553"
+  },
+  {
+   "bestand": "media/p7118210.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "spaarpot",
+    "kind",
+    "sparen"
+   ],
+   "bron": "pexels.com foto 7118210"
+  },
+  {
+   "bestand": "media/p5900144.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "vrouw",
+    "rekeningen",
+    "budget"
+   ],
+   "bron": "pexels.com foto 5900144"
+  },
+  {
+   "bestand": "media/p11427659.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "spaarpot",
+    "roze",
+    "sparen"
+   ],
+   "bron": "pexels.com foto 11427659"
+  },
+  {
+   "bestand": "media/p12969361.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "spaarpot",
+    "munt",
+    "sparen"
+   ],
+   "bron": "pexels.com foto 12969361"
+  },
+  {
+   "bestand": "media/p3943735.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "portemonnee",
+    "euro"
+   ],
+   "bron": "pexels.com foto 3943735"
+  },
+  {
+   "bestand": "media/p29726524.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "portemonnee",
+    "euro",
+    "biljetten"
+   ],
+   "bron": "pexels.com foto 29726524"
+  },
+  {
+   "bestand": "media/p3943732.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "biljet",
+    "euro"
+   ],
+   "bron": "pexels.com foto 3943732"
+  },
+  {
+   "bestand": "media/p15558300.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "bank",
+    "tijdschriften",
+    "woonkamer"
+   ],
+   "bron": "pexels.com foto 15558300"
+  },
+  {
+   "bestand": "media/p11104347.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "warme",
+    "chocolademelk",
+    "winter"
+   ],
+   "bron": "pexels.com foto 11104347"
+  },
+  {
+   "bestand": "media/p15558298.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "openhaard",
+    "winter"
+   ],
+   "bron": "pexels.com foto 15558298"
+  },
+  {
+   "bestand": "media/p6633412.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "vrouw",
+    "deken",
+    "winter",
+    "koud"
+   ],
+   "bron": "pexels.com foto 6633412"
+  },
+  {
+   "bestand": "media/p29548648.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "radiator",
+    "thee",
+    "verwarming"
+   ],
+   "bron": "pexels.com foto 29548648"
+  },
+  {
+   "bestand": "media/p5900081.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "rekenen",
+    "budget",
+    "laptop"
+   ],
+   "bron": "pexels.com foto 5900081"
+  },
+  {
+   "bestand": "media/p30470954.jpg",
+   "merk": "bespaarvriend",
+   "soort": "foto",
+   "tags": [
+    "telefoon",
+    "app",
+    "abonnement"
+   ],
+   "bron": "pexels.com foto 30470954"
+  },
+  {
+   "bestand": "media/v9788591.mp4",
+   "merk": "stroomwekker",
+   "soort": "video",
+   "tags": [
+    "zonnepanelen"
+   ],
+   "bron": "pexels.com video 9788591"
+  },
+  {
+   "bestand": "media/v9788638.mp4",
+   "merk": "stroomwekker",
+   "soort": "video",
+   "tags": [
+    "zonnepanelen",
+    "laadpaal",
+    "carport"
+   ],
+   "bron": "pexels.com video 9788638"
+  },
+  {
+   "bestand": "media/v9790187.mp4",
+   "merk": "stroomwekker",
+   "soort": "video",
+   "tags": [
+    "auto",
+    "laden",
+    "laadpaal"
+   ],
+   "bron": "pexels.com video 9790187"
+  },
+  {
+   "bestand": "media/v12661861.mp4",
+   "merk": "stroomwekker",
+   "soort": "video",
+   "tags": [
+    "windmolen",
+    "veld"
+   ],
+   "bron": "pexels.com video 12661861"
+  },
+  {
+   "bestand": "media/v12554522.mp4",
+   "merk": "stroomwekker",
+   "soort": "video",
+   "tags": [
+    "windmolens",
+    "luchtfoto"
+   ],
+   "bron": "pexels.com video 12554522"
+  },
+  {
+   "bestand": "media/v7940867.mp4",
+   "merk": "stroomwekker",
+   "soort": "video",
+   "tags": [
+    "wasmachine",
+    "wassen"
+   ],
+   "bron": "pexels.com video 7940867"
+  },
+  {
+   "bestand": "media/p17890099.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "zonnepanelen",
+    "huizen",
+    "dak"
+   ],
+   "bron": "pexels.com foto 17890099"
+  },
+  {
+   "bestand": "media/p20769736.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "zonnepanelen",
+    "huis"
+   ],
+   "bron": "pexels.com foto 20769736"
+  },
+  {
+   "bestand": "media/p13223714.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "zonnepaneel",
+    "dak"
+   ],
+   "bron": "pexels.com foto 13223714"
+  },
+  {
+   "bestand": "media/p35726122.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "zonnepanelen",
+    "dak"
+   ],
+   "bron": "pexels.com foto 35726122"
+  },
+  {
+   "bestand": "media/p8101107.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "stopcontact"
+   ],
+   "bron": "pexels.com foto 8101107"
+  },
+  {
+   "bestand": "media/p18358118.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "stekkers",
+    "stopcontact"
+   ],
+   "bron": "pexels.com foto 18358118"
+  },
+  {
+   "bestand": "media/p7282378.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "wasmachine",
+    "wassen"
+   ],
+   "bron": "pexels.com foto 7282378"
+  },
+  {
+   "bestand": "media/p4386143.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "wasmachines"
+   ],
+   "bron": "pexels.com foto 4386143"
+  },
+  {
+   "bestand": "media/p8774416.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "wasmachine",
+    "wasgoed"
+   ],
+   "bron": "pexels.com foto 8774416"
+  },
+  {
+   "bestand": "media/p24376862.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "auto",
+    "laden",
+    "laadpaal"
+   ],
+   "bron": "pexels.com foto 24376862"
+  },
+  {
+   "bestand": "media/p33508511.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "auto",
+    "laden",
+    "laadpaal"
+   ],
+   "bron": "pexels.com foto 33508511"
+  },
+  {
+   "bestand": "media/p10528767.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "lamp",
+    "licht"
+   ],
+   "bron": "pexels.com foto 10528767"
+  },
+  {
+   "bestand": "media/p5337502.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "lampen",
+    "licht"
+   ],
+   "bron": "pexels.com foto 5337502"
+  },
+  {
+   "bestand": "media/p18312457.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "windmolens"
+   ],
+   "bron": "pexels.com foto 18312457"
+  },
+  {
+   "bestand": "media/p39593852.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "windmolens",
+    "zonsondergang"
+   ],
+   "bron": "pexels.com foto 39593852"
+  },
+  {
+   "bestand": "media/p39593853.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "windmolen",
+    "zonsondergang"
+   ],
+   "bron": "pexels.com foto 39593853"
+  },
+  {
+   "bestand": "media/p316177.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "hoogspanning",
+    "zonsondergang",
+    "stroom"
+   ],
+   "bron": "pexels.com foto 316177"
+  },
+  {
+   "bestand": "media/p7976722.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "elektriciteit",
+    "paal",
+    "lucht"
+   ],
+   "bron": "pexels.com foto 7976722"
+  },
+  {
+   "bestand": "media/p11216260.jpg",
+   "merk": "stroomwekker",
+   "soort": "foto",
+   "tags": [
+    "telefoon",
+    "apps"
+   ],
+   "bron": "pexels.com foto 11216260"
+  }
+ ]
+}

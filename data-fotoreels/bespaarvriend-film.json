@@ -1,6 +1,6 @@
 {
  "stijl": "film",
- "haakbeeld": "pexels/v4836355.mp4",
+ "haakbeeld": "media/v4836355.mp4",
  "haak": {
   "boven": "LAAT GEEN GELD LIGGEN",
   "groot": "Heb jij recht op meer dan je denkt?"
@@ -8,15 +8,15 @@
  "items": [
   {
    "punt": "Check of je recht hebt op toeslagen",
-   "beeld": "pexels/p3943735.jpg"
+   "beeld": "media/p3943735.jpg"
   },
   {
    "punt": "Laag inkomen? Je gemeente heeft vaak eigen regelingen",
-   "beeld": "pexels/v5487376.mp4"
+   "beeld": "media/v5487376.mp4"
   },
   {
    "punt": "Vergelijk je vaste lasten minstens één keer per jaar",
-   "beeld": "pexels/p12969361.jpg"
+   "beeld": "media/p12969361.jpg"
   }
  ],
  "slot": {

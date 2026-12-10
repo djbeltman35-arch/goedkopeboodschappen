@@ -310,7 +310,7 @@ class FotoReel:
         if fl > 0 and s.stijl != "foto": img.alpha_composite(Image.new("RGBA", (W, H), (255, 255, 255, int((150 if abs(t - BAR) < 0.3 else 90) * fl))))
         return img.convert("RGB")
 
-    def render(s, uit, deuntje=None):
+    def render(s, uit, deuntje=None, eigen_muziek=False):
         tmp = uit + ".stil.mp4"; s.vorig = None; s.vorig_kandidaat = None
         p = subprocess.Popen(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
@@ -322,7 +322,11 @@ class FotoReel:
             p.stdin.write(s.frame(t).tobytes())
         for b in s.bronnen: b.stop()
         p.stdin.close(); p.wait()
-        if deuntje and os.path.exists(deuntje):
+        if eigen_muziek:
+            subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", tmp, "-i", deuntje, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                            "-c:a", "aac", "-b:a", "160k", "-t", f"{s.duur:.2f}", "-movflags", "+faststart", uit], check=True)
+            os.remove(tmp)
+        elif deuntje and os.path.exists(deuntje):
             e = 8 * BAR
             fc = (f"[1:a]atrim=0:{e:.4f},asetpts=PTS-STARTPTS[a0];"
                   f"[1:a]atrim={BAR:.4f}:{e:.4f},asetpts=PTS-STARTPTS[a1];[a1]asplit=2[a2][a3];"
@@ -333,8 +337,29 @@ class FotoReel:
         else: os.replace(tmp, uit)
 
 
+def zet_tempo(bpm):
+    """Andere maat (bijv. 108 bpm voor het roadtrip-deuntje): alle tijden schuiven mee."""
+    import reel as _r
+    g = globals()
+    _r.BPM = bpm; _r.BEAT = 60 / bpm; _r.BAR = 4 * _r.BEAT
+    g["BEAT"], g["BAR"] = _r.BEAT, _r.BAR
+
+
+def roadtrip(duur, uit, seed=11, prog="am"):
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "audio", "muziek_roadtrip.py")
+    subprocess.run([sys.executable, p, f"{duur:.2f}", uit, str(seed), prog], check=True, stdout=subprocess.DEVNULL)
+    return uit
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]; deun = None; merk = "bespaarvriend"
+    if "--roadtrip" in a:
+        a.remove("--roadtrip"); zet_tempo(108)
+        data = json.load(open(a[0])); i = a.index("--merk") if "--merk" in a else -1
+        merk = a[i + 1] if i >= 0 else merk
+        r = FotoReel(data, merk); wav = a[1] + ".muziek.wav"
+        roadtrip(r.duur, wav, data.get("muziek_seed", 11), data.get("muziek_prog", "am"))
+        r.render(a[1], wav, eigen_muziek=True); os.remove(wav); print(a[1], f"{r.duur:.1f}s"); sys.exit()
     if "--deuntje" in a: i = a.index("--deuntje"); deun = a[i + 1]; del a[i:i + 2]
     if "--merk" in a: i = a.index("--merk"); merk = a[i + 1]; del a[i:i + 2]
     data = json.load(open(a[0])); r = FotoReel(data, merk); r.render(a[1], deun); print(a[1], f"{r.duur:.1f}s")

@@ -1,6 +1,6 @@
 {
  "stijl": "foto",
- "haakbeeld": "pexels/p6633412.jpg",
+ "haakbeeld": "media/p6633412.jpg",
  "haak": {
   "boven": "WINTER",
   "groot": "Warm blijven zonder hoge energierekening"
@@ -8,15 +8,15 @@
  "items": [
   {
    "punt": "Zet de thermostaat 's nachts en als je weg bent een paar graden lager",
-   "beeld": "pexels/p29548648.jpg"
+   "beeld": "media/p29548648.jpg"
   },
   {
    "punt": "Zet geen bank of kast voor de radiator",
-   "beeld": "pexels/p15558298.jpg"
+   "beeld": "media/p15558298.jpg"
   },
   {
    "punt": "Vergelijk je energiecontract voor je verlengt",
-   "beeld": "pexels/p316177.jpg"
+   "beeld": "media/p316177.jpg"
   }
  ],
  "slot": {

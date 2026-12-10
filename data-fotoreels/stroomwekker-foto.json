@@ -1,6 +1,6 @@
 {
  "stijl": "foto",
- "haakbeeld": "pexels/p17890099.jpg",
+ "haakbeeld": "media/p17890099.jpg",
  "haak": {
   "boven": "ZONNEPANELEN",
   "groot": "Op 1 januari 2027 stopt salderen"
@@ -8,15 +8,15 @@
  "items": [
   {
    "punt": "Stroom die je teruglevert, mag je dan niet meer wegstrepen tegen stroom die je afneemt",
-   "beeld": "pexels/p39593852.jpg"
+   "beeld": "media/p39593852.jpg"
   },
   {
    "punt": "Gebruik je eigen stroom dus zoveel mogelijk zelf als de zon schijnt",
-   "beeld": "pexels/p8774416.jpg"
+   "beeld": "media/p8774416.jpg"
   },
   {
    "punt": "Stroomwekker laat zien wanneer stroom goedkoop is",
-   "beeld": "pexels/p11216260.jpg"
+   "beeld": "media/p11216260.jpg"
   }
  ],
  "slot": {

@@ -477,11 +477,23 @@ def uit_tekst(post):
     return {"items": items, "slot": slot}
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; deun = None; merk = "boodschappen"
+    a = sys.argv[1:]; deun = None; merk = "boodschappen"; roadtrip = False
+    if "--roadtrip" in a:   # Eriks keuze 10 dec 2026: de EuroRoadRules-muziek (108 bpm) onder alle reels
+        a.remove("--roadtrip"); roadtrip = True
+        BPM = 108; BEAT = 60 / BPM; BAR = 4 * BEAT
     if "--deuntje" in a: i = a.index("--deuntje"); deun = a[i + 1]; del a[i:i + 2]
     if "--merk" in a: i = a.index("--merk"); merk = a[i + 1]; del a[i:i + 2]
     if a[0] == "--uit-tekst":
         post = next(p for p in json.load(open(a[1]))["posts"] if p["soort"] == a[2]); data = uit_tekst(post); uit = a[3]
     else: data = json.load(open(a[0])); uit = a[1]
     if not data["items"]: sys.exit("geen items gevonden")
-    r = Reel(data, merk); r.render(uit, deun); print(uit, f"{r.duur:.1f}s", len(data["items"]), "items")
+    r = Reel(data, merk)
+    if roadtrip:
+        wav = uit + ".muziek.wav"
+        subprocess.run([sys.executable, os.path.join(HIER, "..", "audio", "muziek_roadtrip.py"), f"{r.duur:.2f}", wav, "11", "am"], check=True, stdout=subprocess.DEVNULL)
+        r.render(uit, None)
+        tmp = uit + ".v.mp4"; os.replace(uit, tmp)
+        subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", tmp, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{r.duur:.2f}", "-movflags", "+faststart", uit], check=True)
+        os.remove(tmp); os.remove(wav)
+    else: r.render(uit, deun)
+    print(uit, f"{r.duur:.1f}s", len(data["items"]), "items")
