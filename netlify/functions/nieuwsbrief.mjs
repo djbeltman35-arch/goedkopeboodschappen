@@ -50,7 +50,10 @@ export default async (req, context) => {
       const uit = `${site}/api/email?uit=${a.token}`;
       const kop = a.nieuws === 'dag' ? 'De beste aanbiedingen van vandaag' : 'De beste aanbiedingen van deze week';
       // Onderwerp met de topper, zodat de mail in de inbox elke dag anders (en interessanter) is.
-      const top = lijst[0], kort = t => t.length > 38 ? t.slice(0, 36).replace(/\s+\S*$/, '') + '…' : t;
+      // Elke dag een andere topper in het onderwerp: sla aanbiedingen over die de afgelopen 14 mails al bovenaan stonden.
+      const sleutel = o => o.s + ' ' + String(o.n).toLowerCase().split(/\s+/).slice(0, 2).join(' ');
+      const gehad = Array.isArray(a.topGehad) ? a.topGehad : [];
+      const top = lijst.find(o => !gehad.includes(sleutel(o))) || lijst[(gehad.length) % lijst.length], kort = t => t.length > 38 ? t.slice(0, 36).replace(/\s+\S*$/, '') + '…' : t;
       const onderwerp = `${kort(String(top.n))} −${Math.round((1 - top.p / top.was) * 100)}% bij ${NAMEN[top.s] || top.s} + ${lijst.length - 1} andere aanbiedingen`;
       const naarWeek = a.nieuws === 'dag' ? `${site}/api/email?week=${a.token}` : '';
       const regel = o => `${o.n}${o.sz ? ` (${o.sz})` : ''}: ${NAMEN[o.s] || o.s} ${eur(o.p)}, was ${eur(o.was)} (-${Math.round((1 - o.p / o.was) * 100)}%)${o.lbl ? `, ${o.lbl}` : ''}`;
@@ -68,7 +71,7 @@ export default async (req, context) => {
       if (!c) c = await verbind({ user, pass });
       try {
         await c.stuur(bericht({ van: process.env.MAIL_FROM || user, vanNaam: 'Boodschappenvergelijk.nl', antwoordAan: 'info@boodschappenvergelijk.nl', aan: a.email, onderwerp, tekst, html, afmelden: uit }));
-        a.nieuwsVerstuurd = dag; await store.setJSON(key, a); n++;
+        a.nieuwsVerstuurd = dag; a.topGehad = [...gehad, sleutel(top)].slice(-14); await store.setJSON(key, a); n++;
       } catch (e) { console.log('nieuwsbrief mislukt', e.message); try { await c.reset(); } catch {} }
     }
   } finally { if (c) await c.sluit(); }
