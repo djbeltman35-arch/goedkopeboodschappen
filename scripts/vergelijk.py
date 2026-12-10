@@ -422,6 +422,14 @@ for t in TERMS:
     _m = matches(t); KERN.update(map(id, _m))
     rows = list(per_store(_m, t).items())
     if rows: PICKED[t] = rows
+# Spellingvarianten van hetzelfde product: de variant vindt bijna niets (kippendijfilet: alleen Jumbo, noindex),
+# terwijl Google er wel zoekopdrachten als "kipdijfilet" op toont. Eén pagina met alle winkels is beter:
+# de variant wordt niet gebouwd en stuurt met een 301 door (zie bouw_paginas.py, DUBBEL).
+# Alleen als de hoofdvorm minstens zoveel winkels heeft, anders blijft alles zoals het was.
+DUBBEL = {"kippendijfilet": "kipdijfilet", "kippenvleugels": "kipvleugels"}
+for _a, _b in list(DUBBEL.items()):
+    if _a in PICKED and _b in PICKED and len(PICKED[_b]) >= len(PICKED[_a]): del PICKED[_a]
+    else: del DUBBEL[_a]
 
 def term_offers(t, n=6):
     w = [x for x in norm(t) if len(x) > 1]

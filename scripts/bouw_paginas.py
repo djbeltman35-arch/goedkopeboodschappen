@@ -836,6 +836,14 @@ def offers_page(cur, lst):
         else:
             vfaq.append((f"Staan de {NAMEN[cur]} {_vact} van volgende week er al?", f"Nog niet (stand {DATUM}). Zodra {NAMEN[cur]} de nieuwe acties online zet, verschijnen ze hier. Tot die tijd zie je op deze pagina de beste acties van deze week, met de einddatum erbij."))
         vbody += faq_html(vfaq)
+        # Omschrijving als er nog niets bekend is: wanneer de nieuwe acties beginnen (zelfde afleiding als de vraag hierboven)
+        # en hoeveel acties er nu lopen, i.p.v. alleen "zodra ... online zet" (Bing: "aldi folder volgende week" 106x getoond, 1 klik).
+        if not straks:
+            _vstart = _DAGN[(max(_eindd, key=_eindd.get) + 1) % 7] if _eindd and not any("volgende week" in q[0] for q in WINKEL_FAQ.get(cur, [])) else ""
+            _vd = (f"Nieuwe {NAMEN[cur]} {_vact} van week {vwk}" + (f" beginnen op {_vstart}" if _vstart else "") + f": hier zodra {NAMEN[cur]} ze online zet."
+                   + (f" Tot dan de {len(nu_)} acties van deze week, met einddatum." if nu_ else ""))
+            if len(_vd) > 160: _vd = _vd.replace(", met einddatum.", ".")
+            if len(_vd) <= 160: vdesc = _vd
         schrijf(vpath, page(vpath, vtitle, vdesc, vch + f"<h1>{esc(_vnaam)} volgende week</h1><p class=\"lead\">" + (f"Week {vwk}: {len(straks)} acties die vanaf {kortdag(vbeg)} beginnen, de grootste korting eerst." if straks else f"Week {vwk}: de nieuwe acties verschijnen hier zodra {esc(NAMEN[cur])} ze bekendmaakt.") + "</p>" + deel_html(f"{NAMEN[cur]} aanbiedingen volgende week", vpath), vbody, [vcld, faq_ld(vfaq)], actief="/aanbiedingen/"))
         made.append((vpath, "0.7"))
     body += '<h2>Aanbiedingen per product</h2><ul class="links">' + "".join(f'<li><a href="/aanbieding/{s_}/">{n_} aanbieding</a></li>' for s_, n_ in AP_LINKS) + "</ul>" + '<h2>Populaire merken in de aanbieding</h2><ul class="links">' + "".join(f'<li><a href="/aanbieding/{s_}/">{esc(n_)} aanbieding</a></li>' for s_, n_ in AP_MERKEN) + "</ul>" + '<h2>Feestdagen</h2><ul class="links"><li><a href="/sinterklaas/">🎁 Sinterklaas: pepernoten en chocoladeletters</a></li><li><a href="/kerst/">🎄 Kerst: gourmet, wild en bubbels</a></li><li><a href="/oud-en-nieuw/">🎆 Oud en nieuw: oliebollen en champagne</a></li></ul>'
@@ -2807,7 +2815,11 @@ def _lijkt(oud):
         sc = sum(len(x) for x in tk if x in s) - 0.5 * sum(len(x) for x in tk if x not in s)
         if sc > bs or (sc == bs and best != "/vergelijk/" and len(c) < len(best)): best, bs = f"/vergelijk/{c}/", sc
     return best
-_verv = {p: _lijkt(p) for p in _verv if not _bestaat(p)}
+_dubbel = {f"/vergelijk/{slug(a)}/": f"/vergelijk/{slug(b)}/" for a, b in DUBBEL.items()}
+_verv = {p: _lijkt(p) for p in _verv if not _bestaat(p) and p not in _dubbel}
+# Spellingvarianten (DUBBEL in vergelijk.py) vast en permanent naar de hoofdvorm, vóór de 302's hieronder.
+with open(os.path.join(OUT, "_redirects"), "a") as _f:
+    _f.write("".join(f"{p} {d} 301\n{p.rstrip('/')} {d} 301\n" for p, d in sorted(_dubbel.items())))
 json.dump(_verv, open(os.path.join(OUT, "data", "vervallen.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 with open(os.path.join(OUT, "_redirects"), "a") as _f:
     _f.write("".join(f"{p} {d} 302\n{p.rstrip('/')} {d} 302\n" for p, d in sorted(_verv.items())))
