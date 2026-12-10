@@ -2346,6 +2346,8 @@ if len(KERST) >= 3:
            f'<p>{len(KERSTTERMEN)} vaste kerstboodschappen, van soep en pasteitjes tot zalm, cava en glühwein. Meerdere keren per week opnieuw doorgerekend bij {len(KERST)} supermarkten, steeds met het goedkoopste vergelijkbare product. Aanbiedingen tellen mee.</p>'
            f'<div class="tblwrap"><table class="ptable"><thead><tr><th>#</th><th>Supermarkt</th><th>Kerstmandje</th><th>Verschil</th></tr></thead><tbody>{_rijen}</tbody></table></div>'
            f'<p>Bij {esc(nm(_kw["si"]))} betaal je {eur(_kd["tot"] - _kw["tot"])} minder dan bij {esc(nm(_kd["si"]))}. Per persoon is dat vanaf {eur(_kw["tot"] / 4)}.</p>'
+           f'<p><a class="btn" href="/?lijst={quote("~".join(KERSTTERMEN), safe="~")}&bron=kerstmandje#lijst">🛒 Zet het kerstmandje op mijn lijst</a></p>'
+           f'<p class="hint" style="margin-top:-6px">Alle {len(KERSTTERMEN)} kerstboodschappen in één tik op je boodschappenlijst. Daar zie je meteen waar je hele lijst het goedkoopst is en kun je alles aanpassen.</p>'
            f'<details class="panel"><summary>Wat zit er in het kerstmandje bij {esc(nm(_kw["si"]))}?</summary><ul>{_inh}</ul></details>'
            f'<p class="note">Bijgewerkt op {DATUM}. Supermarkten waar niet alle producten online te vinden zijn, tellen niet mee. <a href="/zo-vergelijken-wij/">Zo vergelijken wij</a></p>')
     # Prijsverloop richting kerst (data/kerstmandje.json, elke ochtend gemeten door de prijzen-bot). Pas tonen na een week meten.
