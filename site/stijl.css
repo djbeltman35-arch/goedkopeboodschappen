@@ -887,6 +887,7 @@ html body .nieuwtje .nt-weg{flex:none;background:none;border:0;font-size:1.3rem;
 html body .nav.rustig.drie{flex:1;justify-content:space-between;align-items:center;margin-left:6px}
 html body .nav.rustig.drie a.lnk{text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px;padding:6px 2px!important}
 html body .nav.rustig.drie a.lnk:hover{background:none!important;color:var(--green)!important}
+html body .nav.rustig.drie a.lnk.kerstlnk,html body .nav.rustig.drie a.lnk.kerstlnk:hover{color:#c8102e!important;font-weight:700}
 html body .nav.rustig.drie a.bespaar{color:#0e7c4a!important;font-weight:800!important}
 html body .nav.rustig.drie a.bespaar{position:relative;isolation:isolate;padding-inline:6px!important;text-decoration:none!important}
 html body .nav.rustig.drie a.bespaar::before{content:"";position:absolute;inset:0;border-radius:999px;background:#ffd43b;z-index:-1}
