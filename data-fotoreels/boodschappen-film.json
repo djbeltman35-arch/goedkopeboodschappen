@@ -1,0 +1,26 @@
+{
+ "stijl": "film",
+ "haakbeeld": "pexels/v8799885.mp4",
+ "haak": {
+  "boven": "BOODSCHAPPEN",
+  "groot": "Elke week te veel kwijt aan je kar?"
+ },
+ "items": [
+  {
+   "punt": "Zet je boodschappenlijst op boodschappenvergelijk.nl",
+   "beeld": "pexels/v4081583.mp4"
+  },
+  {
+   "punt": "Je ziet meteen waar al je boodschappen samen het goedkoopst zijn",
+   "beeld": "pexels/v8801819.mp4"
+  },
+  {
+   "punt": "Check ook de aanbiedingen van deze week, allemaal op één plek",
+   "beeld": "pexels/v4334323.mp4"
+  }
+ ],
+ "slot": {
+  "kop": "Vergelijk voor je gaat",
+  "onder": "Gratis · zonder reclame"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "stijl": "foto",
+ "haakbeeld": "pexels/p4262004.jpg",
+ "haak": {
+  "boven": "GOEDKOOP KOKEN",
+  "groot": "Lekker eten voor het hele gezin"
+ },
+ "items": [
+  {
+   "punt": "Kies een weekmenu met kant-en-klare boodschappenlijst",
+   "beeld": "pexels/p5498219.jpg"
+  },
+  {
+   "punt": "Kook met groente van het seizoen: vaak voordeliger",
+   "beeld": "pexels/p7129129.jpg"
+  },
+  {
+   "punt": "Kijk welke supermarkt het goedkoopst is voor jouw lijst",
+   "beeld": "pexels/p31898590.jpg"
+  }
+ ],
+ "slot": {
+  "kop": "Weekmenu's en lijstjes, gratis",
+  "onder": "Gratis · zonder reclame"
+ }
+}
