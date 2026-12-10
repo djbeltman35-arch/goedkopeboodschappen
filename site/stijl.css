@@ -1004,3 +1004,6 @@ html body .hero .mystores{margin-top:16px}
 html body .bespaarook{margin:6px 0 18px}
 /* Telefoon: menu rechtsboven past op één regel (Kerstboodschappen niet afgekapt) */
 @media(max-width:640px){html body .nav.rustig.drie .emo{display:none}html body .nav.rustig.drie a{font-size:clamp(11.5px,3.2vw,15px)!important}html body .nav.rustig.drie a.nbpil{padding-left:9px!important;padding-right:9px!important}}
+/* Terug- en homeknop boven de lijstbalk zetten, niet eroverheen */
+html body.hasdock #ia-nav{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 76px)!important}
+html body.hasdock{padding-bottom:140px!important}
