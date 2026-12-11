@@ -558,5 +558,61 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "boodschappenvergelijk.nl home 98, /zo-vergelijken-wij 99, /categorie 100; bespaarvriend.nl home 99, /huurtoeslag-2027 98, /zorgverzekering-overstappen 100; stroomwekker.eu home 98, /gasprijs-vandaag en /stroomprijs-vandaag 100. Toegankelijkheid, best practices en SEO overal 100"
+ },
+ {
+  "datum": "2026-12-11",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "sinds 6 dec 20 productie-deploys in de drie repo's (goedkopeboodschappen 10, waarvan een deel met [deploy] van andere sessies; bespaarvriend 7; stroomwekker 3) = ~300 credits in 5 dagen; samen met 1-5 dec ~1.400 nu, eind december ~2.500-2.600",
+  "resultaat": "onder 2.700: naar main gepusht zonder [deploy] (gaat mee met de nachtdeploy, geen extra credits). Let op: weinig ruimte meer voor extra [deploy]-commits"
+ },
+ {
+  "datum": "2026-12-11",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (3-9 dec tegen 26 nov-2 dec)",
+  "waarom": "boodschappenvergelijk.nl klikken 22 tegen 36 (-39%), vertoningen 283 tegen 341 (-17%): merkzoekopdrachten, onder de drempel; bespaarvriend.nl vertoningen 250 tegen 11.269 (-98%), klikken 13 tegen 51; 9 dec nog maar 8 vertoningen; /huurtoeslag-2027/ van plek ~10 naar 36; stroomwekker.eu 33 tegen 4 (stijging)",
+  "resultaat": "Googlebot 200, canonical in orde, geen noindex, robots.txt en sitemap (1.114) bereikbaar; botblok laat Googlebot door. Geen technische oorzaak. Daling begon 2 dec, de dag na de vertaling van de hele site in 5 talen en de verhuizing van elektronica; Erik moet in Search Console 'Handmatige acties' en 'Beveiligingsproblemen' en de URL-inspectie van /huurtoeslag-2027/ bekijken"
+ },
+ {
+  "datum": "2026-12-11",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Sjabloon /vergelijk/<product>/: vraag 'Wat kost <product> bij Lidl?' (ook in FAQPage) als Lidl niet in de prijzen en niet in de acties staat: Lidl zet de gewone prijzen niet online, geen Lidl-actie op deze datum, goedkoopste winkel met prijs, en de Lidl-bon",
+  "waarom": "veel zoekvragen '<product> lidl' op plek 27-50 zonder Lidl-antwoord: amandelmeel, citroensap, lijnzaad, olijfolie, tonijn in blik, zout, raffaello lidl",
+  "resultaat": "gebouwd: 2.190 productpagina's met de vraag, 7.715 JSON-LD-blokken geldig, 0 kapotte interne links; halfvolle melk, op lijst zetten en tegel Aanbiedingen werken (zelfde als live), 390 px zonder scrollen; Lighthouse amandelmeel lokaal 98/100/100/100 (live 100; verschil = lokale server zonder compressie); op main, live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-11",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Spellingvarianten samengevoegd (DUBBEL): /vergelijk/curry-saus/ -> /currysaus/, /kerrie-saus/ -> /kerriesaus/, /kaasblokjes/ -> /kaas-blokjes/ (301; meeste winkels blijft)",
+  "waarom": "stonden alle zes in de sitemap met bijna dezelfde inhoud (log 10 dec: nog niet gedaan)",
+  "resultaat": "sitemap 2.852 tegen live 2.859: -3 door deze samenvoeging, -4 door de prijsdata (merkproducten/pepermuntthee/pizza pollo eruit, 2 maaltijden en 3 producten erbij)"
+ },
+ {
+  "datum": "2026-12-11",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Kennisbank (prijsverschillen, soortentabellen) linkt alleen naar productpagina's die gebouwd worden",
+  "waarom": "/kennisbank/prijsverschillen-supermarkten/ linkte naar /vergelijk/cola/ (301 naar /categorie/cola/)",
+  "resultaat": "0 kapotte of doorgestuurde interne links naar /vergelijk/"
+ },
+ {
+  "datum": "2026-12-11",
+  "site": "bespaarvriend.nl",
+  "wat": "Vaste omschrijving (DESC_VAST) voor 5 pagina's: /kennisbank/europese-zorgpas/, /kennisbank/individuele-inkomenstoeslag/, /vakantie-en-vliegen/ (werden halverwege een zin afgekapt met '…'), /schoolkosten/ en /kwijtschelding-gemeentelijke-belastingen/ (na afkappen maar 79-83 tekens); 18 vertaalsegmenten x 5 talen aangevuld",
+  "waarom": "'zorgpas' en 'europese verzekeringskaart' plek 76-86 met afgekapte omschrijving",
+  "resultaat": "sitemap 1.116 (live 1.114), 185 pagina's publiceerbaar per taal, 0 afgekeurd; 390 px/JSON-LD/geen JS-fouten (NL, EN, AR, PL); Lighthouse lokaal 99/100/96/100 (96 = consolefout lokale server), live 100x4; live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-11",
+  "site": "stroomwekker.eu",
+  "wat": "/gasprijs-vandaag/: vraag 'Wat was de laagste gasprijs van de laatste 30 dagen?' met laagste en hoogste dagprijs uit de data (ook in FAQPage)",
+  "waarom": "'wie heeft momenteel de laagste gasprijs?' plek 9, 'gasprijs per m3', 'huidige gasprijs', 'kosten gas per m3' plek 55-60",
+  "resultaat": "lokaal getest met nagebootste data (node): pagina 200, JSON-LD geldig met de nieuwe vraag; live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-11",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3; gemeten terwijl er lokaal gebouwd werd)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "prestaties: boodschappenvergelijk.nl home 90 (89/100/90, blokkeertijd 390 ms), /categorie 98, /zo-vergelijken-wij 99; bespaarvriend.nl home 97, /huurtoeslag-2027 92 (100/91/92); stroomwekker.eu home 99. Rest 100; toegankelijkheid, best practices en SEO overal 100"
  }
 ]
