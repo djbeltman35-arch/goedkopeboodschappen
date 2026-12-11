@@ -50,11 +50,29 @@ export default async (req, context) => {
       const uit = `${site}/api/email?uit=${a.token}`;
       const kop = a.nieuws === 'dag' ? 'De beste aanbiedingen van vandaag' : 'De beste aanbiedingen van deze week';
       // Onderwerp met de topper, zodat de mail in de inbox elke dag anders (en interessanter) is.
-      // Elke dag een andere topper in het onderwerp: sla aanbiedingen over die de afgelopen 14 mails al bovenaan stonden.
-      const sleutel = o => o.s + ' ' + String(o.n).toLowerCase().split(/\s+/).slice(0, 2).join(' ');
-      const gehad = Array.isArray(a.topGehad) ? a.topGehad : [];
-      const top = lijst.find(o => !gehad.includes(sleutel(o))) || lijst[(gehad.length) % lijst.length], kort = t => t.length > 38 ? t.slice(0, 36).replace(/\s+\S*$/, '') + '…' : t;
-      const onderwerp = `${kort(String(top.n))} −${Math.round((1 - top.p / top.was) * 100)}% bij ${NAMEN[top.s] || top.s} + ${lijst.length - 1} andere aanbiedingen`;
+      // Elke dag een andere topper in het onderwerp, met een wisselende zin.
+      // Sleutel = merk (eerste woord), zonder winkel: dus geen "Hertog" van AH en de dag erna "Hertog" van Jumbo.
+      // Merken die de afgelopen 14 mails al in het onderwerp stonden, worden overgeslagen. Ook nieuwe abonnees
+      // krijgen niet allemaal dezelfde: we draaien per dag door de beste kandidaten.
+      const sleutel = o => String(o.n).toLowerCase().replace(/^(ah|jumbo|plus|g'woon|1 de beste)\s+/, '').split(/\s+/)[0];
+      const gehad = Array.isArray(a.topGehad) ? a.topGehad.map(String) : [];
+      const gehadMerk = new Set(gehad.map(k => k.includes(' ') ? k.split(' ')[1] : k));  // oude sleutels waren "winkel merk woord"
+      const dagNr = Math.floor(Date.parse(dag) / 864e5);
+      const vers = lijst.filter(o => !gehadMerk.has(sleutel(o)));
+      const kandidaten = (vers.length ? vers : lijst).slice(0, 6);
+      const top = kandidaten[dagNr % kandidaten.length], kort = t => t.length > 38 ? t.slice(0, 36).replace(/\s+\S*$/, '') + '…' : t;
+      const pc = Math.round((1 - top.p / top.was) * 100), winkel = NAMEN[top.s] || top.s, naam = kort(String(top.n)), rest = lijst.length - 1;
+      const zinnen = [
+        `${naam} −${pc}% bij ${winkel} + ${rest} andere aanbiedingen`,
+        `Vandaag: ${naam} voor ${eur(top.p)} bij ${winkel}`,
+        `${pc}% korting op ${naam} (${winkel}) en meer`,
+        `${rest + 1} toppers van vandaag, o.a. ${naam}`,
+        `Bij ${winkel}: ${naam} van ${eur(top.was)} voor ${eur(top.p)}`,
+        `Besparen vandaag: ${naam} −${pc}%`,
+        `Deze ${rest + 1} aanbiedingen wil je niet missen`,
+      ];
+      const onderwerp = zinnen[(dagNr + gehad.length) % zinnen.length];
+      lijst.splice(lijst.indexOf(top), 1); lijst.unshift(top);  // de topper uit het onderwerp ook bovenaan in de mail
       const naarWeek = a.nieuws === 'dag' ? `${site}/api/email?week=${a.token}` : '';
       const regel = o => `${o.n}${o.sz ? ` (${o.sz})` : ''}: ${NAMEN[o.s] || o.s} ${eur(o.p)}, was ${eur(o.was)} (-${Math.round((1 - o.p / o.was) * 100)}%)${o.lbl ? `, ${o.lbl}` : ''}`;
       const tekst = `${kop}\n\n` + lijst.map(o => '- ' + regel(o)).join('\n') +
