@@ -426,7 +426,8 @@ for t in TERMS:
 # terwijl Google er wel zoekopdrachten als "kipdijfilet" op toont. Eén pagina met alle winkels is beter:
 # de variant wordt niet gebouwd en stuurt met een 301 door (zie bouw_paginas.py, DUBBEL).
 # Alleen als de hoofdvorm minstens zoveel winkels heeft, anders blijft alles zoals het was.
-DUBBEL = {"kippendijfilet": "kipdijfilet", "kippenvleugels": "kipvleugels"}
+DUBBEL = {"kippendijfilet": "kipdijfilet", "kippenvleugels": "kipvleugels",
+          "curry saus": "currysaus", "kerrie saus": "kerriesaus", "kaasblokjes": "kaas blokjes"}
 for _a, _b in list(DUBBEL.items()):
     if _a in PICKED and _b in PICKED and len(PICKED[_b]) >= len(PICKED[_a]): del PICKED[_a]
     else: del DUBBEL[_a]

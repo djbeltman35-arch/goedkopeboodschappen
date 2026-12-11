@@ -23,7 +23,7 @@ def _soort(termen):
     if not rijen: return "", None
     href = lambda t: f"/vergelijk/{slug(t)}/"
     tab = ('<div class="tblwrap"><table class="ptable"><thead><tr><th>Soort</th><th>Goedkoopst</th><th style="text-align:right">Per eenheid</th><th>Duurst</th><th style="text-align:right">Per eenheid</th></tr></thead><tbody>'
-           + "".join(f'<tr><td><a href="{href(t)}">{esc(lab)}</a></td><td><b>{esc(lw)}</b><br><small>{esc(lp[1])}</small></td><td class="p">{eur(eff_unit(lp))}/{e}</td><td>{esc(hw)}</td><td class="p">{eur(eff_unit(hp))}/{e}</td></tr>'
+           + "".join(f'<tr><td>{(chr(60) + "a href=" + chr(34) + href(t) + chr(34) + ">" + esc(lab) + "</a>") if t in PICKED else esc(lab)}</td><td><b>{esc(lw)}</b><br><small>{esc(lp[1])}</small></td><td class="p">{eur(eff_unit(lp))}/{e}</td><td>{esc(hw)}</td><td class="p">{eur(eff_unit(hp))}/{e}</td></tr>'
                      for lab, t, lw, lp, hw, hp, e, n in rijen) + '</tbody></table></div>'
            + f'<p class="note">Goedkoopste vergelijkbare product per supermarkt (zonder biologische winkels), prijs per kilo, liter of stuk, inclusief lopende aanbiedingen. Bijgewerkt op {DATUM}. Tik op een soort voor alle prijzen per winkel.</p>')
     return tab, eerste
@@ -52,7 +52,7 @@ _VL = [("kipfilet", .5, "kg"), ("kippendijen", .5, "kg"), ("gehakt", .5, "kg"), 
 _gf_m, _vl_m = _mandje(_GF, 8), _mandje(_VL, 6)
 _pk = PAK if PAK and len(PAK) >= 3 else None
 _pk_m = (_pk, PAKTERMEN) if _pk else None
-# Grootste prijsverschillen per product in het vaste mandje
+# Grootste prijsverschillen per product in het vaste mandje (link alleen naar productpagina's die gebouwd worden; 'cola' is een categorie)
 _versch = []
 if _pk:
     for i, t in enumerate(PAKTERMEN):
@@ -60,7 +60,7 @@ if _pk:
         if vals[0][0] > 0: _versch.append((vals[-1][0] / vals[0][0], t, vals[0], vals[-1]))
     _versch.sort(reverse=True)
 _versch_tab = ('<div class="tblwrap"><table class="ptable"><thead><tr><th>Product</th><th>Goedkoopst</th><th>Duurst</th><th style="text-align:right">Verschil</th></tr></thead><tbody>'
-    + "".join(f'<tr><td><a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a></td><td>{esc(nm(lo[1]))} {eur(lo[0])}</td><td>{esc(nm(hi[1]))} {eur(hi[0])}</td><td class="p">{round((f - 1) * 100)}%</td></tr>' for f, t, lo, hi in _versch[:10])
+    + "".join(f'<tr><td>{(chr(60) + "a href=" + chr(34) + "/vergelijk/" + slug(t) + "/" + chr(34) + ">" + esc(cap(t)) + "</a>") if t in PICKED else esc(cap(t))}</td><td>{esc(nm(lo[1]))} {eur(lo[0])}</td><td>{esc(nm(hi[1]))} {eur(hi[0])}</td><td class="p">{round((f - 1) * 100)}%</td></tr>' for f, t, lo, hi in _versch[:10])
     + f'</tbody></table></div><p class="note">Prijs voor dezelfde hoeveelheid uit het vaste mandje, bij de {len(_pk) if _pk else 0} vergeleken supermarkten. Bijgewerkt op {DATUM}.</p>') if _versch else ""
 _kof_tab, _kof1 = _soort([("koffiebonen", "Koffiebonen"), ("filterkoffie", "Filterkoffie (gemalen)"), ("koffiepads", "Koffiepads"), ("koffiecups", "Koffiecups"), ("oploskoffie", "Oploskoffie")])
 _was_tab, _was1 = _soort([("wasmiddel-vloeibaar", "Vloeibaar wasmiddel"), ("waspoeder", "Waspoeder"), ("wascapsules", "Wascapsules"), ("wasverzachter", "Wasverzachter")])

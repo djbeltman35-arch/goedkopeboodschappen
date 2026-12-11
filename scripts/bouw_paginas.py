@@ -380,6 +380,11 @@ for t, rows in PICKED.items():
         if _o: _a += f", in de aanbieding" + (f" ({_o['lbl']})" if _o.get("lbl") else "") + f", normaal {eur(_p[3])}"
         if _u and u0 and _e == e0 and _u > u0 * 1.02: _a += f". Bij {win} betaal je {per(u0, e0)}, dat is {round((1 - u0 / _u) * 100)}% minder"
         faq.append((f"Wat kost {t} bij {_wn}?", _a + f". Prijs van {DATUM}."))
+    # Zoekvraag "<product> lidl (prijs)" terwijl Lidl er niet tussen staat: eerlijk zeggen waarom, en wat het elders kost.
+    if "Lidl" not in _wk and not any(o.get("s") == "lidl" for o in acties):
+        faq.append((f"Wat kost {t} bij Lidl?", f"Lidl zet de gewone prijzen van de meeste boodschappen niet online, en in de Lidl-aanbiedingen van {DATUM} vinden wij geen {t}. "
+                    f"Daarom staat Lidl hier niet bij. Van de {len(rows)} supermarkt{'en' if len(rows) > 1 else ''} die wel online staan, is {t} nu het goedkoopst bij {win}: {p0[1]} voor {eur(eff(p0))}"
+                    + (f", {per(u0, e0)}" if u0 else "") + ". Met een foto van je Lidl-kassabon kun je de Lidl-prijs toevoegen."))
     rel = [x for x in (c[2] if c else []) if x != t and x in PICKED][:24]
     mm = MAAL_PER_TERM.get(t, [])[:6]
     maalhtml = (f'<h2>Complete maaltijden met {esc(t)}</h2><ul class="links">' + "".join(f'<li><a href="/maaltijden/{x["slug"]}/">{esc(x["naam"])}</a></li>' for x in mm) + '</ul>') if mm else ""
