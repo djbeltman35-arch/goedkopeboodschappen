@@ -614,5 +614,47 @@
   "wat": "Lighthouse live (mediaan van 3; gemeten terwijl er lokaal gebouwd werd)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "prestaties: boodschappenvergelijk.nl home 90 (89/100/90, blokkeertijd 390 ms), /categorie 98, /zo-vergelijken-wij 99; bespaarvriend.nl home 97, /huurtoeslag-2027 92 (100/91/92); stroomwekker.eu home 99. Rest 100; toegankelijkheid, best practices en SEO overal 100"
+ },
+ {
+  "datum": "2026-12-12",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "goedkopeboodschappen ~2 productie-deploys per dag (nachtdeploy + [deploy] van andere sessies), bespaarvriend en stroomwekker alleen de nachtdeploy; ~1.460 credits t/m 11 dec, eind december ~2.500-2.650",
+  "resultaat": "onder 2.700: naar main gepusht zonder [deploy] (gaat mee met de nachtdeploy, geen extra credits). Weinig ruimte voor extra [deploy]-commits"
+ },
+ {
+  "datum": "2026-12-12",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (4-10 dec tegen 27 nov-3 dec)",
+  "waarom": "boodschappenvergelijk.nl klikken 21 tegen 34 (-38%), vertoningen 282 tegen 322 (-12%): merkzoekopdrachten, onder de drempel; bespaarvriend.nl vertoningen 212 tegen 9.031 (-98%), klikken 10 tegen 34; 9-10 dec 8 en 3 vertoningen, bijna alleen merknaam op plek 1; vertaalde pagina's (/en/ /pl/ /tr/ /uk/ /ar/, 920 van de 1.116 in de sitemap) hebben nog nooit een vertoning gehad; stroomwekker.eu 35 tegen 5 (stijging)",
+  "resultaat": "Googlebot 200, canonical en hreflang in orde, geen noindex, robots.txt laat Google toe, botblok raakt Googlebot niet. Geen technische oorzaak gevonden; daling begon 2 dec (dag na vertalingen + verhuizing elektronica + nieuwe partnertegels). Erik: Search Console 'Handmatige acties' en 'Beveiligingsproblemen' bekijken"
+ },
+ {
+  "datum": "2026-12-12",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Sjabloon /categorie/<x>/ (subcategorieën en hoofdgroepen): vragen 'Wat kost <x> bij Lidl?' en '... bij Aldi?' (ook in FAQPage) met tot 3 voordeligste producten van die winkel uit de prijsdata; zonder Lidl-producten eerlijk waarom (geen gewone prijzen online, geen actie, kassabon)",
+  "waarom": "'lidl vis', 'makreel lidl prijs', 'lidl alcoholvrij bier', 'aldi appels' op plek 43-80 op categoriepagina's; productpagina's kregen dit op 11 dec",
+  "resultaat": "gebouwd: 953 JSON-LD-blokken gecontroleerd, 0 ongeldig; sitemap 2.801 (live 2.801); halfvolle melk, op lijst zetten en tegel Aanbiedingen werken, 390 px zonder scrollen; Lighthouse /categorie/vis/ lokaal 94/100/100/100 (live 100; verschil = lokale server zonder compressie); op main, live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-12",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Categorienamen die een werkwoord zijn lopen in een zin: 'Waar koop je bakproducten het goedkoopst?' i.p.v. 'bakken' (ook wassen, afwassen, schoonmaken, mond, haar, lichaam, baby, kat, hond, huisdieren, huishouden, diepvries) in omschrijving en FAQ; 'We vergelijken 44 soorten vis' i.p.v. 'producten vis'",
+  "waarom": "omschrijving /categorie/bakken/ ('Waar koop je bakken het goedkoopst?') kreeg 427 vertoningen op plek 8,5",
+  "resultaat": "gebouwd en gecontroleerd (zie hierboven); live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-12",
+  "site": "stroomwekker.eu",
+  "wat": "Prijspagina's uit de functie (gasprijs/stroomprijs vandaag, archief): netwerkstijl als <style> in netlify/lib/sjabloon.mjs i.p.v. los /netwerk.css; scripts/sjabloon.py doet dat voortaan ook",
+  "waarom": "Lighthouse /gasprijs-vandaag/: render-blocking netwerk.css (792 bytes); statische pagina's hadden dit al via netwerk/inline.py",
+  "resultaat": "sjabloon.mjs laadt in node, stijl identiek aan netwerk.css; live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-12",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3; pagina's die tijdens het lokaal bouwen lager scoorden opnieuw gemeten)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "prestaties 99: boodschappenvergelijk.nl home, stroomwekker.eu home; 100: /zo-vergelijken-wij, /categorie, bespaarvriend.nl home, /zorgverzekering-overstappen, /gasprijs-vandaag, /stroomprijs-vandaag; /huurtoeslag-2027 99. Toegankelijkheid, best practices en SEO overal 100"
  }
 ]
