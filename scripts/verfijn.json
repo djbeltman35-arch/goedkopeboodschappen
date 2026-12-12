@@ -226,7 +226,8 @@
   "pot",
   "sap",
   "siroop",
-  "stoof"
+  "stoof",
+  "aard"
  ],
  "beschuit": [
   "paneermeel",
@@ -2045,5 +2046,20 @@
  "oliebollen": [
   "koopmans",
   "mix"
+ ],
+ "beenham": [
+  "ovenschotel"
+ ],
+ "biefstuk": [
+  "ossenworst"
+ ],
+ "grapefruit": [
+  "coolbest",
+  "sap",
+  "drink",
+  "juice"
+ ],
+ "appeltaart": [
+  "breaker"
  ]
 }

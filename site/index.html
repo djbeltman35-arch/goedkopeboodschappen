@@ -294,7 +294,8 @@ const DATA=["/data/","https://raw.githubusercontent.com/djbeltman35-arch/goedkop
 const ENDS=["croissant","toetje","broodje","broodjes","flap","taart","koek","koeken","reep","repen","snack","snacks","mousse","tengels","wafels","wafel","chips","saus","drank","drink","tea","baguette","pizza","katreepjes","koekjes","salade","slaatje","hoef","loempia","servetten","carree","reiniger","muffin","muffins","kaas","mosterd","dip","spread"];
 const STARTS=["kat","hond"];
 const EXCL=new Set("soes soesjes soezen schijfjes fusilli kroket kroketten broodje breekbrood kaasschaaf vogelpindakaas vogelvoer vetbollen biscuit biscuits speltbiscuit seitan choco chocolade gekookte spinazie roasted americanos krieltjes salade saus smaak snack snacks reep koek koekjes chips drink mix aardbei vanille banaan zuigtabletten tabletten pastilles snoepjes gummies siroop limonade thee vla yoghurt ijs sorbet shampoo douchegel zeep geurkaars kaars luchtverfrisser wasmiddel rijstwafels wafels koeken speculaaskoeken bladerdeeg kaastengels kaasstengels tengels tapenade croissant broodjes pizzabroodjes bakmix thuisbakmix mueslireep repen rooibos kat katten kattenmousse kattenvoer hond hondenvoer pate servet design cola toetje toetjes vochtig vochtige dessert pudding cake taart soep spread dip crackers biscuit ontbijtkoek drinkyoghurt ijsthee bonbons bonen vega vegan vegetarisch rulstukjes hema muesli zonnebloem granola sheba felix whiskas gourmet sauce ajax lactosevrij lactosevrije lactose biologisch biologische bio houdbaar houdbare spaghetti macaroni penne pasta noedels mayonaise gevulde bakbananen bakbanaan glutenvrij proteine protein light zero suikervrij display".split(" "));
-const UNITW=new Set(["g","gr","gram","kg","kilo","l","liter","ml","cl","st","stuk","stuks","per","x","ca","pak","pack","fles","blik","zak","naturel","inhoud"]);
+// "ca." telt ook als maat-woord (1 kg (ca. 5 stuks)): anders valt Del Monte Bananen bij Dirk af tegen kale "Bananen". Zelfde lijst als in vergelijk.py.
+const UNITW=new Set(["g","gr","gram","kg","kilo","l","liter","ml","cl","st","stuk","stuks","per","x","ca","ca.","pak","pack","fles","blik","zak","naturel","inhoud"]);
 
 const S={mijn:null,dieet:{gv:false,arm:false,lv:false,eiw:false},betwist:new Set(),merk:"alle",maal:[],edit:false,pick:new Set(),stores:[],prods:[],list:[],view:null,lastQ:"",offers:[],okey:new Map(),off:new Set(),sel:null,ofs:"alle",ofc:"alle",ofq:"",ofsort:"korting",ofn:60,ofsoon:false,snap:null};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
@@ -471,7 +472,8 @@ const verfijn=(m,t)=>{const niet=(VERFIJN[t.join(" ")]||[]).filter(n=>!t.some(w=
 // Woord dat laat zien dat het om een ander product of een variant gaat.
 // Woorden van 4 letters die als eind van een samengesteld woord hetzelfde soort product blijven (tomatensoep is soep).
 const BIO=new Set(["bio","biologisch","biologische"]);
-const SAMEN4=new Set(["soep"]),samenOk=w=>w.length>=5||SAMEN4.has(w),elsAlt=w=>w.length>=6&&w.endsWith("elen")?w.slice(0,-2)+"s":null;
+// "gold" ook als eind van sungold (Zespri Kiwi sungold bij Dirk = kiwi gold). Zelfde regel als in vergelijk.py.
+const SAMEN4=new Set(["soep","gold"]),samenOk=w=>w.length>=5||SAMEN4.has(w),elsAlt=w=>w.length>=6&&w.endsWith("elen")?w.slice(0,-2)+"s":null;
 // Zoekwoord staat pas na "in" (tonijn in zonnebloemolie, bonen in tomatensaus): dan is het de saus of olie waar iets anders in zit. Zelfde regel als in vergelijk.py.
 const erin=(h,t,paren)=>{const hit=x=>paren.includes(x)||t.some(w=>x===w||(samenOk(w)&&x.endsWith(w)));const i=h.findIndex(hit);return i>=2&&h[i-1]==="in"};
 const vreemd=(x,t)=>!t.includes(x)&&(EXCL.has(x)||!t.some(w=>samenOk(w)&&x.endsWith(w))&&(ENDS.some(e=>x.endsWith(e)&&x!==e.replace(/s$/,""))||STARTS.some(e=>x.startsWith(e))));
@@ -498,7 +500,7 @@ function perStore(m){
   for(const p of m){ if(wq(p)>gmin+2) continue; (by.get(p[0])||by.set(p[0],[]).get(p[0])).push(p)}
   {const c=full.filter(p=>wq(p)<=gmin+2),cl=c.filter(p=>!m.paar?.has(p));redden(c,gmin,wq,cl.length?cl:c)}
   const res=new Map();
-  for(const [si,arr] of by){const mn=Math.min(...arr.map(wq));res.set(si,arr.filter(p=>wq(p)<=mn+1).sort((a,b)=>rank(a)-rank(b))[0])}
+  const kand=new Map();for(const [si,arr] of by){const mn=Math.min(...arr.map(wq));kand.set(si,arr.filter(p=>wq(p)<=mn+1).sort((a,b)=>rank(a)-rank(b)));res.set(si,kand.get(si)[0])}
   // Is de bio-versie bij die winkel goedkoper per kilo/liter/stuk dan de gewone (Vomar: Bio+ gebroken lijnzaad), dan gaat die voor.
   // Alleen met dezelfde eenheid, een even korte naam (plus het woord bio) en hooguit de helft goedkoper (anders klopt de maat niet). Zelfde regel als in vergelijk.py.
   {const eh=p=>p.lit?"l":p[6];for(const p of m.bio||[]){const q=res.get(p[0]);if(!q||q.bad||wq(p)>wq(q)+1)continue;const u=vglUnit(p),uq=vglUnit(q);
@@ -506,15 +508,18 @@ function perStore(m){
     if(u!=null&&uq==null&&(eh(p)==="kg"||eh(p)==="l")){p.bad=false;res.set(p[0],p);continue}
     if(eh(p)===eh(q)&&u!=null&&uq!=null&&u>=uq/2&&u<uq){p.bad=false;res.set(p[0],p)}}}
   // Prijs per stuk is niet te vergelijken met prijs per kilo of liter: tellen de meeste winkels per kilo/liter, dan gaat een stukprijs (of onbekende inhoud) niet voor.
-  {const v=[...res.values()].filter(p=>!p.bad),gw=p=>vglUnit(p)!=null&&(p.lit||p[6]==="kg"||p[6]==="l"),nG=v.filter(gw).length;
-   if(nG>=3&&nG>v.length-nG)for(const p of v)if(!gw(p))p.bad=true}
-  res.st=[...res.values()].map(p=>[p,p.bad]);
+  {const gw=p=>vglUnit(p)!=null&&(p.lit||p[6]==="kg"||p[6]==="l");
+   // Afgekeurd terwijl het een prijs per stuk is (Jumbo: Dole Bananen 5 stuks): dat komt door de andere eenheid, niet door foute data. In je lijst telt het wel mee.
+   for(const p of res.values())p.stuk=p.bad&&!gw(p);const v=[...res.values()].filter(p=>!p.bad),nG=v.filter(gw).length;
+   // Heeft die winkel ook een versie met prijs per kilo/liter (Dirk: Kiwi green verpakt 1 kg naast een bakje van 4), dan telt die; anders valt de winkel af.
+   if(nG>=3&&nG>v.length-nG){const ehv=p=>p.lit?"l":p[6],nKg=v.filter(p=>gw(p)&&ehv(p)==="kg").length,dom=nKg*2>=nG?"kg":"l";for(const p of v)if(!gw(p)){const alt=(kand.get(p[0])||[]).find(q=>q!==p&&!q.bad&&gw(q)&&ehv(q)===dom);if(alt)res.set(p[0],alt);else{p.bad=true;p.stuk=true}}}}
+  res.st=[...res.values()].map(p=>[p,p.bad,!!p.stuk]);
   return res;
 }
 const pickCache=new Map();
 // Een kaal woord dat vooral één ding betekent: "melk" is halfvolle melk, geen chocolademelk.
 const STANDAARD={"melk":"halfvolle melk"};
-function pick(term){if(STANDAARD[norm(term)])term=STANDAARD[norm(term)];if(!pickCache.has(term)){const z=soortZoek(term);pickCache.set(term,z?soortPerWinkel(z):perStore(matches(term,false)))}const r=pickCache.get(term);for(const [p,b] of r.st||[])p.bad=b;return r}
+function pick(term){if(STANDAARD[norm(term)])term=STANDAARD[norm(term)];if(!pickCache.has(term)){const z=soortZoek(term);pickCache.set(term,z?soortPerWinkel(z):perStore(matches(term,false)))}const r=pickCache.get(term);for(const [p,b,s] of r.st||[]){p.bad=b;p.stuk=!!s}return r}
 
 // "Laagste prijs sinds juni": de prijs per eenheid ligt nu onder alles wat we bij deze winkel sinds de eerste meting zagen.
 // Prijs tegenover de geschiedenis: "Laagste prijs sinds juni", anders "x% goedkoper dan normaal" of "Duurder dan normaal".
@@ -940,7 +945,10 @@ function totals(){
     const items=S.list.map(x=>{
       const q=x.q||1;
       if(x.s===s.id){const pr=priceOf(x)*q;sum+=pr;return {name:x.name,link:x.link,price:pr,q}}
-      const p=pick(x.term).get(si); if(!p||p.bad){miss++;return null}
+      // Alleen per stuk te koop (AH: bananen per tros) is wel te koop: in je lijst gewoon meetellen, niet "niet te koop".
+      // Niets gevonden bij deze winkel voor een meervoud op -broodjes/-tjes/-pjes? Dan het enkelvoud proberen (Dirk: Frikandelbroodje per stuk).
+      let p=pick(x.term).get(si); if((!p||(p.bad&&!p.stuk))&&/(?:broodjes|tjes|pjes)$/.test(norm(x.term))){const p2=pick(norm(x.term).slice(0,-1)).get(si);if(p2&&(!p2.bad||p2.stuk))p=p2}
+      if(!p||(p.bad&&!p.stuk)){miss++;return null}
       // Rekenen met dezelfde hoeveelheid als het product dat je koos (2 liter melk is 2 liter melk, in welke verpakking ook).
       const p0=S.byLink.get(x.link), qq=p0&&!p0.bad&&p0[5]>0&&p0[6]===p[6]&&effUnit(p)!=null?p0[3]/p0[5]:null;
       const pr=(qq?effUnit(p)*qq:eff(p))*q; sum+=pr;

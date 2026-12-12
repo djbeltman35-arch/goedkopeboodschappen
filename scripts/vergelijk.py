@@ -96,7 +96,8 @@ def eff_unit(p):
 ENDS = ["croissant","toetje","broodje","broodjes","flap","taart","koek","koeken","reep","repen","snack","snacks","mousse","tengels","wafels","wafel","chips","saus","drank","drink","tea","baguette","pizza","katreepjes","koekjes","salade","slaatje","hoef","loempia","servetten","carree","reiniger","muffin","muffins","kaas","mosterd","dip","spread"]
 STARTS = ["kat", "hond"]
 EXCL = set("soes soesjes soezen schijfjes fusilli kroket kroketten broodje breekbrood kaasschaaf vogelpindakaas vogelvoer vetbollen biscuit biscuits speltbiscuit seitan choco chocolade gekookte spinazie roasted americanos krieltjes salade saus smaak snack snacks reep koek koekjes chips drink mix aardbei vanille banaan zuigtabletten tabletten pastilles snoepjes gummies siroop limonade thee vla yoghurt ijs sorbet shampoo douchegel zeep geurkaars kaars luchtverfrisser wasmiddel rijstwafels wafels koeken speculaaskoeken bladerdeeg kaastengels kaasstengels tengels tapenade croissant broodjes pizzabroodjes bakmix thuisbakmix mueslireep repen rooibos kat katten kattenmousse kattenvoer hond hondenvoer pate servet design cola toetje toetjes vochtig vochtige dessert pudding cake taart soep spread dip crackers biscuit ontbijtkoek drinkyoghurt ijsthee bonbons bonen vega vegan vegetarisch rulstukjes hema muesli zonnebloem granola sheba felix whiskas gourmet sauce ajax lactosevrij lactosevrije lactose biologisch biologische bio houdbaar houdbare spaghetti macaroni penne pasta noedels mayonaise gevulde bakbananen bakbanaan glutenvrij proteine protein light zero suikervrij display".split())
-UNITW = set("g gr gram kg kilo l liter ml cl st stuk stuks per x ca pak pack fles blik zak naturel inhoud".split())
+# "ca." telt ook als maat-woord (1 kg (ca. 5 stuks)), zelfde lijst als in de app.
+UNITW = set("g gr gram kg kilo l liter ml cl st stuk stuks per x ca ca. pak pack fles blik zak naturel inhoud".split())
 for p in prods:
     # "(aanbieding t/m 06-12)" achter de naam (Lidl) is geen deel van het product. Zelfde regel als in de app.
     p.append(norm(re.sub(r"\s*\(aanbieding[^)]*\)", "", p[1], flags=re.I) + " " + (p[4] or "")))  # p[7] = woorden
@@ -108,7 +109,7 @@ for _i, _p in enumerate(prods):
 _VOCAB = list(WOORDINDEX)
 _VREEMD = {}
 # Woorden van 4 letters die als eind van een samengesteld woord hetzelfde soort product blijven; meervoud -elen telt ook als -els. Zelfde als in de app.
-SAMEN4 = {"soep"}
+SAMEN4 = {"soep", "gold"}
 def samen_ok(w): return len(w) >= 5 or w in SAMEN4
 def els_alt(w): return w[:-2] + "s" if len(w) >= 6 and w.endswith("elen") else None
 BIO = {"bio", "biologisch", "biologische"}
@@ -272,10 +273,11 @@ def per_store(m, t=None):
         if id(p) in slecht: return 1e6 + eff(p)
         u = vgl_unit(p)
         return u if u is not None else eff(p) * 1000
-    res = {}
+    res, kand = {}, {}
     for si, arr in by.items():
         mn = min(words(p) for p in arr)
-        res[si] = sorted([p for p in arr if words(p) <= mn + 1], key=key)[0]
+        kand[si] = sorted([p for p in arr if words(p) <= mn + 1], key=key)
+        res[si] = kand[si][0]
     # Is de bio-versie bij die winkel goedkoper per kilo/liter/stuk dan de gewone (Vomar: Bio+ gebroken lijnzaad), dan gaat die voor.
     # Alleen met dezelfde eenheid, een even korte naam (plus het woord bio) en hooguit de helft goedkoper (anders klopt de maat niet). Zelfde regel als in site/index.html.
     for p in getattr(m, "bio", ()):
@@ -290,7 +292,14 @@ def per_store(m, t=None):
     gw = lambda p: vgl_unit(p) is not None and vgl_eh(p) in ("kg", "l")
     n_g = sum(1 for p in v if gw(p))
     if n_g >= 3 and n_g > len(v) - n_g:
-        slecht.update(id(p) for p in v if not gw(p))
+        # Heeft die winkel ook een versie met prijs per kilo/liter (Dirk: Kiwi green verpakt 1 kg), dan telt die. Zelfde als in de app.
+        # Alleen in dezelfde eenheid als de meeste winkels (kiwi per kilo, geen kiwi-water per liter).
+        dom = "kg" if 2 * sum(1 for p in v if gw(p) and vgl_eh(p) == "kg") >= n_g else "l"
+        for p in v:
+            if gw(p): continue
+            alt = next((q for q in kand.get(p[0], ()) if q is not p and id(q) not in slecht and gw(q) and vgl_eh(q) == dom), None)
+            if alt is not None: res[p[0]] = alt
+            else: slecht.add(id(p))
     return dict(sorted(res.items(), key=lambda kv: key(kv[1])))
 def redden(cand, gmin, bad, words=words, ref=None):
     """Afgekeurd door de mediaan over alle eenheden samen, maar het product heeft dezelfde eenheid als de meeste winkels,
