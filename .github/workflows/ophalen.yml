@@ -6,9 +6,13 @@ name: Prijzen ophalen
 # vrijdag staan o.a. de Lidl-folder van volgende week en de weekendacties erin);
 # de andere dagen "[skip netlify]" - de app toont nieuwe prijzen toch, want die komen live van GitHub.
 on:
-  schedule:
-    - cron: "15 4 * * *"
+  # Geen GitHub-schedule meer: die startte sinds 17 nov 2026 uren te laat (tot 17 uur).
+  # Een geplande Claude-taak start deze workflow elke ochtend via de API met automatisch=ja.
   workflow_dispatch:
+    inputs:
+      automatisch:
+        description: "ja = ochtendstart door de planner (gedraagt zich als de oude schedule: alleen wo/vr een Netlify-build)"
+        default: "nee"
 
 permissions:
   contents: write
@@ -57,14 +61,14 @@ jobs:
           git config user.email "prijzen-bot@users.noreply.github.com"
           SKIP=" [skip netlify]"
           DAG=$(TZ=Europe/Amsterdam date +%u)
-          if [ "$DAG" = "3" ] || [ "$DAG" = "5" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then SKIP=""; fi
+          if [ "$DAG" = "3" ] || [ "$DAG" = "5" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.automatisch }}" != "ja" ]; }; then SKIP=""; fi
           git add data
           git diff --cached --quiet || git commit -m "Prijzen bijgewerkt $(date -u +%F)$SKIP"
           git pull --rebase -X theirs origin main
           git push
       - name: Pagina's melden bij Bing (IndexNow)
         # alleen op dagen dat de site opnieuw gebouwd wordt; ongewijzigde pagina's elke dag melden ziet Bing als ruis
-        if: ${{ github.event_name == 'workflow_dispatch' || contains(fromJSON('["3","5"]'), steps.dag.outputs.dag) }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.automatisch != 'ja') || contains(fromJSON('["3","5"]'), steps.dag.outputs.dag) }}
         run: |
           sleep 240
           python3 scripts/indexnow.py || echo "IndexNow mislukt"

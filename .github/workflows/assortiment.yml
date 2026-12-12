@@ -4,8 +4,8 @@ name: Gewone prijzen ophalen
 # niet meer wordt bijgewerkt: AH, Jumbo, Hoogvliet, PLUS, Dirk, DekaMarkt en Vomar (zie ophalen/assortiment.mjs).
 # Draait vóór "Prijzen ophalen"; die neemt de nieuwe gegevens mee. Zelf start deze workflow geen Netlify-build.
 on:
-  schedule:
-    - cron: "41 1 * * *"
+  # Geen GitHub-schedule meer: die startte sinds 17 nov 2026 uren te laat.
+  # Een geplande Claude-taak start deze workflow elke nacht via de API.
   workflow_dispatch:
     inputs:
       winkels:
