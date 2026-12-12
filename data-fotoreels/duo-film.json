@@ -1,0 +1,34 @@
+{
+ "stijl": "film",
+ "haakbeeld": "media/v4836355.mp4",
+ "haak": {
+  "boven": "GRATIS BESPAREN",
+  "groot": "Twee sites die jou elke maand geld besparen"
+ },
+ "items": [
+  {
+   "site": "boodschappen",
+   "punt": "Zie welke supermarkt bij jou het goedkoopst is",
+   "beeld": "media/v8799885.mp4"
+  },
+  {
+   "site": "boodschappen",
+   "punt": "Alle aanbiedingen van deze week op één plek",
+   "beeld": "media/v6540258.mp4"
+  },
+  {
+   "site": "bespaarvriend",
+   "punt": "Bespaartips en gidsen in gewone taal",
+   "beeld": "media/v8926978.mp4"
+  },
+  {
+   "site": "bespaarvriend",
+   "punt": "Vergelijk je energie, verzekeringen en vaste lasten",
+   "beeld": "media/v7735908.mp4"
+  }
+ ],
+ "slot": {
+  "kop": "Besparen begint hier",
+  "onder": "Gratis voor iedereen"
+ }
+}
