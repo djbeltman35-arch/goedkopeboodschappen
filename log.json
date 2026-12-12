@@ -1604,5 +1604,94 @@
    "media/p4959926.jpg"
   ],
   "video": "boodschappenvergelijk-2026-12-11-tip-yt-fr.mp4"
+ },
+ {
+  "datum": "2026-12-13",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/aanbiedingen/ (aanbiedingen van deze week)",
+  "tekst": "Alle supermarktaanbiedingen van deze week op één plek 🏷️",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p5498219.jpg",
+   "media/p12586599.jpg",
+   "media/p33366967.jpg",
+   "media/p7129129.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-13-tip-fr.mp4"
+ },
+ {
+  "datum": "2026-12-14",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (alleen YT)",
+  "onderwerp": "/nieuws/noodfonds-energie-aanvragen-vanaf-4-januari/",
+  "tekst": "Noodfonds Energie gaat 4 januari open ⚡",
+  "stijl": "film",
+  "beelden": [
+   "media/p316177.jpg",
+   "media/v8926978.mp4",
+   "media/p10528767.jpg",
+   "media/p29548648.jpg"
+  ],
+  "video": "bespaarvriend-2026-12-14-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-14",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/veranderingen-2027/",
+  "tekst": "Wat verandert er op 1 januari 2027? 📅",
+  "stijl": "foto",
+  "beelden": [
+   "media/p30470954.jpg",
+   "media/p4959926.jpg",
+   "media/p17890099.jpg",
+   "media/p20769736.jpg"
+  ],
+  "video": "bespaarvriend-2026-12-14-1600-fr.mp4"
+ },
+ {
+  "datum": "2026-12-14",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/feestdagen-besparen/",
+  "tekst": "December is gezellig, maar duur 🎄",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p29718953.jpg",
+   "media/v8926978.mp4",
+   "media/p3171134.jpg",
+   "media/p4262004.jpg"
+  ],
+  "video": "bespaarvriend-2026-12-14-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-14",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/wasmachine-slim-aansturen/",
+  "tekst": "Je wasmachine draaien als stroom goedkoop is? 🧺",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p8774416.jpg",
+   "media/p4386143.jpg",
+   "media/v7940867.mp4",
+   "media/p39593852.jpg"
+  ],
+  "video": "stroomwekker-2026-12-14-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-14",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/gids/home-assistant-homey-koppelen/",
+  "tekst": "Home Assistant, Homey of IFTTT? Koppel ze aan Stroomwekker 🏠",
+  "stijl": "film",
+  "beelden": [
+   "media/v12554522.mp4",
+   "media/v7055539.mp4",
+   "media/v9788591.mp4"
+  ],
+  "video": "stroomwekker-2026-12-14-1800-fr.mp4"
  }
 ]
