@@ -28,6 +28,8 @@ sed -i "s/__BOUW__/$(date +%Y%m%d%H%M%S)/" "$OUT/sw.js"
 
 # 3. Alle pagina's
 python3 scripts/bouw_paginas.py "$OUT"
+# Links naar noindex-pagina's nofollow: Google crawlt dan vooral de pagina's die in Google horen
+python3 scripts/nofollow_noindex.py "$OUT"
 # Installeerbalk en vaste home/terug-knoppen op alle pagina's
 python3 scripts/installeerknop.py "$OUT"
 # Het Bespaarvriend-netwerk: gedeelde maker/uitgever, inhoudelijke links naar de andere sites, footerlink

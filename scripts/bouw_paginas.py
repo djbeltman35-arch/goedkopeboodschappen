@@ -299,6 +299,10 @@ def prijsverloop(t, nu_laagst):
     return (f'<h2>Prijsverloop van {esc(t)}</h2><div class="panel">{svg}<p class="note" style="margin:8px 0 0"><span style="color:var(--green);font-weight:700">━</span> laagste prijs per {esc(eh)} &nbsp; '
             f'<span style="color:var(--muted);font-weight:700">┅</span> middelste prijs van alle supermarkten</p></div><p>{esc(tekst)}</p>' + tabel)
 
+# Seizoensproducten en hun seizoen (mm-dd t/m mm-dd).
+SEIZOEN_TERMEN = {"oliebol": ("11-15", "12-31"), "appelflap": ("11-15", "12-31"), "kerststol": ("11-01", "12-26"), "glühwein": ("11-01", "12-31"), "gluhwein": ("11-01", "12-31"),
+                  "gourmet": ("11-15", "12-31"), "pepernot": ("09-01", "12-05"), "kruidnot": ("09-01", "12-05"), "chocoladeletter": ("09-15", "12-05"), "speculaas": ("09-01", "12-31"),
+                  "marsepein": ("10-15", "12-31"), "paasei": ("02-15", "04-25"), "advocaat": ("11-15", "12-31"), "champagne": ("12-01", "12-31")}
 made = []  # (pad, prioriteit)
 from maaltijd_kosten import MAAL, I as MAAL_ING
 # Per product de complete maaltijden waarin het zit (voor links vanaf de productpagina's).
@@ -405,7 +409,13 @@ for t, rows in PICKED.items():
     _html = page(path, title, desc, head, body, ld, og_title=f"{name}: waar is het goedkoopst?")
     # Bij maar één supermarkt valt er niets te vergelijken: pagina blijft voor bezoekers, maar niet in Google en niet in de sitemap
     # (dunne pagina's drukken de kwaliteit van de hele site). Zodra een tweede winkel het product heeft, komt hij vanzelf terug.
-    if len(rows) < 2:
+    # Seizoensproducten (oliebollen in december, pepernoten in het najaar): in het seizoen wél in Google zodra er samen met de
+    # aanbiedingen minstens drie winkels/acties zijn. Daarbuiten geldt de gewone regel: pas vanaf 3 supermarkten in Google
+    # (2 winkels is te dun en vulde de lijst 'gevonden, niet geïndexeerd').
+    _sz = next(((a, b) for w, (a, b) in SEIZOEN_TERMEN.items() if w in t), None)
+    _in_seizoen = bool(_sz) and _sz[0] <= VANDAAG[5:] <= _sz[1]
+    _dun = (len(rows) + len({o.get("s") for o in acties}) < 3) if _in_seizoen else len(rows) < 3
+    if _dun:
         _html = _html.replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex,follow">', 1); EEN_WINKEL += 1
     else:
         made.append((path, "0.7"))
@@ -951,7 +961,7 @@ if PAK:
     _buiten = [NAMEN.get(x, x) for x in ACTIEF if x not in {stores[r_['si']]['id'] for r_ in PAK} and x not in BIO_WINKELS]
     _bio = [NAMEN.get(x, x) for x in ACTIEF if x in BIO_WINKELS]
     _noot_pak = (f'<p class="note">Bijgewerkt op {DATUM}, elke dag opnieuw berekend.' + (f' Niet in de ranglijst omdat te weinig van deze boodschappen online staan: {esc(", ".join(_buiten))}.' if _buiten else '')
-                 + (f' {esc(" en ".join(_bio))} staat er bewust niet in: die verkoopt alleen biologische producten, en dat is geen eerlijke vergelijking met gewone supermarkten.' if _bio else '') + '</p>')
+                 + (f' {esc(" en ".join(_bio))} staat er bewust niet in: die verkoopt alleen biologische producten, en dat is geen eerlijke vergelijking met gewone supermarkten. ' + " · ".join(f'<a href="/supermarkt/{x}/">Meer over {esc(NAMEN.get(x, x))}</a>' for x in ACTIEF if x in BIO_WINKELS) if _bio else '') + '</p>')
     paren = [(a, b) for a, b in itertools.combinations(PAAR_SI, 2)]
     body = (f'<div class="tblwrap"><table class="ptable"><thead><tr><th>Supermarkt</th><th style="text-align:right">Totaal</th><th style="text-align:right">Verschil</th></tr></thead><tbody>{trs}</tbody></table></div>'
             + _noot_pak
@@ -1979,8 +1989,11 @@ for sl, naam_, pat, uit, termen, *merk in AANB_PRODUCT:
             + (f'<h2>Vaste prijzen: waar is {esc(naam_.lower())} altijd het goedkoopst?</h2>{cat_tabel(ts)}' if ts else "")
             + '<h2>Meer aanbiedingen per product en merk</h2><ul class="links">' + "".join(f'<li><a href="/aanbieding/{s2}/">{esc(n2)} aanbieding</a></li>' for s2, n2, *_ in AANB_PRODUCT if s2 != sl)
             + '<li><a href="/aanbiedingen/">Alle aanbiedingen van deze week</a></li></ul>' + faq_html(faq))
-    schrijf(path, page(path, title, desc, head, body, [cld, faq_ld(faq)], actief="/aanbiedingen/", og_title=f"{naam_} aanbieding week {_wk}"))
-    made.append((path, "0.8")); AP_LIJST.append((sl, naam_, len(nu_)))
+    _aph = page(path, title, desc, head, body, [cld, faq_ld(faq)], actief="/aanbiedingen/", og_title=f"{naam_} aanbieding week {_wk}")
+    # Een week zonder (of met bijna geen) acties: pagina blijft bestaan, maar tijdelijk niet in Google (lege pagina's tellen als dun).
+    if len(nu_) < 3: _aph = _aph.replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex,follow">', 1)
+    else: made.append((path, "0.8"))
+    schrijf(path, _aph); AP_LIJST.append((sl, naam_, len(nu_)))
 print(len(AP_LIJST), "aanbieding-per-productpagina's:", ", ".join(f"{a} ({c})" for a, _, c in AP_LIJST))
 
 # ---------- Besparen op boodschappen: tips onderbouwd met de prijzen van vandaag ----------

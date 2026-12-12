@@ -1016,3 +1016,5 @@ html body.hasdock{padding-bottom:140px!important}
 .seizoenblok b{display:block;font-size:16px;color:#8a2e12}
 .seizoenblok span{display:block;font-size:13.5px;line-height:1.45;margin-top:2px}
 .seizoenblok:hover{border-color:#d9a35c}
+/* Lange aanbiedingenlijsten (600 kaarten): alleen tekenen wat in beeld komt. Scheelt veel rekenwerk bij het laden (Lighthouse TBT). */
+.offers>li.offer:nth-child(n+9){content-visibility:auto;contain-intrinsic-size:auto 230px}
