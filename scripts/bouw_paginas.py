@@ -451,9 +451,19 @@ def winnaar(items):
     winst = {}
     for t in items: winst[PICKED[t][0][0]] = winst.get(PICKED[t][0][0], 0) + 1
     top = max(winst, key=winst.get); return top, winst[top]
+# Categorienamen die een werkwoord of lichaamsdeel zijn, lopen niet in een zin ("Waar koop je bakken het goedkoopst?").
+CAT_ZELFST = {"Bakken": "bakproducten", "Wassen": "wasproducten", "Afwassen": "afwasproducten", "Schoonmaken": "schoonmaakmiddelen",
+              "Mond": "mondverzorging", "Haar": "haarverzorging", "Lichaam": "lichaamsverzorging", "Baby": "babyproducten",
+              "Kat": "producten voor katten", "Hond": "producten voor honden", "Overige dieren": "producten voor andere dieren",
+              "Soep, conserven en bakken": "soep, conserven en bakproducten", "Verzorging en baby": "verzorging en babyproducten",
+              "Huisdieren": "producten voor huisdieren", "Huishouden": "huishoudproducten", "Diepvries": "diepvriesproducten"}
+def cat_zelfst(naam): return CAT_ZELFST.get(naam, naam.lower())
+def kost(nl):
+    w = nl.split()[-1]
+    return "kosten" if (w.endswith("en") or w.endswith("s")) and w not in ("wereldkeuken", "ijs", "vis", "keuken") else "kost"
 def cat_faq(naam, items):
     # Veelgestelde vragen per categorie, alleen uit de prijsdata van vandaag ("goedkope thee", "lidl vis", "makreel lidl prijs").
-    nl = naam.lower(); top, n = winnaar(items)
+    nl = cat_zelfst(naam); top, n = winnaar(items)
     vb = []
     for t in items[:3]:
         si, p = PICKED[t][0]; pu = per(*toon_unit(p))
@@ -467,7 +477,7 @@ def cat_faq(naam, items):
     if len(tel) >= 2:
         lijst = sorted(tel.items(), key=lambda kv: (-kv[1], kv[0]))
         faq.append((f"Bij welke supermarkten vergelijk je {nl}?",
-                    f"We vergelijken {len(items)} producten {nl} bij {len(tel)} supermarkten. Tussen haakjes hoeveel daarvan elke winkel heeft: " + ", ".join(f"{w} ({k})" for w, k in lijst) + "."))
+                    f"We vergelijken {len(items)} soorten {nl} bij {len(tel)} supermarkten. Tussen haakjes hoeveel daarvan elke winkel heeft: " + ", ".join(f"{w} ({k})" for w, k in lijst) + "."))
     acties = []
     for t in items:
         for si, p in PICKED[t]:
@@ -476,6 +486,24 @@ def cat_faq(naam, items):
     if acties:
         faq.append((f"Zijn er aanbiedingen voor {nl}?",
                     f"Deze week {'is' if len(acties) == 1 else 'zijn'} {len(acties)} van de {len(items)} producten ergens in de aanbieding: " + "; ".join(f"{a} bij {w} ({o.get('lbl') or 'aanbieding'}, nu {eur(o['p'])})" for a, w, o in acties[:3]) + "."))
+    # Zoekvragen "lidl vis", "makreel lidl prijs", "aldi flesjes water": per winkel de voordeligste producten uit deze categorie.
+    for _id in ("lidl", "aldi"):
+        _wn = NAMEN.get(_id, _id.capitalize()); _bij = []
+        _gezien = set(); _n = 0
+        for t in items:
+            for si, p in PICKED[t]:
+                if stores[si]["id"] == _id:
+                    _n += 1
+                    if p[1] not in _gezien:
+                        _gezien.add(p[1]); _u, _e = toon_unit(p) if vergelijkbaar(t, p) else (None, None)
+                        _bij.append((t, p, per(_u, _e) if _u and _e else "", offer_of(p) and "aanbieding" not in p[1].lower()))
+                    break
+        if _bij:
+            _vb = "; ".join(f"{p[1]}" + (f" ({p[4]})" if p[4] else "") + f" {eur(eff(p))}" + (f", {pu}" if pu else "") + (" (aanbieding)" if o else "") for t, p, pu, o in _bij[:3])
+            faq.append((f"Wat {kost(nl)} {nl} bij {_wn}?", f"Van de {len(items)} producten die we vergelijken, vinden we er {_n} bij {_wn}" + (", bijvoorbeeld" if _n > 1 else "") + f": {_vb}. Prijzen van {DATUM}."))
+        elif _id == "lidl":
+            faq.append((f"Wat {kost(nl)} {nl} bij Lidl?", f"Lidl zet de gewone prijzen van de meeste boodschappen niet online, en in de Lidl-aanbiedingen van {DATUM} vinden wij hier niets uit. "
+                        f"Daarom staat Lidl hier niet bij. Met een foto van je Lidl-kassabon kun je de Lidl-prijs toevoegen."))
     return faq
 def maal_links(items, kop):
     cm = []
@@ -516,10 +544,10 @@ for g, gic in GROEPEN:
         for _k in (4, 3, 2, 1, 0):
             _vb = items[:_k]
             _vbt = (", zoals " + (", ".join(_vb[:-1]) + " en " + _vb[-1] if len(_vb) > 1 else _vb[0])) if _vb else ""
-            desc = (f"Waar koop je {c[0].lower()} het goedkoopst? {len(items)} producten bij {AANTAL} supermarkten{_vbt}."
+            desc = (f"Waar koop je {cat_zelfst(c[0])} het goedkoopst? {len(items)} producten bij {AANTAL} supermarkten{_vbt}."
                     f" {NAMEN[stores[top]['id']]} is het vaakst de goedkoopste. Prijzen van {DATUM}.")
             if len(desc) <= 160: break
-        if len(desc) > 160: desc = f"Waar koop je {c[0].lower()} het goedkoopst? {len(items)} producten bij {AANTAL} supermarkten. {NAMEN[stores[top]['id']]} is het vaakst de goedkoopste."
+        if len(desc) > 160: desc = f"Waar koop je {cat_zelfst(c[0])} het goedkoopst? {len(items)} producten bij {AANTAL} supermarkten. {NAMEN[stores[top]['id']]} is het vaakst de goedkoopste."
         head = ch + f"<h1>{c[1]} {esc(c[0])} vergelijken</h1><p class=\"lead\">Per product de goedkoopste supermarkt. {esc(NAMEN[stores[top]['id']])} is bij {n} van de {len(items)} producten het voordeligst.</p>"
         broers = [x for x, _ in subs if x is not c]
         _ct = cat_tabel(items)
