@@ -96,6 +96,21 @@
 
 # Kerststol: zolang er geen echte kerststol online staat (alleen een serveerschaal), geen lege pagina maar de kerstpagina.
 [[redirects]]
+  from = "/kerstboodschappen/*"
+  to = "/kerst/"
+  status = 301
+
+[[redirects]]
+  from = "/kerstboodschappen"
+  to = "/kerst/"
+  status = 301
+
+[[redirects]]
+  from = "/kerstmenu/*"
+  to = "/kerst/#kerstmenus"
+  status = 301
+
+[[redirects]]
   from = "/vergelijk/kerststol/"
   to = "/kerst/"
   status = 301

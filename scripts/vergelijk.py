@@ -510,3 +510,22 @@ KERSTPAKKET = [("tomatensoep", 1, "l"), ("leverpastei", .1, "kg"), ("ragout", .4
                ("cava", .75, "l"), ("glühwein", 1, "l")]
 KERST, KERSTTERMEN = pakket_kosten(KERSTPAKKET, {"roomboter": {"st": 1}}, minimum=10)
 
+# Drie kant-en-klare kerstmenu's voor 4 personen (naast het kerstmandje), elk bij alle supermarkten doorgerekend.
+# (slug, naam, emoji, korte omschrijving, boodschappen). Producten die niet bij alle winkels te vinden zijn, vallen vanzelf weg.
+KERSTMENU_DEF = [
+    ("luxe", "Luxe 3-gangenmenu", "🥂", "Gerookte zalm met rucola, varkenshaas met haricots verts en krieltjes, tiramisu en prosecco",
+     [("gerookte zalm", .2, "kg"), ("rucola", .1, "kg"), ("stokbrood", .4, "kg"), ("roomboter", .25, "kg"), ("varkenshaas", .6, "kg"), ("haricots verts", .4, "kg"),
+      ("krieltjes", .75, "kg"), ("champignons", .25, "kg"), ("tiramisu", .5, "kg"), ("prosecco", .75, "l")]),
+    ("budget", "Budget-kerstdiner", "💶", "Tomatensoep, kipdijfilet met aardappelen, rode kool en appelmoes, vla toe",
+     [("tomatensoep", 1, "l"), ("kipdijfilet", .6, "kg"), ("aardappelen", 1.5, "kg"), ("rode kool", .5, "kg"), ("appelmoes", .7, "kg"), 
+      ("roomboter", .25, "kg"), ("vanillevla", 1, "l"), ("kruidenboter", .125, "kg"), ("stokbrood", .4, "kg")]),
+    ("gourmet", "Gourmetpakket", "🍳", "Biefstuk, kipfilet en varkenshaas om zelf te gourmetten, met sauzen, groente, stokbrood en salade",
+     [("biefstuk", .4, "kg"), ("kipfilet", .4, "kg"), ("varkenshaas", .3, "kg"), ("satesaus", .25, "kg"), ("knoflooksaus", .25, "l"), ("champignons", .25, "kg"),
+      ("paprika", .5, "kg"), ("uien", .5, "kg"), ("stokbrood", .8, "kg"), ("kruidenboter", .25, "kg"), ("aardappelsalade", .5, "kg"), ("cherrytomaten", .25, "kg"), ("komkommer", 1, "st")]),
+]
+_KM_OM = {"stokbrood": {"st": .4}, "roomboter": {"st": 1}, "komkommer": {"kg": .4}, "paprika": {"st": 3}, "uien": {"st": 4}, "jus": {"l": .25}, "satesaus": {"l": .25}, "tiramisu": {"l": .5}}
+KERSTMENUS = []
+for _s, _n, _e, _o, _pk in KERSTMENU_DEF:
+    try: _r, _t = pakket_kosten(_pk, _KM_OM, minimum=max(6, len(_pk) - 2))
+    except Exception: continue
+    if len(_r) >= 3: KERSTMENUS.append({"slug": _s, "naam": _n, "emoji": _e, "oms": _o, "res": _r, "termen": _t, "pakket": _pk})

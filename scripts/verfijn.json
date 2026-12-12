@@ -2051,7 +2051,11 @@
   "ovenschotel"
  ],
  "biefstuk": [
-  "ossenworst"
+  "ossenworst",
+  "wild",
+  "herten",
+  "kalfs",
+  "hert"
  ],
  "grapefruit": [
   "coolbest",
@@ -2061,5 +2065,15 @@
  ],
  "appeltaart": [
   "breaker"
+ ],
+ "tomatensoep": [
+  "chinese",
+  "thaise",
+  "mexicaanse"
+ ],
+ "gerookte zalm": [
+  "salade",
+  "sandwich",
+  "spread"
  ]
 }
