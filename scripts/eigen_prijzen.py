@@ -22,7 +22,10 @@ for f in glob.glob(os.path.join(DATA, "assortiment-*.json")):
     try:
         a = json.load(open(f))
         dag = datetime.date.fromisoformat(a["updated"][:10])
-        if (vandaag - dag).days <= 3 and (len(a.get("d", [])) > 1000 or "bekeken" in a or (a.get("klein") and len(a.get("d", [])) > 300)): eigen[a["n"]] = (a, dag.isoformat())
+        # Een mislukte ophaalronde (bijv. Vomar sinds 11 dec 2026: 0 producten terwijl alles "bekeken" is) mag de winkel niet
+        # van de site laten verdwijnen: onder de 300 producten blijven we bij het open bestand (met de datum van die prijzen).
+        if (vandaag - dag).days <= 3 and (len(a.get("d", [])) > 1000 or ("bekeken" in a and len(a.get("d", [])) >= 300) or (a.get("klein") and len(a.get("d", [])) > 300)): eigen[a["n"]] = (a, dag.isoformat())
+        elif (vandaag - dag).days <= 3 and "bekeken" in a: print(f"{a['n']:10} eigen prijzen van {dag}: maar {len(a.get('d', []))} producten, open bestand gebruikt")
     except Exception as e: print("eigen prijzen: overgeslagen", f, e)
 gezien = set()
 for s in d:

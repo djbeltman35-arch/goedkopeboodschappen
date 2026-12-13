@@ -39,7 +39,8 @@ def norm(s):
     s = re.sub(r"[^a-z0-9,.]+", " ", s); s = re.sub(r",(?!\d)", " ", s); s = re.sub(r"(\d)[,.](\d)", r"\1,\2", s); return s.split()
 def eenheid(u): return {"kg": "kilo", "l": "liter", "st": "stuk"}.get(u, "")
 def per(v, u): return f"{eur(v)} per {eenheid(u)}" if v is not None and u else ""
-cap = lambda t: t[:1].upper() + t[1:]
+# Nederlandse ij is één letter: "ijsthee" wordt "IJsthee" (niet "Ijsthee").
+cap = lambda t: ("IJ" + t[2:]) if t[:2] == "ij" else t[:1].upper() + t[1:]
 
 # ---------- data ----------
 d = json.load(open(os.path.join(OUT, "producten.json")))
