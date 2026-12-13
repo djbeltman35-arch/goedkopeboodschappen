@@ -656,5 +656,47 @@
   "wat": "Lighthouse live (mediaan van 3; pagina's die tijdens het lokaal bouwen lager scoorden opnieuw gemeten)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "prestaties 99: boodschappenvergelijk.nl home, stroomwekker.eu home; 100: /zo-vergelijken-wij, /categorie, bespaarvriend.nl home, /zorgverzekering-overstappen, /gasprijs-vandaag, /stroomprijs-vandaag; /huurtoeslag-2027 99. Toegankelijkheid, best practices en SEO overal 100"
+ },
+ {
+  "datum": "2026-12-13",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~1.520 credits t/m 12 dec; doorgerekend eind december ~2.650 (goedkopeboodschappen ~2 deploys/dag, bespaarvriend en stroomwekker de nachtdeploy)",
+  "resultaat": "onder 2.700: naar main gepusht zonder [deploy] (live met de nachtdeploy, geen extra credits); stroomwekker niet gepusht (geen wijziging)"
+ },
+ {
+  "datum": "2026-12-13",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (5-11 dec tegen 28 nov-4 dec)",
+  "waarom": "bespaarvriend.nl vertoningen 159 tegen 7.027 (-98%), klikken 9 tegen 36; per pagina: elektronica (301 naar elektrovergelijk) ~2.000/dag -> 0, maar ook /huurtoeslag-2027/ ~100/dag -> 0-1 en de rest ~200-370 -> ~10-30, allemaal vanaf 2 dec. boodschappenvergelijk.nl vertoningen 269 tegen 318 (-15%), klikken 21 tegen 31 (merkzoekopdrachten, onder de drempel); stroomwekker.eu 36 tegen 9 (stijging)",
+  "resultaat": "Googlebot (smartphone) 200 op home/huurtoeslag/zorgverzekering, canonical en hreflang in orde, geen noindex of X-Robots, robots.txt laat Google toe, botblok raakt Googlebot niet. Geen technische oorzaak; site-brede daling vanaf de dag dat 920 vertaalde pagina's, de elektronica-verhuizing en partnertegels live gingen. Erik: Search Console 'Handmatige acties' bekijken"
+ },
+ {
+  "datum": "2026-12-13",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Vomar-storing: ophalen geeft sinds 11 dec 0 producten, /supermarkt/vomar/ was 404 terwijl de footer van 4.725 pagina's ernaar linkte. eigen_prijzen.py: ophaalronde met <300 producten telt niet (open bestand, maar dat is van mei en valt af); footer linkt alleen gebouwde supermarktpagina's; niet-gebouwde supermarktpagina 302 naar /goedkoopste-supermarkt/",
+  "waarom": "linkcontrole lokale build: 1 kapot doel op 4.725 pagina's",
+  "resultaat": "gebouwd: 0 kapotte interne links, 7.322 JSON-LD-blokken geldig, sitemap 2.608 (live 2.602); halfvolle melk 70 lijstknoppen, op lijst zetten en tegel Aanbiedingen werken, 390 px zonder scrollen. Vomar-ophaler zelf nog kapot (Erik)"
+ },
+ {
+  "datum": "2026-12-13",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "cap() in scripts/vergelijk.py: ij aan het begin wordt IJ ('IJsthee', 'IJsbergsla', 'IJsjes multipack', 'IJskoffie') in titel, H1 en omschrijving",
+  "waarom": "/vergelijk/ijsjes-multipack/ op plek 1,5-8,6 voor vragen over multipacks ijsjes; 'Ijsjes' is fout gespeld",
+  "resultaat": "gebouwd en getest (zie hierboven); Lighthouse lokaal /vergelijk/ijsthee/ 97/100/100/100; live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-13",
+  "site": "bespaarvriend.nl",
+  "wat": "62 + 3 ontbrekende vertaalsegmenten (nieuws, bronnen, privacy, partnertegels) in en/pl/tr/uk/ar; agendalink 'Lees meer' -> 'Lees de uitleg' (en: 'Read the explanation')",
+  "waarom": "vertaalde pagina's toonden Nederlandse stukjes; Lighthouse /en/ SEO 92 door niet-beschrijvende linktekst 'Read more'",
+  "resultaat": "8.579/8.579 segmenten, 0 afgekeurd; sitemap 1.120 (live 1.118); 0 kapotte links, 5.707 JSON-LD geldig; 390 px zonder scrollen en geen JS-fouten (NL, EN, PL, AR); Lighthouse lokaal /en/ SEO 92 -> 100; live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-13",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3; pagina's die tijdens het lokaal bouwen lager scoorden opnieuw gemeten)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "prestaties 99: boodschappenvergelijk.nl home en /categorie, bespaarvriend.nl /zorgverzekering-overstappen, stroomwekker.eu home; 100: /zo-vergelijken-wij, bespaarvriend.nl home en /huurtoeslag-2027, /gasprijs-vandaag, /stroomprijs-vandaag. Toegankelijkheid, best practices en SEO overal 100 (bespaarvriend.nl/en/ SEO 92, opgelost na nachtdeploy)"
  }
 ]
