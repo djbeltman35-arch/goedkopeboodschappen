@@ -57,6 +57,12 @@ SITES = {
                         'wat': 'Vliegtickets vergelijken vanaf meerdere vliegvelden tegelijk, ook vanaf Weeze, Düsseldorf en Brussel.'},
     'vakantiewijzer':  {'naam': 'Vakantiewijzer', 'url': BV + '/vakantie', 'over': '/gids/',
                         'wat': 'Pakketreizen, all-inclusive, vakantieparken en campings vergelijken bij Nederlandse aanbieders.'},
+    'elektrovergelijk': {'naam': 'Elektrovergelijk', 'url': 'https://elektrovergelijk-nl.netlify.app', 'over': '/over/',
+                        'wat': 'Witgoed en elektronica vergelijken bij Nederlandse webwinkels, inclusief verzendkosten.'},
+    'bonnenboek':      {'naam': 'Bonnenboek', 'url': 'https://bonnenboek.netlify.app', 'over': None,
+                        'wat': 'Scan je kassabonnen en zie per maand hoeveel je uitgeeft aan boodschappen en tanken, samen met je huishouden.'},
+    'alles-op-orde':   {'naam': 'Alles op orde', 'url': 'https://allesoporde.netlify.app', 'over': None,
+                        'wat': 'Al je vaste lasten en inkomsten op een rij, met de einddata van je contracten, zodat je weet wanneer je kunt overstappen.'},
     'foutcodezoeker':  {'naam': 'Foutcodezoeker', 'url': 'https://foutcodezoeker.nl', 'over': '/over-foutcodezoeker.html',
                         'wat': 'Foutcodes en storingen van witgoed, cv-ketels, warmtepompen, e-bikes en meer zelf oplossen, per merk en model.'},
 }
@@ -67,14 +73,32 @@ D = {
     'bv-energie':      ('bespaarvriend', '/energiecontract-vergelijken/', ['Energiecontracten vergelijken', 'Een goedkoper energiecontract vinden', 'Vast, variabel of dynamisch contract kiezen'], 'uitleg en vergelijkers op één pagina'),
     'bv-rekening':     ('bespaarvriend', '/energierekening-verlagen/', ['Je energierekening verlagen', 'Zo verlaag je je energierekening', 'Besparen op stroom en gas'], 'in 4 stappen'),
     'bv-salderen':     ('bespaarvriend', '/salderen-2027/', ['Wat verandert er als salderen stopt?', 'Salderen stopt in 2027: wat nu?', 'Einde salderen uitgelegd'], 'alle gevolgen op een rij'),
-    'bv-isde':         ('bespaarvriend', '/isde-subsidie-2027/', ['ISDE-subsidie 2027', 'Subsidie voor een warmtepomp (ISDE)', 'ISDE-subsidie aanvragen'], 'bedragen en voorwaarden'),
+    'bv-isde':         ('bespaarvriend', '/isde-subsidie/', ['ISDE-subsidie 2027', 'Subsidie voor een warmtepomp (ISDE)', 'ISDE-subsidie aanvragen'], 'bedragen en voorwaarden'),
     'bv-boodschappen': ('bespaarvriend', '/goedkoop-boodschappen-doen/', ['Goedkoop boodschappen doen: tips', 'Zo bespaar je op boodschappen', 'Minder uitgeven aan boodschappen'], 'praktische tips'),
-    'bv-vastelasten':  ('bespaarvriend', '/vaste-lasten-besparen-2027/', ['Besparen op je vaste lasten', 'Vaste lasten verlagen in 2027', 'Elke maand meer overhouden'], 'per post uitgezocht'),
+    'bv-vastelasten':  ('bespaarvriend', '/vaste-lasten-besparen/', ['Besparen op je vaste lasten', 'Vaste lasten verlagen in 2027', 'Elke maand meer overhouden'], 'per post uitgezocht'),
     'bv-auto':         ('bespaarvriend', '/autokosten-per-maand/', ['Wat kost een auto per maand?', 'Je autokosten per maand berekenen', 'Besparen op je autokosten'], 'alle kosten op een rij'),
-    'bv-autoverz':     ('bespaarvriend', '/autoverzekering-besparen/', ['Besparen op je autoverzekering', 'Goedkoper je auto verzekeren', 'Autoverzekering vergelijken'], 'uitleg en vergelijker'),
+    'bv-autoverz':     ('bespaarvriend', '/autoverzekering-besparen/', ['Besparen op je autoverzekering', 'Goedkoper je auto verzekeren', 'WA, beperkt casco of allrisk?'], 'uitleg per leeftijd auto'),
+    'bv-autovgl':      ('bespaarvriend', '/autoverzekering-vergelijken/', ['Autoverzekering vergelijken', 'Autoverzekeringen vergelijken op kenteken', 'Je autoverzekering vergelijken'], 'premies naast elkaar'),
     'bv-reisverz':     ('bespaarvriend', '/reisverzekering-doorlopend-of-kortlopend/', ['Doorlopende of kortlopende reisverzekering?', 'Welke reisverzekering heb je nodig?', 'Reisverzekering vergelijken'], 'wat past bij jouw reizen'),
     'bv-vliegen':      ('bespaarvriend', '/goedkoop-vliegen/', ['Tips voor goedkoop vliegen', 'Zo vlieg je goedkoper', 'Goedkoop vliegen: waar let je op?'], 'tips en vergelijkers'),
-    'bv-elektronica':  ('bespaarvriend', '/elektronica/', ['Prijzen van witgoed en elektronica vergelijken', 'Nieuw apparaat nodig? Vergelijk prijzen', 'Witgoed en elektronica vergelijken'], 'bij Nederlandse webshops, ook met verzendkosten'),
+    'bv-eb':           ('bespaarvriend', '/energie/energiebelasting/', ['Energiebelasting 2027 uitgelegd', 'Wat is energiebelasting?', 'Hoeveel energiebelasting betaal je?'], 'uitleg met voorbeeld'),
+    'bv-netbeheer':    ('bespaarvriend', '/energie/netbeheerkosten/', ['Netbeheerkosten uitgelegd', 'Wat zijn netbeheerkosten?', 'Waarom betaal je netbeheerkosten?'], 'uitleg met voorbeeld'),
+    'bv-vastrecht':    ('bespaarvriend', '/energie/vastrecht/', ['Wat is vastrecht?', 'Vastrecht op je energierekening', 'Vaste leveringskosten uitgelegd'], 'uitleg met voorbeeld'),
+    'bv-contracttype': ('bespaarvriend', '/energie/vast-variabel-dynamisch-contract/', ['Vast, variabel of dynamisch: het verschil', 'Welk energiecontract past bij jou?', 'Vast of variabel energiecontract?'], 'de verschillen op een rij'),
+    'bv-noodfonds':    ('bespaarvriend', '/noodfonds-energie/', ['Noodfonds Energie 2027', 'Hulp bij een hoge energierekening', 'Steun van het Noodfonds Energie'], 'bereken je steun'),
+    'bv-isoleren':     ('bespaarvriend', '/isoleren/', ['Huis isoleren: wat levert het op?', 'Isoleren en subsidie in 2027', 'Welke isolatie loont het meest?'], 'besparing en subsidie per maatregel'),
+    'bv-kachel':       ('bespaarvriend', '/houtkachel-stoken/', ['Houtkachel: bespaar je echt?', 'Stoken met hout: kosten en regels', 'Houtkachel of pelletkachel?'], 'eerlijke voor- en nadelen'),
+    'bv-zon':          ('bespaarvriend', '/zonnepanelen/', ['Lonen zonnepanelen nog na 2027?', 'Zonnepanelen zonder salderen', 'Terugverdientijd van zonnepanelen'], 'met rekenvoorbeeld'),
+    'bv-wp':           ('bespaarvriend', '/warmtepomp/', ['Warmtepomp: kosten en subsidie', 'Hybride of volledige warmtepomp?', 'Wat kost een warmtepomp in 2027?'], 'kosten, subsidie en besparing'),
+    'bv-woonverz':     ('bespaarvriend', '/woonverzekering/', ['Is waterschade verzekerd?', 'Inboedel- en opstalverzekering uitgelegd', 'Wat dekt je inboedelverzekering?'], 'het verschil en besparen'),
+    'bv-feest':        ('bespaarvriend', '/feestdagen-besparen/', ['Goedkoop de feestdagen door', 'Besparen in december', 'Een decemberbudget maken'], 'budget en tips'),
+    'bv-regelingen':   ('bespaarvriend', '/regelingencheck/', ['Waar heb jij recht op?', 'Check je toeslagen en regelingen', 'Regelingencheck 2027'], 'in een paar minuten, gratis'),
+    'bv-student':      ('bespaarvriend', '/besparen-student/', ['Besparen als student', 'Studiefinanciering en toeslagen', 'Rondkomen als student'], 'bedragen en tips'),
+    'bv-aow':          ('bespaarvriend', '/besparen-aow/', ['Besparen met AOW', 'Regelingen voor AOW\'ers', 'Toeslagen en hulp na je AOW-leeftijd'], 'alle regelingen op een rij'),
+    'bv-huishouden':   ('bespaarvriend', '/wat-kost-een-huishouden/', ['Wat kost een huishouden per maand?', 'Je maandbudget berekenen', 'Normale uitgaven per maand'], 'rekenhulp'),
+    'bv-abonnement':   ('bespaarvriend', '/abonnementen-opzeggen/', ['Abonnementen opzeggen', 'Zo stop je makkelijk met een abonnement', 'Je rechten bij opzeggen'], 'stap voor stap'),
+    'bv-internetalg':  ('bespaarvriend', '/internet-en-mobiel/', ['Besparen op internet en mobiel', 'Goedkoper internet en tv', 'Overstappen van internetaanbieder'], 'opzeggen en overstappen'),
+    'bv-elektronica':  ('elektrovergelijk', '/', ['Prijzen van witgoed en elektronica vergelijken', 'Nieuw apparaat nodig? Vergelijk prijzen', 'Witgoed en elektronica vergelijken'], 'bij Nederlandse webshops, ook met verzendkosten'),
     'bv-refurb':       ('bespaarvriend', '/refurbished-telefoon-kopen/', ['Refurbished telefoon kopen', 'Een refurbished smartphone: waar let je op?', 'Goedkoper aan een telefoon komen'], 'waar je op let'),
     'bv-internet':     ('bespaarvriend', '/sim-only-overstappen/', ['Overstappen naar sim-only', 'Goedkoper bellen met sim-only', 'Sim-only vergelijken'], 'uitleg en vergelijker'),
     'sw-vandaag':      ('stroomwekker', '/stroomprijs-vandaag/', ['De stroomprijs van vandaag per kwartier', 'Stroomprijs vandaag', 'Wanneer is stroom vandaag het goedkoopst?'], 'live, per kwartier'),
@@ -132,7 +156,7 @@ for _k, _pad, _naam in [('was', 'witgoed/wasmachines', 'wasmachines'), ('droger'
                         ('stof', 'huishouden/stofzuigers', 'stofzuigers'), ('laptop', 'computers-en-laptops/laptops', 'laptops'),
                         ('printer', 'computers-en-laptops/printers', 'printers'), ('phone', 'telefonie-en-tablets/smartphones', 'smartphones'),
                         ('tv', 'tv-en-audio/televisies', 'televisies')]:
-    D['bv-el-' + _k] = ('bespaarvriend', f'/elektronica/{_pad}/', [f'Prijzen van {_naam} vergelijken', f'Nieuwe {_naam} vergelijken', f'Toch een nieuwe kopen? Vergelijk {_naam}'],
+    D['bv-el-' + _k] = ('elektrovergelijk', f'/{_pad}/', [f'Prijzen van {_naam} vergelijken', f'Nieuwe {_naam} vergelijken', f'Toch een nieuwe kopen? Vergelijk {_naam}'],
                         'bij Nederlandse webshops, ook met verzendkosten')
 
 # Landen voor EuroRoadRules (ook voor bestemmingen bij Vluchtwijzer/Vakantiewijzer)
@@ -151,12 +175,28 @@ LANDEN = {
 
 # Onderwerpregels: (woorden, doelen in volgorde van belang)
 REGELS = [
+    (['energiebelasting', 'belastingvermindering'], ['bv-eb', 'sw-home']),
+    (['netbeheer', 'transportkosten', 'nettarief', 'nettarieven'], ['bv-netbeheer']),
+    (['vastrecht', 'vaste leveringskosten'], ['bv-vastrecht']),
+    (['vast contract', 'variabel contract', 'vast energiecontract', 'variabel energiecontract'], ['bv-contracttype', 'sw-dynamisch']),
+    (['noodfonds', 'energiearmoede', 'energietoeslag'], ['bv-noodfonds']),
+    (['isoleren', 'isolatie', 'spouwmuur', 'dakisolatie', 'vloerisolatie', 'tochtstrip'], ['bv-isoleren', 'bv-isde']),
+    (['houtkachel', 'pelletkachel', 'stookwijzer', 'openhaard', 'open haard'], ['bv-kachel']),
+    (['zonnepanelen kopen', 'zonnepanelen lonen', 'terugverdientijd'], ['bv-zon', 'sc-home']),
+    (['waterschade', 'lekkage', 'inboedel', 'opstal'], ['bv-woonverz']),
+    (['kerst', 'feestdagen', 'sinterklaas', 'oudejaarsavond', 'gourmet'], ['bv-feest', 'gb-home']),
+    (['toeslagen', 'zorgtoeslag', 'huurtoeslag', 'kindgebonden budget', 'bijstand', 'laag inkomen', 'minimaregeling'], ['bv-regelingen']),
+    (['student', 'studiefinanciering'], ['bv-student']),
+    (['aow', 'gepensioneerd', 'pensioen', 'senioren'], ['bv-aow']),
+    (['huishoudboekje', 'uitgaven bijhouden', 'maandbudget', 'huishoudgeld'], ['bv-huishouden', 'bv-vastelasten']),
+    (['abonnementen', 'abonnement opzeggen'], ['bv-abonnement']),
+    (['internetabonnement', 'glasvezel', 'internetaanbieder', 'internet en tv'], ['bv-internetalg']),
     (['dynamisch', 'stroomprijs', 'kwartierprijs', 'uurprijs', 'epex'], ['sw-vandaag', 'sw-dynamisch', 'bv-energie']),
     (['salder', 'teruglever', 'zonnepane', 'zonnestroom', 'omvormer', 'solarbank', 'zonneplan'], ['sc-home', 'sw-negatief', 'bv-salderen', 'fz-zon']),
     (['thuisbatterij', 'thuisaccu'], ['sc-batterij', 'sw-batterij']),
-    (['energiecontract', 'energieleverancier', 'energierekening', 'energieprijs', 'energiebelasting', 'netbeheer', 'vastrecht', 'stroom en gas', 'energie'], ['bv-energie', 'sw-home', 'bv-rekening']),
+    (['energiecontract', 'energieleverancier', 'energierekening', 'energieprijs', 'stroom en gas', 'energie'], ['bv-energie', 'sw-home', 'bv-rekening']),
     (['gasprijs', 'gasverbruik'], ['sw-gas', 'bv-rekening']),
-    (['warmtepomp'], ['fz-wp', 'bv-isde', 'sw-home']),
+    (['warmtepomp'], ['fz-wp', 'bv-wp', 'bv-isde', 'sw-home']),
     (['cv-ketel', 'cv ketel', 'verwarming'], ['fz-cv', 'bv-rekening']),
     (['laadpaal', 'laadpalen', 'elektrische auto'], ['fz-laad', 'sw-home']),
     (['wasmachine'], ['fz-was', 'sw-wasmachine', 'bv-el-was']),
@@ -178,7 +218,7 @@ REGELS = [
     (['camper', 'caravan', 'camping', 'kamperen'], ['er-camper', 'vk-camping']),
     (['wegenbelasting', 'motorrijtuigenbelasting', 'autokosten'], ['bv-auto', 'tw-tips']),
     (['waarschuwingslampje', 'motorstoring', 'auto start niet', 'auto storing', 'autostoring'], ['fz-auto', 'bv-auto']),
-    (['autoverzekering', 'no-claim'], ['bv-autoverz', 'bv-auto']),
+    (['autoverzekering', 'no-claim'], ['bv-autovgl', 'bv-autoverz']),
     (['vlucht', 'vliegen', 'vliegticket', 'vliegveld', 'airport', 'luchthaven', 'vliegrechten'], ['vw-home', 'vw-vliegveld', 'bv-reisverz']),
     (['vakantie', 'pakketreis', 'all-inclusive', 'all inclusive', 'zonvakantie', 'stedentrip', 'hotel', 'vakantiepark'], ['vk-home', 'bv-reisverz', 'vw-home']),
     (['schoolvakantie', 'meivakantie', 'zomervakantie', 'herfstvakantie', 'kerstvakantie'], ['vk-school', 'vk-home']),
@@ -200,6 +240,7 @@ BUREN = {
     'vluchtwijzer': ['vk-home', 'bv-reisverz'],
     'vakantiewijzer': ['vw-home', 'er-vertrek'],
     'foutcodezoeker': ['bv-elektronica', 'bv-vastelasten'],
+    'elektrovergelijk': ['bv-vastelasten', 'fz-home'],
 }
 
 # Op duizenden bijna gelijke detailpagina's (producten, tankstations, plaatsen) geen blok: steeds dezelfde link
@@ -215,6 +256,7 @@ CSS = ('.nw{box-sizing:border-box;max-width:760px;margin:28px auto;padding:16px 
        '.nw ul{margin:0;padding:0;list-style:none}.nw li{margin:0;padding:7px 0;border-top:1px solid #EEF2F7}'
        '.nw li:first-child{border-top:0}.nw a{color:#0F2340;font-weight:600;text-decoration:underline;text-underline-offset:2px}'
        '.nw .nw-u{display:block;color:#5B6677;font-size:.9rem}.nw .nw-s{font-weight:600}'
+       '.bv-pad{margin:0;padding:7px 14px;background:#0F2340;color:#fff;font-size:13px;line-height:1.4;text-align:center}.bv-pad a{color:#fff;text-decoration:underline;text-underline-offset:2px}'
        '.nw-voet{margin:10px auto 0;font-size:13px;opacity:.85;text-align:center}.nw-voet a{color:inherit;text-decoration:underline}')
 
 
@@ -305,7 +347,7 @@ def ld_netwerk(site):
     s = SITES[site]
     erik = {"@type": "Person", "@id": ERIK_ID, "name": "Erik Beltman", "url": BV + "/over/",
             "homeLocation": {"@type": "Place", "name": "Rijssen"},
-            "sameAs": [v['url'] + v['over'] for k, v in SITES.items() if k != 'bespaarvriend']}
+            "sameAs": [v['url'] + (v['over'] or '/') for k, v in SITES.items() if k != 'bespaarvriend']}
     org = {"@type": "Organization", "@id": ORG_ID, "name": "Bespaarvriend", "url": BV + "/",
            "founder": {"@id": ERIK_ID}, "logo": BV + "/apple-touch-icon.png",
            "sameAs": ["https://www.facebook.com/bespaarvriend.nl", "https://www.instagram.com/bespaarvriend/",
@@ -358,7 +400,8 @@ def verwerk(map_, site):
         if site == 'stroomwekker':
             s = stroomwekker_voet(s)
         s = s.replace('</head>', '<link rel="stylesheet" href="/netwerk.css">' + ld_netwerk(site) + '</head>', 1)
-        links = kies_links(site, rel, s) if '<h1' in s.lower() and not GEEN_BLOK.search(rel) else []
+        # Niet op de startpagina van Bespaarvriend: die linkt als spil al naar alle onderdelen
+        links = kies_links(site, rel, s) if '<h1' in s.lower() and not GEEN_BLOK.search(rel) and not (site == 'bespaarvriend' and rel == '/') else []
         if links:
             b = blok(site, rel, links)
             if '</main>' in s:
@@ -368,7 +411,9 @@ def verwerk(map_, site):
             else:
                 i = s.rfind('</body>'); s = s[:i] + b + s[i:]
             nb += 1
-        if '</footer>' in s:
+        if site == 'bespaarvriend':
+            pass  # de spil zelf: footer linkt al naar alle hulpmiddelen, geen dubbele 'Gemaakt door'-regel
+        elif '</footer>' in s:
             i = s.rfind('</footer>'); s = s[:i] + VOET + s[i:]
         else:
             i = s.rfind('</body>'); s = s[:i] + VOET + s[i:]
@@ -388,12 +433,14 @@ def hub_html():
         ('Boodschappen', ['boodschappen']),
         ('Auto en onderweg', ['tankwijzer', 'euroroadrules']),
         ('Vakantie en vliegen', ['vluchtwijzer', 'vakantiewijzer']),
+        ('Geldzaken en administratie', ['bonnenboek', 'alles-op-orde']),
+        ('Elektronica en witgoed', ['elektrovergelijk']),
         ('Repareren in plaats van vervangen', ['foutcodezoeker']),
     ]
     delen = []
     for kop, ks in groepen:
-        kaarten = ''.join(f'<li><a href="{SITES[k]["url"]}/"><b>{SITES[k]["naam"]}</b></a><br>{SITES[k]["wat"]} '
-                          f'<a href="{SITES[k]["url"]}{SITES[k]["over"]}">Over {SITES[k]["naam"]}</a></li>' for k in ks)
+        kaarten = ''.join(f'<li><a href="{SITES[k]["url"]}/"><b>{SITES[k]["naam"]}</b></a><br>{SITES[k]["wat"]}'
+                          + (f' <a href="{SITES[k]["url"]}{SITES[k]["over"]}">Over {SITES[k]["naam"]}</a>' if SITES[k]["over"] else '') + '</li>' for k in ks)
         delen.append(f'<h2>{kop}</h2><ul class="netwerk-lijst">{kaarten}</ul>')
     body = ''.join(delen)
     lijst = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": HUB + "#pagina", "name": "Het Bespaarvriend-netwerk",
