@@ -2336,7 +2336,7 @@ except Exception as e:
 
 # ---------- Seizoen: Sinterklaas en kerst ----------
 PAG_SLUGS = {slug(t) for t in PICKED}
-def seizoenpagina(path, kort, h1, title, lead, termen, woorden, faq, extra="", boven="", lead_extra="", faq_voor=()):
+def seizoenpagina(path, kort, h1, title, lead, termen, woorden, faq, extra="", boven="", lead_extra="", faq_voor=(), acties_html=None):
     ts = [t for t in termen if t in PICKED]
     if len(ts) < 4: return
     acties = sorted([o for o in OFFERS if any(re.search(r"\b" + w, o["n"].lower()) for w in woorden)], key=lambda o: -o.get("pct", 0))[:24]
@@ -2378,7 +2378,7 @@ def seizoenpagina(path, kort, h1, title, lead, termen, woorden, faq, extra="", b
               + (f'<h3>Meer glutenvrije, lactosevrije en vegan feestproducten</h3><div class="tblwrap"><table class="ptable"><tbody>' + "".join(f'<tr><td>{labels(p[1])}<b>{esc(p[1])}</b><span class="sub">{esc(nm(p[0]))} · {esc(p[4] or "")}</span>{addbtn(p, p[1])}</td><td class="p">{tag(eff(p))}</td></tr>' for p in sorted(extra_v, key=eff)) + '</tbody></table></div>' if extra_v else "")
               + _feestmaal + '<p><a href="/glutenvrij/">Alle glutenvrije boodschappen</a> · <a href="/lactosevrij/">Alle lactosevrije boodschappen</a> · <a href="/vegan/">Alle vegan boodschappen</a></p>')
     body = (boven + f'<h2>Prijzen per product</h2>{cat_tabel(ts)}' + allerg
-            + (f'<h2>{kort}-aanbiedingen</h2><p class="note">{len(acties)} acties die nu of binnenkort lopen.</p><ul class="offers" id="grid">' + "".join(offer_card(o) for o in acties) + "</ul>" if acties else "")
+            + (acties_html if acties_html is not None else (f'<h2>{kort}-aanbiedingen</h2><p class="note">{len(acties)} acties die nu of binnenkort lopen.</p><ul class="offers" id="grid">' + "".join(offer_card(o) for o in acties) + "</ul>" if acties else ""))
             + extra + faq_html(faq) + '<a class="cta" href="/">Maak je boodschappenlijst</a>')
     _il = {"@context": "https://schema.org", "@type": "ItemList", "name": h1, "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/vergelijk/{slug(t)}/", "name": cap(t)} for i, t in enumerate(ts) if slug(t) in PAG_SLUGS] if "PAG_SLUGS" in globals() else []}
     schrijf(path, page(path, title, re.sub(r"<[^>]+>", "", lead_extra or lead), head, body, [cld, faq_ld(faq)] + ([_il] if _il["itemListElement"] else []), og_title=h1))
@@ -2395,8 +2395,17 @@ seizoenpagina("/sinterklaas/", "Sinterklaas", "Sinterklaas: pepernoten, chocolad
 _KJ = datetime.date.fromisoformat(VANDAAG).year + (1 if VANDAAG[5:] > "12-26" else 0)
 # Kerstmandje: vast kerstdiner voor 4 personen, bij elke build bij alle supermarkten doorgerekend (KERSTPAKKET in vergelijk.py).
 # Andere sites doen zo'n mandje één keer per jaar in een paar winkels; hier bij elke build opnieuw.
+def _controleer_pakket(naam, res):
+    # Harde controle bij elke build: klopt er iets niet, dan stopt de build en blijft de vorige (goede) versie online.
+    tots = [round(r["tot"], 2) for r in res]
+    assert tots == sorted(tots), f"{naam}: volgorde klopt niet {tots}"
+    for r in res:
+        som = round(sum(c for _, c, _, _ in r["regels"]), 2)
+        assert abs(som - round(r["tot"], 2)) < 0.02, f"{naam}: totaal {r['tot']} bij {stores[r['si']]['id']} is niet de som van de producten ({som})"
+        assert 0 < r["tot"] < 500, f"{naam}: onwaarschijnlijk totaal {r['tot']}"
 _KM, _KM_LEAD, _KM_FAQ = "", "", ()
 if len(KERST) >= 3:
+    _controleer_pakket("Kerstmandje", KERST)
     _kq = {t: (q, u) for t, q, u in KERSTPAKKET}
     _kw, _kd = KERST[0], KERST[-1]
     _hoev = lambda t: f"{str(_kq[t][0]).replace('.', ',')} {'liter' if _kq[t][1] == 'l' else 'kilo' if _kq[t][1] == 'kg' else 'stuks'}"
@@ -2430,14 +2439,15 @@ if len(KERST) >= 3:
                ("Welke supermarkt is het goedkoopst met kerst?", f"Voor ons kerstmandje is dat op {DATUM} {nm(_kw['si'])} ({eur(_kw['tot'])}), gevolgd door {nm(KERST[1]['si'])} ({eur(KERST[1]['tot'])}) en {nm(KERST[2]['si'])} ({eur(KERST[2]['tot'])}). De volgorde kan elke dag veranderen door aanbiedingen."))
 # Drie kant-en-klare kerstmenu's (KERSTMENUS in vergelijk.py): totaalprijs per supermarkt en alles in één tik op je lijst.
 def _menu_html(m):
+    _controleer_pakket(m["naam"], m["res"])
     r0, rl = m["res"][0], m["res"][-1]
     _q = {t: (q, u) for t, q, u in m["pakket"]}
     _h = lambda t: f"{str(_q[t][0]).replace('.', ',')} {'liter' if _q[t][1] == 'l' else 'kilo' if _q[t][1] == 'kg' else 'stuks'}"
-    rij = "".join(f'<tr><td><a href="/supermarkt/{stores[r["si"]]["id"]}/">{esc(nm(r["si"]))}</a></td><td class="p">{tag(r["tot"])}</td><td>{"goedkoopst" if i == 0 else "+ " + eur(r["tot"] - r0["tot"])}</td></tr>' for i, r in enumerate(m["res"]))
+    rij = "".join(f'<tr{"  class=best" if i == 0 else ""}><td>{i + 1}</td><td><a href="/supermarkt/{stores[r["si"]]["id"]}/">{esc(nm(r["si"]))}</a></td><td class="p">{tag(r["tot"])}</td><td>{eur(r["tot"] / 4)}</td><td>{"<b>goedkoopst</b>" if i == 0 else "+ " + eur(r["tot"] - r0["tot"])}</td></tr>' for i, r in enumerate(m["res"]))
     inh = "".join(f'<li>{esc(cap(t))} ({_h(t)}): {esc(p[1])}, {eur(c)}</li>' for t, c, p, _ in r0["regels"])
-    return (f'<h3 id="menu-{m["slug"]}">{m["emoji"]} {esc(m["naam"])}: {eur(r0["tot"])} bij {esc(nm(r0["si"]))}</h3>'
+    return (f'<hr style="border:0;border-top:1px solid #ddd;margin:22px 0 6px"><h3 id="menu-{m["slug"]}">{m["emoji"]} {esc(m["naam"])}: goedkoopst bij {esc(nm(r0["si"]))} ({eur(r0["tot"])})</h3>'
             f'<p>Met {esc(", ".join(m["termen"][:-1]) + " en " + m["termen"][-1])}. Voor 4 personen, dat is {eur(r0["tot"] / 4)} per persoon. Bij {esc(nm(rl["si"]))} betaal je voor hetzelfde menu {eur(rl["tot"])}.</p>'
-            f'<div class="tblwrap"><table class="ptable"><thead><tr><th>Supermarkt</th><th>Totaal</th><th>Verschil</th></tr></thead><tbody>{rij}</tbody></table></div>'
+            f'<div class="tblwrap"><table class="ptable"><caption style="text-align:left;font-weight:700;padding:4px 0">{m["emoji"]} {esc(m["naam"])}: totaalprijs voor 4 personen</caption><thead><tr><th>#</th><th>Supermarkt</th><th>Totaal</th><th>P.p.</th><th>Verschil</th></tr></thead><tbody>{rij}</tbody></table></div>'
             f'<p><a class="btn" href="/?lijst={quote("~".join(m["termen"]), safe="~")}&bron=kerstmenu-{m["slug"]}#lijst">🛒 Zet dit menu op mijn lijst</a></p>'
             f'<details class="panel"><summary>Wat zit erin bij {esc(nm(r0["si"]))}?</summary><ul>{inh}</ul></details>')
 _MENUS = ""
@@ -2467,6 +2477,40 @@ _gpk = vgl_unit(_gs[0][1]) if _gs and vgl_eh(_gs[0][1]) == "kg" and id(_gs[0][1]
 _GOURMET_A = ((f"Reken op 150 tot 200 gram vlees per persoon. De voordeligste gourmetschotel kost op {DATUM} {eur(_gpk)} per kilo bij {nm(_gs[0][0])}; "
                f"dat is {eur(_gpk * .15)} tot {eur(_gpk * .2)} per persoon. Daar komen sauzen, stokbrood en salade nog bij.") if _gpk else
               "Reken op 150 tot 200 gram vlees per persoon. Hierboven zie je per supermarkt de voordeligste gourmetschotel, met de prijs per kilo.")
+# Kerstaanbiedingen per thema. Alleen eten en drinken voor de feestdagen: geen dierenvoer, wc-blokken, deo, planten of cadeaupapier.
+_K_UIT = re.compile(r"\bkat|katten|\bhond|vogel|vetbol|dobar|sheba|whiskas|felix|perfect fit|vitakraft|adventuros|gourmet gold|gourmet nature|catsticks|beefstick"
+                    r"|glorix|ambi pur|\bwc\b|toilet|deo|\baxe\b|geurkaars|kaars|hallmark|cadeaupapier|hangpakje|kerststuk|arrangement|boeket|potterie|kerstpot|rendierpot"
+                    r"|\bden in\b|koelkast|toaster|\bsint\b|magnum|solero|gedecoreerde kerstboom|kersttafel|glazen|olvarit|gourmetstel|fondue set|\blay'?s\b|hertog jan|wasmiddel|shampoo|douche")
+_K_THEMA = [
+    ("🥩", "Gourmet, vlees en vis", r"gourmet|rollade|\bherten|\bhert\b|wildzwijn|\bwild\b|kalkoen|varkenshaas|ossenhaas|biefstuk|beenham|zalm|garnal|kreeft|mosselen|oester|fondue|raclette|eendenborst|lamsrack|parelhoen"),
+    ("🍞", "Kerststol, kerstbrood en gebak", r"stol|kerstbrood|tulband|kerstkrans|banket|amandelsta|oliebol|appelflap|bladerdeegbakjes|pasteibakjes|kerstdonut|tompouce|kerstboom (?:gevulde koek|chinois)|chinois"),
+    ("🥂", "Wijn, bubbels en alcoholvrij", r"champagne|\bcava\b|prosecco|gl[uü]hwein|cr[eé]mant|\bwijn|\bport\b|kinderchampagne|kerstbier|no[eë]l|mousserend|alcoholvrije? (?:bubbels|wijn|prosecco)"),
+    ("🍫", "Chocolade en kerstkransjes", r"bonbon|pralin|kerstkransjes|kerstkoek|kerstchocolade|kerstman|kerstbal|kerstklok|kerstpingu|kerststerren|kerstboomkoek|kerstbomen|schuimpjes|kerst lollies"),
+    ("🧀", "Hapjes en borrel", r"borrel|tapas|toast|blini|pat[eé]\b|tapenade|olijven|jam[oó]n|serrano|ib[eé]rico|bruschetta|kaasplank|\bbrie\b|camembert|bitterbal|mini snacks|feesthapjes|truffel"),
+    ("🍨", "Kersttoetjes en ijs", r"tiramisu|ijstaart|slagroomijs|ijssalon|\bijs\b|cr[eè]me br[uû]l[eé]e|mousse|bavarois|parfait|dessert|panna cotta|kerstpudding"),
+]
+def _kerst_acties():
+    gezien, blokken, n = set(), [], 0
+    for emo, kop, rx in _K_THEMA:
+        r_ = re.compile(rx)
+        arr = []
+        for o in OFFERS:
+            nam = o["n"].lower()
+            if (o.get("c") == "Huisdieren" or o.get("c") == "Huishouden") or _K_UIT.search(nam): continue
+            # Aldi-huismerk "GOURMET" zegt niets over gourmetten: naam zonder dat merk bekijken.
+            kaal_ = re.sub(r"^gourmet\s+", "", nam) if o["s"] == "aldi" else nam
+            if r_.search(kaal_) and (o["s"], nam) not in gezien and not any(x["s"] == o["s"] and x["n"].lower() == nam for x in arr): arr.append(o)
+        # Echte feestproducten (gourmet, rollade, wild, kalkoen, fondue) eerst, daarna de grootste korting.
+        arr.sort(key=lambda o: (not re.search(r"gourmet|rollade|\bherten|\bwild|kalkoen|fondue|raclette|kerst|stol\b", o["n"].lower()), -o.get("pct", 0)))
+        arr = arr[:6]
+        for o in arr: gezien.add((o["s"], o["n"].lower()))
+        if arr:
+            n += len(arr)
+            blokken.append(f'<h3>{emo} {kop}</h3><ul class="offers">' + "".join(offer_card(o) for o in arr) + "</ul>")
+    if not blokken: return ""
+    return (f'<h2 id="kerstaanbiedingen">Kerstaanbiedingen</h2><p class="note">{n} acties voor het kerstdiner die nu of binnenkort lopen, per soort, de grootste korting eerst. '
+            'Gewone aanbiedingen staan op <a href="/aanbiedingen/">alle aanbiedingen</a>.</p>' + "".join(blokken))
+_KERST_ACTIES = _kerst_acties()
 seizoenpagina("/kerst/", "Kerst", f"Kerstboodschappen {_KJ}: kerstdiner en kersthapjes per supermarkt vergelijken",
     f"Kerstboodschappen {_KJ}: goedkoop kerstdiner per supermarkt",
     "Gourmetschotels, rollade, hertenbiefstuk, kaasfondue, zalm, garnalen, kerststol en bubbels bij alle supermarkten naast elkaar.",
@@ -2479,7 +2523,7 @@ seizoenpagina("/kerst/", "Kerst", f"Kerstboodschappen {_KJ}: kerstdiner en kerst
      ("Wanneer kun je kerstboodschappen het beste doen?", "Houdbare dingen (wijn, cava, blikken, paté, kerststol) kun je nu al kopen als ze in de aanbieding zijn. Vlees, vis en verse groente koop je liever pas een paar dagen voor kerst; in de laatste week voor kerst is het in de winkel vaak het drukst."),
      (f"Zijn supermarkten open met kerst {_KJ}?", f"Eerste kerstdag ({kortdag(_kerstdag.isoformat())}) en tweede kerstdag zijn veel supermarkten dicht of korter open, maar steeds meer filialen zijn wel open. Dat verschilt per winkel en per gemeente; kijk in de winkelzoeker op de site van je eigen supermarkt. Op kerstavond sluiten veel winkels eerder.")],
     boven=_MENUS + _KM, lead_extra=_KM_LEAD_NU, faq_voor=_KM_FAQ,
-    extra=_KERSTMENU)
+    extra=_KERSTMENU, acties_html=_KERST_ACTIES)
 # Jaartal van de jaarwisseling (in januari nog de vorige): mensen zoeken op "oud en nieuw 2026", "oliebollen 2026".
 _OJ = datetime.date.fromisoformat(VANDAAG).year - (1 if VANDAAG[5:7] == "01" else 0)
 seizoenpagina("/oud-en-nieuw/", "Oud en nieuw", f"Oud en nieuw {_OJ}: oliebollen, champagne en krat bier vergelijken",
