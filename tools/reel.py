@@ -61,7 +61,7 @@ def wrap(d, tekst, pad, maxb, start, minmaat=40, maxregels=3):
     maat = start
     while maat >= minmaat:
         f = font(pad, maat); regels, cur = [], ""
-        for w in tekst.split():
+        for w in [x for x in tekst.replace("\n", " ").split(" ") if x]:  # NBSP houdt woorden bij elkaar (bv. "€\u00a01,49")
             t = (cur + " " + w).strip()
             if d.textlength(t, font=f) <= maxb: cur = t
             else:
