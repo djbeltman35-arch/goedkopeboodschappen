@@ -1722,5 +1722,123 @@
    "media/p4262004.jpg"
   ],
   "video": "boodschappenvergelijk-2026-12-12-tip1700-fr.mp4"
+ },
+ {
+  "datum": "2026-12-13",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "onderwerp": "vandaag.json avond",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "foto",
+  "beelden": [
+   "media/p9127737.jpg",
+   "media/v7199052.mp4",
+   "media/v8064833.mp4",
+   "media/p7345419.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-13-avond-fr.mp4"
+ },
+ {
+  "datum": "2026-12-13",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "tekst": "Alvast voor volgende week 💰",
+  "stijl": "film",
+  "beelden": [
+   "media/v8803792.mp4",
+   "media/p31898590.jpg",
+   "media/v9474086.mp4",
+   "media/v6540258.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-13-aanbiedingen-fr.mp4"
+ },
+ {
+  "datum": "2026-12-14",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/kerst/ (feestdagen)",
+  "tekst": "Wat kost jouw kerstdiner? 🎄",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p29718953.jpg",
+   "media/p3171134.jpg",
+   "media/p9127737.jpg",
+   "media/v6210387.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-14-tip-fr.mp4"
+ },
+ {
+  "datum": "2026-12-15",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (alleen YT)",
+  "onderwerp": "/nieuws/salderen-stopt-1-januari-checklist/",
+  "tekst": "Heb je zonnepanelen? Op 1 januari 2027 stopt salderen ☀️",
+  "stijl": "film",
+  "beelden": [
+   "media/v9788591.mp4",
+   "media/p8101107.jpg",
+   "media/p35726122.jpg",
+   "media/p7976722.jpg"
+  ],
+  "video": "bespaarvriend-2026-12-15-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-15",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/eigen-risico/vrijwillig-eigen-risico/",
+  "tekst": "Vrijwillig eigen risico: loont het voor jou? 🩺",
+  "stijl": "foto",
+  "beelden": [
+   "media/v7735908.mp4",
+   "media/p29726524.jpg",
+   "media/p11427659.jpg",
+   "media/v7477071.mp4"
+  ],
+  "video": "bespaarvriend-2026-12-15-1600-fr.mp4"
+ },
+ {
+  "datum": "2026-12-15",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/nieuws/warmtenet-2027-duurder-stadsverwarming/",
+  "tekst": "Stadsverwarming wordt in 2027 flink duurder 🔥",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p15558300.jpg",
+   "media/p3943732.jpg",
+   "media/v10756221.mp4",
+   "media/v7055539.mp4"
+  ],
+  "video": "bespaarvriend-2026-12-15-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-15",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/ (werkt nu met Alexa)",
+  "tekst": "Stroomwekker werkt nu met Alexa 📱",
+  "stijl": "foto",
+  "beelden": [
+   "media/p316177.jpg",
+   "media/p18358118.jpg",
+   "media/p7282378.jpg"
+  ],
+  "video": "stroomwekker-2026-12-15-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-15",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/gids/action-slimme-stekker-koppelen/",
+  "tekst": "Een slimme stekker van de Action? Zo koppel je hem 🔌",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p39593853.jpg",
+   "media/p8101107.jpg",
+   "media/p5337502.jpg"
+  ],
+  "video": "stroomwekker-2026-12-15-1800-fr.mp4"
  }
 ]
