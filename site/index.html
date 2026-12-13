@@ -273,7 +273,7 @@
 <footer class="foot">
   <div class="wrap">
     <p class="free">Boodschappenvergelijk is gratis en onafhankelijk. Geen reclame, geen betaalde plekken en geen commissie.</p>
-    <nav aria-label="Over"><a href="/over/">Over deze site</a><a href="/zo-vergelijken-wij/">Zo vergelijken wij</a><a href="/ingredienten-scanner/">Ingrediëntenscanner</a><a href="/privacy/">Privacy</a><a href="/aanbiedingen/">Aanbiedingen</a><a href="/nieuwsbrief/">📬 Nieuwsbrief</a><a href="/in-de-media/">In de media</a><a href="/goedkoopste-supermarkt-in/">Supermarkt per stad</a><a href="/maaltijden/">Complete maaltijden</a><a href="/goedkoopste-supermarkt/">Goedkoopste supermarkt</a><a href="/prijsindex/">Prijsindex</a><a href="/merkproducten/">Merkproducten</a><a href="/kassabon-scannen/">Kassabon scannen</a><a href="/supermarkt-van-de-week/">Supermarkt van de week</a><a href="/dieet/">Dieet en leefstijl</a><a href="/allergie/">Allergie</a><a href="/kennisbank/">Kennisbank</a><a href="/voor-hulpverleners/">Voor hulpverleners</a><a href="/feestdagen/">Feestdagen</a><a href="/tips/">Tips en ideeën</a><a href="/contact/">Contact</a></nav>
+    <nav aria-label="Over"><a href="/over/">Over deze site</a><a href="/zo-vergelijken-wij/">Zo vergelijken wij</a><a href="/ingredienten-scanner/">Ingrediëntenscanner</a><a href="/privacy/">Privacy</a><a href="/aanbiedingen/">Aanbiedingen</a><a href="/nieuwsbrief/">📬 Nieuwsbrief</a><a href="/in-de-media/">In de media</a><a href="/goedkoopste-supermarkt-in/">Supermarkt per stad</a><a href="/maaltijden/">Complete maaltijden</a><a href="/goedkoopste-supermarkt/">Goedkoopste supermarkt</a><a href="/online-boodschappen/">Online boodschappen</a><a href="/prijsindex/">Prijsindex</a><a href="/merkproducten/">Merkproducten</a><a href="/kassabon-scannen/">Kassabon scannen</a><a href="/supermarkt-van-de-week/">Supermarkt van de week</a><a href="/dieet/">Dieet en leefstijl</a><a href="/allergie/">Allergie</a><a href="/kennisbank/">Kennisbank</a><a href="/voor-hulpverleners/">Voor hulpverleners</a><a href="/feestdagen/">Feestdagen</a><a href="/tips/">Tips en ideeën</a><a href="/contact/">Contact</a></nav>
     <p class="small auteursrecht">© {{JAAR}} Boodschappenvergelijk – Erik Beltman. Alle rechten voorbehouden. <a href="/gebruiksvoorwaarden/">Gebruiksvoorwaarden</a><span class="versie"> · Versie {{VERSIE}}</span></p>
   </div>
 </footer>
@@ -958,15 +958,25 @@ function totals(){
     return {si,sum,miss,items};
   }).filter(Boolean).sort((a,b)=>a.miss-b.miss||a.sum-b.sum);
 }
+// Laten bezorgen: prijs inclusief bezorgkosten per supermarkt (data uit data/online-bezorgen.json, ingevuld bij het bouwen).
+const BEZORG=/*BEZORGDATA*/null;
+const bezAan=()=>!!(BEZORG&&store.get("bezorgen"));
+function bezKost(id,sum){const b=BEZORG&&BEZORG[id];if(!b||b.f)return null;if(id==="plus")return sum>130?3.95:sum>=90?4.95:sum>=50?5.95:7.90;return b.lo}
+function bestelTekst(r){return "Boodschappenlijst voor "+sname(r.si)+" (boodschappenvergelijk.nl)\n"+r.items.map((it,i)=>it?"- "+(it.q>1?it.q+" x ":"")+it.name+"  "+eur(it.price):"- "+S.list[i].term+" (niet te koop)").join("\n")}
 function renderWhere(){
   const n=S.list.length;
   if(!n){$("where").innerHTML="";store.set("lijst-uitkomst",null);return}
-  const rows=totals(); if(!rows.length){$("where").innerHTML="";return}
+  let rows=totals(); if(!rows.length){$("where").innerHTML="";return}
+  const bez=bezAan(),nietBez=[];
+  if(bez){rows=rows.filter(r=>{const k=bezKost(sid(r.si),r.sum);if(k==null){nietBez.push(sname(r.si));return false}r.fee=k;r.onder=r.sum<BEZORG[sid(r.si)].min;return true}).map(r=>Object.assign(r,{goods:r.sum,sum:r.sum+r.fee})).sort((a,b)=>a.miss-b.miss||a.onder-b.onder||a.sum-b.sum);
+    if(!rows.length){$("where").innerHTML=`<p class="hint">Geen van jouw supermarkten bezorgt. <button type="button" class="kies" data-bez>Bezorgen uitzetten</button></p>`;return}}
   store.set("lijst-uitkomst",{n,at:Date.now(),top:rows.slice(0,3).map(r=>({s:sid(r.si),sum:Math.round(r.sum*100)/100,miss:r.miss}))});
   const top=rows.slice(0,3), sel=top.some(r=>r.si===S.sel)?S.sel:top[0].si;
   const full=rows.filter(r=>!r.miss);
   const k=winkelsAan().length,tot=new Set(S.stores.filter(s=>s.count).map(s=>s.id)).size;
-  let html=`<p class="hint wherekop">${k===tot?"":`Jouw ${k} supermarkten · `}<button type="button" class="kies" data-kies>Mijn supermarkten kiezen</button></p>`+top.map((r,i)=>`<button type="button" class="store${i===0?" best":""}" data-si="${r.si}" aria-pressed="${r.si===sel}"><span class="n">${esc(sname(r.si))}</span>${tag(r.sum,"big")}<span class="s">${n-r.miss} van ${n} artikelen${r.miss?` · <span class="miss">${r.miss} niet te koop</span>`:""}</span></button>`).join("");
+  let html=(BEZORG?`<p class="bezsw"><button type="button" class="btn-line${bez?" aan":""}" data-bez aria-pressed="${bez}">🚚 ${bez?"Bezorgen: aan":"Laten bezorgen?"}</button>${bez?` <span class="hint">Prijzen inclusief bezorgen</span>`:""}</p>`:"")+`<p class="hint wherekop">${k===tot?"":`Jouw ${k} supermarkten · `}<button type="button" class="kies" data-kies>Mijn supermarkten kiezen</button></p>`+top.map((r,i)=>`<button type="button" class="store${i===0?" best":""}" data-si="${r.si}" aria-pressed="${r.si===sel}"><span class="n">${esc(sname(r.si))}</span>${tag(r.sum,"big")}<span class="s">${n-r.miss} van ${n} artikelen${r.miss?` · <span class="miss">${r.miss} niet te koop</span>`:""}${bez?`<br>incl. ${eur(r.fee)} bezorgen`:""}</span></button>`).join("");
+  if(bez){const ah=rows.find(r=>sid(r.si)==="ah"&&!r.miss),pc=BEZORG.picnic;if(ah&&pc)html+=`<p class="hint picnicschat">Picnic: ongeveer <b>${eur(ah.goods*pc.f)}</b>, gratis bezorgd. <a href="${pc.app}" target="_blank" rel="noopener" data-bestel="picnic">Bestel bij Picnic</a></p>`;
+    if(nietBez.length)html+=`<p class="hint">Bezorgt niet: ${esc(nietBez.join(", "))}.</p>`}
   if(full.length>1){const w=full.at(-1).sum-full[0].sum,pc=Math.round(w/full.at(-1).sum*100);
     if(w>=.5) html+=`<div class="bespaard"><span class="bb">💰 ${eur(w)}</span><span>bespaar je bij <b>${esc(sname(full[0].si))}</b> ten opzichte van ${esc(sname(full.at(-1).si))}${pc>=3?` (${pc}% goedkoper)`:""}.</span></div>`+(w>=1?`<button type="button" class="kies deelbesp" data-deelbesp="${Math.round(w)}">📲 Deel: ik bespaar ${eur(w)} op mijn boodschappen</button>`:"");
     else html+=`<p class="saving">Bij ${esc(sname(full[0].si))} betaal je <b>${eur(w)} minder</b> dan bij ${esc(sname(full.at(-1).si))}.</p>`}
@@ -979,7 +989,7 @@ function renderWhere(){
     if(rm&&rm.si!==b0.si&&rm.sum-b0.sum>=.5) html+=`<p class="mijnblok">⭐ Bij jouw winkel <b>${esc(mijnNaam())}</b> betaal je ${eur(rm.sum)}. Bij <b>${esc(sname(b0.si))}</b> is je lijst <b>${eur(rm.sum-b0.sum)}</b> goedkoper.</p>`;
     else if(rm&&rm.si===b0.si) html+=`<p class="mijnblok goed">⭐ Goed nieuws: jouw winkel <b>${esc(mijnNaam())}</b> is voor deze lijst het goedkoopst.</p>`}
   // Twee winkels combineren: loont het om een deel elders te halen?
-  if(n>=3&&rows.length>1){
+  if(!bez&&n>=3&&rows.length>1){
     const base=rows[0];let best=null;
     for(let a=0;a<rows.length;a++)for(let b=a+1;b<rows.length;b++){
       const A=rows[a],B=rows[b];let sum=0,miss=0;const split=[];
@@ -996,7 +1006,9 @@ function renderWhere(){
     }
   }
   const r=rows.find(r=>r.si===sel), rid=sid(sel), rv=S.buurt?.[rid]?.[0];
-  html+=`<p class="naar"><a class="route" href="${esc(routeUrl(rid,rv))}" target="_blank" rel="noopener" data-route="${esc(rid)}">📍 Route naar ${esc(sname(sel))}${rv?` (${String(rv.km).replace(".",",")} km)`:""}</a>${rv?.open&&openNu(rv.open)?` <span class="${openNu(rv.open).startsWith("Nu open")?"opennu":"dicht"}">${esc(openNu(rv.open))}</span>`:""}</p>`;
+  if(bez&&BEZORG[rid]){const B=BEZORG[rid];html+=`<div class="bestel"><a class="btn" href="${esc(B.app)}" target="_blank" rel="noopener" data-bestel="${esc(rid)}">🛒 Bestel bij ${esc(sname(sel))}</a>
+    <p class="hint" style="margin:6px 0 0">Tik hieronder op een product om het in de app te openen.${r.onder?` <b>Minimaal € ${B.min}.</b>`:""}</p></div>`}
+  else html+=`<p class="naar"><a class="route" href="${esc(routeUrl(rid,rv))}" target="_blank" rel="noopener" data-route="${esc(rid)}">📍 Route naar ${esc(sname(sel))}${rv?` (${String(rv.km).replace(".",",")} km)`:""}</a>${rv?.open&&openNu(rv.open)?` <span class="${openNu(rv.open).startsWith("Nu open")?"opennu":"dicht"}">${esc(openNu(rv.open))}</span>`:""}</p>`;
   html+=`<div class="detail"><ul>${r.items.map((it,i)=>it?`<li><a href="${esc(it.link)}" target="_blank" rel="noopener" data-out="${esc(sid(sel))}">${it.q>1?it.q+" × ":""}${esc(it.name)}</a><span>${it.deal?'<span class="pill">actie</span> ':""}${eur(it.price)}${it.conv?`<br><span class="muted" style="font-size:12px">voor ${esc(it.conv)}</span>`:""}</span></li>`:`<li><span class="miss">${esc(S.list[i].term)}: niet te koop bij ${esc(sname(sel))}</span><span></span></li>`).join("")}</ul></div>`;
   // Bespaartips: koos je zelf een product bij deze winkel, en is daar een vergelijkbaar product voor dezelfde hoeveelheid duidelijk goedkoper?
   const tips=[];
@@ -1346,6 +1358,9 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-startlijst]")){startLijst();return}
   if(e.target.closest("[data-dieetopen]")){S.dieetOpen=!S.dieetOpen;naVerf(()=>{if(S.view)renderView();else search()});return}
   if(e.target.closest("[data-mijnwijzig]")){const d=$("mystores");if(d){d.open=true;jump("mystores");setTimeout(()=>$("mijnsel")?.focus(),400)}return}
+  if(e.target.closest("[data-bez]")){const nu=!store.get("bezorgen");store.set("bezorgen",nu);gc("bezorgen/"+(nu?"aan":"uit"),"Laten bezorgen "+(nu?"aan":"uit"));renderWhere();return}
+  if(e.target.closest("[data-kopieer]")){const r=S.printRow;if(r){const t=bestelTekst(r),k=e.target.closest("[data-kopieer]");gc("bestellijst-kopie","Bestellijst gekopieerd");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{k.textContent="✓ Gekopieerd"}).catch(()=>{prompt("Kopieer je bestellijst:",t)})}return}
+  const bst=e.target.closest("[data-bestel]"); if(bst){gc("bestel/"+bst.dataset.bestel,"Bestellen bij "+(STORENAMES[bst.dataset.bestel]||bst.dataset.bestel));return}
   const out=e.target.closest("[data-out]"); if(out){gc("naar/"+out.dataset.out,"Doorklik naar "+(STORENAMES[out.dataset.out]||out.dataset.out));return}
   const hd=e.target.closest("[data-handig]"); if(hd){const k=hd.dataset.handig;gc("handig/"+k,"Handig: "+k);
     if(k==="plak"){const d=$("bulk");d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>$("bulkt").focus(),400)}
