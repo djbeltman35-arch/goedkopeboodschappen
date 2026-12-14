@@ -1666,6 +1666,10 @@ NIEUWBLOK = ('<a class="seizoenblok nieuwblok" href="/online-boodschappen/"><b><
              'Albert Heijn, Jumbo, PLUS, Picnic en Crisp: bezorgkosten, abonnementen en wat je echt betaalt'
              + (f". Nu het voordeligst bezorgd: {globals()['ONLINE_WIN']}" if globals().get("ONLINE_WIN") else "")
              + ' →</span></a>') if VANDAAG <= "2027-01-31" else ""
+# NIEUW-blok (tot en met 31 januari 2027): voorraad thuis met minimum. Opent het voorraadblok onder de lijst, ook als de app nog laadt.
+NIEUWBLOK = ('<a class="seizoenblok nieuwblok" href="#voorraad" onclick="var d=document.getElementById(\'voorraad\');if(d){d.open=true;d.scrollIntoView({block:\'start\'})}return false">'
+             '<b><span class="nwlabel">NIEUW</span> Houd je voorraad thuis bij</b><span>Vul in wat je minimaal in huis wilt hebben. Bijna op? Dan zie je het meteen als je de site opent, '
+             'en zet je het in één tik op je lijst. Ook samen met je huisgenoten →</span></a>' if VANDAAG <= "2027-01-31" else "") + NIEUWBLOK
 POPCHIPS = ('<nav class="popchips" aria-label="Vaak gezocht"><span class="popk">Vaak gezocht:</span>' + "".join(f'<a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a>' for t in _popchips_t) + '</nav>') if _popchips_t else ""
 snel = ('<details class="subblok pop"><summary><h2 class="subnaam">Populair</h2></summary><div class="subin"><ul class="links">' + "".join(f'<li><a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a></li>' for t in pop) + '<li><a href="/vergelijk/">Alle producten</a></li></ul></div></details>')
 seo = (f'<section class="wrap seo" aria-labelledby="sh"><div class="seokaart"><h2 id="sh">Boodschappen vergelijken bij {AANTAL} supermarkten</h2>'
