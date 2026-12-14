@@ -10,6 +10,7 @@ Prijzen komen elke dag uit de webwinkels van de supermarkten (eigen metingen, aa
 
 - [Startpagina en boodschappenlijst](https://boodschappenvergelijk.nl/): zoek een product, zet het op je lijst en zie per supermarkt wat je totaal kost. Zoeken kan ook via `https://boodschappenvergelijk.nl/?q=<product>`.
 - [Goedkoopste supermarkt](https://boodschappenvergelijk.nl/goedkoopste-supermarkt/): ranglijst, elke dag opnieuw berekend met een vast mandje basisboodschappen.
+- [Voorraad bijhouden](https://boodschappenvergelijk.nl/voorraad-bijhouden/): gratis voorraadlijst voor thuis met een minimum per product. Bijna op? Dan zie je een melding bij het openen van de site en zet je het in één tik op je boodschappenlijst, met de prijzen van alle supermarkten. Te delen met huisgenoten, zonder account.
 - [Online boodschappen vergelijken](https://boodschappenvergelijk.nl/online-boodschappen/): Albert Heijn, Jumbo, PLUS, Hoogvliet, Picnic en Crisp naast elkaar: bezorgkosten, minimumbedrag, bezorgabonnementen, bezorgtijden en wat 75 euro aan boodschappen bezorgd kost.
 - [Prijsrapport](https://boodschappenvergelijk.nl/prijsrapport/): wat werd de afgelopen 30 dagen duurder en goedkoper. Cijfers mogen worden overgenomen met bronvermelding en link.
 - [Prijsindex](https://boodschappenvergelijk.nl/prijsindex/): worden boodschappen duurder? Dagelijkse prijs van een vast mandje basisboodschappen.

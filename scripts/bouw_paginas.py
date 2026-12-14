@@ -18,7 +18,7 @@ def header(actief="", hier=""):
     return f'<header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="Boodschappenvergelijk, naar de startpagina"><img src="/icons/icon.svg" alt="" width="34" height="34"><span>Boodschappenvergelijk</span></a><nav class="nav rustig drie" aria-label="Menu">{links}</nav></div></header>'
 FOOTER = f'''<footer class="foot"><div class="wrap"><p class="free">Boodschappenvergelijk is gratis en onafhankelijk. Geen reclame, geen betaalde plekken en geen commissie.</p>
 <nav aria-label="Supermarkten"><a href="/supermarkt/ah/">Albert Heijn</a><a href="/supermarkt/jumbo/">Jumbo</a><a href="/supermarkt/lidl/">Lidl</a><a href="/supermarkt/aldi/">Aldi</a><a href="/supermarkt/plus/">PLUS</a><a href="/supermarkt/dirk/">Dirk</a><a href="/supermarkt/hoogvliet/">Hoogvliet</a><a href="/supermarkt/dekamarkt/">DekaMarkt</a><a href="/supermarkt/vomar/">Vomar</a><a href="/supermarkt/spar/">SPAR</a><a href="/supermarkt/poiesz/">Poiesz</a></nav>
-<nav aria-label="Over"><a href="/over/">Over deze site</a><a href="/zo-vergelijken-wij/">Zo vergelijken wij</a><a href="/ingredienten-scanner/">Ingrediëntenscanner</a><a href="/privacy/">Privacy</a><a href="/gebruiksvoorwaarden/">Gebruiksvoorwaarden</a><a href="/aanbiedingen/">Aanbiedingen</a><a href="/aanbiedingen/nettorama/">Nettorama aanbiedingen</a><a href="/nieuwsbrief/">📬 Nieuwsbrief</a><a href="/in-de-media/">In de media</a><a href="/pers/">Pers</a><a href="/goedkoopste-supermarkt-in/">Supermarkt per stad</a><a href="/maaltijden/">Complete maaltijden</a><a href="/besparen/">Besparen op boodschappen</a><a href="/dieet/">Dieet en leefstijl</a><a href="/allergie/">Allergie</a><a href="/kennisbank/">Kennisbank</a><a href="/voor-hulpverleners/">Voor budgetcoaches en hulpverleners</a><a href="/sinterklaas/">Sinterklaas</a><a href="/kerst/">Kerst</a><a href="/oud-en-nieuw/">Oud en nieuw</a><a href="/goedkoopste-supermarkt/">Goedkoopste supermarkt</a><a href="/online-boodschappen/">Online boodschappen</a><a href="/prijsindex/">Prijsindex</a><a href="/merkproducten/">Merkproducten</a><a href="/supermarkt-van-de-week/">Supermarkt van de week</a><a href="/vergelijk/">Alle producten</a><a href="/tips/">Tips en contact</a><a href="/kassabon-scannen/">Kassabon scannen</a><a href="/lidl-bon/">Lidl-bon scannen</a><a href="/contact/">Contact</a></nav>
+<nav aria-label="Over"><a href="/over/">Over deze site</a><a href="/zo-vergelijken-wij/">Zo vergelijken wij</a><a href="/ingredienten-scanner/">Ingrediëntenscanner</a><a href="/privacy/">Privacy</a><a href="/gebruiksvoorwaarden/">Gebruiksvoorwaarden</a><a href="/aanbiedingen/">Aanbiedingen</a><a href="/aanbiedingen/nettorama/">Nettorama aanbiedingen</a><a href="/nieuwsbrief/">📬 Nieuwsbrief</a><a href="/in-de-media/">In de media</a><a href="/pers/">Pers</a><a href="/goedkoopste-supermarkt-in/">Supermarkt per stad</a><a href="/maaltijden/">Complete maaltijden</a><a href="/besparen/">Besparen op boodschappen</a><a href="/dieet/">Dieet en leefstijl</a><a href="/allergie/">Allergie</a><a href="/kennisbank/">Kennisbank</a><a href="/voor-hulpverleners/">Voor budgetcoaches en hulpverleners</a><a href="/sinterklaas/">Sinterklaas</a><a href="/kerst/">Kerst</a><a href="/oud-en-nieuw/">Oud en nieuw</a><a href="/goedkoopste-supermarkt/">Goedkoopste supermarkt</a><a href="/online-boodschappen/">Online boodschappen</a><a href="/prijsindex/">Prijsindex</a><a href="/merkproducten/">Merkproducten</a><a href="/supermarkt-van-de-week/">Supermarkt van de week</a><a href="/vergelijk/">Alle producten</a><a href="/tips/">Tips en contact</a><a href="/kassabon-scannen/">Kassabon scannen</a><a href="/voorraad-bijhouden/">Voorraad bijhouden</a><a href="/lidl-bon/">Lidl-bon scannen</a><a href="/contact/">Contact</a></nav>
 <p class="small">Gemaakt door Erik. Prijzen van de webshops van de supermarkten, bijgewerkt op {DATUM}. De prijs aan de kassa is leidend.</p><p class="small auteursrecht">© {datetime.date.today().year} Boodschappenvergelijk – Erik Beltman. Alle rechten voorbehouden. <a href="/gebruiksvoorwaarden/">Auteursrecht en gebruiksvoorwaarden</a></p></div></footer>'''
 # Supermarktpagina's die vandaag niet gebouwd worden (geen producten, bijv. als het ophalen mislukt) niet in de footer
 # linken: anders wijst elke pagina naar een 404.
@@ -80,7 +80,19 @@ KB_LINKS = [("/vergelijk/", [("prijs-per-kilo", "Prijs per kilo: zo vergelijk je
             ("/vegan/", [("dieet-op-het-etiket", "Wat betekent vegan?")]),
             ("/halal/", [("dieet-op-het-etiket", "Wat betekent halal?")]),
             ("/allergie/", [("dieet-op-het-etiket", "Glutenvrij, lactosevrij, vegan: wat betekent het?")]),
-            ("/voor-hulpverleners/", [("klein-budget", "Boodschappen doen met een klein budget")])]
+            ("/voor-hulpverleners/", [("klein-budget", "Boodschappen doen met een klein budget")]),
+            ("/voorraad-bijhouden/", [("voorraadkast", "Een slimme voorraadkast"), ("echte-aanbieding-herkennen", "Zo herken je een echte aanbieding")])]
+# Producten die je op voorraad houdt (pagina /voorraad-bijhouden/ en een link vanaf hun vergelijkpagina).
+VR_GROEPEN = [
+    ("🧻 Huishouden", ["toiletpapier", "keukenrol", "vaatwastabletten", "afwasmiddel", "wasverzachter", "vuilniszakken"]),
+    ("🪥 Verzorging", ["tandpasta", "shampoo", "douchegel", "deodorant"]),
+    ("🥫 Voorraadkast", ["rijst", "spaghetti", "macaroni", "pindakaas", "tomatenblokjes", "passata", "bruine bonen", "tonijn", "zonnebloemolie", "olijfolie", "bloem", "suiker", "hagelslag", "houdbare melk"]),
+    ("☕ Koffie", ["koffiebonen", "koffiepads", "filterkoffie"]),
+    ("👶 Baby en huisdier", ["luiers", "billendoekjes", "kattenbrokken", "hondenbrokken"]),
+]
+VR_PAD = {f"/vergelijk/{slug(t)}/": t for _g, _ts in VR_GROEPEN for t in _ts}
+VR_LINK_PADEN = ("/besparen/", "/boodschappen-per-week/", "/kassabon-scannen/", "/online-boodschappen/", "/eten-voor-50-euro-per-week/", "/studentenboodschappen/",
+                 "/kennisbank/klein-budget/", "/kennisbank/invriezen/", "/kennisbank/tht-en-tgt/", "/kennisbank/goedkoop-boodschappen-gezin/", "/kennisbank/echte-aanbieding-herkennen/", "/voor-hulpverleners/")
 def page(path, title, desc, head_html, body_html, ld=None, actief="", extra_css="", og_title=None, og_img=None):
     # Google toont ongeveer 60 tekens titel en 155 tekens omschrijving: te lange titels zonder maand/jaar, omschrijvingen netjes inkorten.
     if len(title) > 65: title = re.sub(r"\s*\((januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) \d{4}\)$", "", title)
@@ -106,10 +118,17 @@ def page(path, title, desc, head_html, body_html, ld=None, actief="", extra_css=
         body_html += '<p class="note kbtip">📚 Lees ook: ' + " · ".join(f'<a href="/kennisbank/{sl}/">{t}</a>' for sl, t in _kb) + '</p>'
     # Interne links naar de gids online boodschappen vanaf verwante pagina's (bezorgende supermarkten, besparen, ranglijsten).
     _om = re.match(r"/supermarkt/(ah|jumbo|plus|hoogvliet)/$", path)
-    if path != "/online-boodschappen/" and (_om or re.match(r"/vergelijk-supermarkten/.*(ah|jumbo|plus|hoogvliet)", path) or path.startswith(("/besparen/", "/goedkoopste-supermarkt-in/", "/supermarkt-van-de-week/", "/kennisbank/", "/goedkoopste-supermarkt/", "/aanbiedingen/"))):
+    if path != "/online-boodschappen/" and (_om or re.match(r"/vergelijk-supermarkten/.*(ah|jumbo|plus|hoogvliet)", path) or path.startswith(("/besparen/", "/goedkoopste-supermarkt-in/", "/supermarkt-van-de-week/", "/kennisbank/", "/goedkoopste-supermarkt/", "/aanbiedingen/", "/boodschappen-per-week/", "/kassabon-scannen/", "/voorraad-bijhouden/", "/eten-voor-50-euro-per-week/", "/studentenboodschappen/"))):
         _onm = {"ah": "Albert Heijn", "jumbo": "Jumbo", "plus": "PLUS", "hoogvliet": "Hoogvliet"}.get(_om.group(1)) if _om else None
-        body_html += ('<p class="note">🚚 ' + (f"Wat kost bezorgen bij {_onm}? " if _onm else "Laat je je boodschappen bezorgen? ")
-                      + '<a href="/online-boodschappen/">Vergelijk de online supermarkten: bezorgkosten, abonnementen, Picnic en Crisp</a></p>')
+        # Stadspagina's: lokaal ("bezorgen in Rijssen"), goed voor zoekopdrachten met een plaatsnaam.
+        _stad = re.match(r"(?:Goedkoopste supermarkt|Supermarkten) in ([^(:|]+?)\s*[(:|]", title) if path.startswith("/goedkoopste-supermarkt-in/") and not path.startswith("/goedkoopste-supermarkt-in/provincie-") else None
+        body_html += ('<p class="note">🚚 ' + (f"Wat kost bezorgen bij {_onm}? " if _onm else f"Boodschappen laten bezorgen in {esc(_stad.group(1))}? " if _stad else "Laat je je boodschappen bezorgen? ")
+                      + '<a href="/online-boodschappen/">Vergelijk de online supermarkten: bezorgkosten, abonnementen, Picnic en Crisp</a>'
+                      + (" Of bezorgd wordt, hangt af van je postcode." if _stad else "") + '</p>')
+    if path in VR_PAD:
+        body_html += f'<p class="note">🏠 Altijd {esc(VR_PAD[path])} in huis? <a href="/voorraad-bijhouden/">Houd je voorraad bij met een minimum</a>: als het bijna op is, zie je dat meteen en staat het in één tik op je lijst.</p>'
+    elif path in VR_LINK_PADEN:
+        body_html += '<p class="note">🏠 Bijna op thuis? <a href="/voorraad-bijhouden/">Houd je voorraad bij</a> met een minimum per product. Zo koop je niets dubbel en vul je aan als het in de aanbieding is.</p>'
     _t = re.search(r'<nav class="terug".*?</nav>', head_html, re.S)
     if _t: body_html = body_html + _t.group(0).replace('class="terug"', 'class="terug onder"', 1)
     ldtag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
@@ -1093,7 +1112,7 @@ if PAK:
                '<li><a href="#ranglijst">Wat kost € 75 aan boodschappen, bezorgd?</a></li><li><a href="#rekenhulp">Rekenhulp per maand</a></li>'
                '<li><a href="#vergelijking">Alle bezorgopties naast elkaar</a></li><li><a href="#abonnementen">Bezorgabonnementen</a></li>'
                '<li><a href="#snelheid">Hoe snel bezorgen ze?</a></li><li><a href="#per-supermarkt">Alles per supermarkt</a></li>'
-               '<li><a href="#zelf-halen">Bezorgen of zelf naar de winkel?</a></li><li><a href="#tips">Zo bespaar je</a></li><li><a href="#methode">Zo rekenen wij</a></li></ol></nav>')
+               '<li><a href="#zelf-halen">Bezorgen of zelf naar de winkel?</a></li><li><a href="#tips">Zo bespaar je</a></li><li><a href="#per-stad">Bezorgen in jouw stad</a></li><li><a href="#methode">Zo rekenen wij</a></li></ol></nav>')
         body = (toc
                 + '<h2 id="ranglijst">Wat kost € 75 aan weekboodschappen, bezorgd?</h2>'
                 '<p>We nemen boodschappen die bij Albert Heijn € 75 kosten en rekenen uit wat je bij elke supermarkt betaalt, <b>inclusief bezorgkosten</b>. '
@@ -1125,7 +1144,14 @@ if PAK:
                 '<li><b>Gebruik acties met gratis bezorging.</b> Albert Heijn en PLUS hebben regelmatig producten waarmee je bezorging gratis krijgt.</li>'
                 '<li><b>Combineer.</b> Laat het zware en de houdbare producten bezorgen en haal vers bij de goedkoopste supermarkt in de buurt.</li>'
                 '<li><b>Check de aanbiedingen.</b> Online gelden meestal dezelfde acties als in de winkel: <a href="/aanbiedingen/">bekijk alle aanbiedingen van deze week</a>.</li>'
+                '<li><b>Bestel alles wat bijna op is in één keer.</b> Zo haal je sneller het minimumbedrag en betaal je maar één keer bezorgkosten. <a href="/voorraad-bijhouden/">Houd je voorraad bij</a> en zet wat bijna op is in één tik op je lijst.</li>'
                 '<li><b>Vergelijk je eigen lijst.</b> Wat het goedkoopst is, hangt af van wat jij koopt: <a href="/">vergelijk je boodschappenlijst</a>.</li></ol>'
+                + '<h2 id="per-stad">Bezorgen in jouw stad</h2><p>Of een supermarkt bij je bezorgt, hangt af van je postcode. Waar ze bezorgen:</p><ul>'
+                + "".join(f'<li><b>{esc(r_["naam"])}:</b> {esc(r_["gebied"])}</li>' for r_ in _alle if r_.get("gebied")) + '</ul>'
+                '<p>Ga je liever zelf? Kijk welke supermarkt het goedkoopst is in jouw stad:</p><p>'
+                + " · ".join(f'<a href="/goedkoopste-supermarkt-in/{slug(n_)}/">{esc(n_)}</a>' for n_ in ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven", "Groningen", "Tilburg", "Almere", "Breda", "Nijmegen", "Enschede", "Zwolle"]
+                             if any(x["naam"] == n_ for x in json.load(open(os.path.join(ROOT, "scripts", "steden.json")))))
+                + ' · <a href="/goedkoopste-supermarkt-in/">alle steden</a></p>'
                 + '<h2 id="methode">Zo rekenen wij</h2><ul>'
                 f'<li><b>Prijsniveau Albert Heijn, Jumbo, PLUS en Hoogvliet:</b> uit onze eigen dagelijkse vergelijking van een vast boodschappenmandje ({DATUM}). Hun online prijzen zijn gelijk aan die in de webwinkel. <a href="/zo-vergelijken-wij/">Meer over onze methode</a>.</li>'
                 '<li><b>Picnic:</b> zet zijn prijzen alleen in de app, na inloggen. We gebruiken daarom de prijspeiling van de Consumentenbond (6 mei 2026: Picnic 5% duurder dan Albert Heijn). Dat is een schatting.</li>'
@@ -1560,6 +1586,8 @@ schrijf("/kassabon-scannen/", page("/kassabon-scannen/", "Kassabon scannen en ve
         "step": [{"@type": "HowToStep", "position": 1, "text": "Maak een foto van je kassabon of boodschappenlijstje."}, {"@type": "HowToStep", "position": 2, "text": "Controleer de herkende producten."},
                  {"@type": "HowToStep", "position": 3, "text": "Zet alles op je lijst en zie per supermarkt wat je boodschappen kosten."}]}, faq_ld(_kfaq)]))
 made.append(("/kassabon-scannen/", "0.6"))
+# ---------- Voorraad bijhouden (uitlegpagina bij de voorraadfunctie) ----------
+exec(open(os.path.join(ROOT, "scripts", "voorraad.py")).read())
 
 # ---------- Ingrediëntenscanner: streepjescode scannen, ingrediënten/allergenen/E-nummers (Open Food Facts / Open Beauty Facts) ----------
 import ingredienten_scanner as _isc
@@ -1643,15 +1671,17 @@ faq = [("Welke supermarkt is het goedkoopst?", f"In {MAAND} is {nm(PAK[0]['si'])
        ("Waarom staan Nettorama, Picnic en Crisp er niet bij?", "Nettorama heeft geen webwinkel; daarvan tonen we alleen de aanbiedingen uit de weekfolder, met het label 'Folderaanbieding'. Picnic en Crisp tonen hun prijzen alleen in hun eigen app, na inloggen. Zonder openbare prijzen kunnen we niet eerlijk vergelijken. Wel vergelijken we hun bezorgkosten en prijsniveau op de pagina 'Online boodschappen vergelijken'. Van Lidl tonen we alleen de aanbiedingen van deze week, met het label 'aanbieding'. Lidl zet de gewone prijzen van de meeste boodschappen niet online."),
        ("Hoe actueel zijn de prijzen?", "De prijzen en aanbiedingen worden elke dag automatisch opgehaald van de webshops van de supermarkten. De prijs aan de kassa is leidend."),
        *([("Hoe vergelijk ik kerstboodschappen en gourmetpakketten?", "Op de kerstpagina staan kant-en-klare kerstmenu's (luxe, budget en gourmet) met de totaalprijs per supermarkt; met één tik zet je alle ingrediënten op je lijst. Luxe producten zoals rollade, hertenbiefstuk en gourmetschotels vergelijken we op prijs per kilo, zodat een grote en een kleine verpakking eerlijk naast elkaar staan. Tijdelijke kerstproducten en kerstaanbiedingen tellen mee zolang ze in de webshop staan.")] if "11-15" <= VANDAAG[5:] <= "12-26" else []),
+       ("Kan ik mijn voorraad thuis bijhouden?", "Ja. Onder je boodschappenlijst staat 'Mijn voorraad thuis'. Vul per product in hoeveel je hebt en hoeveel je minimaal in huis wilt hebben. Komt iets onder het minimum, dan zie je bij het openen van de site een melding en zet je het in één tik op je lijst. Met 'Samen één lijst' delen jullie ook de voorraad."),
+       ("Welke online supermarkt bezorgt het goedkoopst?", "Dat hangt af van de prijs van de producten én de bezorgkosten. Op de pagina Online boodschappen vergelijken staan Albert Heijn, Jumbo, PLUS, Hoogvliet, Picnic en Crisp naast elkaar, met bezorgkosten, minimumbedrag en abonnementen, elke dag bijgewerkt."),
        ("Blijft mijn boodschappenlijst bewaard?", "Ja, je lijst wordt bewaard in je eigen browser. Kom je terug, dan zie je meteen welke producten goedkoper of duurder zijn geworden en wat er in de aanbieding is.")]
 # Een paar veelgezochte producten direct zichtbaar (één rustige rij), met één tik naar de vergelijking.
 _KERSTTIJD = "11-15" <= VANDAAG[5:] <= "12-26"
 # In de kerstweken: eerst een paar kerstproducten (laat zien dat seizoensproducten ook meedoen), daarna de vaste toppers.
 _popchips_t = [t for t in (["rollade", "gourmetschotel", "stoofperen", "roomboter"] if _KERSTTIJD else []) + ["halfvolle melk", "eieren", "kipfilet", "koffiebonen", "jonge kaas", "pindakaas", "wasmiddel", "toiletpapier"] if t in PICKED][:8]
 # Blokken onder de zoekbalk als uitklapmenu: alleen de titel in beeld, tik voor uitleg en link.
-def _nwklap(titel, tekst, href, knop, onclick="", label="NIEUW", klas="nieuwblok"):
+def _nwklap(titel, tekst, href, knop, onclick="", label="NIEUW", klas="nieuwblok", extra=""):
     return (f'<details class="seizoenblok {klas} nwklap"><summary>' + (f'<span class="nwlabel">{label}</span>' if label else "") + f'<b>{titel}</b></summary>'
-            f'<p>{tekst}</p><a class="nwga" href="{href}"{onclick}>{knop} →</a></details>')
+            f'<p>{tekst}</p><a class="nwga" href="{href}"{onclick}>{knop} →</a>{extra}</details>')
 # Kerstblok direct onder de zoekbalk (15 nov t/m 26 dec): de kant-en-klare kerstmenu's met hun laagste totaalprijs.
 KERSTBLOK = _nwklap("🎄 Kerstdiner vergelijken",
                     " · ".join(f"{m['naam']} vanaf {eur(m['res'][0]['tot'])}" for m in KERSTMENUS) + " (4 personen). In één tik op je lijst.",
@@ -1669,7 +1699,8 @@ except Exception as _e:
 NIEUWBLOK = (_nwklap("Houd je voorraad thuis bij",
                      "Vul in wat je minimaal in huis wilt hebben. Bijna op? Dan zie je het meteen als je de site opent, en zet je het in één tik op je lijst. Ook samen met je huisgenoten.",
                      "#voorraad", "Naar mijn voorraad",
-                     ' onclick="var d=document.getElementById(\'voorraad\');if(d){d.open=true;d.scrollIntoView({block:\'start\'})}return false"')
+                     ' onclick="var d=document.getElementById(\'voorraad\');if(d){d.open=true;d.scrollIntoView({block:\'start\'})}return false"',
+                     extra='<a class="nwga" href="/voorraad-bijhouden/">Zo werkt het</a>')
              + _nwklap("Online supermarkten vergelijken",
                        "Albert Heijn, Jumbo, PLUS, Picnic en Crisp: bezorgkosten, abonnementen en wat je echt betaalt"
                        + (f". Nu het voordeligst bezorgd: {globals()['ONLINE_WIN']}." if globals().get("ONLINE_WIN") else "."),

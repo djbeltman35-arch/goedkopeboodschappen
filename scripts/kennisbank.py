@@ -189,6 +189,23 @@ if _versch: KB.append(("prijsverschillen-supermarkten", "Prijsverschillen tussen
   [("Hoe groot zijn de prijsverschillen tussen supermarkten?", f"Voor ons vaste mandje {round((_pk[-1]['tot'] / _pk[0]['tot'] - 1) * 100)}% tussen de goedkoopste en de duurste. Per product kan het meer dan het dubbele schelen."),
    ("Is één supermarkt altijd het goedkoopst?", "Nee. Per product verschilt het. Vergelijk daarom je eigen lijst.")],
   [("/", "Vergelijk je eigen lijst"), ("/goedkoopste-supermarkt/", "Goedkoopste supermarkt")]))
+KB.append(("voorraadkast", "Een slimme voorraadkast: zo bespaar je zonder te hamsteren", "🏠",
+  "Met een kleine, bijgehouden voorraad koop je niets dubbel, vul je aan als het in de aanbieding is en hoef je minder vaak extra naar de winkel.",
+  [("Wat is een slimme voorraadkast?", "<p>Een voorraadkast is geen bunker vol blikken. Het is een vaste, kleine voorraad van producten die je vaak gebruikt en die lang goed blijven. Per product spreek je af wat je minimaal in huis wilt hebben. Kom je daaronder, dan zet je het op je lijst.</p>"),
+   ("Welke producten horen erin?", "<ul><li><b>Huishouden:</b> " + _l("/vergelijk/toiletpapier/", "toiletpapier") + ", " + _l("/vergelijk/vaatwastabletten/", "vaatwastabletten") + ", " + _l("/vergelijk/afwasmiddel/", "afwasmiddel") + "</li>"
+    "<li><b>Voorraadkast:</b> " + _l("/vergelijk/rijst/", "rijst") + ", " + _l("/vergelijk/spaghetti/", "pasta") + ", " + _l("/vergelijk/tomatenblokjes/", "tomatenblokjes") + ", " + _l("/vergelijk/pindakaas/", "pindakaas") + "</li>"
+    "<li><b>Verzorging:</b> " + _l("/vergelijk/tandpasta/", "tandpasta") + ", " + _l("/vergelijk/shampoo/", "shampoo") + "</li>"
+    "<li><b>Koffie:</b> " + _l("/vergelijk/koffiebonen/", "koffiebonen") + " of " + _l("/vergelijk/koffiepads/", "pads") + "</li></ul>"
+    "<p>Verse producten zoals melk, groente en vlees horen er niet in: die bederven. Wil je die langer bewaren, lees dan " + _l("/kennisbank/invriezen/", "wat je goed kunt invriezen") + ".</p>"),
+   ("Zo bespaar je ermee", "<ul><li><b>Aanvullen in de aanbieding.</b> Houdbare producten koop je als ze afgeprijsd zijn. " + _l("/kennisbank/echte-aanbieding-herkennen/", "Zo herken je een echte aanbieding") + ".</li>"
+    "<li><b>Niets dubbel kopen.</b> Je weet wat je nog hebt, ook als je huisgenoot al boodschappen deed.</li>"
+    "<li><b>Minder extra ritjes.</b> Wie voor één vergeten product naar de winkel gaat, koopt meestal meer.</li>"
+    "<li><b>Let op de prijs per kilo.</b> Een grote verpakking is niet altijd goedkoper. " + _l("/kennisbank/prijs-per-kilo/", "Prijs per kilo uitgelegd") + ".</li></ul>"),
+   ("Hamsteren? Liever niet", "<p>Koop niet meer dan je in een paar weken gebruikt. Een te grote voorraad kost geld dat je nu niet hebt, neemt ruimte in en verloopt soms toch. Een minimum van één tot twee keer je weekverbruik is genoeg.</p>"),
+   ("Bijhouden zonder gedoe", "<p>Op Boodschappenvergelijk kun je je voorraad gratis bijhouden, ook samen met je huisgenoten. Je ziet meteen wat bijna op is en zet het in één tik op je lijst. " + _l("/voorraad-bijhouden/", "Zo werkt voorraad bijhouden") + ".</p>")],
+  [("Hoeveel voorraad moet je in huis hebben?", "Genoeg tot je volgende keer boodschappen doet, plus een kleine reserve. Voor de meeste producten is één tot twee keer je weekverbruik genoeg."),
+   ("Welke producten zijn het voordeligst om op voorraad te kopen?", "Producten die lang goed blijven en vaak in de aanbieding zijn: toiletpapier, wasmiddel, vaatwastabletten, koffie, pasta, rijst en blikken. Vergelijk wel de prijs per kilo of per stuk.")],
+  [("/voorraad-bijhouden/", "Voorraad bijhouden met een minimum"), ("/aanbiedingen/", "Aanbiedingen van deze week"), ("/online-boodschappen/", "Online supermarkten vergelijken"), ("/besparen/", "Meer bespaartips")]))
 KB.append(("goedkoop-boodschappen-gezin", "Goedkoop boodschappen doen met een gezin", "👨‍👩‍👧",
   "Met een gezin tellen kleine verschillen op. Met een weekmenu, huismerken en de goedkoopste winkel voor jouw lijst houd je elke week meer over.",
   [("1. Plan de week", "<p>Maak een weekmenu en één boodschappenlijst. Kies gerechten die ingrediënten delen, zoals gehakt voor macaroni en voor gehaktballen. Ons <a href=\"/maaltijden/weekmenu/\">goedkope weekmenu</a> rekent het voor je uit.</p>"),
