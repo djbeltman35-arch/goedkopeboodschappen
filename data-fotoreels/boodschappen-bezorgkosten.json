@@ -1,0 +1,13 @@
+{
+ "stijl": "film",
+ "haakbeeld": "media/mx8875.mp4",
+ "haak": {"boven": "ONLINE BOODSCHAPPEN", "groot": "Wie bezorgt het goedkoopst?"},
+ "items": [
+  {"punt": "Picnic: geen bezorgkosten, wel een minimumbedrag", "beeld": "media/mx42123.mp4"},
+  {"punt": "Albert Heijn: €1,95 tot €7,95 per bezorging, bestellen vanaf €50", "beeld": "media/mx42130.mp4"},
+  {"punt": "Plus: €7,90 tot €3,95. Hoe groter je bestelling, hoe goedkoper", "beeld": "media/mx5890.mp4"},
+  {"punt": "Jumbo: ook vanaf €50. Check de prijs per tijdvak", "beeld": "media/mx31297.mp4"},
+  {"punt": "Tip: kies een rustig tijdvak of haal zelf op, dat scheelt", "beeld": "media/mx8830.mp4"}
+ ],
+ "slot": {"kop": "Vergelijk eerst wat je boodschappen kosten", "onder": "Gratis · zonder reclame"}
+}
