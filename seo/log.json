@@ -740,5 +740,12 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "100/100/100/100: bespaarvriend.nl home, /huurtoeslag-2027, /zorgverzekering-overstappen, boodschappenvergelijk.nl /categorie, stroomwekker.eu home. Prestaties: boodschappenvergelijk.nl home 97 (91/97/100, blokkeertijd wisselt), /zo-vergelijken-wij 99, stroomwekker.eu /gasprijs-vandaag 98, /stroomprijs-vandaag 99. Toegankelijkheid, best practices en SEO overal 100"
+ },
+ {
+  "datum": "2026-12-14",
+  "site": "boodschappenvergelijk.nl + bespaarvriend.nl",
+  "wat": "Verbeteringen van vandaag (titels) naar main gezet na akkoord van Erik",
+  "waarom": "tegoed krap; zonder [deploy] dus geen extra deploy",
+  "resultaat": "main: goedkopeboodschappen f4e4688, bespaarvriend f581ff9; live met de nachtdeploy"
  }
 ]
