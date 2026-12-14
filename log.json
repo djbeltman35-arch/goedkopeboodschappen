@@ -1902,5 +1902,101 @@
    "media/mx8830.mp4"
   ],
   "video": "boodschappenvergelijk-2026-12-14-aanbiedingen-fr.mp4"
+ },
+ {
+  "datum": "2026-12-15",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/allergie/ (allergie)",
+  "pagina": "/allergie/",
+  "tekst": "Boodschappen doen met een allergie? 🌾",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p4261783.jpg",
+   "media/v5757797.mp4",
+   "media/p5425795.jpg",
+   "media/mx42123.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-15-tip-fr.mp4"
+ },
+ {
+  "datum": "2026-12-16",
+  "merk": "bespaarvriend",
+  "slot": "10:00",
+  "onderwerp": "/kinderbijslag/",
+  "pagina": "/kinderbijslag/",
+  "tekst": "Wanneer komt de kinderbijslag binnen? 👶",
+  "stijl": "film",
+  "beelden": [
+   "media/v5487376.mp4",
+   "media/v4836355.mp4",
+   "media/p7118210.jpg",
+   "media/v7821798.mp4"
+  ],
+  "video": "bespaarvriend-2026-12-16-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-16",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/nieuws/vaste-energiecontracten-goedkoper-acm/",
+  "pagina": "/nieuws/vaste-energiecontracten-goedkoper-acm/",
+  "tekst": "Vaste energiecontracten weer goedkoper ⚡",
+  "stijl": "foto",
+  "beelden": [
+   "media/p18312457.jpg",
+   "media/v15501200.mp4",
+   "media/v12661861.mp4",
+   "media/p5900081.jpg"
+  ],
+  "video": "bespaarvriend-2026-12-16-1600-fr.mp4"
+ },
+ {
+  "datum": "2026-12-16",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/administratie/noodbuffer/",
+  "pagina": "/administratie/noodbuffer/",
+  "tekst": "Geld achter de hand als het tegenzit 🐷",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p12969361.jpg",
+   "media/p7282378.jpg",
+   "media/p3943735.jpg",
+   "media/p5900144.jpg"
+  ],
+  "video": "bespaarvriend-2026-12-16-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-16",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/stroomprijs-per-kwartier/",
+  "pagina": "/gids/stroomprijs-per-kwartier/",
+  "tekst": "96 stroomprijzen per dag ⏱️",
+  "stijl": "film",
+  "beelden": [
+   "media/v12661861.mp4",
+   "media/p10528767.jpg",
+   "media/v9790187.mp4",
+   "media/p13223714.jpg"
+  ],
+  "video": "stroomwekker-2026-12-16-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-16",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/bespaarcheck/",
+  "pagina": "/bespaarcheck/",
+  "tekst": "Is een dynamisch contract goedkoper voor jou? 🧮",
+  "stijl": "foto",
+  "beelden": [
+   "media/p20769736.jpg",
+   "media/p5900081.jpg",
+   "media/p7976722.jpg",
+   "media/p33508511.jpg"
+  ],
+  "video": "stroomwekker-2026-12-16-1800-fr.mp4"
  }
 ]
