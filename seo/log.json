@@ -698,5 +698,47 @@
   "wat": "Lighthouse live (mediaan van 3; pagina's die tijdens het lokaal bouwen lager scoorden opnieuw gemeten)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "prestaties 99: boodschappenvergelijk.nl home en /categorie, bespaarvriend.nl /zorgverzekering-overstappen, stroomwekker.eu home; 100: /zo-vergelijken-wij, bespaarvriend.nl home en /huurtoeslag-2027, /gasprijs-vandaag, /stroomprijs-vandaag. Toegankelijkheid, best practices en SEO overal 100 (bespaarvriend.nl/en/ SEO 92, opgelost na nachtdeploy)"
+ },
+ {
+  "datum": "2026-12-14",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~1.520 credits t/m 12 dec + 13 dec 6 productie-deploys (goedkopeboodschappen 3, bespaarvriend 2, stroomwekker 1) + 14 dec 1 (bespaarvriend) = ~1.625; tempo laatste dagen 5-6 deploys/dag (andere sessies met [deploy]) -> eind december ~2.900-3.200",
+  "resultaat": "boven 2.700: NIET naar main. Wijzigingen staan op branch 'verbeteringen' (goedkopeboodschappen en bespaarvriend); oude goedkopeboodschappen-branch bewaard als 'verbeteringen-oud-2026-12-07'. Erik gevraagd of ze live mogen"
+ },
+ {
+  "datum": "2026-12-14",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (6-12 dec tegen 29 nov-5 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 275 tegen 290 (-5%), klikken 20 tegen 25 (-20%), onder de drempel; bespaarvriend.nl vertoningen 132 tegen 4.522 (-97%), klikken 16 tegen 34 (-53%); stroomwekker.eu 36 tegen 8 (stijging). Bespaarvriend per pagina: zonder elektronica 443 vertoningen op 1 dec -> 43 op 2 dec (huurtoeslag 72 -> 1), sindsdien 8-40/dag; 12 dec 47 vertoningen, 7 klikken",
+  "resultaat": "Googlebot (smartphone en desktop) 200 op home/huurtoeslag/gasprijs, canonical en hreflang in orde, geen noindex/X-Robots, robots.txt 200 voor Google en Bing (403 alleen voor curl/scrapers, zo bedoeld), botblok en landregel raken Googlebot niet. Geen technische oorzaak; abrupte val in één nacht (2 dec) past bij een handmatige actie of spamsignaal (die dag: 920 vertaalde pagina's, 15 nieuwe pagina's, partnertegels). Erik: Search Console 'Handmatige acties' bekijken. Windsor-proefperiode: alleen de laatste 30 dagen beschikbaar"
+ },
+ {
+  "datum": "2026-12-14",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Titelsjabloon /vergelijk/<x>/ en /product/<x>/: bij een lange productnaam eerst haakjes weg (zoals page() deed), dan minder winkels ('prijs AH en 5 meer: € 1,34/l'), pas als laatste alleen naam + prijs; /product/: 'prijs bij 6 winkels', dan 'prijs vergelijken'",
+  "waarom": "sitemapcontrole live: 37 titels van 66-68 tekens, en 60 titels die page() afkapte met '…' zodat de prijs wegviel (bijv. 'Cola flessen 4- of 6-pack 1,5 liter prijs AH, Jumbo en 4 meer…')",
+  "resultaat": "gebouwd: titels >65 tekens 38 -> 0, met '…' 60 -> 1; H1/omschrijving/structured data ongewijzigd, 0 ongeldige JSON-LD, sitemap 2.606 (gelijk); halfvolle melk 70 lijstknoppen, op lijst zetten werkt, tegel Aanbiedingen (6.255 acties), 390 px zonder scrollen, 0 JS-fouten; Lighthouse lokaal voor/na gelijk (97/100/100/100). Op branch 'verbeteringen' (tegoed)"
+ },
+ {
+  "datum": "2026-12-14",
+  "site": "bespaarvriend.nl",
+  "wat": "Nieuws: veld 'kort' (Google-titel max. 60 tekens) voor 14 artikelen met een te lange kop, nieuws.py gebruikt het en documenteert het voor de nieuwstaak ('Salderen stopt over 19 dagen' -> 'Salderen stopt 1 januari'); /bespaarbrief/ kortere titel in NL + 5 talen; /pl/ en /ar/autoverzekering-vergelijken/ 102 en 87 -> 51 en 50 tekens; /tr/ en /uk/minimaregelingen/ hadden nog een Nederlandse (dubbele) titel, nu vertaald",
+  "waarom": "sitemapcontrole live: 15 titels >65 tekens en 1 dubbele titel",
+  "resultaat": "gebouwd: 0 titels >65, 0 dubbele titels, 0 ongeldige JSON-LD, sitemap 1.119 (gelijk); 390 px zonder scrollen en 0 JS-fouten (NL, EN, AR, PL, UK, nieuws); Lighthouse lokaal /bespaarbrief/ 99/100/100/100. Op branch 'verbeteringen' (tegoed)"
+ },
+ {
+  "datum": "2026-12-14",
+  "site": "stroomwekker.eu",
+  "wat": "Gecontroleerd: 27 sitemap-pagina's (titels, omschrijvingen, canonical, JSON-LD) en 406 interne links",
+  "waarom": "dagelijkse controle",
+  "resultaat": "geen fouten; niets gewijzigd, niet gepusht"
+ },
+ {
+  "datum": "2026-12-14",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "100/100/100/100: bespaarvriend.nl home, /huurtoeslag-2027, /zorgverzekering-overstappen, boodschappenvergelijk.nl /categorie, stroomwekker.eu home. Prestaties: boodschappenvergelijk.nl home 97 (91/97/100, blokkeertijd wisselt), /zo-vergelijken-wij 99, stroomwekker.eu /gasprijs-vandaag 98, /stroomprijs-vandaag 99. Toegankelijkheid, best practices en SEO overal 100"
  }
 ]
