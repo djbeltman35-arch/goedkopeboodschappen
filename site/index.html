@@ -270,7 +270,7 @@ document.addEventListener("click",function(v){if(window.vrNaarLijst)return;var k
         <div class="in"><p class="hint">Vul in hoeveel je thuis hebt en hoeveel je minimaal in huis wilt hebben. Kom je eronder, dan zie je dat meteen als je de site opent. Vink je het product op je lijst af, dan telt je voorraad vanzelf op.</p>
         <ul class="vrlijst" id="vrlijst"></ul>
         <form class="vradd" id="vradd"><label class="vrf vrt"><span>Product</span><input id="vrt" type="text" placeholder="bijv. wc-papier" autocomplete="off" required maxlength="60"></label><label class="vrf"><span>Ik heb nu</span><input id="vrn" type="number" min="0" max="999" inputmode="numeric" value="0"></label><label class="vrf"><span>Minimaal</span><input id="vrm" type="number" min="1" max="999" inputmode="numeric" value="1"></label><button type="submit" class="btn">Toevoegen</button></form>
-        <p class="hint" style="margin:8px 0 0">Je voorraad staat alleen op dit apparaat.</p></div></details>
+        <p class="hint" id="vrwaar" style="margin:8px 0 0">Je voorraad staat alleen op dit apparaat. Gebruik je <b>Samen één lijst</b>, dan delen jullie ook de voorraad.</p></div></details>
       <p class="src" id="src">Prijzen van de webshops, elke dag bijgewerkt. De kassa is leidend.</p>
     </aside>
   </div>
@@ -1131,7 +1131,17 @@ function printList(){
 // ---- Samen één lijst: gedeeld via /api/samen, zonder account. Wijzigingen worden samengevoegd (toevoegen, wegstrepen, aantallen). ----
 S.samen=null;S.samenV=0;S.samenBasis=new Map();S.samenStil=false;
 const samenGeldig=id=>/^[a-f0-9]{24}$/.test(id||"");
-function samenBasisZet(l){S.samenBasis=new Map(l.map(x=>[x.link,{done:!!x.done,q:x.q||1}]));store.set("samen-basis",[...S.samenBasis])}
+function samenBasisZet(l){S.samenBasis=new Map(l.map(x=>[x.link,{done:!!x.done,q:x.q||1}]));store.set("samen-basis",[...S.samenBasis]);store.set("samen-vr-basis",vrL().map(x=>[norm(x.t),{n:+x.n||0,min:+x.min||0}]))}
+// Gedeelde voorraad samenvoegen: aantallen tellen elkaars wijzigingen op (jij −1, de ander −1 = −2), het minimum wint bij wie het veranderde.
+function vrMerge(remote){
+  const B=new Map(store.get("samen-vr-basis")||[]),L=new Map(vrL().map(x=>[norm(x.t),x])),R=new Set(remote.map(x=>norm(x.t))),out=[];
+  for(const x of remote){const k=norm(x.t),l=L.get(k),b=B.get(k);
+    if(l){const n=b?(+x.n||0)+((+l.n||0)-b.n):(+x.n||0),min=b&&(+l.min||0)!==b.min?(+l.min||0):(+x.min||0);out.push({t:x.t,n:Math.max(0,Math.min(999,n)),min})}
+    else if(!b) out.push({t:x.t,n:+x.n||0,min:+x.min||0})}   // nieuw bij de ander (staat het in de basis, dan heb ik het weggehaald)
+  for(const [k,l] of L) if(!R.has(k)&&!B.has(k)) out.push(l);      // nieuw bij mij
+  return out;
+}
+const vrSleutel=l=>JSON.stringify(l.map(x=>[norm(x.t),+x.n||0,+x.min||0]));
 function samenMerge(remote){
   const B=S.samenBasis,L=new Map(S.list.map(x=>[x.link,x])),R=new Set(remote.map(x=>x.link)),out=[];
   for(const x of remote){const l=L.get(x.link),b=B.get(x.link);
@@ -1150,9 +1160,12 @@ async function samenSync(push){
     const lijst=(j.lijst||[]).map(x=>({...x,si:S.sidx.get(x.s)??0})).filter(x=>S.sidx.has(x.s));
     const nieuw=j.v>S.samenV?samenMerge(lijst):S.list;
     const sleutel=l=>JSON.stringify(l.map(x=>[x.link,!!x.done,x.q||1]));
-    const anders=sleutel(nieuw)!==sleutel(lijst);
+    let anders=sleutel(nieuw)!==sleutel(lijst);
+    const vrR=Array.isArray(j.voorraad)?j.voorraad:null,vrN=vrR&&j.v>S.samenV?vrMerge(vrR):vrL();
+    if(vrR?vrSleutel(vrN)!==vrSleutel(vrR):vrN.length)anders=true;
+    S.samenStil=true;store.set("voorraad-v1",vrN);vrRender();S.samenStil=false;
     if(j.v>S.samenV||anders){S.list=nieuw;const sl=new Set(S.list.map(x=>x.m).filter(Boolean));const mm=new Map([...(j.maal||[]),...S.maal].map(m=>[m.slug,m]));S.maal=[...mm.values()].filter(m=>sl.has(m.slug))}
-    if(push||anders){const w=await fetch("/api/samen",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:S.samen,lijst:S.list,maal:S.maal})});const k=w.ok?await w.json():null;if(k)S.samenV=k.v}
+    if(push||anders){const w=await fetch("/api/samen",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:S.samen,lijst:S.list,maal:S.maal,voorraad:vrL()})});const k=w.ok?await w.json():null;if(k)S.samenV=k.v}
     else S.samenV=j.v;
     store.set("samen-v",S.samenV);samenBasisZet(S.list);
     S.samenStil=true;save();S.samenStil=false;renderList();renderWhere();if(S.view)renderView();dock();samenUi(true);
@@ -1162,7 +1175,7 @@ let samenT;function samenLater(){if(!S.samen||S.samenStil)return;clearTimeout(sa
 async function samenStart(){
   if(S.samen){samenDeel();return}
   const b=$("samenknop");b.disabled=true;b.textContent="Even geduld…";
-  try{const r=await fetch("/api/samen",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lijst:S.list,maal:S.maal})});const j=await r.json();
+  try{const r=await fetch("/api/samen",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({lijst:S.list,maal:S.maal,voorraad:vrL()})});const j=await r.json();
     if(!samenGeldig(j.id))throw 0; S.samen=j.id;S.samenV=j.v;store.set("samen-id",S.samen);store.set("samen-v",S.samenV);samenBasisZet(S.list);gc("samen/start","Samen-lijst gestart");samenUi();samenDeel()}
   catch(e){$("samenbalk").hidden=false;$("samenbalk").textContent="Delen lukte niet. Probeer het later nog eens."}
   finally{b.disabled=false;samenUi()}
@@ -1172,13 +1185,14 @@ async function samenDeel(){
   try{if(navigator.share){await navigator.share({title:"Onze boodschappenlijst",text:"Doe je mee met onze boodschappenlijst? Wat jij toevoegt of wegstreept, zie ik ook.",url});return}
     await navigator.clipboard.writeText(url);$("samenbalk").querySelector(".sm")?.replaceChildren("Link gekopieerd ✓ Stuur hem naar je huisgenoot.")}catch(e){prompt("Kopieer deze link:",url)}
 }
-function samenStop(msg){S.samen=null;store.set("samen-id",null);store.set("samen-basis",null);samenUi();if(msg){const b=$("samenbalk");b.hidden=false;b.innerHTML=`<span class="sm">${esc(msg)}</span>`}}
+function samenStop(msg){S.samen=null;store.set("samen-id",null);store.set("samen-basis",null);store.set("samen-vr-basis",null);samenUi();if(msg){const b=$("samenbalk");b.hidden=false;b.innerHTML=`<span class="sm">${esc(msg)}</span>`}}
 function samenUi(net){
+  try{vrRender()}catch(e){}
   const b=$("samenbalk"),k=$("samenknop");if(!b||!k)return;
   k.textContent=S.samen?"👨‍👩‍👧 Link opnieuw delen":"👨‍👩‍👧 Samen één lijst";
   if(!S.samen){if(!b.querySelector(".sm"))b.hidden=true;return}
   const oud=store.get("samen-eigen");
-  b.hidden=false;b.innerHTML=`<span class="sm">👨‍👩‍👧 <b>Gedeelde lijst</b>: wat jullie toevoegen of wegstrepen, zien jullie allebei.${net?` <span class="tijd">Bijgewerkt ${new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})}</span>`:""}</span> <button type="button" class="kies" data-samen="deel">Link delen</button> <button type="button" class="kies" data-samen="stop">Stoppen</button>${oud&&oud.length?` <button type="button" class="kies" data-samen="eigen">Mijn eigen lijst (${oud.length}) erbij</button>`:""}`;
+  b.hidden=false;b.innerHTML=`<span class="sm">👨‍👩‍👧 <b>Gedeelde lijst</b>: wat jullie toevoegen of wegstrepen, en jullie voorraad thuis, zien jullie allebei.${net?` <span class="tijd">Bijgewerkt ${new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})}</span>`:""}</span> <button type="button" class="kies" data-samen="deel">Link delen</button> <button type="button" class="kies" data-samen="stop">Stoppen</button>${oud&&oud.length?` <button type="button" class="kies" data-samen="eigen">Mijn eigen lijst (${oud.length}) erbij</button>`:""}`;
 }
 setInterval(()=>{if(S.samen&&document.visibilityState==="visible")samenSync(false)},15000);
 document.addEventListener("visibilitychange",()=>{if(S.samen&&document.visibilityState==="visible")samenSync(false)});
@@ -1480,10 +1494,11 @@ $("print").addEventListener("click",printList);
 // Voorraad thuis: per product hoeveel je hebt en hoeveel je minimaal wilt hebben (alleen op dit apparaat).
 // Onder het minimum? Dan bovenaan de pagina een melding, direct bij openen (zonder op de prijzen te wachten).
 const vrL=()=>{const v=store.get("voorraad-v1");return Array.isArray(v)?v.filter(x=>x&&x.t):[]};
-const vrZet=l=>{store.set("voorraad-v1",l);vrRender()};
+const vrZet=l=>{store.set("voorraad-v1",l);vrRender();if(S.samen)samenLater()};
 const vrOnder=()=>vrL().filter(x=>(+x.n||0)<(+x.min||0));
 function vrRender(){
-  const l=vrL(),on=vrOnder(),el=$("vrlijst"),m=$("vrmelding"),sm=$("vrsum");
+  const l=vrL(),on=vrOnder(),el=$("vrlijst"),m=$("vrmelding"),sm=$("vrsum"),w=$("vrwaar");
+  if(w)w.innerHTML=S.samen?"👨‍👩‍👧 Gedeeld met je <b>Samen één lijst</b>: wat jullie aanpassen, zien jullie allebei.":"Je voorraad staat alleen op dit apparaat. Gebruik je <b>Samen één lijst</b>, dan delen jullie ook de voorraad.";
   if(sm)sm.textContent=!l.length?"Weet wat je nog in huis hebt":on.length?`⚠️ ${on.length} ${on.length===1?"product":"producten"} onder je minimum`:`${l.length} ${l.length===1?"product":"producten"}, alles op voorraad`;
   if(el)el.innerHTML=l.length?l.map((x,i)=>{const laag=(+x.n||0)<(+x.min||0);return `<li class="vr${laag?" laag":""}"><span class="vt">${esc(x.t)}${laag?`<small>Bijna op: nog ${x.n}, minimaal ${x.min}</small>`:""}</span><span class="qty"><button type="button" data-vrq="${i}" data-d="-1" aria-label="Eén minder ${esc(x.t)}">−</button><span aria-label="Aantal thuis">${x.n}</span><button type="button" data-vrq="${i}" data-d="1" aria-label="Eén meer ${esc(x.t)}">+</button></span><label class="vmin"><span>min.</span><input type="number" min="0" max="999" inputmode="numeric" value="${x.min}" data-vrmin="${i}" aria-label="Minimum ${esc(x.t)}"></label><button type="button" class="del" data-vrdel="${i}" aria-label="${esc(x.t)} uit voorraad halen" title="Verwijderen">×</button></li>`}).join(""):`<li class="lempty">Nog niets ingevuld. Voeg hieronder je eerste product toe, bijvoorbeeld wc-papier, koffie of wasmiddel.</li>`;
   if(m){if(!on.length){m.hidden=true;m.innerHTML="";return}
@@ -1662,7 +1677,7 @@ startP.then(()=>Promise.all([prijzenLaden(),laadJson("aldi.json"),aanbLaden()]))
   }
   // Samen één lijst: meedoen via een link (?samen=...) of de bewaarde code gebruiken.
   {const sid_=sp.get("samen");
-   if(samenGeldig(sid_)){if(sid_!==store.get("samen-id")){if(S.list.length)store.set("samen-eigen",S.list);S.list=[];S.samenV=0;store.set("samen-basis",null)}S.samen=sid_;store.set("samen-id",sid_);gc("samen/mee","Samen-lijst meedoen");sp.delete("samen");history.replaceState(null,"",location.pathname+(sp.toString()?"?"+sp:"")+"#lijst")}
+   if(samenGeldig(sid_)){if(sid_!==store.get("samen-id")){if(S.list.length)store.set("samen-eigen",S.list);S.list=[];S.samenV=0;store.set("samen-basis",null);store.set("samen-vr-basis",null)}S.samen=sid_;store.set("samen-id",sid_);gc("samen/mee","Samen-lijst meedoen");sp.delete("samen");history.replaceState(null,"",location.pathname+(sp.toString()?"?"+sp:"")+"#lijst")}
    else if(samenGeldig(store.get("samen-id"))){S.samen=store.get("samen-id");S.samenV=+store.get("samen-v")||0}
    if(S.samen){S.samenBasis=new Map(store.get("samen-basis")||[]);setTimeout(()=>{samenUi();samenSync(false)},50)}}
   added+=erbijLaden();
