@@ -747,5 +747,12 @@
   "wat": "Verbeteringen van vandaag (titels) naar main gezet na akkoord van Erik",
   "waarom": "tegoed krap; zonder [deploy] dus geen extra deploy",
   "resultaat": "main: goedkopeboodschappen f4e4688, bespaarvriend f581ff9; live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-14",
+  "site": "boodschappenvergelijk.nl + bespaarvriend.nl",
+  "wat": "Op verzoek van Erik direct live gezet met een [deploy]-commit (2 productie-deploys, 30 credits)",
+  "waarom": "Erik: 'zet maar direct live'",
+  "resultaat": "beide deploys ready (08:48 UTC); live titels gecontroleerd, halfvolle melk/op lijst/tegel Aanbiedingen werken, 390 px zonder scrollen, 0 JS-fouten, JSON-LD geldig"
  }
 ]
