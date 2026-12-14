@@ -1056,3 +1056,15 @@ html body.hasdock{padding-bottom:140px!important}
 .vradd input{padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:16px var(--text);background:var(--surface);color:var(--ink);width:100%}
 .vradd .vrf:not(.vrt) input{width:84px}
 .vradd .btn{padding:10px 16px}
+/* NIEUW-blokken als uitklapmenu: alleen de titel in beeld */
+.nwklap{padding:0}
+.nwklap summary{display:flex;align-items:center;gap:8px;padding:11px 14px;cursor:pointer;list-style:none}
+.nwklap summary::-webkit-details-marker{display:none}
+.nwklap summary::after{content:"";width:9px;height:9px;margin-left:auto;flex:none;border-right:2.5px solid #0e7c4a;border-bottom:2.5px solid #0e7c4a;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.nwklap[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.nwklap .nwlabel{display:inline-block;margin:0;flex:none}
+.nwklap summary b{display:inline;font-size:16px}
+.nwklap p{margin:0;padding:0 14px 8px;font-size:14px;line-height:1.45}
+.nwklap .nwga{display:inline-block;margin:0 14px 12px;font-weight:700;color:#0e7c4a}
+.kerstklap summary::after{border-color:#8a2e12}
+.kerstklap .nwga{color:#8a2e12}

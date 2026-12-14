@@ -1648,10 +1648,14 @@ faq = [("Welke supermarkt is het goedkoopst?", f"In {MAAND} is {nm(PAK[0]['si'])
 _KERSTTIJD = "11-15" <= VANDAAG[5:] <= "12-26"
 # In de kerstweken: eerst een paar kerstproducten (laat zien dat seizoensproducten ook meedoen), daarna de vaste toppers.
 _popchips_t = [t for t in (["rollade", "gourmetschotel", "stoofperen", "roomboter"] if _KERSTTIJD else []) + ["halfvolle melk", "eieren", "kipfilet", "koffiebonen", "jonge kaas", "pindakaas", "wasmiddel", "toiletpapier"] if t in PICKED][:8]
+# Blokken onder de zoekbalk als uitklapmenu: alleen de titel in beeld, tik voor uitleg en link.
+def _nwklap(titel, tekst, href, knop, onclick="", label="NIEUW", klas="nieuwblok"):
+    return (f'<details class="seizoenblok {klas} nwklap"><summary>' + (f'<span class="nwlabel">{label}</span>' if label else "") + f'<b>{titel}</b></summary>'
+            f'<p>{tekst}</p><a class="nwga" href="{href}"{onclick}>{knop} →</a></details>')
 # Kerstblok direct onder de zoekbalk (15 nov t/m 26 dec): de kant-en-klare kerstmenu's met hun laagste totaalprijs.
-KERSTBLOK = ('<a class="seizoenblok" href="/kerst/#kerstmenus"><b>🎄 Kerstdiner vergelijken</b><span>'
-             + " · ".join(f"{m['naam']} vanaf {eur(m['res'][0]['tot'])}" for m in KERSTMENUS)
-             + ' (4 personen). In één tik op je lijst →</span></a>') if _KERSTTIJD and KERSTMENUS else ""
+KERSTBLOK = _nwklap("🎄 Kerstdiner vergelijken",
+                    " · ".join(f"{m['naam']} vanaf {eur(m['res'][0]['tot'])}" for m in KERSTMENUS) + " (4 personen). In één tik op je lijst.",
+                    "/kerst/#kerstmenus", "Bekijk de kerstmenu's", label="", klas="kerstklap") if _KERSTTIJD and KERSTMENUS else ""
 # Bezorgkosten voor de boodschappenlijst op de startpagina (knop "Laten bezorgen").
 try:
     _bzd = {}
@@ -1661,15 +1665,15 @@ try:
     BEZORGDATA = json.dumps(_bzd, ensure_ascii=False)
 except Exception as _e:
     print("Bezorgdata niet geladen:", _e); BEZORGDATA = "null"
-# NIEUW-blok op de startpagina (tot en met 31 januari 2027): de gids online boodschappen.
-NIEUWBLOK = ('<a class="seizoenblok nieuwblok" href="/online-boodschappen/"><b><span class="nwlabel">NIEUW</span> Online supermarkten vergelijken</b><span>'
-             'Albert Heijn, Jumbo, PLUS, Picnic en Crisp: bezorgkosten, abonnementen en wat je echt betaalt'
-             + (f". Nu het voordeligst bezorgd: {globals()['ONLINE_WIN']}" if globals().get("ONLINE_WIN") else "")
-             + ' →</span></a>') if VANDAAG <= "2027-01-31" else ""
-# NIEUW-blok (tot en met 31 januari 2027): voorraad thuis met minimum. Opent het voorraadblok onder de lijst, ook als de app nog laadt.
-NIEUWBLOK = ('<a class="seizoenblok nieuwblok" href="#voorraad" onclick="var d=document.getElementById(\'voorraad\');if(d){d.open=true;d.scrollIntoView({block:\'start\'})}return false">'
-             '<b><span class="nwlabel">NIEUW</span> Houd je voorraad thuis bij</b><span>Vul in wat je minimaal in huis wilt hebben. Bijna op? Dan zie je het meteen als je de site opent, '
-             'en zet je het in één tik op je lijst. Ook samen met je huisgenoten →</span></a>' if VANDAAG <= "2027-01-31" else "") + NIEUWBLOK
+# NIEUW-blokken op de startpagina (tot en met 31 januari 2027), als uitklapmenu.
+NIEUWBLOK = (_nwklap("Houd je voorraad thuis bij",
+                     "Vul in wat je minimaal in huis wilt hebben. Bijna op? Dan zie je het meteen als je de site opent, en zet je het in één tik op je lijst. Ook samen met je huisgenoten.",
+                     "#voorraad", "Naar mijn voorraad",
+                     ' onclick="var d=document.getElementById(\'voorraad\');if(d){d.open=true;d.scrollIntoView({block:\'start\'})}return false"')
+             + _nwklap("Online supermarkten vergelijken",
+                       "Albert Heijn, Jumbo, PLUS, Picnic en Crisp: bezorgkosten, abonnementen en wat je echt betaalt"
+                       + (f". Nu het voordeligst bezorgd: {globals()['ONLINE_WIN']}." if globals().get("ONLINE_WIN") else "."),
+                       "/online-boodschappen/", "Bekijk de vergelijking")) if VANDAAG <= "2027-01-31" else ""
 POPCHIPS = ('<nav class="popchips" aria-label="Vaak gezocht"><span class="popk">Vaak gezocht:</span>' + "".join(f'<a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a>' for t in _popchips_t) + '</nav>') if _popchips_t else ""
 snel = ('<details class="subblok pop"><summary><h2 class="subnaam">Populair</h2></summary><div class="subin"><ul class="links">' + "".join(f'<li><a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a></li>' for t in pop) + '<li><a href="/vergelijk/">Alle producten</a></li></ul></div></details>')
 seo = (f'<section class="wrap seo" aria-labelledby="sh"><div class="seokaart"><h2 id="sh">Boodschappen vergelijken bij {AANTAL} supermarkten</h2>'
