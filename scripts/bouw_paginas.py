@@ -354,6 +354,13 @@ for t, rows in PICKED.items():
     # Max. ± 60 tekens (Google kort langere titels af): eerst minder winkels noemen, dan "vanaf" weglaten.
     if len(title) > 60 and len(_wk) >= 4: title = f"{name} prijs {', '.join(_wk[:2])} en {len(_wk) - 2} meer: vanaf {_p}"
     if len(title) > 60 and len(_wk) >= 2: title = title.replace(": vanaf ", ": ")
+    # Nog steeds te lang (lange productnaam, > 65 tekens: Google knipt dan de prijs weg): minder winkels noemen, pas als laatste alleen naam + prijs.
+    # Eerst wat page() ook doet (haakjes weg, bv. "(alle merken)"), alleen in de titel; daarna pas winkels schrappen.
+    _tn = re.sub(r"\s*\([^)]*\)", "", name) if len(title) > 65 else name
+    if len(title) > 65: title = re.sub(r"\s*\([^)]*\)", "", title)
+    if len(title) > 65 and len(_wk) >= 3: title = f"{_tn} prijs {', '.join(_wk[:2])} en {len(_wk) - 2} meer: {_p}"
+    if len(title) > 65 and len(_wk) >= 2: title = f"{_tn} prijs {_wk[0]} en {len(_wk) - 1} meer: {_p}"
+    if len(title) > 65 and len(_wk) >= 2: title = f"{_tn} prijs: {_p}"
     desc = (f"{name} kost {vanaf} bij {win}" + (f" en {per(uN, eN)} bij {loser}" if uN and u0 and uN > u0 * 1.02 else "") +
             (f". Vergelijk {len(rows)} supermarkten" if len(rows) > 1 else f". Nu alleen te koop bij {win}") + (", inclusief de aanbiedingen van deze week" if any(offer_of(p) for _, p in rows) else "") + f". Prijzen van {DATUM}." + (f" Ongeveer {kcal_txt(t)}." if kcal_txt(t) else ""))
     c = CATOF.get(t)
@@ -3005,6 +3012,9 @@ try:
                               "offers": [{"@type": "Offer", "price": round(eff(p_), 2), "priceCurrency": "EUR", "seller": {"@type": "Organization", "name": nm(p_[0])}, "url": plink(p_), "availability": "https://schema.org/InStock"} for p_ in rij]}}
         _tt = f"{titel_}: prijs vergelijken bij {len(rij)} supermarkten"
         if len(_tt) > 60: _tt = f"{titel_}: prijs bij {len(rij)} supermarkten"  # Google toont ± 60 tekens; de productnaam blijft heel
+        if len(_tt) > 65: _tt = f"{titel_} prijs bij {len(rij)} winkels"  # lange productnaam: Google knipt > 65 tekens af
+        if len(_tt) > 65: _tt = f"{titel_} prijs vergelijken"
+        if len(_tt) > 65: _tt = f"{titel_} prijs"
         _mhtml = page(path, _tt, f"{titel_} is vandaag het goedkoopst bij {wn} ({eur(lo)}). Vergelijk de prijs bij {', '.join(nm(p_[0]) for p_ in rij[:6])}. Elke dag bijgewerkt.",
                            ch + f"<h1>{esc(titel_)}</h1><p class=\"lead\">{verschil}</p>",
                            f'<div class="tblwrap"><table class="ptable"><tbody>{trs}</tbody></table></div>'
