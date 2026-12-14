@@ -217,7 +217,11 @@
   <section class="wrap hero">
     <h1>Boodschappen vergelijken</h1>
     <p class="rustpromise">Elke dag nieuwe prijzen</p>
-    <ul class="usp" aria-label="Waarom Boodschappenvergelijk"><li>✓ Geen account of reclame</li><li><a href="#bulk" onclick="var b=document.getElementById('bulk');if(b)b.open=true">✓ Scan je papieren lijstje</a></li><li><a href="#lijst">✓ Deel je lijst met familie</a></li></ul>
+    <ul class="usp" aria-label="Waarom Boodschappenvergelijk"><li>✓ Geen account of reclame</li><li><a href="#bulk" onclick="var b=document.getElementById('bulk');if(b)b.open=true">✓ Scan je papieren lijstje</a></li><li><a href="#lijst">✓ Deel je lijst met familie</a></li><li><a href="#voorraad">✓ Houd je voorraad bij</a></li></ul>
+    <div class="vrmelding" id="vrmelding" role="status" hidden></div>
+    <script>/* Voorraad onder het minimum: meteen bij openen tonen, nog vóór de app geladen is (die laadt pas later). */(function(){try{var l=JSON.parse(localStorage.getItem("voorraad-v1")||"[]"),o=[];for(var i=0;i<l.length;i++){var x=l[i];if(x&&x.t&&(+x.n||0)<(+x.min||0))o.push(x)}if(!o.length)return;var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},m=document.getElementById("vrmelding");
+m.innerHTML='<p><b>⚠️ Bijna op thuis:</b> '+o.slice(0,6).map(function(x){return e(x.t)+' <span class="vn">(nog '+(+x.n||0)+', min. '+(+x.min||0)+')</span>'}).join(", ")+(o.length>6?" en nog "+(o.length-6):"")+'</p><div class="vrknop"><button type="button" class="btn" data-vrlijst>🛒 Zet op mijn lijst</button><button type="button" class="btn-line" data-vropen>Voorraad bekijken</button></div><p class="hint" id="vrmsg" hidden></p>';m.hidden=false;
+document.addEventListener("click",function(v){if(window.vrNaarLijst)return;var k=v.target.closest&&v.target.closest("[data-vrlijst]");if(k){window.vrWil=1;k.disabled=true;k.textContent="Even geduld…"}if(v.target.closest&&v.target.closest("[data-vropen]")){var d=document.getElementById("voorraad");if(d){d.open=true;d.scrollIntoView({block:"start"})}}},true)}catch(x){}})()</script>
     <form class="search" id="f" role="search" action="/">
       <label class="sr" for="q">Zoek een product</label>
       <input type="search" id="q" name="q" placeholder="Zoek een product" autocomplete="off" enterkeyhint="search">
@@ -262,6 +266,11 @@
         <button type="button" class="btn-line" id="share">Lijst delen</button>
         <button type="button" class="btn-line" id="print">Printen</button>
       </div>
+      <details class="voorraad" id="voorraad"><summary><span class="ic" aria-hidden="true">🏠</span><span><span>Mijn voorraad thuis</span><span class="sub" id="vrsum">Weet wat je nog in huis hebt</span></span></summary>
+        <div class="in"><p class="hint">Vul in hoeveel je thuis hebt en hoeveel je minimaal in huis wilt hebben. Kom je eronder, dan zie je dat meteen als je de site opent. Vink je het product op je lijst af, dan telt je voorraad vanzelf op.</p>
+        <ul class="vrlijst" id="vrlijst"></ul>
+        <form class="vradd" id="vradd"><label class="vrf vrt"><span>Product</span><input id="vrt" type="text" placeholder="bijv. wc-papier" autocomplete="off" required maxlength="60"></label><label class="vrf"><span>Ik heb nu</span><input id="vrn" type="number" min="0" max="999" inputmode="numeric" value="0"></label><label class="vrf"><span>Minimaal</span><input id="vrm" type="number" min="1" max="999" inputmode="numeric" value="1"></label><button type="submit" class="btn">Toevoegen</button></form>
+        <p class="hint" style="margin:8px 0 0">Je voorraad staat alleen op dit apparaat.</p></div></details>
       <p class="src" id="src">Prijzen van de webshops, elke dag bijgewerkt. De kassa is leidend.</p>
     </aside>
   </div>
@@ -1402,7 +1411,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-golist]")){e.preventDefault();jump("lijst");return}
 });
 document.addEventListener("change",e=>{
-  const dn=e.target.closest("[data-done]"); if(dn){const x=S.list[+dn.dataset.done];if(x){x.done=dn.checked;save();renderList()}return}
+  const dn=e.target.closest("[data-done]"); if(dn){const x=S.list[+dn.dataset.done];if(x){x.done=dn.checked;vrGekocht(x.term,(x.q||1)*(x.done?1:-1));save();renderList()}return}
   if(e.target.matches("[data-weekmail]")){mailWeek(e.target.checked);return}
   const pk=e.target.closest("[data-pick]"); if(pk){const i=+pk.dataset.pick;pk.checked?S.pick.add(i):S.pick.delete(i);renderList();return}
   const mj=e.target.closest("[data-mijn]"); if(mj){S.mijn=mj.value||null;store.set("mijn-winkel",S.mijn);gc("mijn-winkel/"+(S.mijn||"geen"),"Vaste winkel gekozen");
@@ -1467,6 +1476,55 @@ $("samenknop").addEventListener("click",samenStart);
 $("fotoin").addEventListener("change",e=>{const f=e.target.files?.[0];if(f)fotoLezen(f);e.target.value=""});
 if(/[?&]scan=1/.test(location.search)){const b=$("bulk");b.open=true;setTimeout(()=>b.scrollIntoView({block:"center"}),300)}
 $("print").addEventListener("click",printList);
+
+// Voorraad thuis: per product hoeveel je hebt en hoeveel je minimaal wilt hebben (alleen op dit apparaat).
+// Onder het minimum? Dan bovenaan de pagina een melding, direct bij openen (zonder op de prijzen te wachten).
+const vrL=()=>{const v=store.get("voorraad-v1");return Array.isArray(v)?v.filter(x=>x&&x.t):[]};
+const vrZet=l=>{store.set("voorraad-v1",l);vrRender()};
+const vrOnder=()=>vrL().filter(x=>(+x.n||0)<(+x.min||0));
+function vrRender(){
+  const l=vrL(),on=vrOnder(),el=$("vrlijst"),m=$("vrmelding"),sm=$("vrsum");
+  if(sm)sm.textContent=!l.length?"Weet wat je nog in huis hebt":on.length?`⚠️ ${on.length} ${on.length===1?"product":"producten"} onder je minimum`:`${l.length} ${l.length===1?"product":"producten"}, alles op voorraad`;
+  if(el)el.innerHTML=l.length?l.map((x,i)=>{const laag=(+x.n||0)<(+x.min||0);return `<li class="vr${laag?" laag":""}"><span class="vt">${esc(x.t)}${laag?`<small>Bijna op: nog ${x.n}, minimaal ${x.min}</small>`:""}</span><span class="qty"><button type="button" data-vrq="${i}" data-d="-1" aria-label="Eén minder ${esc(x.t)}">−</button><span aria-label="Aantal thuis">${x.n}</span><button type="button" data-vrq="${i}" data-d="1" aria-label="Eén meer ${esc(x.t)}">+</button></span><label class="vmin"><span>min.</span><input type="number" min="0" max="999" inputmode="numeric" value="${x.min}" data-vrmin="${i}" aria-label="Minimum ${esc(x.t)}"></label><button type="button" class="del" data-vrdel="${i}" aria-label="${esc(x.t)} uit voorraad halen" title="Verwijderen">×</button></li>`}).join(""):`<li class="lempty">Nog niets ingevuld. Voeg hieronder je eerste product toe, bijvoorbeeld wc-papier, koffie of wasmiddel.</li>`;
+  if(m){if(!on.length){m.hidden=true;m.innerHTML="";return}
+    m.hidden=false;
+    m.innerHTML=`<p><b>⚠️ Bijna op thuis:</b> ${on.slice(0,6).map(x=>`${esc(x.t)} <span class="vn">(nog ${x.n}, min. ${x.min})</span>`).join(", ")}${on.length>6?` en nog ${on.length-6}`:""}</p><div class="vrknop"><button type="button" class="btn" data-vrlijst>🛒 Zet op mijn lijst</button><button type="button" class="btn-line" data-vropen>Voorraad bekijken</button></div><p class="hint" id="vrmsg" hidden></p>`}
+}
+// Afgevinkt op de lijst = gekocht: voorraad ophogen (uitvinken haalt het er weer af).
+function vrGekocht(t,d){const l=vrL(),x=l.find(v=>norm(v.t)===norm(t||""));if(!x)return;x.n=Math.max(0,(+x.n||0)+d);vrZet(l)}
+// Wat onder het minimum zit op de boodschappenlijst zetten, met het aantal dat ontbreekt. Wacht zo nodig tot de prijzen er zijn.
+async function vrNaarLijst(){
+  const knop=document.querySelector("[data-vrlijst]"),msg=$("vrmsg");
+  if(knop){knop.disabled=true;knop.textContent="Even geduld…"}
+  if(!S.sidx){startData();for(let i=0;i<150&&!S.sidx;i++)await new Promise(r=>setTimeout(r,200))}
+  if(!S.sidx){if(knop){knop.disabled=false;knop.textContent="🛒 Zet op mijn lijst"}if(msg){msg.hidden=false;msg.textContent="De prijzen laden niet. Probeer het zo nog eens."}return}
+  await klaarInStukjes();
+  let ok=0;const mis=[];
+  for(const x of vrOnder()){await rust();const q=Math.max(1,Math.min(99,(+x.min||0)-(+x.n||0)));
+    const had=S.list.find(y=>norm(y.term)===norm(x.t));if(had){if((had.q||1)<q)had.q=q;had.done=false;ok++;continue}
+    let b=besteVoor(x.t);
+    if(!b){const mm=matches(x.t);b=[...perStore(mm).values()].sort((a,c)=>rank(a)-rank(c))[0]}
+    if(!b){const alt=verbeter(x.t);if(alt)b=[...pick(alt).values()].filter(p=>!p.bad).sort((a,c)=>rank(a)-rank(c))[0]}
+    if(!b){mis.push(x.t);continue}
+    S.list.push({term:x.t,si:b[0],s:sid(b[0]),name:b[1]+(sizeTxt(b)?" "+sizeTxt(b):""),link:link(b),price:eff(b),...(q>1?{q}:{})});ok++}
+  if(ok){gc("voorraad/lijst/"+ok,"Voorraad op lijst");after()}
+  if(knop){knop.disabled=false;knop.textContent=ok?"✓ Op je lijst":"🛒 Zet op mijn lijst"}
+  if(msg&&mis.length){msg.hidden=false;msg.textContent=`Niet gevonden in de winkels: ${mis.join(", ")}. Zoek die zelf op met een korter woord.`}
+  if(ok)jump("lijst");
+}
+$("vradd").addEventListener("submit",e=>{e.preventDefault();const t=$("vrt").value.trim().slice(0,60);if(!t)return;
+  const n=Math.max(0,Math.min(999,parseInt($("vrn").value)||0)),min=Math.max(0,Math.min(999,parseInt($("vrm").value)||0)),l=vrL(),had=l.find(x=>norm(x.t)===norm(t));
+  if(had){had.n=n;had.min=min}else l.push({t,n,min});vrZet(l.slice(-100));gc("voorraad/erbij","Voorraad product toegevoegd");
+  $("vrt").value="";$("vrn").value="0";$("vrm").value="1";$("vrt").focus()});
+document.addEventListener("click",e=>{
+  const q=e.target.closest("[data-vrq]");if(q){const l=vrL(),x=l[+q.dataset.vrq];if(x){x.n=Math.max(0,Math.min(999,(+x.n||0)+(+q.dataset.d)));vrZet(l)}return}
+  const d=e.target.closest("[data-vrdel]");if(d){const l=vrL();l.splice(+d.dataset.vrdel,1);vrZet(l);return}
+  if(e.target.closest("[data-vrlijst]")){vrNaarLijst();return}
+  if(e.target.closest("[data-vropen]")){const v=$("voorraad");if(v){v.open=true;jump("voorraad")}}
+});
+document.addEventListener("change",e=>{const x=e.target.closest&&e.target.closest("[data-vrmin]");if(!x)return;const l=vrL(),v=l[+x.dataset.vrmin];if(v){v.min=Math.max(0,Math.min(999,parseInt(x.value)||0));vrZet(l)}});
+addEventListener("storage",e=>{if(e.key==="voorraad-v1")vrRender()});
+vrRender();window.vrNaarLijst=vrNaarLijst;if(window.vrWil){window.vrWil=0;setTimeout(vrNaarLijst,0)}
 
 // De rest van de prijslijst (producten buiten de categorieën) op de achtergrond erbij laden.
 // Producten toevoegen aan de app (zoekwoorden, link, merk). Gebruikt bij het opstarten en bij later bijladen.

@@ -1025,3 +1025,34 @@ html body.hasdock{padding-bottom:140px!important}
 .bestel{margin:12px 0;padding:12px 14px;border:2px solid #0e7c4a;border-radius:14px;background:#f3fbf6}
 .bestel .btn{display:inline-block;text-decoration:none;margin:0 6px 6px 0}
 .picnicschat{margin:8px 0}
+/* Voorraad thuis: melding bovenaan en het blok onder de lijst */
+.vrmelding{max-width:720px;margin:4px auto 14px;padding:12px 14px;background:var(--deal-soft);border:2px solid var(--deal);border-radius:var(--r);text-align:left;font-size:16px}
+.vrmelding p{margin:0 0 10px}
+.vrmelding .vn{color:var(--muted);font-size:14px;white-space:nowrap}
+.vrmelding .vrknop{display:flex;flex-wrap:wrap;gap:8px}
+.vrmelding .vrknop button{padding:9px 14px}
+.vrmelding .hint{margin:8px 0 0}
+.voorraad{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.voorraad summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:700}
+.voorraad summary::-webkit-details-marker{display:none}
+.voorraad summary .ic{font-size:20px}
+.voorraad summary .sub{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.voorraad .in{padding:0 12px 12px}
+.vrlijst{list-style:none;margin:0 0 12px;padding:0}
+.vrlijst .vr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.vrlijst .vr.laag{background:var(--deal-soft);margin:0 -12px;padding:8px 12px}
+.vrlijst .vt{flex:1 1 100%;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.vrlijst .vt small{display:block;font-weight:400;color:var(--deal);font-size:13.5px}
+.vrlijst .qty{display:inline-flex;align-items:center;gap:6px}
+.vrlijst .qty button{padding:2px 10px;border:1px solid var(--line);background:var(--surface);border-radius:8px;font-size:18px;line-height:1.4}
+.vrlijst .qty span{min-width:22px;text-align:center;font:700 18px var(--num)}
+.vrlijst .vmin{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.vrlijst .vmin input{width:52px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;font:16px var(--text);background:var(--surface);color:var(--ink)}
+.vrlijst .del{margin-left:auto;padding:2px 8px;font-size:20px;color:var(--muted)}
+.vrlijst .lempty{color:var(--muted);font-size:15px;padding:4px 0}
+.vradd{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.vradd .vrf{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:2px}
+.vradd .vrt{flex:1 1 160px}
+.vradd input{padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:16px var(--text);background:var(--surface);color:var(--ink);width:100%}
+.vradd .vrf:not(.vrt) input{width:84px}
+.vradd .btn{padding:10px 16px}
