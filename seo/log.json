@@ -754,5 +754,54 @@
   "wat": "Op verzoek van Erik direct live gezet met een [deploy]-commit (2 productie-deploys, 30 credits)",
   "waarom": "Erik: 'zet maar direct live'",
   "resultaat": "beide deploys ready (08:48 UTC); live titels gecontroleerd, halfvolle melk/op lijst/tegel Aanbiedingen werken, 390 px zonder scrollen, 0 JS-fouten, JSON-LD geldig"
+ },
+ {
+  "datum": "2026-12-15",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~1.625 t/m 14 dec (log) + rest 14 dec 6 productie-deploys (goedkopeboodschappen 4, bespaarvriend 2) + 15 dec 2 (nachtdeploy goedkopeboodschappen, nieuws bespaarvriend) = ~1.745; tempo 5-8 deploys/dag -> eind december ~2.950-3.500",
+  "resultaat": "boven 2.700: NIET naar main. Wijzigingen op branch 'verbeteringen' (goedkopeboodschappen 62de99c, stroomwekker 14a5912); Erik gevraagd. Goedkopeboodschappen kost niets extra: de nachtdeploy van vannacht gaat toch (commit 0eeacc1)"
+ },
+ {
+  "datum": "2026-12-15",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (6-12 dec tegen 29 nov-5 dec; Search Console nog niet verder dan 12 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 275 tegen 290, klikken 20 tegen 25 (onder de drempel); bespaarvriend.nl 132 tegen 4.522 vertoningen (-97%), klikken 16 tegen 34; stroomwekker.eu 36 tegen 8 (stijging)",
+  "resultaat": "Googlebot 200 op home/huurtoeslag/robots, canonical in orde. Van de 18.400 vertoningen in 28 dagen waren er 15.100 op /elektronica/ (sinds 9 dec 301 naar elektrovergelijk-nl, eigen site) en 3.300 op de rest; brand 'bespaarvriend' staat op 1. Geen nieuwe technische oorzaak"
+ },
+ {
+  "datum": "2026-12-15",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Vomar weer ophalen: ophalen/assortiment.mjs leest de productgegevens uit __NUXT_DATA__ (articleNumber, description, contents, unit, price)",
+  "waarom": "build: 'vomar eigen prijzen: maar 0 producten' sinds 11 dec; assortiment-run 15 dec: 'Vomar 0 pagina's bekeken' van 1.467 (Vomar is overgestapt op Nuxt 3, de oude zoekregel vond niets meer)",
+  "resultaat": "proef met 8 pagina's: 8 van 8 met naam, inhoud en prijs (bijv. Olvarit Pompoen Kip Pasta 250 gram € 1,65). Op branch 'verbeteringen'; na de eerstvolgende assortimentrun (1.300 pagina's/dag) is Vomar terug"
+ },
+ {
+  "datum": "2026-12-15",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Startpagina: links in de USP-rij (lijstje scannen, lijst delen, voorraad) minimaal 24 px hoog (site/stijl.css)",
+  "waarom": "Lighthouse live toegankelijkheid 96: target-size (links 16 px hoog)",
+  "resultaat": "lokaal: toegankelijkheid 96 -> 100, prestaties gelijk (96/96); 390 px zonder scrollen, 0 JS-fouten, halfvolle melk 89 resultaten, op lijst zetten werkt, tegel Aanbiedingen opent, JSON-LD geldig, sitemap 2.602 (gelijk). Op branch 'verbeteringen'"
+ },
+ {
+  "datum": "2026-12-15",
+  "site": "stroomwekker.eu",
+  "wat": "/stroomprijs-vandaag/ en /stroomprijs-morgen/: veelgestelde vragen + FAQPage (wat kost 1 kWh, wanneer goedkoopst, negatief?, hoe laat morgen bekend) met de cijfers van die dag; niet in het archief",
+  "waarom": "Search Console: 'stroomprijs vandaag' kwam uit op /gasprijs-vandaag/ (die had al vragen), stroompagina had er geen",
+  "resultaat": "lokaal getest met echte prijzen: 4 vragen (33,1 ct gemiddeld, goedkoopst 02:30 28,3 ct) gelijk aan de samenvatting, JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten; archiefpagina ongewijzigd. Op branch 'verbeteringen'"
+ },
+ {
+  "datum": "2026-12-15",
+  "site": "alle",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "sitemaps (2.602 / 1.123 / 29): geen noindex, ontbrekende pagina's of afwijkende canonical; 0 kapotte interne links; 119 willekeurige pagina's op 390 px zonder JS-fouten of horizontaal scrollen; 34 sjabloonpagina's in Lighthouse: toegankelijkheid/best practices/SEO overal 100 behalve startpagina boodschappenvergelijk (opgelost)",
+  "resultaat": "bespaarvriend.nl: geen verbetering gevonden die de moeite waard was; niets gepusht"
+ },
+ {
+  "datum": "2026-12-15",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "100/100/100/100: bespaarvriend.nl /zorgverzekering-overstappen, stroomwekker.eu /stroomprijs-vandaag. Prestaties: boodschappenvergelijk.nl home 99 (rustige meting; eerder 96), /zo-vergelijken-wij 97, /categorie 97; bespaarvriend.nl home 98, /huurtoeslag-2027 99; stroomwekker.eu home 98, /gasprijs-vandaag 99. Toegankelijkheid boodschappenvergelijk.nl home 96 (fix op branch); verder alles 100"
  }
 ]
