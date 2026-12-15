@@ -803,5 +803,12 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "100/100/100/100: bespaarvriend.nl /zorgverzekering-overstappen, stroomwekker.eu /stroomprijs-vandaag. Prestaties: boodschappenvergelijk.nl home 99 (rustige meting; eerder 96), /zo-vergelijken-wij 97, /categorie 97; bespaarvriend.nl home 98, /huurtoeslag-2027 99; stroomwekker.eu home 98, /gasprijs-vandaag 99. Toegankelijkheid boodschappenvergelijk.nl home 96 (fix op branch); verder alles 100"
+ },
+ {
+  "datum": "2026-12-15",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Vomar-fix en startpagina-links naar main gezet na akkoord van Erik ('Push'), samen met volledig opgehaalde Vomar-prijzen",
+  "waarom": "volledige proef: 1.467 van 1.467 Vomar-producten met prijs; build: /supermarkt/vomar/ terug, sitemap 2.602 -> 2.642, zoeken toont Vomar",
+  "resultaat": "main 145c71b, zonder [deploy]: live met de nachtdeploy (geen extra credits)"
  }
 ]
