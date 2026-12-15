@@ -1998,5 +1998,53 @@
    "media/p33508511.jpg"
   ],
   "video": "stroomwekker-2026-12-16-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-15",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "onderwerp": "vandaag.json avond",
+  "pagina": null,
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "film",
+  "beelden": [
+   "media/v8799885.mp4",
+   "media/v8064833.mp4",
+   "media/v4334323.mp4",
+   "media/v4081583.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-15-avond-fr.mp4"
+ },
+ {
+  "datum": "2026-12-15",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "pagina": "/aanbiedingen/",
+  "tekst": "Goedkoop koken vandaag 💰",
+  "stijl": "foto",
+  "beelden": [
+   "media/p5498219.jpg",
+   "media/p33366967.jpg",
+   "media/p4262004.jpg",
+   "media/p7129126.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-15-aanbiedingen-fr.mp4"
+ },
+ {
+  "datum": "2026-12-16",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/lidl-bon/ (Lidl-bon scannen)",
+  "pagina": "/lidl-bon/",
+  "tekst": "Shop je bij Lidl? Help mee 🧾",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/v6540258.mp4",
+   "media/p7129129.jpg",
+   "media/mx8875.mp4",
+   "media/p7345419.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-16-tip-fr.mp4"
  }
 ]
