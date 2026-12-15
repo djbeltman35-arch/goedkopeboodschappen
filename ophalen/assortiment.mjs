@@ -388,6 +388,10 @@ async function vomar() {
   const prods = new Set();
   for (const s of subs) { for (const x of links(await veilig(B + s))) if (/\/\d+$/.test(x)) prods.add(B + x); await slaap(500); }
   const lees = (html, k) => {
+    // Sinds 11 dec 2026 (Nuxt 3) staan de productgegevens in __NUXT_DATA__: { articleNumber, description, contents, unit, price }.
+    // Zonder deze stap vond de oude zoekregel niets meer en had Vomar 0 producten.
+    const nd = zoek(nuxtData(html), x => x && String(x.articleNumber) === k && x.price != null && x.description);
+    if (nd && +nd.price > 0) return { n: String(nd.description), p: +nd.price, s: nd.contents && nd.unit ? `${nd.contents} ${nd.unit}` : '' };
     // In de Nuxt-gegevens: productDetails met omschrijving, inhoud, eenheid en prijs.
     const pd = html.match(new RegExp(`articleNumber:${k},description:"((?:[^"\\\\]|\\\\.)*)",contents:"([^"]*)",unit:"([^"]*)",price:([\\d.]+)`));
     if (pd) return { n: JSON.parse(`"${pd[1]}"`), p: +pd[4], s: pd[2] && pd[3] ? `${pd[2]} ${pd[3]}` : '' };
