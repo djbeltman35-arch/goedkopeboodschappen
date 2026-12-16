@@ -810,5 +810,54 @@
   "wat": "Vomar-fix en startpagina-links naar main gezet na akkoord van Erik ('Push'), samen met volledig opgehaalde Vomar-prijzen",
   "waarom": "volledige proef: 1.467 van 1.467 Vomar-producten met prijs; build: /supermarkt/vomar/ terug, sitemap 2.602 -> 2.642, zoeken toont Vomar",
   "resultaat": "main 145c71b, zonder [deploy]: live met de nachtdeploy (geen extra credits)"
+ },
+ {
+  "datum": "2026-12-16",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~1.745 t/m 15 dec (log) + 16 dec 3 productie-deploys (nachtdeploy goedkopeboodschappen, nachtdeploy + nieuws bespaarvriend) = ~1.790; tempo 5-8 deploys/dag -> eind december ~2.900-3.600",
+  "resultaat": "boven 2.700: NIET naar main. Wijzigingen op branch 'verbeteringen' (goedkopeboodschappen 8234982, stroomwekker 7f2ef08); Erik gevraagd"
+ },
+ {
+  "datum": "2026-12-16",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (8-14 dec tegen 1-7 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 278 tegen 287, klikken 21 tegen 20 (gelijk); bespaarvriend.nl vertoningen 70 tegen 1.484 (-95%), klikken 21 tegen 25: bekende oorzaak (elektronica sinds 9 dec 301 naar elektrovergelijk, rest al sinds 2 dec laag); stroomwekker.eu 35 tegen 14 (stijging)",
+  "resultaat": "Googlebot 200 op home; geen nieuwe technische oorzaak. Windsor-proefabonnement geeft maar 30 dagen historie"
+ },
+ {
+  "datum": "2026-12-16",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Nachtdeploy wacht op het ophalen van de prijzen (.github/workflows/nachtdeploy.yml: vóór 07:00 zonder 'Prijzen bijgewerkt <vandaag>' niets doen; deploy via workflow_run direct na 'Prijzen ophalen', ook bij mislukken; zelfde regel voor wat nieuw is)",
+  "waarom": "nachtdeploy 02:39 UTC, prijzen 03:45 UTC: live stonden de acties van gisteren. /aanbiedingen/dirk/ vandaag 'konden we tijdelijk niet ophalen' en /dirk/volgende-week/ 'alle 0 aanbiedingen' terwijl er 136 Dirk-acties waren; elke maandag hetzelfde voor AH/Jumbo (week loopt t/m zondag)",
+  "resultaat": "YAML gecontroleerd; geen extra deploys (Wo/Vr-prijzencommit telde al als nieuw voor de volgende nacht). Op branch 'verbeteringen'"
+ },
+ {
+  "datum": "2026-12-16",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Aanbiedingenpagina zonder lopende acties terwijl het ophalen lukte: 'de vorige actieweek is afgelopen' i.p.v. 'konden we niet ophalen'; volgende-weekpagina zonder acties: link naar de site van de winkel + alle supermarkten i.p.v. 'alle 0 aanbiedingen van deze week', notitie 'acties die al bekend zijn' alleen als die er zijn",
+  "waarom": "zie hierboven (live Dirk-pagina's 16 dec)",
+  "resultaat": "nagebouwd met de data van 15 dec: teksten kloppen; normale build: halfvolle melk 70 resultaten, op lijst zetten werkt, tegel Aanbiedingen opent (6.056 acties), 390 px zonder scrollen, 0 JS-fouten, JSON-LD geldig, sitemap 2.648 (live 2.645). Op branch 'verbeteringen'"
+ },
+ {
+  "datum": "2026-12-16",
+  "site": "stroomwekker.eu",
+  "wat": "Titels /stroomprijs-vandaag/, /stroomprijs-morgen/, /gasprijs-vandaag/ en archief: ' | Stroomwekker' alleen als de titel dan max. 60 tekens blijft",
+  "waarom": "live 'Stroomprijs vandaag per kwartier (16 december) | Stroomwekker' = 61 tekens; met '30 september' ook gasprijs 62",
+  "resultaat": "lokaal (functie + statische site): titels 46-60 tekens, 390 px zonder scrollen, 0 JS-fouten, JSON-LD geldig. Op branch 'verbeteringen' bovenop de FAQ van 15 dec"
+ },
+ {
+  "datum": "2026-12-16",
+  "site": "alle",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "sitemaps 2.645 / 1.127 / 27 pagina's; steekproef 120/150/alle pagina's + 1.454/928/46 interne links: 0 kapot; titels/omschrijvingen: geen ontbrekende, geen noindex in sitemap, geen dubbele",
+  "resultaat": "bespaarvriend.nl: geen verbetering gevonden die de moeite waard was (posities huurtoeslag ~10 en zorgverzekering overstappen ~85 hangen aan links, pagina's zijn al volledig); niets gepusht. Hoogvliet-acties nog steeds geblokkeerd door een beveiligingspagina (sinds ten minste 9 dec)"
+ },
+ {
+  "datum": "2026-12-16",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties: boodschappenvergelijk.nl home 98 (rustige meting; eerder 85/94/99), /categorie en /zo-vergelijken-wij 100; bespaarvriend.nl home 99, /huurtoeslag-2027 99, /zorgverzekering-overstappen 100; stroomwekker.eu home 99, /gasprijs-vandaag 99, /stroomprijs-vandaag 100"
  }
 ]
