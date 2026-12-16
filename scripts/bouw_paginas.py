@@ -784,6 +784,8 @@ def offers_page(cur, lst):
             # Geen acties (ophalen lukt tijdelijk niet): geen "(0 acties)" in Google, wel eerlijk zeggen wat er aan de hand is.
             title = f"{'AH Bonus' if cur == 'ah' else nm + ' aanbiedingen'} deze week (week {_wk})"
             desc = f"De aanbiedingen van {'Dirk van den Broek' if cur == 'dirk' else nm} konden we tijdelijk niet ophalen. Bekijk de folder op de site van {nm} of vergelijk de gewone prijzen bij ons."
+            if OPHAAL_STATUS.get(cur, {}).get("ok"):  # ophalen lukte wel, maar de vorige actieweek is net afgelopen: dan niet "niet ophalen" zeggen
+                desc = f"De vorige actieweek van {'Dirk van den Broek' if cur == 'dirk' else nm} is afgelopen; de nieuwe aanbiedingen staan hier zodra ze bekend zijn. Tot dan: de folder op de site van {nm}."
         if cur == "nettorama":
             title = f"Nettorama folder deze week (week {_wk}): alle " + (f"{len(nu_)} " if nu_ else "") + "aanbiedingen"
             desc = (f"De Nettorama folder van week {_wk} als lijst: {len(nu_)} aanbiedingen" + (f", zoals {beste['n']} voor {eur(beste['p'])}" if beste else "") + ". Met prijs per kilo en vergeleken met andere supermarkten. Elke week vernieuwd.")
@@ -892,10 +894,10 @@ def offers_page(cur, lst):
         _nog = sorted([o for o in nu_ if o.get("ds") == "top"], key=lambda o: -o["pct"])[:12] or nu_[:12]
         _vwanneer = {"lidl": "Lidl zet de folder van volgende week meestal op donderdag online; de acties gelden vanaf maandag."}.get(cur, "")
         vbody = ((f'<ul class="offers" id="grid">{"".join(offer_card(o) for o in vlijst[:150])}</ul>' if vlijst else
-                  f'<p>De aanbiedingen van volgende week staan er nog niet. {esc(_vwanneer or NAMEN[cur] + " zet de nieuwe folder kort voor de nieuwe actieweek online.")} Deze pagina werkt elke ochtend vanzelf bij. Tot die tijd: <a href="{path}">alle {len(nu_)} aanbiedingen van deze week</a>.</p>'
+                  f'<p>De aanbiedingen van volgende week staan er nog niet. {esc(_vwanneer or NAMEN[cur] + " zet de nieuwe folder kort voor de nieuwe actieweek online.")} Deze pagina werkt elke ochtend vanzelf bij. ' + (f'Tot die tijd: <a href="{path}">alle {len(nu_)} aanbiedingen van deze week</a>.</p>' if nu_ else f'Tot die tijd: <a href="{WINKEL_FOLDER.get(cur, path)}" rel="nofollow noopener" target="_blank">de aanbiedingen op de site van {esc(NAMEN[cur])}</a> of <a href="/aanbiedingen/">de acties van alle supermarkten</a>.</p>')
                   + (f'<h2>Nog deze week: de beste {esc(NAMEN[cur])} aanbiedingen</h2><p>{"Deze acties zijn nu de laagste prijs per kilo van alle supermarkten." if _nog[0].get("ds") == "top" else "De grootste kortingen van nu."} Let op de einddatum.</p><ul class="offers">{"".join(offer_card(o) for o in _nog)}</ul>' if _nog else ""))
                  + (f'<p class="note">De folder zelf bekijken: <a href="{FOLDER_LINK[cur]}" rel="nofollow noopener" target="_blank">folders op de site van {esc(NAMEN[cur])}</a>.</p>' if cur in FOLDER_LINK else "")
-                 + f'<p class="note">Acties die bij {esc(NAMEN[cur])} al bekend zijn en binnenkort beginnen. Prijzen kunnen nog wijzigen; elke ochtend bijgewerkt.</p>'
+                 + (f'<p class="note">Acties die bij {esc(NAMEN[cur])} al bekend zijn en binnenkort beginnen. Prijzen kunnen nog wijzigen; elke ochtend bijgewerkt.</p>' if vlijst else "")
                  + f'<p><a href="{path}">{esc(NAMEN[cur])} aanbiedingen van deze week</a> · <a href="/aanbiedingen/">Alle supermarkten</a></p>')
         # Veelgestelde vragen voor zoekvragen als "aldi folder volgende week" en "nieuwe folder dekamarkt": alleen feiten uit WINKEL_FAQ of uit de acties zelf.
         _DAGN = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]

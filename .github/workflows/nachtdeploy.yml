@@ -3,10 +3,20 @@ name: Nachtelijke deploy
 # Netlify bouwt alleen commits met [deploy] in het bericht (zie .netlify-deploy.sh).
 # Commits met [skip netlify] tellen niet als wijziging. Is er niets nieuws, dan gebeurt er niets.
 # Meteen live zetten? Start deze workflow met de hand (Run workflow) of zet [deploy] in je commitbericht.
+#
+# Volgorde (16 dec 2026): de nachtelijke start kwam rond 02:40 UTC, vóór het ophalen van de prijzen (rond 03:20 UTC).
+# Dan ging de site live met de aanbiedingen van gisteren: acties die gisteren afliepen vielen weg en de nieuwe week
+# ontbrak nog. Op de dag dat een winkel een nieuwe week begint (Dirk op woensdag, AH/Jumbo op maandag) stond er dan
+# de hele dag "konden we tijdelijk niet ophalen". Daarom wacht de nachtelijke start nu op het ophalen: is er vóór
+# 07:00 (Amsterdam) nog geen "Prijzen bijgewerkt <vandaag>", dan doet hij niets en deployt deze workflow direct
+# na "Prijzen ophalen" (ook als dat mislukt). Zelfde regel voor wat nieuw is, dus niet meer deploys dan voorheen.
 on:
   schedule:
     - cron: "40 6 * * *"
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Prijzen ophalen"]
+    types: [completed]
 permissions:
   contents: write
 concurrency:
@@ -17,9 +27,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 300
       - name: Deploy als er sinds de vorige deploy iets is veranderd
         run: |
+          if [ "${{ github.event_name }}" != "workflow_run" ] && [ "$(TZ=Europe/Amsterdam date +%H)" -lt 7 ] \
+             && ! git log --since="20 hours ago" --format=%s | grep -q "^Prijzen bijgewerkt $(date -u +%F)"; then
+            echo "Prijzen van vandaag nog niet opgehaald: deploy volgt direct na 'Prijzen ophalen'."; exit 0
+          fi
           nieuw=0
           for c in $(git rev-list HEAD); do
             m="$(git log -1 --format=%B "$c")"
