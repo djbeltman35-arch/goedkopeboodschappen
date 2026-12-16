@@ -2126,5 +2126,37 @@
    "media/v7940867.mp4"
   ],
   "video": "stroomwekker-2026-12-17-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-16",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "onderwerp": "vandaag.json avond",
+  "pagina": null,
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "foto",
+  "beelden": [
+   "media/p9127737.jpg",
+   "media/p5498225.jpg",
+   "media/v7126552.mp4",
+   "media/p31898590.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-16-avond-fr.mp4"
+ },
+ {
+  "datum": "2026-12-16",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "pagina": "/aanbiedingen/",
+  "tekst": "Voordelig ontbijt en lunch 💰",
+  "stijl": "film",
+  "beelden": [
+   "media/mx5890.mp4",
+   "media/v4251604.mp4",
+   "media/v9474086.mp4",
+   "media/v9015595.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-16-aanbiedingen-fr.mp4"
  }
 ]
