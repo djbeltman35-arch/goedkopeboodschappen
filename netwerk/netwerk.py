@@ -63,6 +63,8 @@ SITES = {
                         'wat': 'Scan je kassabonnen en zie per maand hoeveel je uitgeeft aan boodschappen en tanken, samen met je huishouden.'},
     'alles-op-orde':   {'naam': 'Alles op orde', 'url': 'https://allesoporde.netlify.app', 'over': None,
                         'wat': 'Al je vaste lasten en inkomsten op een rij, met de einddata van je contracten, zodat je weet wanneer je kunt overstappen.'},
+    'p2000':           {'naam': 'P2000 Luisteren', 'url': 'https://p2000-luisteren.netlify.app', 'over': '/over/',
+                        'wat': 'Live P2000-meldingen van brandweer, ambulance en politie in jouw regio, hardop voorgelezen en met straatbeeld van de plek.'},
     'foutcodezoeker':  {'naam': 'Foutcodezoeker', 'url': 'https://foutcodezoeker.nl', 'over': '/over-foutcodezoeker.html',
                         'wat': 'Foutcodes en storingen van witgoed, cv-ketels, warmtepompen, e-bikes en meer zelf oplossen, per merk en model.'},
 }
@@ -241,6 +243,7 @@ BUREN = {
     'vakantiewijzer': ['vw-home', 'er-vertrek'],
     'foutcodezoeker': ['bv-elektronica', 'bv-vastelasten'],
     'elektrovergelijk': ['bv-vastelasten', 'fz-home'],
+    'p2000': ['bv-vastelasten', 'gb-home'],
 }
 
 # Op duizenden bijna gelijke detailpagina's (producten, tankstations, plaatsen) geen blok: steeds dezelfde link
@@ -436,6 +439,7 @@ def hub_html():
         ('Geldzaken en administratie', ['bonnenboek', 'alles-op-orde']),
         ('Elektronica en witgoed', ['elektrovergelijk']),
         ('Repareren in plaats van vervangen', ['foutcodezoeker']),
+        ('Handig in je buurt', ['p2000']),
     ]
     delen = []
     for kop, ks in groepen:
