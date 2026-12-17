@@ -2254,5 +2254,132 @@
    "media/p24376862.jpg"
   ],
   "video": "stroomwekker-2026-12-18-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-17",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "onderwerp": "vandaag.json avond",
+  "pagina": null,
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "film",
+  "beelden": [
+   "media/v8799885.mp4",
+   "media/v4334323.mp4",
+   "media/v4081583.mp4",
+   "media/v8801819.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-17-avond-fr.mp4"
+ },
+ {
+  "datum": "2026-12-17",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "pagina": "/aanbiedingen/",
+  "tekst": "Grootste kortingen van vandaag 💰",
+  "stijl": "foto",
+  "beelden": [
+   "media/p7129126.jpg",
+   "media/p5498219.jpg",
+   "media/p12586599.jpg",
+   "media/p33366967.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-17-aanbiedingen-fr.mp4"
+ },
+ {
+  "datum": "2026-12-18",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/voor-hulpverleners/ (voor hulpverleners en budgetcoaches)",
+  "pagina": "/voor-hulpverleners/",
+  "tekst": "Werk je als budgetcoach of hulpverlener? 🤝",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p7345419.jpg",
+   "media/mx8875.mp4",
+   "media/p7129129.jpg",
+   "media/p4262004.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-18-tip-fr.mp4"
+ },
+ {
+  "datum": "2026-12-19",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (alleen YT)",
+  "onderwerp": "/nieuws/toeslag-2027-eerste-betaling-21-december/",
+  "pagina": "/nieuws/toeslag-2027-eerste-betaling-21-december/",
+  "tekst": "Toeslag voor januari komt al op 21 december 💶",
+  "stijl": "film",
+  "beelden": [
+   "media/v4836355.mp4",
+   "media/p3943735.jpg",
+   "media/p5900144.jpg",
+   "media/v7821798.mp4"
+  ],
+  "video": "bespaarvriend-2026-12-19-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-19",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/houtkachel-stoken/stookwijzer/",
+  "pagina": "/houtkachel-stoken/stookwijzer/",
+  "tekst": "Stook je hout? Check eerst de Stookwijzer 🔥",
+  "stijl": "foto",
+  "beelden": [
+   "media/v10756221.mp4",
+   "media/v15501200.mp4",
+   "media/v5487376.mp4",
+   "media/p4545943.jpg"
+  ],
+  "video": "bespaarvriend-2026-12-19-1600-fr.mp4"
+ },
+ {
+  "datum": "2026-12-19",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/nieuws/inflatie-november-gedaald-energie-duurder/",
+  "pagina": "/nieuws/inflatie-november-gedaald-energie-duurder/",
+  "tekst": "Inflatie zakt naar 3,4 procent, maar energie blijft veel duurder 📊",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p12969361.jpg",
+   "media/p5900081.jpg",
+   "media/p7129129.jpg",
+   "media/p7976722.jpg"
+  ],
+  "video": "bespaarvriend-2026-12-19-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-19",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/zo-rekenen-wij/",
+  "pagina": "/zo-rekenen-wij/",
+  "tekst": "Wat kost je stroom per kWh? 🧮",
+  "stijl": "film",
+  "beelden": [
+   "media/v12661861.mp4",
+   "media/p7976722.jpg",
+   "media/p10528767.jpg",
+   "media/p13223714.jpg"
+  ],
+  "video": "stroomwekker-2026-12-19-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-19",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/gids/boiler-warmtepomp-dynamisch/",
+  "pagina": "/gids/boiler-warmtepomp-dynamisch/",
+  "tekst": "Laat je boiler opwarmen als stroom goedkoop is 🚿",
+  "stijl": "foto",
+  "beelden": [
+   "media/p20769736.jpg",
+   "media/p11104347.jpg",
+   "media/p29548648.jpg"
+  ],
+  "video": "stroomwekker-2026-12-19-1800-fr.mp4"
  }
 ]
