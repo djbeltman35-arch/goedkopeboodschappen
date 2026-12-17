@@ -859,5 +859,54 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties: boodschappenvergelijk.nl home 98 (rustige meting; eerder 85/94/99), /categorie en /zo-vergelijken-wij 100; bespaarvriend.nl home 99, /huurtoeslag-2027 99, /zorgverzekering-overstappen 100; stroomwekker.eu home 99, /gasprijs-vandaag 99, /stroomprijs-vandaag 100"
+ },
+ {
+  "datum": "2026-12-17",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~1.790 t/m 16 dec ochtend (log) + rest 16 dec 3 productie-deploys (goedkopeboodschappen, bespaarvriend, stroomwekker) + 17 dec 1 (nieuws bespaarvriend) = ~1.850; 14 dagen te gaan à 3-6 deploys/dag -> eind december ~2.700-3.100",
+  "resultaat": "boven 2.700: NIET naar main. Op branch 'verbeteringen' (goedkopeboodschappen ce36c8a bovenop die van 16 dec, bespaarvriend 31c58eb, stroomwekker ongewijzigd 7f2ef08); Erik gevraagd"
+ },
+ {
+  "datum": "2026-12-17",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (9-15 dec tegen 2-8 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 324 tegen 268 (+21%), klikken 17 tegen 18; bespaarvriend.nl vertoningen 62 tegen 311 (-80%), klikken 17 tegen 22: bekende oorzaak (elektronica 301 naar elektrovergelijk; Search Console toont nog oude elektronica-adressen); stroomwekker.eu 28 tegen 22 vertoningen",
+  "resultaat": "geen nieuwe oorzaak; 196 pagina's uit Search Console met Googlebot-UA: alleen bekende 301's, 1 bewuste 302 (vervallen product) en 1 oude 404 (/tanken/tankstation/... op bespaarvriend, nooit van deze site)"
+ },
+ {
+  "datum": "2026-12-17",
+  "site": "bespaarvriend.nl",
+  "wat": "Titels max. 60 tekens in page(): ' | Bespaarvriend'/' | Bespaarnieuws' alleen als het past (ook bij titel = H1); kennisbank 'Uitleg met voorbeeld' alleen als de titel dan max. 60 blijft",
+  "waarom": "audit lokale build: 45 titels in de sitemap van 61-75 tekens (o.a. /toeslagen/ 65, /wat-kost-een-huishouden/ 65, nieuwsartikelen 65, kennisbank 62-65)",
+  "resultaat": "45 -> 19 (resterende 19 zijn handgeschreven titels van 61-65 tekens, niet aangeraakt om rankings niet te verstoren); vertalingen van de 11 nieuwe titelsegmenten afgeleid uit bestaande vertalingen; op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-17",
+  "site": "bespaarvriend.nl",
+  "wat": "/huurtoeslag-2027/: vraag 'Is huursubsidie hetzelfde als huurtoeslag?' met huurgrens en vermogensgrens van de pagina, ook in FAQPage; en/pl/tr/uk/ar vertaald (uk volgens woordenlijst)",
+  "waarom": "Search Console 28 dagen: 'huursubsidie 2027' 13 en 'huursubsidiegrens 2027' 12 vertoningen op plek 9-10, woord stond nergens op de pagina",
+  "resultaat": "volledige Netlify-build lokaal: sitemap 1.133 gelijk, 0 ongeldige JSON-LD, 390 px zonder scrollen en 0 JS-fouten (NL/EN/AR/PL, /toeslagen/, /nieuws/, kennisbank); op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-17",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Titels max. 60 tekens: page() laat '(maand jaar)' en '| Boodschappenvergelijk' al boven 60 tekens weg (overige stappen blijven 65, zodat winkelnamen in /vergelijk/ en /product/ blijven); /goedkoopste-supermarkt-in/<plaats>/ zonder maand als het anders te lang wordt; /aanbieding/<x>/ 'goedkoopst bij AH' i.p.v. 'Albert Heijn' als het anders te lang wordt",
+  "waarom": "audit lokale build: 289 titels >60 tekens, o.a. 'Verse groente: goedkoopste supermarkt per product (december 2026)' 65, 'Hoogvliet of DekaMarkt: ... (december 2026)' 65, 'Goedkoopste supermarkt in Bergen op Zoom (december 2026): Jumbo' 63, 'Chips aanbieding week 51: 85 acties, goedkoopst bij Albert Heijn' 64",
+  "resultaat": "289 -> 256 (33 pagina's); sitemap 2.648 gelijk, 0 ongeldige JSON-LD; halfvolle melk 70 lijstknoppen, op lijst zetten werkt (1 artikel), tegel Aanbiedingen opent, 390 px, 0 JS-fouten; Lighthouse lokaal voor/na gelijk (95/100/100/100 zonder compressie); op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-17",
+  "site": "alle",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "kansen uit Search Console/Bing: 'kipdijfilet' (Google toont nog het oude 301-adres), 'aldi folder volgende week' (Bing 144 vertoningen; titel/omschrijving al goed), 'kortlopende reisverzekering' (pagina al volledig), '<product> lidl' (Lidl-vraag staat er al), oliebollen (seizoensregel bestaat, maar 2 winkels: Lidl-oliebollen staan alleen als actie in de data, bewust), 'hoogvliet betalen met creditcard' en 'energietoeslag 2026' (geen gegevens; niets verzonnen)",
+  "resultaat": "stroomwekker.eu: geen verbetering gevonden die de moeite waard was (27 pagina's, audit schoon)"
+ },
+ {
+  "datum": "2026-12-17",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties 100: boodschappenvergelijk.nl /zo-vergelijken-wij en /categorie, bespaarvriend.nl home, /huurtoeslag-2027, /zorgverzekering-overstappen, stroomwekker.eu /gasprijs-vandaag en /stroomprijs-vandaag; 99: boodschappenvergelijk.nl home en stroomwekker.eu home (wisselende LCP 1,4-2,0 s vanaf de cloudserver)"
  }
 ]
