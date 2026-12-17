@@ -915,5 +915,12 @@
   "wat": "Verbeteringen naar main gezet na akkoord van Erik ('Push beide'); boodschappenvergelijk inclusief die van 16 dec (nachtdeploy wacht op prijzen, aanbiedingenteksten)",
   "waarom": "tegoed krap; zonder [deploy] dus geen extra deploy, live met de volgende nachtdeploy",
   "resultaat": "main: goedkopeboodschappen a373886, bespaarvriend 31c58eb. stroomwekker.eu niet (branch verbeteringen 7f2ef08 wacht nog)"
+ },
+ {
+  "datum": "2026-12-17",
+  "site": "stroomwekker.eu",
+  "wat": "Branch verbeteringen (titels prijspagina's max. 60 tekens; FAQ stroomprijs vandaag/morgen) naar main na akkoord van Erik ('Graag')",
+  "waarom": "zonder [deploy]: geen extra deploy, live met de volgende nachtdeploy",
+  "resultaat": "main 48ae886"
  }
 ]
