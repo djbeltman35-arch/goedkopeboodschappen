@@ -95,8 +95,9 @@ VR_LINK_PADEN = ("/besparen/", "/boodschappen-per-week/", "/kassabon-scannen/", 
                  "/kennisbank/klein-budget/", "/kennisbank/invriezen/", "/kennisbank/tht-en-tgt/", "/kennisbank/goedkoop-boodschappen-gezin/", "/kennisbank/echte-aanbieding-herkennen/", "/voor-hulpverleners/")
 def page(path, title, desc, head_html, body_html, ld=None, actief="", extra_css="", og_title=None, og_img=None):
     # Google toont ongeveer 60 tekens titel en 155 tekens omschrijving: te lange titels zonder maand/jaar, omschrijvingen netjes inkorten.
-    if len(title) > 65: title = re.sub(r"\s*\((januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) \d{4}\)$", "", title)
-    if len(title) > 65: title = re.sub(r"\s*\|\s*Boodschappenvergelijk$", "", title)
+    # Maand/jaar en merknaam achteraan zijn het minst waard: die vallen al weg boven 60 tekens (de rest pas boven 65).
+    if len(title) > 60: title = re.sub(r"\s*\((januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) \d{4}\)$", "", title)
+    if len(title) > 60: title = re.sub(r"\s*\|\s*Boodschappenvergelijk$", "", title)
     if len(title) > 65: title = title.replace(" (alle merken)", "").replace(": vanaf ", ": ")
     if len(title) > 65: title = re.sub(r", goedkoopst bij [^,:]+$", "", title)
     if len(title) > 65: title = re.sub(r"(: € [\d,]+ per \w+) bij [^:]+$", r"\1", title)
@@ -1379,6 +1380,7 @@ if PAK and os.path.exists(STEDEN_PAD):
         path = f"/goedkoopste-supermarkt-in/{sl}/"
         w, l = rijen[0], rijen[-1]; vers = l["tot"] - w["tot"]; n_fil = sum(tel.values())
         title = f"Goedkoopste supermarkt in {naam} ({_maand}): {nm(w['si'])}"
+        if len(title) > 60: title = f"Goedkoopste supermarkt in {naam}: {nm(w['si'])}"  # Google kort titels boven ± 60 tekens af; maand valt dan weg
         desc = (f"Welke supermarkt in {naam} is het goedkoopst? We vergeleken {len(PAKTERMEN)} vaste boodschappen bij de {len(rijen)} ketens in {naam}. "
                 f"{nm(w['si'])} is het goedkoopst met {eur(w['tot'])}.")
         trs = "".join(f'<tr{" class=win" if i == 0 else ""}><td><b>{i + 1}. <a href="/supermarkt/{stores[r["si"]]["id"]}/">{esc(nm(r["si"]))}</a></b>'
@@ -1431,6 +1433,7 @@ if PAK and os.path.exists(STEDEN_PAD):
             winst = collections.Counter(nm(x[3][0]["si"]) for x in plaatsen)
             top_naam, top_n = winst.most_common(1)[0]
             title = f"Goedkoopste supermarkt in {pv} ({_maand}): per plaats"
+            if len(title) > 60: title = f"Goedkoopste supermarkt in {pv}: per plaats"
             desc = (f"Welke supermarkt is het goedkoopst in {pv}? Ranglijst voor {len(plaatsen)} plaatsen in {pv}, op een vast mandje van {len(PAKTERMEN)} boodschappen. "
                     f"In {top_n} van de {len(plaatsen)} plaatsen is {top_naam} het goedkoopst.")
             trs = "".join(f'<tr{" class=win" if i == 0 else ""}><td><b>{i + 1}. <a href="/supermarkt/{stores[r["si"]]["id"]}/">{esc(nm(r["si"]))}</a></b>'
@@ -2210,6 +2213,8 @@ for sl, naam_, pat, uit, termen, *merk in AANB_PRODUCT:
     path = f"/aanbieding/{sl}/"
     goed = nu_[0] if nu_ else None
     title = f"{naam_} aanbieding week {_wk}: " + (f"{len(nu_)} acties, goedkoopst bij {NAMEN.get(goed['s'], goed['s'])}" if goed else "prijzen per supermarkt")
+    # Max. 60 tekens: dan "AH" i.p.v. "Albert Heijn" (zo zoeken mensen ook: "chips aanbieding ah").
+    if len(title) > 60 and goed and goed["s"] == "ah": title = title.replace("goedkoopst bij Albert Heijn", "goedkoopst bij AH")
     if not nu_:
         desc = (f"Is {naam_} deze week in de aanbieding? Nu is er geen {naam_.lower()}-actie" + (f"; vanaf {kortdag(straks[0]['v'])} wel bij {NAMEN.get(straks[0]['s'], straks[0]['s'])}" if straks else "")
                 + f". Bekijk de gewone prijzen per supermarkt en zie meteen wanneer er een nieuwe aanbieding is. Prijzen van {DATUM}.")
