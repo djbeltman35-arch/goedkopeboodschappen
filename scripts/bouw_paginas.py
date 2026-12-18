@@ -3058,9 +3058,10 @@ try:
                               "offers": [{"@type": "Offer", "price": round(eff(p_), 2), "priceCurrency": "EUR", "seller": {"@type": "Organization", "name": nm(p_[0])}, "url": plink(p_), "availability": "https://schema.org/InStock"} for p_ in rij]}}
         _tt = f"{titel_}: prijs vergelijken bij {len(rij)} supermarkten"
         if len(_tt) > 60: _tt = f"{titel_}: prijs bij {len(rij)} supermarkten"  # Google toont ± 60 tekens; de productnaam blijft heel
-        if len(_tt) > 65: _tt = f"{titel_} prijs bij {len(rij)} winkels"  # lange productnaam: Google knipt > 65 tekens af
-        if len(_tt) > 65: _tt = f"{titel_} prijs vergelijken"
-        if len(_tt) > 65: _tt = f"{titel_} prijs"
+        # Hier staan geen winkelnamen in de titel, dus 'winkels' i.p.v. 'supermarkten' kost niets: alles max. 60 tekens (was 65; 85 titels van 61-65 tekens, dec 2026).
+        if len(_tt) > 60: _tt = f"{titel_}: prijs bij {len(rij)} winkels"
+        if len(_tt) > 60: _tt = f"{titel_} prijs vergelijken"
+        if len(_tt) > 60: _tt = f"{titel_} prijs"
         _mhtml = page(path, _tt, f"{titel_} is vandaag het goedkoopst bij {wn} ({eur(lo)}). Vergelijk de prijs bij {', '.join(nm(p_[0]) for p_ in rij[:6])}. Elke dag bijgewerkt.",
                            ch + f"<h1>{esc(titel_)}</h1><p class=\"lead\">{verschil}</p>",
                            f'<div class="tblwrap"><table class="ptable"><tbody>{trs}</tbody></table></div>'
