@@ -922,5 +922,61 @@
   "wat": "Branch verbeteringen (titels prijspagina's max. 60 tekens; FAQ stroomprijs vandaag/morgen) naar main na akkoord van Erik ('Graag')",
   "waarom": "zonder [deploy]: geen extra deploy, live met de volgende nachtdeploy",
   "resultaat": "main 48ae886"
+ },
+ {
+  "datum": "2026-12-18",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~1.850 t/m 17 dec ochtend (log) + 17 dec stroomwekker-nachtdeploy en 2 bespaarvriend-deploys (vergelijkers) + 18 dec 2 (nachtdeploy goedkopeboodschappen, nieuws bespaarvriend) = ~1.940; 13 dagen à 4-6 deploys -> eind december ~2.730-3.110",
+  "resultaat": "boven 2.700: NIET naar main. Op branch 'verbeteringen' (goedkopeboodschappen 5f38dea, bespaarvriend 45a157b, stroomwekker b90f701, alle drie op main van vandaag); Erik gevraagd"
+ },
+ {
+  "datum": "2026-12-18",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (10-16 dec tegen 3-9 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 299 tegen 283, klikken 18 tegen 22 (onder de drempel; vooral merkzoekopdrachten); bespaarvriend.nl vertoningen 61 tegen 250 (-76%), klikken 18 tegen 12: bekende oorzaak (elektronica 301 naar elektrovergelijk); stroomwekker.eu 17 tegen 32 (onder de drempel van 100)",
+  "resultaat": "Googlebot-UA 200 op home, top-pagina's en robots.txt; index,follow en canonical in orde. Geen nieuwe oorzaak"
+ },
+ {
+  "datum": "2026-12-18",
+  "site": "bespaarvriend.nl",
+  "wat": "Vertalingen bijgewerkt: 326 ontbrekende segmenten per taal (en/pl/tr/uk/ar) vertaald",
+  "waarom": "na de nieuwe energie- en internetvergelijker en de definitieve belastingbedragen (17 dec) zaten 31 pagina's per taal onder de 90% dekking en werden niet meer gepubliceerd (o.a. /en/noodfonds-energie/ live 404, alle /hypotheek/-begrippen, /energie/, /salderen-2027/); sitemap live 1.081 (was 1.133)",
+  "resultaat": "183/183 pagina's publiceerbaar in alle talen, sitemap 1.081 -> 1.136; 0 vertalingen afgekeurd door de controle (tags, links, JS). Op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-18",
+  "site": "bespaarvriend.nl",
+  "wat": "/noodfonds-energie/: blok 'Meer hulp: energiecoach en renteloze lening' + vraag 'Is er naast het Noodfonds nog andere hulp bij een hoge energierekening?' (ook FAQPage) + bron Rijksoverheid 16 dec; vertaald in 5 talen",
+  "waarom": "Search Console 28 dagen: 'energietoeslag 2026' 14 vertoningen op plek 22 op deze pagina; alleen feiten uit het bespaarnieuws van 18 dec (960 miljoen, energiecoach via gemeente, Warmtefonds-combinatielening max. € 10.000 zonder rente)",
+  "resultaat": "volledige build: 0 kapotte links, JSON-LD geldig, 390 px zonder scrollen en 0 JS-fouten (NL/EN/AR noodfonds, /pl/energie/, /tr/internet-en-mobiel/, /uk/hypotheek/kosten-koper/); Lighthouse lokaal 98/100/100/100. Op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-18",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Merkproducten /product/: titels max. 60 tekens ('prijs bij 6 winkels' i.p.v. 'supermarkten', daarna 'prijs vergelijken', dan 'prijs')",
+  "waarom": "audit build: 250 titels >60 tekens, waarvan 85 merkproductpagina's ('... 750 g: prijs bij 6 supermarkten' 61-65 tekens); daar staan geen winkelnamen in, dus 'winkels' verliest niets",
+  "resultaat": "250 -> 166; sitemap 2.643 gelijk (live 2.643), 0 kapotte links, 0 dubbele titels; halfvolle melk: 16 lijstknoppen, op lijst zetten werkt, tegel Aanbiedingen (6.943) opent, 390 px, 0 JS-fouten. Op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-18",
+  "site": "stroomwekker.eu",
+  "wat": "/stroomprijs-vandaag/ en /stroomprijs-morgen/: gemiddelde prijs in de titel ('Stroomprijs vandaag: 32,7 cent per kWh (18 december)'), zoals /gasprijs-vandaag/",
+  "waarom": "bedrag in het zoekresultaat trekt meer klikken; titel had alleen 'per kwartier' (staat nog in h1 en omschrijving)",
+  "resultaat": "functie lokaal met de live prijzen: titel 52 tekens, gemiddelde gelijk aan de samenvatting, JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten; morgen zonder prijzen en archief ongewijzigd. Op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-18",
+  "site": "alle",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "bespaarvriend: 0 kapotte interne links, 0 links naar 301, titels/omschrijvingen in orde (19 handgeschreven titels 61-65 bewust niet aangeraakt); stroomwekker: 27 pagina's schoon; kansen bekeken: huurtoeslag 2027 (al volledig), zorgverzekering overstappen (deadlines staan erin), kinderbijslag betaaldata (staat erin), wegenbelasting EV (staat erin), kerst (al volledig)",
+  "resultaat": "-"
+ },
+ {
+  "datum": "2026-12-18",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3; homepages opnieuw gemeten zonder build ernaast)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties 100: bespaarvriend.nl home, boodschappenvergelijk.nl /zo-vergelijken-wij, stroomwekker.eu /stroomprijs-vandaag; 99: boodschappenvergelijk.nl home en /tips, bespaarvriend.nl /huurtoeslag-2027 en /zorgverzekering-overstappen, stroomwekker.eu home en /gasprijs-vandaag"
  }
 ]
