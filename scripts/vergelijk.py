@@ -222,6 +222,8 @@ def matches(term, basis=False):
     los = [set(x) for x in sets]
     for i, pr in enumerate(paren):
         ids = set(WOORDINDEX.get(pr, ()))
+        # Een bijvoeglijk naamwoord dat zo aan elkaar staat telt met of zonder -e (lactose vrije melk = lactosevrij melk). Zelfde regel als in de app.
+        if i < len(paren) - 1 and len(pr) >= 5: ids |= set(WOORDINDEX.get(pr[:-1] if pr.endswith("e") else pr + "e", ()))
         sets[i] |= ids; sets[i + 1] |= ids
     # Een samengesteld zoekwoord dat in de productnaam als twee losse woorden staat telt ook (pitabroodjes = pita broodjes). Zelfde regel als in de app.
     delen = []
@@ -236,7 +238,7 @@ def matches(term, basis=False):
                     sets[k].add(j); los[k].add(j); delen += [a, b]
     m = [prods[i] for i in sorted(set.intersection(*sets))]
     # Een zoekwoord met of zonder -e is geen ander product (biologisch/biologische, houdbaar/houdbare).
-    tv = t + tuple(a for a in map(els_alt, t) if a) + paren + tuple(delen) + tuple(w[:-1] if w.endswith("e") else w + "e" for w in t if len(w) >= 5)
+    tv = t + tuple(a for a in map(els_alt, t) if a) + paren + tuple(delen) + tuple(w[:-1] if w.endswith("e") else w + "e" for w in t + paren[:-1] if len(w) >= 5)
     clean0 = [p for p in m if not any(_vreemd_woord(x, tv) for x in p[7])]
     clean1 = [p for p in clean0 if not _erin(p[7], t, paren)]
     # Heeft een winkel het alleen biologisch (Dirk: Bio+ lijnzaad gebroken), dan telt de bio-versie voor die winkel toch mee. Zelfde regel als in site/index.html.
