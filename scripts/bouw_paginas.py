@@ -332,6 +332,9 @@ def prijsverloop(t, nu_laagst):
 SEIZOEN_TERMEN = {"oliebol": ("11-15", "12-31"), "appelflap": ("11-15", "12-31"), "kerststol": ("11-01", "12-26"), "glühwein": ("11-01", "12-31"), "gluhwein": ("11-01", "12-31"),
                   "gourmet": ("11-15", "12-31"), "pepernot": ("09-01", "12-05"), "kruidnot": ("09-01", "12-05"), "chocoladeletter": ("09-15", "12-05"), "speculaas": ("09-01", "12-31"),
                   "marsepein": ("10-15", "12-31"), "paasei": ("02-15", "04-25"), "advocaat": ("11-15", "12-31"), "champagne": ("12-01", "12-31")}
+# Categorie -> (van, tot, feestdagpagina, linktekst): in die periode bovenaan de categoriepagina een link naar de feestdagpagina.
+SEIZOEN_CAT = {"bakken": ("11-15", "12-31", "/oud-en-nieuw/", "🎆 Oliebollen en appelflappen voor oud en nieuw: alle supermarkten vergeleken"),
+               "snoep-en-drop": ("09-01", "12-05", "/sinterklaas/", "🎁 Pepernoten en chocoladeletters voor Sinterklaas: alle supermarkten vergeleken")}
 made = []  # (pad, prioriteit)
 from maaltijd_kosten import MAAL, I as MAAL_ING
 # Per product de complete maaltijden waarin het zit (voor links vanaf de productpagina's).
@@ -600,6 +603,10 @@ for g, gic in GROEPEN:
         body = (('<h2>Prijzen per verpakking</h2>' if _ct.startswith('<h3') else '') + _ct + (f'<h2>Meer in {esc(g.lower())}</h2><ul class="chips">' + "".join(f'<li><a href="/categorie/{slug(x[0])}/">{x[1]} {esc(x[0])}</a></li>' for x in broers) + "</ul>" if broers else "")
                 + maal_links(items, f"Complete maaltijden met {c[0].lower()}") + f'<p><a href="{gpath}">Alles in {esc(g.lower())}</a> · <a href="/categorie/">Alle categorieën</a></p>'
                 + '<a class="cta" href="/aanbiedingen/">Bekijk de aanbiedingen van deze week</a>')
+        # In het seizoen: link naar de feestdagpagina (Search Console: "welke supermarkt heeft de lekkerste oliebollen" kwam op /categorie/bakken/ uit,
+        # terwijl de oliebollen op /oud-en-nieuw/ staan; de losse oliebollenpagina is te dun en staat op noindex).
+        _sc = SEIZOEN_CAT.get(slug(c[0]))
+        if _sc and _sc[0] <= VANDAAG[5:] <= _sc[1]: body = f'<p class="tiplink"><a href="{_sc[2]}">{_sc[3]}</a></p>' + body
         _faq = cat_faq(c[0], items); body += faq_html(_faq)
         ld = [cld, faq_ld(_faq), {"@context": "https://schema.org", "@type": "ItemList", "name": c[0], "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/vergelijk/{slug(t)}/", "name": cap(t)} for i, t in enumerate(items)]}]
         schrijf(path, page(path, title, desc, head, body, ld, actief="/categorie/"))
@@ -857,6 +864,32 @@ def offers_page(cur, lst):
             '<p class="note">Vomar, SPAR en Nettorama zetten hun acties alleen in een folder of per winkel online. <a href="https://www.vomar.nl/folders" rel="nofollow noopener" target="_blank">Vomar-folder</a> · <a href="https://www.nettorama.nl/actiefolder" rel="nofollow noopener" target="_blank">Nettorama-folder</a></p>'
             + OFFJS)
     ld = [cld, {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": BASE + path, "dateModified": VANDAAG}]
+    if not cur and nu_:
+        # Veelgestelde vragen op het overzicht, voor zoekvragen als "welke supermarkt heeft de beste aanbiedingen" (Search Console:
+        # kwam op een productpagina uit). Alleen tellingen uit de acties zelf: 'beste' = laagste prijs per kilo/liter van alle winkels.
+        _DAGN = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]
+        _wk_ = datetime.date.fromisoformat(VANDAAG).isocalendar()[1]
+        _per, _top, _eind = {}, {}, {}
+        for o in nu_:
+            _per[o["s"]] = _per.get(o["s"], 0) + 1
+            if o.get("ds") == "top": _top[o["s"]] = _top.get(o["s"], 0) + 1
+            if o.get("t"): _e = _eind.setdefault(o["s"], {}); _wd = datetime.date.fromisoformat(o["t"]).weekday(); _e[_wd] = _e.get(_wd, 0) + 1
+        def _rij(d): return sorted(d.items(), key=lambda x: -x[1])
+        def _nlg(n): return f"{n:,}".replace(",", ".")
+        def _opsom(xs): return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " en " + xs[-1]
+        ofaq = []
+        if _top:
+            _t3 = _rij(_top)[:3]
+            ofaq.append(("Welke supermarkt heeft de beste aanbiedingen deze week?", f"Dat hangt af van wat je koopt. Wij kijken per actie of die per kilo of liter de laagste prijs van alle supermarkten is. In week {_wk_} lukt dat het vaakst bij "
+                         + _opsom([f"{NAMEN[s]} ({_nlg(n)} acties)" for s, n in _t3]) + f". In totaal zijn {_nlg(sum(_top.values()))} van de {_nlg(len(nu_))} acties de laagste prijs van allemaal. Bij elke actie op deze pagina staat of dat zo is."))
+        _m = _rij(_per)
+        ofaq.append(("Welke supermarkt heeft de meeste aanbiedingen deze week?", f"In week {_wk_} heeft {NAMEN[_m[0][0]]} de meeste acties ({_nlg(_m[0][1])}), daarna " + _opsom([f"{NAMEN[s]} ({_nlg(n)})" for s, n in _m[1:4]]) + f". Samen zijn het {_nlg(len(nu_))} acties bij {len(_m)} supermarkten."))
+        _start = {}
+        for s, e in _eind.items(): _start.setdefault(_DAGN[(max(e, key=e.get) + 1) % 7], []).append(NAMEN[s])
+        if len(_start) > 1 or (_start and len(next(iter(_start.values()))) > 1):
+            ofaq.append(("Wanneer beginnen de nieuwe supermarktaanbiedingen?", "Dat verschilt per supermarkt. Afgaand op de einddatum van de acties van nu beginnen de nieuwe aanbiedingen op "
+                         + "; ".join(f"{d} bij {_opsom(sorted(ws))}" for d, ws in sorted(_start.items(), key=lambda x: _DAGN.index(x[0]))) + ". Deze pagina werkt elke ochtend bij."))
+        body += faq_html(ofaq); ld.append(faq_ld(ofaq))
     if cur and nu_:
         # Op welke dag beginnen de nieuwe acties? Afgeleid uit de meest voorkomende einddag (de dag erna begint de nieuwe week).
         DAGN = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]
@@ -1278,8 +1311,18 @@ for si, s in enumerate(stores):
         body += (f"<h2>Complete maaltijden: goedkoop bij {esc(nm_)}</h2>" + (f"<p>Hier is {esc(nm_)} de goedkoopste supermarkt voor het hele gerecht:</p><ul class=\"links\">" + "".join(f'<li><a href="/maaltijden/{m_["slug"]}/">{esc(m_["naam"])}</a> ({eur(m_["rang"][0][1]["tot"])})</li>' for m_ in hier) + "</ul>" if hier else "")
                  + (f"<p>Bij deze maaltijden hoort {esc(nm_)} bij de 3 goedkoopste:</p><ul class=\"links\">" + "".join(f'<li><a href="/maaltijden/{m_["slug"]}/">{esc(m_["naam"])}</a></li>' for m_ in top3) + "</ul>" if top3 else ""))
     if si == SVW_NU: body += f'<div class="panel"><b>{esc(nm_)} is deze week de supermarkt van de week.</b> <a href="/supermarkt-van-de-week/">Bekijk de beste aanbiedingen en de acties die toch niet voordelig zijn</a></div>'
+    # Veelgestelde vragen (zoekvragen als "assortiment hoogvliet", "hoogvliet producten"): alleen cijfers die hierboven al staan.
+    def _nl(n): return f"{n:,}".replace(",", ".")
+    sfaq = [(f"Is {nm_} goedkoop?", kern)]
+    sfaq.append((f"Hoeveel producten van {nm_} vergelijken jullie?", f"{s['count']:,} producten van {nm_} staan in onze vergelijking (stand {DATUM}).".replace(",", ".")
+                 + (f" Bij {len(wint)} soorten producten is {nm_} de goedkoopste supermarkt; die staan op deze pagina." if wint else "")))
+    if acties:
+        _bt = max([o for o in acties if (o.get("c") or "Overig") not in ("Overig", "Huishouden", "Verzorging en baby", "Huisdieren") and o["pct"] <= .75] or acties, key=lambda o: o["pct"])  # eten en drinken eerst, zoals op /aanbiedingen/<winkel>/
+        sfaq.append((f"Hoeveel aanbiedingen heeft {nm_} deze week?", f"In week {datetime.date.fromisoformat(VANDAAG).isocalendar()[1]} heeft {nm_} {_nl(len(acties))} acties."
+                     + (f" De grootste korting: {_bt['n']} voor {eur(_bt['p'])}" + (f" in plaats van {eur(_bt['was'])}" if _bt.get("was") else "") + f" ({round(_bt['pct'] * 100)}% korting)." if _bt.get("pct") else "")))
+    body += faq_html(sfaq)
     body += f'<p class="note">{s["count"]:,} producten van {esc(nm_)} in de vergelijking. Bijgewerkt op {DATUM}.</p>'.replace(",", ".")
-    schrijf(path, page(path, title, desc, head, body, [cld], actief="/goedkoopste-supermarkt/"))
+    schrijf(path, page(path, title, desc, head, body, [cld, faq_ld(sfaq)], actief="/goedkoopste-supermarkt/"))
     made.append((path, "0.6"))
 
 # ---------- Supermarkt van de week: elke week een andere supermarkt uitgelicht, op vaste volgorde (geen voorkeur, niemand betaalt) ----------
