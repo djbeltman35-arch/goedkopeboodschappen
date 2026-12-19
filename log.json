@@ -2509,5 +2509,37 @@
    "media/mx42123.mp4"
   ],
   "video": "stroomwekker-2026-12-20-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-19",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "onderwerp": "vandaag.json avond",
+  "pagina": null,
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "film",
+  "beelden": [
+   "media/v8799885.mp4",
+   "media/v4334323.mp4",
+   "media/v4081583.mp4",
+   "media/v6540258.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-19-avond-fr.mp4"
+ },
+ {
+  "datum": "2026-12-19",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "pagina": "/aanbiedingen/",
+  "tekst": "Zaterdag: dit is nu het goedkoopst 💰",
+  "stijl": "foto",
+  "beelden": [
+   "media/p5498225.jpg",
+   "media/p12586599.jpg",
+   "media/p33366967.jpg",
+   "media/p4959926.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-19-aanbiedingen-fr.mp4"
  }
 ]
