@@ -978,5 +978,61 @@
   "wat": "Lighthouse live (mediaan van 3; homepages opnieuw gemeten zonder build ernaast)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties 100: bespaarvriend.nl home, boodschappenvergelijk.nl /zo-vergelijken-wij, stroomwekker.eu /stroomprijs-vandaag; 99: boodschappenvergelijk.nl home en /tips, bespaarvriend.nl /huurtoeslag-2027 en /zorgverzekering-overstappen, stroomwekker.eu home en /gasprijs-vandaag"
+ },
+ {
+  "datum": "2026-12-19",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~1.940 t/m 18 dec ochtend (log) + rest 18 dec 2 productie-deploys (goedkopeboodschappen 13:22, bespaarvriend Innova 12:32) + 19 dec 1 (nieuws bespaarvriend) = ~1.985; 12,5 dagen à gemiddeld ~4,3 deploys/dag (16-18 dec) -> eind december ~2.790",
+  "resultaat": "boven 2.700: NIET naar main. Vandaag op branch 'verbeteringen' van goedkopeboodschappen (706aa19, bovenop die van 18 dec + main van vandaag); bespaarvriend en stroomwekker: branch van 18 dec staat nog open. Erik gevraagd"
+ },
+ {
+  "datum": "2026-12-19",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (11-17 dec tegen 4-10 dec; Windsor-proef leest maar 30 dagen terug)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 281 tegen 282, klikken 18 tegen 21 (gelijk; vooral merkzoekopdrachten); bespaarvriend.nl vertoningen 69 tegen 212 (-67%), klikken 18 tegen 10: bekende oorzaak (elektronica 301 naar elektrovergelijk); stroomwekker.eu 13 tegen 35 (onder de drempel)",
+  "resultaat": "Googlebot-UA 200 op de drie homepages en /huurtoeslag-2027/. Geen nieuwe oorzaak"
+ },
+ {
+  "datum": "2026-12-19",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "/aanbiedingen/: veelgestelde vragen + FAQPage 'Welke supermarkt heeft de beste aanbiedingen deze week?' (meeste acties die per kilo/liter de laagste prijs van alle winkels zijn), 'meeste aanbiedingen' (aantal per winkel) en 'wanneer beginnen de nieuwe' (uit de einddatums)",
+  "waarom": "Search Console 28 dagen: 'welke supermarkt heeft de beste aanbiedingen' 8 vertoningen op plek ~10, maar op /vergelijk/ijsjes-multipack/; het overzicht had geen vragen",
+  "resultaat": "gebouwd: 3 vragen met getallen uit de acties (Jumbo 150, AH 73, Nettorama 40 laagste prijs; 6.982 acties), JSON-LD geldig. Op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-19",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Sjabloon /supermarkt/<winkel>/: veelgestelde vragen + FAQPage 'Is <winkel> goedkoop?' (plek en mandprijs), 'Hoeveel producten van <winkel> vergelijken jullie?' (aantal + soorten waar de winkel het goedkoopst is), 'Hoeveel aanbiedingen heeft <winkel> deze week?' (grootste korting op eten/drinken)",
+  "waarom": "Search Console: 'hoogvliet betalen met creditcard' (plek 17,5), 'assortiment hoogvliet', 'hoogvliet producten' (plek 38-51); supermarktpagina's hadden geen vragen. Betaalmogelijkheden staan niet in onze data, dus niet genoemd",
+  "resultaat": "12 supermarktpagina's; Hoogvliet: 8.495 producten, 197 soorten goedkoopst; JSON-LD geldig. Op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-19",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "/categorie/bakken/ van 15 nov t/m 31 dec bovenaan een link naar /oud-en-nieuw/ (oliebollen en appelflappen); /categorie/snoep-en-drop/ 1 sep t/m 5 dec naar /sinterklaas/ (SEIZOEN_CAT)",
+  "waarom": "Search Console: 'welke supermarkt heeft de lekkerste oliebollen' op /categorie/bakken/ (plek 4,2), terwijl de oliebollen op /oud-en-nieuw/ staan; /vergelijk/oliebollen/ is te dun (noindex) en blijft dat",
+  "resultaat": "gebouwd en getest. Op branch verbeteringen"
+ },
+ {
+  "datum": "2026-12-19",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Controle na de wijzigingen (lokale build)",
+  "waarom": "regels dagelijkse ronde",
+  "resultaat": "sitemap 2.643 (gelijk aan vóór), 0 kapotte interne links op de gewijzigde pagina's, 390 px zonder horizontaal scrollen en 0 JS-fouten (aanbiedingen, 3 supermarkten, bakken, thee); halfvolle melk 79 lijstknoppen, op lijst zetten werkt, tegel Aanbiedingen opent (6.982 acties). Lighthouse lokaal vóór/na: /supermarkt/ah 97/97, /categorie/bakken 95/96, /aanbiedingen met gzip 98/98 (zonder gzip 69/68 door 2,7 kB extra HTML op 628 kB; live wordt gecomprimeerd); overige categorieën 100"
+ },
+ {
+  "datum": "2026-12-19",
+  "site": "bespaarvriend.nl + stroomwekker.eu",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "bespaarvriend: huurtoeslag 2027 (plek 9-11) heeft alle gezochte vragen al, zorgverzekering overstappen (plek ~85) heeft de deadlines; stroomwekker: 31 vertoningen in 28 dagen, titels/vragen al gedaan",
+  "resultaat": "niets gepusht"
+ },
+ {
+  "datum": "2026-12-19",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "100/100/100/100: boodschappenvergelijk.nl home, /zo-vergelijken-wij, /goedkoopste-supermarkt; bespaarvriend.nl home, /zorgverzekering-overstappen; stroomwekker.eu /gasprijs-vandaag, /stroomprijs-vandaag. Prestaties 99: bespaarvriend.nl /huurtoeslag-2027, stroomwekker.eu home (metingen 97-100)"
  }
 ]
