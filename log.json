@@ -2636,5 +2636,133 @@
    "media/p5337502.jpg"
   ],
   "video": "stroomwekker-2026-12-21-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-20",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "onderwerp": "vandaag.json avond",
+  "pagina": null,
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "foto",
+  "beelden": [
+   "media/p5425795.jpg",
+   "media/p7345419.jpg",
+   "media/v8801819.mp4",
+   "media/p34523107.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-20-avond-fr.mp4"
+ },
+ {
+  "datum": "2026-12-20",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "pagina": "/aanbiedingen/",
+  "tekst": "Alvast voor volgende week 💰",
+  "stijl": "film",
+  "beelden": [
+   "media/v9015595.mp4",
+   "media/v4251604.mp4",
+   "media/v7126552.mp4",
+   "media/v9474086.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-20-aanbiedingen-fr.mp4"
+ },
+ {
+  "datum": "2026-12-21",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/goedkoopste-supermarkt-in/ (supermarkt per stad)",
+  "pagina": "/goedkoopste-supermarkt-in/",
+  "tekst": "Welke supermarkt is bij jou het goedkoopst? 📍",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/v8803792.mp4",
+   "media/p7129129.jpg",
+   "media/v7199052.mp4",
+   "media/v5757797.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-21-tip-fr.mp4"
+ },
+ {
+  "datum": "2026-12-22",
+  "merk": "bespaarvriend",
+  "slot": "10:00 (alleen YT)",
+  "onderwerp": "/nieuws/lagere-vermogensgrens-zorgtoeslag-1-januari/",
+  "pagina": "/nieuws/lagere-vermogensgrens-zorgtoeslag-1-januari/",
+  "tekst": "Spaargeld op 1 januari bepaalt je zorgtoeslag voor heel 2027 💶",
+  "stijl": "film",
+  "beelden": [
+   "media/v10756221.mp4",
+   "media/v8926978.mp4",
+   "media/v4836355.mp4",
+   "media/v7821798.mp4"
+  ],
+  "video": "bespaarvriend-2026-12-22-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-22",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/nieuws/inkomstenbelasting-2027-tarieven-schijven/",
+  "pagina": "/nieuws/inkomstenbelasting-2027-tarieven-schijven/",
+  "tekst": "Inkomstenbelasting 2027: iets hoger tarief in de eerste twee schijven 🧾",
+  "stijl": "foto",
+  "beelden": [
+   "media/p5900081.jpg",
+   "media/p5900144.jpg",
+   "media/p12969361.jpg",
+   "media/v15501200.mp4"
+  ],
+  "video": "bespaarvriend-2026-12-22-1600-fr.mp4"
+ },
+ {
+  "datum": "2026-12-22",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/nieuws/eigen-risico-2027-400-euro-kiezen/",
+  "pagina": "/nieuws/eigen-risico-2027-400-euro-kiezen/",
+  "tekst": "Eigen risico 2027 wordt 400 euro 🩺",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p30470954.jpg",
+   "media/p3943735.jpg",
+   "media/v5487376.mp4",
+   "media/p4545943.jpg"
+  ],
+  "video": "bespaarvriend-2026-12-22-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-22",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/elektrische-auto-slim-laden/",
+  "pagina": "/gids/elektrische-auto-slim-laden/",
+  "tekst": "Elektrische auto? Laad hem als stroom goedkoop is 🚗⚡",
+  "stijl": "film",
+  "beelden": [
+   "media/v9790187.mp4",
+   "media/p33508511.jpg",
+   "media/p24376862.jpg",
+   "media/v12661861.mp4"
+  ],
+  "video": "stroomwekker-2026-12-22-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-22",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/gids/thuisbatterij-dynamisch-contract/",
+  "pagina": "/gids/thuisbatterij-dynamisch-contract/",
+  "tekst": "Thuisbatterij en een dynamisch contract 🔋",
+  "stijl": "foto",
+  "beelden": [
+   "media/p17890099.jpg",
+   "media/p10528767.jpg",
+   "media/p39593853.jpg",
+   "media/p20769736.jpg"
+  ],
+  "video": "stroomwekker-2026-12-22-1800-fr.mp4"
  }
 ]
