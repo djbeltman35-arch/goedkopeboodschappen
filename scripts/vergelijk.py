@@ -242,7 +242,8 @@ def matches(term, basis=False):
     clean0 = [p for p in m if not any(_vreemd_woord(x, tv) for x in p[7])]
     clean1 = [p for p in clean0 if not _erin(p[7], t, paren)]
     # Heeft een winkel het alleen biologisch (Dirk: Bio+ lijnzaad gebroken), dan telt de bio-versie voor die winkel toch mee. Zelfde regel als in site/index.html.
-    heeft = {p[0] for p in clean1}
+    # Wat de uitsluitwoorden van de zoekterm (verfijn.json) weghalen telt niet als gewone versie (AH: alleen stemgember, verse gember alleen biologisch). Zelfde als in de app.
+    heeft = {p[0] for p in _verfijn(clean1, t)}
     bio_alt = [p for p in m if p[0] not in heeft and any(x in BIO and x not in tv for x in p[7])
                and not any(x not in BIO and _vreemd_woord(x, tv) for x in p[7]) and not _erin(p[7], t, paren)] if clean1 else []
     clean = clean1 + bio_alt
@@ -283,6 +284,12 @@ def per_store(m, t=None):
         res[si] = kand[si][0]
     # Is de bio-versie bij die winkel goedkoper per kilo/liter/stuk dan de gewone (Vomar: Bio+ gebroken lijnzaad), dan gaat die voor.
     # Alleen met dezelfde eenheid, een even korte naam (plus het woord bio) en hooguit de helft goedkoper (anders klopt de maat niet). Zelfde regel als in site/index.html.
+    # Heeft een winkel geen gewone versie met een korte naam (AH: alleen gember in sap of thee), dan telt de bio-versie (AH Biologisch Gember). Zelfde regel als in de app.
+    geen = {}
+    for p in getattr(m, "bio", ()):
+        if p[0] in res or words(p) > gmin + 2: continue
+        if p[0] not in geen or key(p) < key(geen[p[0]]): geen[p[0]] = p
+    for si, p in geen.items(): res[si] = p; kand[si] = [p]
     for p in getattr(m, "bio", ()):
         q = res.get(p[0])
         if q is None or id(q) in slecht or words(p) > words(q) + 1: continue

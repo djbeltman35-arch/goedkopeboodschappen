@@ -38,7 +38,8 @@ def ingredient_prijzen(sleutel, q):
             if v is None or not _toegestaan(p, tw, niet): return False
             if u == "l" and sleutel in GEEN_LITER: return False
             return lo <= v <= hi if u in ("kg", "l") else (not stuk or lo <= v / stuk <= hi)
-        kand = [p for p in matches(term) if ok(p)]
+        mt = matches(term)
+        kand = [p for p in mt if ok(p)]
         if not kand: continue
         # Uitschieters weghalen op prijs per kilo/liter (stukprijzen omgerekend met het gewicht per stuk).
         def pkg(p):
@@ -48,7 +49,11 @@ def ingredient_prijzen(sleutel, q):
         if len(np_) >= 3:
             med = np_[len(np_) // 2]
             kand = [p for p in kand if pkg(p) is None or med / 4 <= pkg(p) <= med * 4]
+        # Heeft een winkel het alleen biologisch (AH Biologisch Gember), dan telt de bio-versie (zelfde regel als bij de vergelijkingen).
+        # (Een lange naam zoals John West Tonijn Soja Gember telt niet als gewone versie.)
         gmin = min(words(p) for p in kand)
+        heeft = {p[0] for p in kand if words(p) <= gmin + 4}
+        kand += [p for p in getattr(mt, "bio", ()) if p[0] not in heeft and ok(p) and (len(np_) < 3 or pkg(p) is None or med / 4 <= pkg(p) <= med * 4)]
         per = {}
         for p in kand:
             if words(p) <= gmin + 4: per.setdefault(p[0], []).append(p)
