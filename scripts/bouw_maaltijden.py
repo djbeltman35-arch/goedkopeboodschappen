@@ -143,7 +143,7 @@ def mlabels(m):
 def kaart(m):
     si, r = m["rang"][0]
     return (f'<li class="mcard" data-kcal="{m["kcal"]}"{' data-gv="1"' if m.get("glutenvrij") else ""}{' data-vg="1"' if m.get("vegan") else ""}{' data-eiw="1"' if m.get("eiwitrijk") else ""}{' data-lv="1"' if m.get("lactosevrij") else ""}{' data-hl="1"' if m.get("halal") else ""}{' data-ks="1"' if m.get("koosjer") else ""} data-dier="{" ".join(m.get("dier", []))}" data-p="{esc(prijzen_json(m))}">{kaartbeeld(m)}<a class="mt" href="/maaltijden/{m["slug"]}/">{esc(m["naam"])}</a>{mlabels_kort(m)}'
-            f'<span class="mm">{m["kcal"]} kcal per persoon · {m["tijd"]} min · 4 personen</span>'
+            f'<span class="mm">{kc(m["kcal"])} kcal per persoon · {m["tijd"]} min · 4 personen</span>'
             f'<span class="mw"><span class="kp">{tag(r["tot"])}</span><span>bij <b class="kw">{esc(wnaam(si))}</b><br><span class="mm kpp">{pp(r["tot"])} per persoon</span></span></span>'
             + f'<span class="wk mws">{esc(winkelregel(m))}</span>'
             f'<button type="button" class="add maddkaart" data-m="{m["slug"]}">+ Op mijn lijst</button></li>')
@@ -153,6 +153,7 @@ def winkelregel(m):
     return f'🏪 Bij {len(r)} winkels: ' + ", ".join(f'{KORT.get(stores[si]["id"], wnaam(si))} {eur(x["tot"])}' for si, x in r)
 def prijzen_json(m): return json.dumps({stores[si]["id"]: round(r["tot"], 2) for si, r in m["rang"]}, separators=(",", ":"))
 
+def kc(n): return f"{n:,}".replace(",", ".")  # 1105 -> 1.105 kcal (Nederlandse schrijfwijze; in JSON-LD blijft het getal kaal)
 KCAL_ARM = 550  # caloriearm: hoogstens zoveel kcal per persoon
 SOORT_PAD = {"aardappel": ("aardappelgerechten", "Aardappelgerechten"), "oven": ("ovenschotels", "Ovenschotels"), "pasta": ("pasta", "Pasta"), "rijst": ("rijst-en-noedels", "Rijst en noedels"), "wereld": ("wereldkeuken", "Wereldkeuken"), "salade": ("salades", "Salades")}
 maal_paden = []
@@ -163,7 +164,7 @@ for m in MAAL:
     naam = m["naam"]; kl = naam[0].lower() + naam[1:]
     _w = KORT.get(stores[s1]['id'], wnaam(s1))
     title = next((t for t in (f"{naam} recept: {eur(r1['tot'])} bij {_w}", f"{naam}: {eur(r1['tot'])} bij {_w}", f"{naam} recept en prijs", naam) if len(t) <= 64), naam)
-    desc = (f"{naam} voor 4 personen: {eur(r1['tot'])} bij {wnaam(s1)} ({pp(r1['tot'])} p.p.). {m['kcal']} kcal per persoon. "
+    desc = (f"{naam} voor 4 personen: {eur(r1['tot'])} bij {wnaam(s1)} ({pp(r1['tot'])} p.p.). {kc(m['kcal'])} kcal per persoon. "
             f"Vergelijk {len(m['rang'])} supermarkten, bijgewerkt op {DATUM}.")
     sp = SOORT_PAD.get(m["soort"])
     ch, cld = crumbs(("Complete maaltijden", "/maaltijden/"), *([(sp[1], f"/maaltijden/{sp[0]}/")] if sp else []), (naam, None))
@@ -210,7 +211,7 @@ for m in MAAL:
                   + " Controleer bij coeliakie altijd het etiket.</p>")
     faq = [(f"Wat kost {kl}?", f"{naam} voor 4 personen kost nu {eur(r1['tot'])} bij {wnaam(s1)}, dat is {pp(r1['tot'])} per persoon. Bij {wnaam(sN)} betaal je {eur(rN['tot'])}."),
            (f"Waar is {kl} het goedkoopst?", f"De ingrediënten zijn samen het goedkoopst bij {wnaam(s1)} ({eur(r1['tot'])}), gevolgd door {wnaam(top3[1][0])} ({eur(top3[1][1]['tot'])}) en {wnaam(top3[2][0])} ({eur(top3[2][1]['tot'])})."),
-           (f"Hoeveel calorieën heeft {kl}?", f"Ongeveer {m['kcal']} kcal per persoon, berekend uit de ingrediënten van het recept voor 4 personen."),
+           (f"Hoeveel calorieën heeft {kl}?", f"Ongeveer {kc(m['kcal'])} kcal per persoon, berekend uit de ingrediënten van het recept voor 4 personen."),
            ("Hoe wordt de prijs berekend?", "Per supermarkt zoeken we voor elk ingrediënt de goedkoopste verpakking waar genoeg in zit, en tellen we de prijzen op zoals je ze aan de kassa betaalt. Aanbiedingen die nu lopen tellen mee. We laten ook zien hoeveel daarvan je in het recept gebruikt; de rest houd je over. Olie, zout, kruiden en andere voorraadkastspullen tellen niet mee.")]
     head = (ch + f"<h1>{esc(naam)}: waar is het goedkoopst?</h1>{mlabels(m)}<p class=\"lead\" id=\"mlead\">Alle ingrediënten voor 4 personen: <b>{eur(r1['tot'])}</b> bij <b>{esc(wnaam(s1))}</b>. "
             f"Bij {esc(wnaam(sN))} betaal je {eur(rN['tot'] - r1['tot'])} meer. Je gebruikt er {eur(r1['gebruik'])} van; de rest houd je over.</p>"
