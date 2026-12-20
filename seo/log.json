@@ -1034,5 +1034,47 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "100/100/100/100: boodschappenvergelijk.nl home, /zo-vergelijken-wij, /goedkoopste-supermarkt; bespaarvriend.nl home, /zorgverzekering-overstappen; stroomwekker.eu /gasprijs-vandaag, /stroomprijs-vandaag. Prestaties 99: bespaarvriend.nl /huurtoeslag-2027, stroomwekker.eu home (metingen 97-100)"
+ },
+ {
+  "datum": "2026-12-20",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~1.985 t/m 19 dec ochtend (log) + bespaarvriend 19 dec 11:04 (nachtdeploy) en 20 dec 04:29 (nieuws) = ~2.015; goedkopeboodschappen 19 en 20 dec geen deploy (prijzen [skip netlify], app leest ze live), stroomwekker sinds 17 dec geen; 11,5 dagen à 3-4 deploys/dag -> eind december ~2.550-2.700",
+  "resultaat": "onder 2.700: naar main gepusht zonder [deploy] (live met de nachtdeploy): goedkopeboodschappen ed91595, bespaarvriend 0926221, stroomwekker 06d9c1e; branches 'verbeteringen' van 18/19 dec daarin meegenomen"
+ },
+ {
+  "datum": "2026-12-20",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (12-18 dec tegen 5-11 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 285 tegen 269, klikken 25 tegen 21 (stijging); bespaarvriend.nl vertoningen 88 tegen 159 (-45%), klikken 27 tegen 21: bekende oorzaak (elektronica 301 naar elektrovergelijk, rest laag sinds 2 dec); stroomwekker.eu 9 tegen 36 (onder de drempel)",
+  "resultaat": "Googlebot-UA 200 op de gecontroleerde pagina's; geen nieuwe oorzaak"
+ },
+ {
+  "datum": "2026-12-20",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Getallen vanaf 1.000 met punt in titels, omschrijvingen, FAQ en teksten: aanbiedingenpagina's ('3.984 acties', overzicht '6.928 acties'), tegel Aanbiedingen in de app en de aanbiedingenlijst ('6.921 acties deze week'), /vergelijk/ en /categorie/ ('2.197 producten'), /lactosevrij/ en /vegan/ ('1.055', '1.115'), maaltijden ('1.105 kcal'; in JSON-LD blijft het getal kaal). Helper nlg() in bouw_paginas.py, kc() in bouw_maaltijden.py, toLocaleString in site/index.html",
+  "waarom": "audit titels/omschrijvingen: 14 met '3984', '2197' enz. terwijl de rest van de site '8.474 producten' schrijft",
+  "resultaat": "gebouwd: 0 titels/omschrijvingen meer met 4+ cijfers zonder punt (behalve productnaam '1000 ml'); sitemap 2.646 (was 2.643); 390 px zonder scrollen en 0 JS-fouten op 38 pagina's; halfvolle melk geeft resultaten, op lijst zetten werkt, tegel Aanbiedingen werkt; JSON-LD geldig. Lighthouse lokaal home 96 (zonder gzip), toegankelijkheid/BP/SEO 100"
+ },
+ {
+  "datum": "2026-12-20",
+  "site": "bespaarvriend.nl",
+  "wat": "Vertalingen: 329 ontbrekende segmenten per taal (nieuws 19-20 dec, noodfonds e.a.) vertaald in en/pl/tr/uk/ar (nu 8.953/8.953); samen met de branch van 18 dec (31 pagina's per taal weer online, o.a. /en/noodfonds-energie/ live nog 404) naar main; paginadatums bijgewerkt (11 pagina's, o.a. nieuws en /noodfonds-energie/)",
+  "waarom": "vertaalde pagina's toonden Nederlandse stukjes; 31 pagina's x 5 talen gaven live 404",
+  "resultaat": "build: 0 afgekeurd, sitemap 1.143 (live 1.088), 390 px zonder scrollen en 0 JS-fouten (NL/EN/PL/AR/UK/TR, nieuws), JSON-LD geldig; Lighthouse lokaal /noodfonds-energie/ en /en/ 98/100/100/100"
+ },
+ {
+  "datum": "2026-12-20",
+  "site": "stroomwekker.eu",
+  "wat": "Branch van 18 dec (gemiddelde prijs in de titel van /stroomprijs-vandaag/ en -morgen/) naar main",
+  "waarom": "tegoed weer onder 2.700",
+  "resultaat": "main 06d9c1e, live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-20",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties 100: boodschappenvergelijk.nl /zo-vergelijken-wij en /goedkoopste-supermarkt, bespaarvriend.nl /zorgverzekering-overstappen, stroomwekker.eu /gasprijs-vandaag; 99: bespaarvriend.nl home, stroomwekker.eu home en /stroomprijs-vandaag; 98: boodschappenvergelijk.nl home (blokkeertijd 220 ms), bespaarvriend.nl /huurtoeslag-2027. Buiten de meting: /aanbiedingen/jumbo/ 91 (zware pagina, 3.984 acties)"
  }
 ]
