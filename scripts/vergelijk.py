@@ -114,6 +114,8 @@ for p in prods:
     # "(aanbieding t/m 06-12)" achter de naam (Lidl) is geen deel van het product. Zelfde regel als in de app.
     p.append(norm(re.sub(r"\s*\(aanbieding[^)]*\)", "", p[1], flags=re.I) + " " + (p[4] or "")))  # p[7] = woorden
 def words(p): return sum(1 for x in p[7] if not re.match(r"^[\d,.%+]+[a-z]*$", x) and x not in UNITW)
+# "Original taste" is gewoon de standaardversie (Coca-Cola Original taste): bij de keuze binnen een winkel telt dat als één woord. Zelfde regel als in de app.
+def orig_taste(p): return 1 if "original taste" in " ".join(p[7]) else 0
 # Woordindex: per woord de producten waarin het voorkomt (veel sneller dan alle 100.000 producten langslopen).
 WOORDINDEX = {}
 for _i, _p in enumerate(prods):
@@ -291,7 +293,7 @@ def per_store(m, t=None):
     res, kand = {}, {}
     for si, arr in by.items():
         mn = min(words(p) for p in arr)
-        kand[si] = sorted([p for p in arr if words(p) <= mn + 1], key=key)
+        kand[si] = sorted([p for p in arr if words(p) - orig_taste(p) <= mn + 1], key=key)
         res[si] = kand[si][0]
     # Is de bio-versie bij die winkel goedkoper per kilo/liter/stuk dan de gewone (Vomar: Bio+ gebroken lijnzaad), dan gaat die voor.
     # Alleen met dezelfde eenheid, een even korte naam (plus het woord bio) en hooguit de helft goedkoper (anders klopt de maat niet). Zelfde regel als in site/index.html.

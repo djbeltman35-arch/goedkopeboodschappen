@@ -47,6 +47,16 @@ for s in d:
         else:
             if s["n"] == "ah":  # bundels ("12-pack", maat "2 stuks") zijn meerdere verpakkingen van een los product
                 a["d"] = [x for x in a["d"] if not (re.search(r"\d+\s*-?\s*(?:pack|pck)\b", x["n"], re.I) and re.match(r"^\d+ stuks?$", x.get("s") or "", re.I))]
+                # AH geeft niet elk product terug bij het ophalen (de gewone Coca-Cola ontbreekt). Staat zo'n los product wel bij de
+                # aanbiedingen, met zijn gewone prijs erbij, dan nemen we het met die prijs over. Bundels ("2-pack") niet.
+                try:
+                    heeft = {m[0] for x in a["d"] if (m := re.match(r"wi\d+", x["l"]))}
+                    for o in json.load(open(os.path.join(DATA, "aanbiedingen.json")))["offers"]:
+                        if o.get("s") != "ah" or not o.get("k") or o["k"] in heeft or not o.get("was") or not o.get("sz"): continue
+                        if (o.get("v") or "") > vandaag.isoformat() or (o.get("t") or "9") < vandaag.isoformat(): continue
+                        if re.search(r"\d+\s*-?\s*(?:pack|pck|pk)\b", o["n"], re.I) and re.match(r"^\d+ stuks?$", o["sz"], re.I): continue
+                        heeft.add(o["k"]); a["d"].append({"n": o["n"], "l": o["k"] + "/" + re.sub(r"[^a-z0-9]+", "-", o["n"].lower()).strip("-"), "p": o["was"], "s": o["sz"]})
+                except Exception as e: print("ah: producten uit de aanbiedingen overgeslagen", e)
             print(f"{s['n']:10} eigen prijzen van {dag}: {len(a['d'])} producten (open bestand: {len(s.get('d', []))})")
             s["d"], s["u"], s["dt"] = a["d"], a.get("u", s["u"]), dag
     elif s["n"] == "aldi":
