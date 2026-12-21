@@ -1076,5 +1076,96 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties 100: boodschappenvergelijk.nl /zo-vergelijken-wij en /goedkoopste-supermarkt, bespaarvriend.nl /zorgverzekering-overstappen, stroomwekker.eu /gasprijs-vandaag; 99: bespaarvriend.nl home, stroomwekker.eu home en /stroomprijs-vandaag; 98: boodschappenvergelijk.nl home (blokkeertijd 220 ms), bespaarvriend.nl /huurtoeslag-2027. Buiten de meting: /aanbiedingen/jumbo/ 91 (zware pagina, 3.984 acties)"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~2.015 t/m 20 dec ochtend (log) + 20 dec 3 nachtdeploys + 21 dec bespaarvriend nieuws + 2 deploys van deze ronde = ~2.105; 10,5 dagen à ~3,6 deploys/dag",
+  "resultaat": "eind december ~2.660: onder 2.700, dus naar main met [deploy] (goedkopeboodschappen 35acbee; bespaarvriend)"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (13-19 dec tegen 6-12 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 275 tegen 275, klikken 29 tegen 20; bespaarvriend.nl vertoningen 92 tegen 132 (-30%), klikken 26 tegen 16; stroomwekker.eu 9 tegen 36 vertoningen (onder de drempel)",
+  "resultaat": "geen nieuwe daling. Bespaarvriend blijft sinds 2 dec laag (was 1.200-2.700/dag): vertaalde pagina's en elektronica-verhuizing van 1 dec; Erik: 'Handmatige acties' in Search Console bekijken"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Weeknummer op /aanbiedingen/<winkel>/volgende-week/ uit de datum i.p.v. '% 52 + 1'; geen 'week 53' in de tekst bij acties die deze week al beginnen (DekaMarkt)",
+  "waarom": "2026 heeft 53 weken: vanaf vandaag zou er 'Aldi folder volgende week (week 1)' staan; 'aldi folder volgende week' is de grootste zoekvraag in Bing (182 vertoningen)",
+  "resultaat": "live: week 53"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Prijzen ophalen op maandag zonder [skip netlify] en zet meteen de weekmenu's aan (weekmenu.yml is reserve); IndexNow verplaatst van ophalen.yml/weekmenu.yml naar nachtdeploy.yml, 8 min na de deploy, op ma/wo/vr",
+  "waarom": "op maandagochtend stonden de pagina's nog op week 51 (nieuwe actieweek AH/Jumbo/Aldi/Lidl); GitHub start de weekmenu-taak pas 16-22 uur UTC. IndexNow meldde vóór de deploy, dus de oude pagina's",
+  "resultaat": "YAML gecontroleerd; eerste echte proef maandag 28 dec. Geen extra deploys (vervangt de deploy van dinsdag)"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "/supermarkt/lidl/ blijft bestaan op dagen zonder lopende Lidl-acties (zondag)",
+  "waarom": "Lidl telt alleen met acties mee; op zondag 20 dec verdween de pagina uit de sitemap en gaf 302",
+  "resultaat": "zondag 20 dec nagebouwd: pagina aanwezig met de 28 acties vanaf maandag"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Aanbiedingenpagina's: eerste 48 kaarten in de pagina, de rest in <template>, erbij bij scrollen (per 40) of kiezen van een categorie; aantal klopt weer na 'Alle categorieën' en heeft een punt",
+  "waarom": "Lighthouse /aanbiedingen/jumbo/ 92 en /aanbiedingen/ 93 door 530 kaarten (blokkeertijd 341/306 ms)",
+  "resultaat": "live 100 en 99 (blokkeertijd 63/76 ms); scrollen, filter en op de lijst zetten getest"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Startpagina: vraag 'Is er een app die automatisch de goedkoopste supermarkt kiest?' (ook FAQPage)",
+  "waarom": "Search Console: lange app-vragen op plek 4-6",
+  "resultaat": "live; home 100/100/100/100"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "bespaarvriend.nl",
+  "wat": "Kinderbijslag 2027: betaaldagen 4 jan, 1 apr, 1 jul, 4 okt (was 2 jan); 'ongeveer 8% hoger' weg. Kindgebonden budget 2027: extra afbouw 9,95% boven 61.917 gaat niet in. Ook /veranderingen-2027/, /toeslagen/, regelingencheck, llms.txt, vertaalde omschrijvingen; twee correcties op /werkwijze/",
+  "waarom": "Tweede Kamer: behandeling wetsvoorstel 36 923 ligt stil, minister wil intrekken (18 sep 2026); betaaldagen in drie bronnen gelijk (svb.nl zelf niet leesbaar). 'betaaldata kinderbijslag 2027' rankte op plek ~9",
+  "resultaat": "SVB maakt bedragen 2027 eind december bekend: dan rekenhulp en tabellen bijwerken; ook kindgebonden budget 2027"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "bespaarvriend.nl",
+  "wat": "AOW-bedragen, bijstandsnormen, vermogensgrens bijstand (8.265/16.530) en kostendelersnorm per 1 jan 2027; servicekosten: nieuwe regels 2027",
+  "waarom": "bedragen bekend sinds half december (SZW-overzicht, Rijksoverheid); pagina's zeiden nog 'eind december bekend'",
+  "resultaat": "kostendelersnorm zelf uitgerekend met de wettelijke verdeling (staat erbij)"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "bespaarvriend.nl",
+  "wat": "Vertalingen: 109 teksten per taal bijgewerkt (en/pl/tr/uk/ar), 8.988/8.988",
+  "waarom": "gewijzigde pagina's en nieuws 21 dec",
+  "resultaat": "0 afgekeurd, sitemap 1.147 gelijk, 15 pagina's op 390 px zonder scrollen/JS-fouten, JSON-LD geldig"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "stroomwekker.eu",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "27 pagina's, 31 vertoningen in 28 dagen, titels en vragen al gedaan",
+  "resultaat": "niets gepusht"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "alle",
+  "wat": "Poiesz- en Hoogvliet-acties",
+  "waarom": "Poiesz-site toont zelf geen aanbiedingen (sinds 20 dec, 'geldig van 21 t/m 20 december'); Hoogvliet blokkeert sinds ten minste 9 dec",
+  "resultaat": "ligt bij de winkels; pagina's zeggen dat eerlijk"
+ },
+ {
+  "datum": "2026-12-21",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties 100: boodschappenvergelijk.nl alle drie, bespaarvriend.nl /zorgverzekering-overstappen, stroomwekker.eu /gasprijs-vandaag en /stroomprijs-vandaag; 99: bespaarvriend.nl home en /huurtoeslag-2027, stroomwekker.eu home"
  }
 ]
