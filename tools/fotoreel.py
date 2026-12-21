@@ -17,7 +17,7 @@ import json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from reel import (W, H, FPS, BEAT, BAR, KOP, KOP6, TXT, TXT4, MERKEN, font, seg, clamp, ease_out, ease_inout,
+from reel import (W, H, FPS, MAX_DUUR, BEAT, BAR, KOP, KOP6, TXT, TXT4, MERKEN, font, seg, clamp, ease_out, ease_inout,
                   ease_back, ease_in, wrap, pop_laag, tekstlaag, is_nadruk, kick, Reel)
 
 
@@ -87,6 +87,8 @@ class FotoReel:
         s.m = MERKEN[merk]; s.data = data; s.items = data["items"]; s.sl = data.get("slot") or {}
         s.stijl = data.get("stijl", "film")
         s.T_HAAK = BAR + 4 * BEAT; s.T_ITEM = 10 * BEAT; s.T_SLOT = 8 * BEAT
+        while len(s.items) > 1 and s.T_HAAK + len(s.items) * s.T_ITEM + s.T_SLOT > MAX_DUUR:   # max 28 s (21 dec 2026)
+            s.items = s.items[:-1]; print(f"let op: beeld weggelaten om onder {MAX_DUUR:.0f} s te blijven", file=sys.stderr)
         s.duur = s.T_HAAK + len(s.items) * s.T_ITEM + s.T_SLOT
         s.bg = Reel({"items": [{"punt": "x"}]}, merk)                       # merkachtergrond (voor polaroid)
         s.donker_onder = verloop(0.10, 0.88, 0.35)

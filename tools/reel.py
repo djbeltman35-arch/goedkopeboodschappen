@@ -25,7 +25,8 @@ import json, math, os, random, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-BPM = 122; BEAT = 60 / BPM; BAR = 4 * BEAT          # zelfde tempo als audio/muziek.py; drop op BAR
+BPM = 122; BEAT = 60 / BPM; BAR = 4 * BEAT
+MAX_DUUR = 28.0   # seconden (Instagram: reels van 15-30 s doen het beter)          # zelfde tempo als audio/muziek.py; drop op BAR
 HIER = os.path.dirname(os.path.abspath(__file__))
 F = lambda n: os.path.join(HIER, "fonts", n)
 KOP = F("barlow-condensed-latin-700-normal.ttf")
@@ -127,6 +128,10 @@ class Reel:
         s.T_HAAK = s.T_OPEN
         s.T_ITEM = 10 * BEAT if s.punten else 6 * BEAT
         s.T_SLOT = 8 * BEAT
+        # Eriks keuze 21 dec 2026: reels van 15-30 s krijgen meer weergaven; nooit langer dan MAX_DUUR
+        while len(s.items) > 1 and s.T_HAAK + len(s.items) * s.T_ITEM + s.T_SLOT > MAX_DUUR:
+            s.items = s.items[1:] if s.met_was else s.items[:-1]   # bij deals valt de minste deal af
+            print(f"let op: item weggelaten om onder {MAX_DUUR:.0f} s te blijven", file=sys.stderr)
         s.duur = s.T_HAAK + len(s.items) * s.T_ITEM + s.T_SLOT
         s.scherm = None
         STIJLEN = ["telefoon", "kaarten", "groot"]
