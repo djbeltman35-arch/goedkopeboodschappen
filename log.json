@@ -2940,5 +2940,21 @@
   "stijl": "foto",
   "tekst": "Wat betekent dat voor jou?",
   "video": "bespaarvriend-2027-01-04-1000v-fr.mp4"
+ },
+ {
+  "beelden": [
+   "media/mx8830.mp4",
+   "media/p29718953.jpg",
+   "media/p29548648.jpg",
+   "media/v6210387.mp4"
+  ],
+  "datum": "2026-12-21",
+  "merk": "boodschappenvergelijk",
+  "onderwerp": "vandaag.json avond",
+  "pagina": "/",
+  "slot": "16:00 avond (alleen YT)",
+  "stijl": "film",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "video": "boodschappenvergelijk-2026-12-21-avond-fr.mp4"
  }
 ]
