@@ -30,6 +30,7 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 300
       - name: Deploy als er sinds de vorige deploy iets is veranderd
+        id: deploy
         run: |
           if [ "${{ github.event_name }}" != "workflow_run" ] && [ "$(TZ=Europe/Amsterdam date +%H)" -lt 7 ] \
              && ! git log --since="20 hours ago" --format=%s | grep -q "^Prijzen bijgewerkt $(date -u +%F)"; then
@@ -46,5 +47,13 @@ jobs:
           git config user.name "deploy-bot"
           git config user.email "deploy-bot@users.noreply.github.com"
           git commit --allow-empty -m "Nachtelijke deploy $(TZ=Europe/Amsterdam date +%F) [deploy]"
-          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 10; done
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && { echo "gedaan=1" >> "$GITHUB_OUTPUT"; exit 0; }; sleep 10; done
           exit 1
+      - name: Pagina's melden bij Bing (IndexNow)
+        # Pas na de deploy (Netlify bouwt ongeveer 5 minuten): stond eerst in ophalen.yml, dan zag Bing nog de oude pagina's.
+        # Alleen op ma/wo/vr; ongewijzigde pagina's elke dag melden ziet Bing als ruis.
+        if: steps.deploy.outputs.gedaan == '1'
+        run: |
+          case "$(TZ=Europe/Amsterdam date +%u)" in 1|3|5) ;; *) echo "Vandaag niet melden"; exit 0 ;; esac
+          sleep 480
+          python3 scripts/indexnow.py || echo "IndexNow mislukt"

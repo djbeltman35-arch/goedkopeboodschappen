@@ -2,8 +2,10 @@ name: Prijzen ophalen
 
 # Elke ochtend Aldi-assortiment en aanbiedingen ophalen en in data/ zetten.
 # De site leest data/*.json rechtstreeks van raw.githubusercontent.com.
-# Netlify-credits: alleen de commits van woensdag en vrijdag starten een build (maandag bouwt de weekmenu-workflow al;
-# vrijdag staan o.a. de Lidl-folder van volgende week en de weekendacties erin);
+# Netlify-credits: alleen de commits van maandag, woensdag en vrijdag starten een build (maandag beginnen de nieuwe
+# actieweken van AH, Jumbo, Aldi en Lidl en de nieuwe weekmenu's; vrijdag staan o.a. de Lidl-folder van volgende week en de weekendacties erin);
+# De weekmenu's zetten we op maandag hier meteen aan: de aparte workflow start bij GitHub vaak pas 's middags of 's avonds,
+# waardoor op maandag de hele dag de aanbiedingen van vorige week op de aanbiedingenpagina's stonden (21 dec 2026).
 # de andere dagen "[skip netlify]" - de app toont nieuwe prijzen toch, want die komen live van GitHub.
 on:
   # Geen GitHub-schedule meer: die startte sinds 17 nov 2026 uren te laat (tot 17 uur).
@@ -11,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       automatisch:
-        description: "ja = ochtendstart door de planner (gedraagt zich als de oude schedule: alleen wo/vr een Netlify-build)"
+        description: "ja = ochtendstart door de planner (gedraagt zich als de oude schedule: alleen ma/wo/vr een Netlify-build)"
         default: "nee"
 
 permissions:
@@ -52,23 +54,16 @@ jobs:
           [ -f /tmp/supermarkets.json ] && python3 scripts/kerstmandje.py bijwerken /tmp/supermarkets.json || echo "kerstmandje mislukt"
       - name: Actiegeschiedenis (hoe vaak in de aanbieding)
         run: python3 scripts/actiehistorie.py bijwerken || echo "actiegeschiedenis mislukt"
-      - name: Dag van de week
-        id: dag
-        run: echo "dag=$(TZ=Europe/Amsterdam date +%u)" >> "$GITHUB_OUTPUT"
       - name: Opslaan
         run: |
           git config user.name "prijzen-bot"
           git config user.email "prijzen-bot@users.noreply.github.com"
           SKIP=" [skip netlify]"
           DAG=$(TZ=Europe/Amsterdam date +%u)
-          if [ "$DAG" = "3" ] || [ "$DAG" = "5" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.automatisch }}" != "ja" ]; }; then SKIP=""; fi
+          [ "$DAG" = "1" ] && TZ=Europe/Amsterdam date +%G-W%V > data/weekmenu.txt
+          if [ "$DAG" = "1" ] || [ "$DAG" = "3" ] || [ "$DAG" = "5" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.automatisch }}" != "ja" ]; }; then SKIP=""; fi
           git add data
           git diff --cached --quiet || git commit -m "Prijzen bijgewerkt $(date -u +%F)$SKIP"
           git pull --rebase -X theirs origin main
           git push
-      - name: Pagina's melden bij Bing (IndexNow)
-        # alleen op dagen dat de site opnieuw gebouwd wordt; ongewijzigde pagina's elke dag melden ziet Bing als ruis
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.automatisch != 'ja') || contains(fromJSON('["3","5"]'), steps.dag.outputs.dag) }}
-        run: |
-          sleep 240
-          python3 scripts/indexnow.py || echo "IndexNow mislukt"
+      # Melden bij Bing (IndexNow) gebeurt in nachtdeploy.yml: die deployt pas als deze workflow klaar is.

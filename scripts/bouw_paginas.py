@@ -734,7 +734,11 @@ AANB_DELEN = max(1, -(-len(_ao) // 1500))
 for k in range(AANB_DELEN):
     json.dump({"offers": _ao[k * 1500:(k + 1) * 1500]}, open(os.path.join(OUT, "data", f"aanbiedingen-{k}.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 print(_n, "van", len(_od.get("offers", [])), "aanbiedingen in een subcategorie ingedeeld")
-OFFJS = '''<script>document.addEventListener("change",e=>{const s=e.target.closest("[data-fcsel]");if(!s)return;const v=s.value;let n=0;document.querySelectorAll("#grid>li").forEach(li=>{const h=!!v&&(v==="zeld"?li.dataset.z!=="1":li.dataset.c!==v);li.hidden=h;if(!h)n++});document.getElementById("cnt").textContent=n});document.addEventListener("click",e=>{const b=e.target.closest("[data-fc]");if(!b)return;const v=b.dataset.fc;document.querySelectorAll("[data-fc]").forEach(x=>x.setAttribute("aria-pressed",x===b));let n=0;document.querySelectorAll("#grid>li").forEach(li=>{const h=!!v&&(v==="zeld"?li.dataset.z!=="1":li.dataset.c!==v);li.hidden=h;if(!h)n++});document.getElementById("cnt").textContent=n});</script>'''
+# De eerste OFF_EERST kaarten staan direct in de pagina, de rest in <template id="meer">: die komt erbij in stukjes van 40 zodra je
+# naar beneden scrolt, of in één keer als je een categorie kiest. 500+ kaarten tegelijk opmaken blokkeerde de telefoon (Lighthouse:
+# /aanbiedingen/ en /aanbiedingen/jumbo/ 92-93, vrijwel alles 'Style & Layout').
+OFF_EERST = 48
+OFFJS = '''<script>(()=>{const g=document.getElementById("grid"),c=document.getElementById("cnt"),m=document.getElementById("meer"),T=c?c.textContent:"";let o=null;const er=n=>{if(!m)return;const f=document.createDocumentFragment();while(n-->0&&m.content.firstElementChild)f.append(m.content.firstElementChild);g.append(f);window.mark&&mark();if(!m.content.firstElementChild&&o){o.disconnect();o=null}};if(m){const s=document.createElement("div");s.style.height="1px";m.before(s);if("IntersectionObserver" in window){o=new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){er(40);if(o){o.unobserve(s);o.observe(s)}}},{rootMargin:"1500px"});o.observe(s)}else er(1e4)}document.addEventListener("change",e=>{const s=e.target.closest("[data-fcsel]");if(!s||!g)return;const v=s.value;if(v)er(1e4);let n=0;g.querySelectorAll(":scope>li").forEach(l=>{const h=!!v&&(v==="zeld"?l.dataset.z!=="1":l.dataset.c!==v);l.hidden=h;if(!h)n++});if(c)c.textContent=v?n:T})})()</script>'''
 per_winkel = {}
 for o in OFFERS: per_winkel.setdefault(o["s"], []).append(o)
 per_winkel.setdefault("nettorama", [])  # pagina bestaat altijd (homepage linkt ernaar), ook in een week zonder uitgelezen folder
@@ -802,7 +806,7 @@ def offers_page(cur, lst):
             title = f"Nettorama folder deze week (week {_wk}): alle " + (f"{nlg(len(nu_))} " if nu_ else "") + "aanbiedingen"
             desc = (f"De Nettorama folder van week {_wk} als lijst: {nlg(len(nu_))} aanbiedingen" + (f", zoals {beste['n']} voor {eur(beste['p'])}" if beste else "") + ". Met prijs per kilo en vergeleken met andere supermarkten. Elke week vernieuwd.")
             h1 = f"Nettorama folder en aanbiedingen deze week (week {_wk})"
-        lead = (f"<span id=\"cnt\">{len(nu_)}</span> acties van {esc(nm)}, de grootste korting eerst." + (f" Plus {nlg(len(straks))} acties die binnenkort beginnen." if straks else "")
+        lead = (f"<span id=\"cnt\">{nlg(len(nu_))}</span> acties van {esc(nm)}, de grootste korting eerst." + (f" Plus {nlg(len(straks))} acties die binnenkort beginnen." if straks else "")
                 + (f" Wij vergelijken elke actie met de andere supermarkten: <b>{n_top}</b> {'is' if n_top == 1 else 'zijn'} de laagste prijs per kilo van allemaal" + (f", bij {n_let} is een vergelijkbaar product zonder actie al goedkoper" if n_let else "") + "." if n_top or n_let else ""))
         if not nu_ and cur != "nettorama":
             lead = f"De acties van {esc(nm)} staan hier normaal elke dag bijgewerkt, met de grootste korting eerst en per actie of het elders goedkoper is." + (f" Wel al bekend: {nlg(len(straks))} acties die binnenkort beginnen." if straks else "")
@@ -811,7 +815,7 @@ def offers_page(cur, lst):
         title = f"Supermarkt aanbiedingen week {datetime.date.fromisoformat(VANDAAG).isocalendar()[1]}: {nlg(len(nu_))} acties bij {len(_met)} winkels"
         desc = f"De aanbiedingen van {', '.join(NAMEN[s] for s in _met[:-1])} en {NAMEN[_met[-1]]} op één plek, de grootste korting eerst. Prijzen van {DATUM}." if len(_met) > 1 else "Supermarktaanbiedingen van deze week."
         h1 = "Alle supermarktaanbiedingen van deze week"
-        lead = f"<span id=\"cnt\">{len(nu_)}</span> acties van {len(_met)} supermarkten. Eerst de beste aanbiedingen, daarna alles met de grootste korting bovenaan."
+        lead = f"<span id=\"cnt\">{nlg(len(nu_))}</span> acties van {len(_met)} supermarkten. Eerst de beste aanbiedingen, daarna alles met de grootste korting bovenaan."
     cnt = {}
     for o in nu_: cnt[o.get("c") or "Overig"] = cnt.get(o.get("c") or "Overig", 0) + 1
     # De aanbiedingen zijn ingedeeld in de hoofdgroepen (groepen.json), niet in de subcategorieën.
@@ -860,7 +864,7 @@ def offers_page(cur, lst):
     if _uitleg: beste_html = ""
     # Alle winkels: eerst de supermarkten (2 kolommen), één tik en je ziet direct hun aanbiedingen.
     kies = (f'<p class="anderwinkel"><a href="/aanbiedingen/">‹ Andere supermarkt</a></p>' + sel) if cur else ('<h2>Kies je supermarkt</h2>' + chips_o(cur) + sel)
-    body = (kies + beste_html + f'<ul class="offers" id="grid">{"".join(offer_card(o) for o in toon)}</ul>' + _uitleg +
+    body = (kies + beste_html + f'<ul class="offers" id="grid">{"".join(offer_card(o) for o in toon[:OFF_EERST])}</ul>' + (f'<template id="meer">{"".join(offer_card(o) for o in toon[OFF_EERST:])}</template>' if len(toon) > OFF_EERST else "") + _uitleg +
             (f'<h2>Binnenkort in de aanbieding</h2><ul class="offers">{"".join(offer_card(o) for o in straks[:120])}</ul>' if straks else "") +
             '<a class="cta" href="/?v=aanbiedingen">Zoek en filter in alle aanbiedingen</a>'
             '<p class="tiplink"><a href="/nieuwsbrief/">📬 Elke ochtend de beste aanbiedingen in je mail</a></p>'
@@ -916,9 +920,13 @@ def offers_page(cur, lst):
         if cur in FOLDER_LINK: body += f'<p class="note">De folder zelf bekijken: <a href="{FOLDER_LINK[cur]}" rel="nofollow noopener" target="_blank">folders op de site van {esc(nmw)}</a>.</p>'
         body += f'<p><a class="cta" href="/aanbiedingen/{cur}/volgende-week/">{esc(nmw)} aanbiedingen volgende week bekijken</a></p>'
     if cur:
-        vpath = f"/aanbiedingen/{cur}/volgende-week/"; vwk = datetime.date.fromisoformat(VANDAAG).isocalendar()[1] % 52 + 1
+        vpath = f"/aanbiedingen/{cur}/volgende-week/"; vwk = (datetime.date.fromisoformat(VANDAAG) + datetime.timedelta(days=7)).isocalendar()[1]  # niet "% 52 + 1": 2026 heeft 53 weken, op 21 dec stond er dan "week 1"
         vbeg = min(o["v"] for o in straks) if straks else None
         _vnaam = "AH Bonus" if cur == "ah" else f"{NAMEN[cur]} folder"
+        # Week van de bekende acties zelf (een actieweek die op zondag begint, hoort bij de week erna). Beginnen ze deze week al
+        # (DekaMarkt, Dirk: halverwege de week), dan geen weeknummer: "week 53" klopte dan niet.
+        _vw = (datetime.date.fromisoformat(vbeg) + datetime.timedelta(days=1)).isocalendar()[1] if vbeg else vwk
+        _vweek = f"Week {vwk}: " if _vw == vwk else ""
         vch, vcld = crumbs(("Aanbiedingen", "/aanbiedingen/"), (NAMEN[cur], path), ("Volgende week", None))
         if straks:
             vtitle = f"{_vnaam} volgende week: {nlg(len(straks))} aanbiedingen vanaf {kortdag(vbeg)}"
@@ -962,7 +970,7 @@ def offers_page(cur, lst):
                    + (f" Tot dan de {nlg(len(nu_))} acties van deze week, met einddatum." if nu_ else ""))
             if len(_vd) > 160: _vd = _vd.replace(", met einddatum.", ".")
             if len(_vd) <= 160: vdesc = _vd
-        schrijf(vpath, page(vpath, vtitle, vdesc, vch + f"<h1>{esc(_vnaam)} volgende week</h1><p class=\"lead\">" + (f"Week {vwk}: {nlg(len(straks))} acties die vanaf {kortdag(vbeg)} beginnen, de grootste korting eerst." if straks else f"Week {vwk}: de nieuwe acties verschijnen hier zodra {esc(NAMEN[cur])} ze bekendmaakt.") + "</p>" + deel_html(f"{NAMEN[cur]} aanbiedingen volgende week", vpath), vbody, [vcld, faq_ld(vfaq)], actief="/aanbiedingen/"))
+        schrijf(vpath, page(vpath, vtitle, vdesc, vch + f"<h1>{esc(_vnaam)} volgende week</h1><p class=\"lead\">" + (f"{_vweek}{nlg(len(straks))} acties die vanaf {kortdag(vbeg)} beginnen, de grootste korting eerst." if straks else f"Week {vwk}: de nieuwe acties verschijnen hier zodra {esc(NAMEN[cur])} ze bekendmaakt.") + "</p>" + deel_html(f"{NAMEN[cur]} aanbiedingen volgende week", vpath), vbody, [vcld, faq_ld(vfaq)], actief="/aanbiedingen/"))
         made.append((vpath, "0.7"))
     body += '<h2>Aanbiedingen per product</h2><ul class="links">' + "".join(f'<li><a href="/aanbieding/{s_}/">{n_} aanbieding</a></li>' for s_, n_ in AP_LINKS) + "</ul>" + '<h2>Populaire merken in de aanbieding</h2><ul class="links">' + "".join(f'<li><a href="/aanbieding/{s_}/">{esc(n_)} aanbieding</a></li>' for s_, n_ in AP_MERKEN) + "</ul>" + '<h2>Feestdagen</h2><ul class="links"><li><a href="/sinterklaas/">🎁 Sinterklaas: pepernoten en chocoladeletters</a></li><li><a href="/kerst/">🎄 Kerst: gourmet, wild en bubbels</a></li><li><a href="/oud-en-nieuw/">🎆 Oud en nieuw: oliebollen en champagne</a></li></ul>'
     # Links: van wanneer tot wanneer de acties gelden (afgeleid uit de meest voorkomende einddatum); rechts: delen.
@@ -1328,6 +1336,32 @@ for si, s in enumerate(stores):
     body += f'<p class="note">{s["count"]:,} producten van {esc(nm_)} in de vergelijking. Bijgewerkt op {DATUM}.</p>'.replace(",", ".")
     schrijf(path, page(path, title, desc, head, body, [cld, faq_ld(sfaq)], actief="/goedkoopste-supermarkt/"))
     made.append((path, "0.6"))
+
+# Lidl telt alleen mee met de lopende acties (eigen_prijzen.py). Op zondag zijn die afgelopen en beginnen de nieuwe pas maandag:
+# dan stond Lidl niet in de prijsdata, verdween /supermarkt/lidl/ uit de sitemap en stuurde Netlify het adres door (elke zondag).
+# Zo'n pagina blijft nu staan, met wat er wel bekend is.
+for sid in [w_ for w_ in ("lidl",) if w_ in winkels_o]:  # alleen Lidl; Nettorama heeft bewust geen supermarktpagina (alleen een folder)
+    path = f"/supermarkt/{sid}/"
+    if any(p_ == path for p_, _ in made): continue
+    nm_ = NAMEN[sid]
+    straks = sorted([o for o in OFFERS if o["s"] == sid and o.get("v") and o["v"] > VANDAAG], key=lambda o: -o["pct"])
+    kern = f"Van {nm_} staan vandaag geen lopende boodschappenprijzen in de vergelijking."
+    if straks:
+        _dag = min(o["v"] for o in straks); _n1 = sum(1 for o in straks if o["v"] == _dag)
+        kern += f" Vanaf {kortdag(_dag)} {'begint' if _n1 == 1 else 'beginnen'} {nlg(_n1)} nieuwe {'aanbieding' if _n1 == 1 else 'aanbiedingen'}; dan vergelijken we die weer met de andere supermarkten."
+    else: kern += f" Zodra {nm_} nieuwe prijzen online zet, vergelijken we die weer met de andere supermarkten."
+    title = f"Is {nm_} goedkoop? Prijzen en aanbiedingen vergeleken ({MAAND})"
+    desc = (f"Vanaf {kortdag(_dag)} {nlg(_n1)} nieuwe {nm_}-aanbieding{'' if _n1 == 1 else 'en'}, hier nu al te bekijken. " if straks else "") + f"Wij vergelijken de aanbiedingen van {nm_} met de prijzen van de andere supermarkten."
+    ch, cld = crumbs(("Goedkoopste supermarkt", "/goedkoopste-supermarkt/"), (nm_, None))
+    body = ""
+    if straks: body += f'<h2>Binnenkort in de aanbieding</h2><ul class="offers">{"".join(offer_card(o) for o in straks[:24])}</ul>'
+    body += (f'<ul class="links"><li><a href="/aanbiedingen/{sid}/">{esc(nm_)} aanbiedingen</a></li><li><a href="/aanbiedingen/{sid}/volgende-week/">{esc(nm_)} volgende week</a></li>'
+             '<li><a href="/goedkoopste-supermarkt/">Goedkoopste supermarkt</a></li></ul>')
+    sfaq = [(f"Is {nm_} goedkoop?", kern)]
+    body += faq_html(sfaq) + f'<p class="note">Bijgewerkt op {DATUM}.</p>'
+    schrijf(path, page(path, title, desc, ch + f"<h1>Is {esc(nm_)} goedkoop?</h1><p class=\"lead\">{esc(kern)}</p>", body, [cld, faq_ld(sfaq)], actief="/goedkoopste-supermarkt/"))
+    made.append((path, "0.6"))
+    print("supermarktpagina zonder lopende prijzen:", sid)
 
 # ---------- Supermarkt van de week: elke week een andere supermarkt uitgelicht, op vaste volgorde (geen voorkeur, niemand betaalt) ----------
 if SVW:
@@ -1719,6 +1753,8 @@ faq = [("Welke supermarkt is het goedkoopst?", f"In {MAAND} is {nm(PAK[0]['si'])
        # Zoekvragen als "supermarkt prijzen vergelijken" en "prijsvergelijking supermarkten" (startpagina nu op plek 50-80): leg in die woorden uit hoe het werkt.
        ("Hoe vergelijk je supermarktprijzen?", f"Zoek een product op of zet je boodschappenlijst erin. Je ziet dan per supermarkt het voordeligste vergelijkbare product, met de prijs per kilo, liter of stuk, en het totaal van je hele lijst per supermarkt. Zo vergelijk je de prijzen van {AANTAL} supermarkten in één keer, inclusief de aanbiedingen van deze week."),
        ("Welke supermarkten kun je vergelijken?", "Op dit moment: " + ", ".join(NAMEN[s] + ("" if s in ACTIEF and s != "lidl" else " (vooral aanbiedingen)" if s == "lidl" else " (alleen aanbiedingen)") for s in sorted(set(ACTIEF) | {o["s"] for o in NU_GELDIG if o.get("s") in NAMEN}, key=lambda s: NAMEN[s].lower()) if s in NAMEN) + "."),
+       # Search Console (dec 2026): lange vragen als "bestaat er een app die automatisch de goedkoopste supermarkt kiest" en "beste app om je boodschappenbudget te verlagen" (plek 4-6).
+       ("Is er een app die automatisch de goedkoopste supermarkt kiest?", "Ja, dat doet Boodschappenvergelijk. Zet je boodschappen op je lijst en je ziet het totaal van die lijst per supermarkt, met de goedkoopste bovenaan. Zo kun je alles bij één winkel halen, zonder langs meerdere supermarkten te rijden. Het werkt in de browser van je telefoon of computer en je kunt het als app op je beginscherm zetten."),
        ("Is Boodschappenvergelijk gratis?", "Ja. Er is geen account nodig en er staat geen reclame op. Supermarkten betalen niet voor een plek."),
        ("Waarom staan Nettorama, Picnic en Crisp er niet bij?", "Nettorama heeft geen webwinkel; daarvan tonen we alleen de aanbiedingen uit de weekfolder, met het label 'Folderaanbieding'. Picnic en Crisp tonen hun prijzen alleen in hun eigen app, na inloggen. Zonder openbare prijzen kunnen we niet eerlijk vergelijken. Wel vergelijken we hun bezorgkosten en prijsniveau op de pagina 'Online boodschappen vergelijken'. Van Lidl tonen we alleen de aanbiedingen van deze week, met het label 'aanbieding'. Lidl zet de gewone prijzen van de meeste boodschappen niet online."),
        ("Hoe actueel zijn de prijzen?", "De prijzen en aanbiedingen worden elke dag automatisch opgehaald van de webshops van de supermarkten. De prijs aan de kassa is leidend."),

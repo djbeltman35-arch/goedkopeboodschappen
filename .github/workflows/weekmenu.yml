@@ -1,5 +1,6 @@
 name: Nieuwe weekmenu's (maandag 07:00)
-# Elke maandag om 07:00 (Nederlandse tijd) een nieuwe build, zodat de nieuwe weekmenu's online komen.
+# Reserve: normaal zet 'Prijzen ophalen' de nieuwe week op maandagochtend al aan (met een build). Is dat mislukt, dan doet deze workflow het;
+# de eerstvolgende deploy (nachtdeploy.yml) zet het live en meldt het bij Bing.
 # GitHub rekent in UTC: 05:01 UTC is 07:01 in de zomer, 06:01 UTC is 07:01 in de winter. Het script kijkt zelf of het al 07:00 is.
 on:
   schedule:
@@ -25,9 +26,3 @@ jobs:
           echo "$WEEK" > data/weekmenu.txt
           git config user.name "weekmenu-bot"; git config user.email "weekmenu-bot@users.noreply.github.com"
           git add data/weekmenu.txt && git commit -m "Nieuwe weekmenu's $WEEK" && git pull --rebase -X theirs origin main && git push
-          echo "nieuw=1" >> "$GITHUB_OUTPUT"
-      - name: Pagina's melden bij Bing (IndexNow)
-        if: steps.week.outputs.nieuw == '1'
-        run: |
-          sleep 300
-          python3 scripts/indexnow.py || echo "IndexNow mislukt"
