@@ -2956,5 +2956,101 @@
   "stijl": "film",
   "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
   "video": "boodschappenvergelijk-2026-12-21-avond-fr.mp4"
+ },
+ {
+  "beelden": [
+   "media/mx8875.mp4",
+   "media/v8799885.mp4",
+   "media/p4262004.jpg",
+   "media/p8774416.jpg"
+  ],
+  "datum": "2026-12-21",
+  "merk": "boodschappenvergelijk",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "pagina": "/aanbiedingen/",
+  "slot": "18:00 aanbiedingen",
+  "stijl": "foto",
+  "tekst": "Nieuwe week, nieuwe aanbiedingen 💰",
+  "video": "boodschappenvergelijk-2026-12-21-aanbiedingen-fr.mp4"
+ },
+ {
+  "beelden": [
+   "media/v8064833.mp4",
+   "media/v7456506.mp4",
+   "media/mx5890.mp4",
+   "media/v4334323.mp4"
+  ],
+  "datum": "2026-12-22",
+  "merk": "boodschappenvergelijk",
+  "onderwerp": "/dieet/ (dieet en leefstijl)",
+  "pagina": "/dieet/",
+  "slot": "10:00 tip",
+  "stijl": "polaroid",
+  "tekst": "Glutenvrij, vegan of halal eten? 🥗",
+  "video": "boodschappenvergelijk-2026-12-22-tip-fr.mp4"
+ },
+ {
+  "beelden": [
+   "media/v6540258.mp4",
+   "media/v7055539.mp4",
+   "media/p4959926.jpg",
+   "media/mx42130.mp4"
+  ],
+  "datum": "2026-12-23",
+  "merk": "bespaarvriend",
+  "onderwerp": "/nieuws/rood-staan-lenen-maximale-rente-13-procent-2027/",
+  "pagina": "/nieuws/rood-staan-lenen-maximale-rente-13-procent-2027/",
+  "slot": "16:00",
+  "stijl": "film",
+  "tekst": "Sta je weleens rood? 💳",
+  "video": "bespaarvriend-2026-12-23-1600-fr.mp4"
+ },
+ {
+  "beelden": [
+   "media/p15558298.jpg",
+   "media/p11104347.jpg",
+   "media/p12788370.jpg",
+   "media/mx8875.mp4"
+  ],
+  "datum": "2026-12-23",
+  "merk": "bespaarvriend",
+  "onderwerp": "/nieuws/aow-januari-2027-nieuwe-bedragen/",
+  "pagina": "/nieuws/aow-januari-2027-nieuwe-bedragen/",
+  "slot": "12:00 FB + 18:00",
+  "stijl": "polaroid",
+  "tekst": "AOW gaat op 1 januari omhoog 👵",
+  "video": "bespaarvriend-2026-12-23-1800-fr.mp4"
+ },
+ {
+  "beelden": [
+   "media/p4386143.jpg",
+   "media/p8774416.jpg",
+   "media/v10756221.mp4",
+   "media/p12969361.jpg"
+  ],
+  "datum": "2026-12-23",
+  "merk": "stroomwekker",
+  "onderwerp": "/gids/wasmachine-slim-aansturen/",
+  "pagina": "/gids/wasmachine-slim-aansturen/",
+  "slot": "10:00",
+  "stijl": "polaroid",
+  "tekst": "Wassen als stroom goedkoop is? 🧺",
+  "video": "stroomwekker-2026-12-23-1000-fr.mp4"
+ },
+ {
+  "beelden": [
+   "media/v15501200.mp4",
+   "media/v7055539.mp4",
+   "media/p7976722.jpg",
+   "media/v12554522.mp4"
+  ],
+  "datum": "2026-12-23",
+  "merk": "stroomwekker",
+  "onderwerp": "/gids/home-assistant-homey-koppelen/",
+  "pagina": "/gids/home-assistant-homey-koppelen/",
+  "slot": "12:00 FB + 18:00 IG",
+  "stijl": "film",
+  "tekst": "Home Assistant of Homey in huis? 🏠",
+  "video": "stroomwekker-2026-12-23-1800-fr.mp4"
  }
 ]
