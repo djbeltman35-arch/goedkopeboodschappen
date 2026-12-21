@@ -215,10 +215,13 @@ def addbtn(p, term):
 def offerbtn(o):
     d_ = {k: o.get(k) for k in ("s", "n", "sz", "p", "u", "t")}
     return f"<button type=\"button\" class=\"add\" data-o='{ajs(d_)}'>+ Op mijn lijst</button>"
+def bij_stuks(o, los=None):
+    n = stuks_nodig(o)
+    return f'<span class="bijst">per stuk bij {n}' + (f"<br>los {eur(los)}" if los and los > o["p"] + .004 else "") + "</span>" if n else ""
 def offer_card(o):
     lbl = f'<span class="pill">{esc(o["lbl"])}</span>' if o.get("lbl") else ""
     soon = f'<span class="soon">vanaf {kortdag(o["v"])}</span>' if o.get("v") and o["v"] > VANDAAG else ""
-    was = f'<span class="was">{eur(o["was"])}</span>' if o.get("was") else ""
+    was = bij_stuks(o, o.get("was")) or (f'<span class="was">{eur(o["was"])}</span>' if o.get("was") else "")
     pp = f'<span class="unit">{esc(per(o.get("pp"), o.get("eh")))}</span>' if o.get("pp") else ""
     t = f'<span class="till">t/m {kortdag(o["t"])}</span>' if o.get("t") else ""
     return (f'<li class="offer" data-c="{esc(o.get("c") or "Overig")}"{" data-z=1" if o.get("fh") and o["fh"][1] == 0 else ""}><span class="top2"><span class="shop">{esc(KORT.get(o["s"], NAMEN[o["s"]]))}</span>{lbl}{soon}</span>'
@@ -395,7 +398,7 @@ for t, rows in PICKED.items():
         unit = "" if not vergelijkbaar(t, p) else (per(*toon_unit(p)) or "inhoud onbekend")
         trs += (f'<tr{" class=win" if i == 0 else ""}><td><span class="shop">{esc(NAMEN.get(stores[si]["id"], stores[si]["name"]))}</span>{" <b class=sub style=display:inline;color:var(--green-dark)>Goedkoopst</b>" if i == 0 else ""}{" <span class=pill>" + esc(o["lbl"] or "aanbieding") + "</span>" if o else ""}<br>'
                 f'<a href="{esc(plink(p))}" rel="nofollow noopener" target="_blank" data-out="{stores[si]["id"]}"><b>{esc(p[1])}</b></a><span class="sub">{esc(p[4] or "")}</span>{labels(p[1], kcal_txt(t), t)}{fout_knop(t, si, p)}{addbtn(p, t)}</td>'
-                f'<td class="p">{tag(eff(p), "deal" if o else "")}{"<br><span class=was>" + eur(p[3]) + "</span>" if o else ""}<br><span class="unit">{esc(unit)}</span></td></tr>')
+                f'<td class="p">{tag(eff(p), "deal" if o else "")}{(bij_stuks(o, p[3]) or "<br><span class=was>" + eur(p[3]) + "</span>") if o else ""}<br><span class="unit">{esc(unit)}</span></td></tr>')
     acties = term_offers(t)
     actie_html = (f'<h2>{esc(name)} in de aanbieding</h2><ul class="offers">' + "".join(offer_card(o) for o in acties) + "</ul>") if acties else ""
     faq = [(f"Waar is {t} het goedkoopst?", f"{name} is nu het goedkoopst bij {win}: {p0[1]} kost {eur(eff(p0))}" + (f", dat is {per(u0, e0)}" if u0 else "") + "."),

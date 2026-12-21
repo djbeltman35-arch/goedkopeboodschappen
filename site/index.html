@@ -345,6 +345,14 @@ function pkey(p){
 const nu=o=>(!o.v||o.v<=today)&&(!o.t||o.t>=today);
 function offerOf(p){if(p.o===undefined){const k=pkey(p);const o=k?S.okey.get(sid(p[0])+"|"+k):null;p.o=o&&o.p<p[3]-.004?o:null}return p.o&&nu(p.o)?p.o:null}
 const eff=p=>offerOf(p)?.p??p[3];
+// Actieprijs die pas geldt bij meer stuks ("4 voor 5,99", "1+1 gratis"): hoeveel moet je er kopen? 0 = geldt ook los. Zelfde regel als stuks_nodig in scripts/vergelijk.py.
+function stuksNodig(o){const l=String(o?.lbl||"").toLowerCase();let m,n=0;
+  if(m=/(\d+)\s*\+\s*(\d+)\s*gratis/.exec(l)){n=+m[1]+ +m[2];if(new RegExp("\\b"+n+"\\s*(x|-?pack|stuks)","i").test(o.n+" "+(o.sz||"")))n=0}
+  else if(/2e\s+halve\s+prijs/.test(l))n=2;
+  else if(m=/(\d+)\s+(?:([a-z]+)\s+){0,2}voor\s+€?\s*(\d+(?:[.,]\d+)?)/.exec(l)){if(!/^(gram|gr|g|kilo|kg|liter|l|ml)$/.test(m[2]||"")&&Math.abs(parseFloat(m[3].replace(",","."))/m[1]-o.p)<.02)n=+m[1]}
+  else if(m=/\bbij (\d+) (?:stuks|kratten)/.exec(l))n=+m[1];
+  return n>1&&n<=12?n:0}
+const bijStuks=(o,los)=>{const n=stuksNodig(o);return n?`<span class="bijst">per stuk bij ${n}${los>o.p+.004?`<br>los ${eur(los)}`:""}</span>`:""};
 const effUnit=p=>p[5]!=null?p[5]*eff(p)/p[3]:null;
 // Bij drankverpakkingen (blikjes, kratten) vergelijken we altijd per liter.
 const vglUnit=p=>p.lit?eff(p)/p.lit:effUnit(p);
@@ -569,7 +577,7 @@ function rowHtml(p,i,term){
   const added=S.list.some(x=>x.link===link(p));
   return `<li class="row${i===0?" win":""}"><div><div class="who"><span class="shop">${esc(sname(p[0]))}</span>${o?`<span class="pill">${esc(o.lbl||"Aanbieding")}</span>`:""}${i===0?'<span class="win-label">Goedkoopst</span>':""}${isMijn(p[0])?'<span class="mijnlbl">⭐ Jouw winkel</span>':""}${i>=0?laag(p,term):""}</div>
   <a class="nm" href="${esc(link(p))}" target="_blank" rel="noopener" data-out="${esc(sid(p[0]))}">${esc(p[1])}</a> <span class="sz">${esc(sizeTxt(p))}</span>${(k=>k?`<span class="kc">${esc(k)}</span>`:"")(kcalVoor(term,p[1]))}${labels(p[1],kcalVoor(term,p[1]),term)}${i>=0?foutKnop(p,term):""}</div>
-  <div class="pr">${tag(price,o?"deal":"")}${o?`<span class="was">${eur(p[3])}</span>`:""}<span class="unit">${p.bad?"":u!=null?esc(unitTxt(u,p[6])):'<span class="onb">inhoud onbekend</span>'}</span></div>
+  <div class="pr">${tag(price,o?"deal":"")}${o?bijStuks(o,p[3])||`<span class="was">${eur(p[3])}</span>`:""}<span class="unit">${p.bad?"":u!=null?esc(unitTxt(u,p[6])):'<span class="onb">inhoud onbekend</span>'}</span></div>
   ${added?'<button type="button" class="plus done" disabled aria-label="Staat op je lijst">✓</button>':`<button type="button" class="plus" data-add="${p.i}" data-term="${esc(term)}" aria-label="${esc(p[1])} op mijn lijst">+</button>`}</li>`;
 }
 /* Zoeken dat fouten vergeeft: synoniemen, enkelvoud/meervoud en tikfouten. */
@@ -810,7 +818,7 @@ function mijnRij(b,v){if(!S.mijn||isMijn(b[0]))return S.mijn&&isMijn(b[0])?'<spa
   return d>=.05?`<span class="mijnrij">⭐ Bij ${esc(mijnNaam())} ${eur(eff(pm))}: daar betaal je ${eur(d)} meer</span>`:`<span class="mijnrij">⭐ Bij ${esc(mijnNaam())} ${eur(eff(pm))}: bijna even goedkoop</span>`}
 // A-merk naast huismerk: twee kolommen, zodat het verschil meteen duidelijk is en je er één op je lijst zet.
 function duoKol(p,lbl,t){const o=offerOf(p),u=p.lit?eff(p)/p.lit:effUnit(p),e=p.lit?"l":p[6];
-  return `<div class="dk"><span class="dl">${lbl}</span>${o?`<span class="pill">${esc(o.lbl||"Aanbieding")}</span>`:""}<a class="dn" href="${esc(link(p))}" target="_blank" rel="noopener" data-out="${esc(sid(p[0]))}">${esc(p[1])} <span class="sz">${esc(p[4]||"")}</span></a>${labels(p[1],KCAL[(t||"").toLowerCase()],t)}<div class="dp">${tag(eff(p),o?"deal":"")}${S.list.some(x=>x.link===link(p))?'<button type="button" class="plus done" disabled aria-label="Staat op je lijst">✓</button>':`<button type="button" class="plus" data-add="${p.i}" data-term="${esc(t)}" aria-label="${esc(p[1])} op mijn lijst">+</button>`}</div><span class="unit">${u!=null?esc(unitTxt(u,e)):""}</span></div>`}
+  return `<div class="dk"><span class="dl">${lbl}</span>${o?`<span class="pill">${esc(o.lbl||"Aanbieding")}</span>`:""}<a class="dn" href="${esc(link(p))}" target="_blank" rel="noopener" data-out="${esc(sid(p[0]))}">${esc(p[1])} <span class="sz">${esc(p[4]||"")}</span></a>${labels(p[1],KCAL[(t||"").toLowerCase()],t)}<div class="dp">${tag(eff(p),o?"deal":"")}${S.list.some(x=>x.link===link(p))?'<button type="button" class="plus done" disabled aria-label="Staat op je lijst">✓</button>':`<button type="button" class="plus" data-add="${p.i}" data-term="${esc(t)}" aria-label="${esc(p[1])} op mijn lijst">+</button>`}</div>${o?bijStuks(o,p[3]):""}<span class="unit">${u!=null?esc(unitTxt(u,e)):""}</span></div>`}
 function duoRij(t){if(S.merk!=="alle")return "";
   // Alleen echte vergelijkbare producten: dezelfde strenge selectie als de gewone rij (geen appelstroop bij peren of Fanta bij sinaasappels).
   let m=matches(t,false);if(!m.length)return "";const pr=m.paar,wq=p=>words(p)+(pr?.has(p)?1:0),fl=m.ref||m,los0=pr?.size?fl.filter(p=>!pr.has(p)):fl;markBad(m,los0.length?los0:fl);m=m.filter(p=>!p.bad);if(!m.length)return "";
@@ -829,7 +837,7 @@ function duoRij(t){if(S.merk!=="alle")return "";
 function rijen(rows,geenDuo){
   return `${rows.map(({t,b,v})=>{const d=geenDuo?"":duoRij(t);if(d)return d;const o=offerOf(b);return `<li class="row"><div><div class="who"><span class="shop">${esc(sname(b[0]))}</span>${o?`<span class="pill">${esc(o.lbl||"Aanbieding")}</span>`:""}${laag(b,t)}</div>
     <a class="nm" href="?q=${encodeURIComponent(t)}" data-try="${esc(t)}">${esc(t[0].toUpperCase()+t.slice(1))}</a> <span class="sz">${esc(b[1])} ${esc(b[4]||"")}</span>${KCAL[t]?`<span class="kc">${esc(KCAL[t])}</span>`:""}${labels(b[1],KCAL[t],t)}${winkels(v)}${mijnRij(b,v)}${foutKnop(b,t)}</div>
-    <div class="pr">${tag(eff(b),o?"deal":"")}<span class="unit">${b.lit||effUnit(b)!=null?esc(b.lit?unitTxt(eff(b)/b.lit,"l"):unitTxt(effUnit(b),b[6])):'<span class="onb">inhoud onbekend</span>'}</span></div>
+    <div class="pr">${tag(eff(b),o?"deal":"")}${o?bijStuks(o,b[3]):""}<span class="unit">${b.lit||effUnit(b)!=null?esc(b.lit?unitTxt(eff(b)/b.lit,"l"):unitTxt(effUnit(b),b[6])):'<span class="onb">inhoud onbekend</span>'}</span></div>
     ${S.list.some(x=>x.link===link(b))?'<button type="button" class="plus done" disabled aria-label="Staat op je lijst">✓</button>':`<button type="button" class="plus" data-add="${b.i}" data-term="${esc(t)}" aria-label="${esc(t)} op mijn lijst">+</button>`}</li>`}).join("")}`;
 }
 function renderOffers(){klaarA();
@@ -892,7 +900,7 @@ function offerCard(o){
   const added=S.list.some(x=>x.link===o.u);
   return `<li class="offer"><span class="top2"><span class="shop">${esc(STORENAMES[o.s]||o.s)}</span>${o.lbl?`<span class="pill">${esc(o.lbl)}</span>`:""}${o.v&&o.v>today?`<span class="soon">vanaf ${dagKort(o.v)}</span>`:""}</span>
   <span><a class="on" href="${esc(o.u)}" target="_blank" rel="noopener" data-out="${esc(o.s)}">${esc(o.n)}</a> <span class="sz">${esc(o.sz||"")}</span></span>${o.kc?`<span class="kc">${esc(o.kc)}</span>`:""}${labels(o.n,o.kc,o.tm)}
-  <span class="prow">${tag(o.p,"deal")}${o.was?`<span class="was">${eur(o.was)}</span>`:""}${o.pp?`<span class="unit">${esc(unitTxt(o.pp,o.eh))}</span>`:""}</span>${o.ds?`<span class="oordeel ${o.ds}">${o.ds==="top"?"🔥":o.ds==="ok"?"👍":o.ds==="let"?"ℹ️":"⚠️"} ${esc(o.dt)}</span>`:""}${o.fh?`<span class="fq ${freqTxt(o.fh)[1]}">📅 ${esc(freqTxt(o.fh)[0])}</span>`:""}${o.tm&&PAGINAS.has(norm(o.tm))?`<a class="pv" href="/vergelijk/${PAGINAS.get(norm(o.tm))}/">📈 Alle ${esc(o.tm)} vergelijken, met prijsverloop</a>`:""}
+  <span class="prow">${tag(o.p,"deal")}${bijStuks(o,o.was)||(o.was?`<span class="was">${eur(o.was)}</span>`:"")}${o.pp?`<span class="unit">${esc(unitTxt(o.pp,o.eh))}</span>`:""}</span>${o.ds?`<span class="oordeel ${o.ds}">${o.ds==="top"?"🔥":o.ds==="ok"?"👍":o.ds==="let"?"ℹ️":"⚠️"} ${esc(o.dt)}</span>`:""}${o.fh?`<span class="fq ${freqTxt(o.fh)[1]}">📅 ${esc(freqTxt(o.fh)[0])}</span>`:""}${o.tm&&PAGINAS.has(norm(o.tm))?`<a class="pv" href="/vergelijk/${PAGINAS.get(norm(o.tm))}/">📈 Alle ${esc(o.tm)} vergelijken, met prijsverloop</a>`:""}
   ${o.t?`<span class="till">t/m ${dagKort(o.t)}</span>`:""}
   ${added?'<span class="add on">✓ Op je lijst</span>':`<button type="button" class="add" data-offer="${o.i}">+ Op mijn lijst</button>`}</li>`;
 }
@@ -923,6 +931,9 @@ function renderMaal(){
 // Actuele prijs van het gekozen product, inclusief een lopende aanbieding.
 function cur(x){const p=S.byLink.get(x.link); if(p) return eff(p); if(x.offerTill!==undefined) return (!x.offerTill||x.offerTill>=today)?x.price:null; return null}
 const priceOf=x=>cur(x)??x.price;
+// Staat er minder op je lijst dan nodig is voor de actie? Dan zeggen we dat erbij.
+function lijstActie(x){const p=S.byLink.get(x.link),o=p?offerOf(p):(S.offers||[]).find(o=>o.u===x.link&&nu(o)),n=o?stuksNodig(o):0,los=p?p[3]:o?.was;
+  return n&&(x.q||1)<n?`<div class="bijst">Actieprijs geldt bij ${n} stuks${los>o.p+.004?`, los ${eur(los)}`:""}</div>`:""}
 function renderList(){{const nn=$("navn"),c=S.list.length;if(nn){nn.hidden=!c;nn.textContent=c}}
   const n=S.list.length;
   $("lcount").textContent=n?`${n} ${n===1?"artikel":"artikelen"}`:"";
@@ -932,7 +943,7 @@ function renderList(){{const nn=$("navn"),c=S.list.length;if(nn){nn.hidden=!c;nn
     if(was!=null&&Math.abs(was-c)>=.01) ch=`<span class="ch${c>was?" up":""}">${c>was?"was":"was"} ${eur(was)}</span>`;
     const sel=S.edit&&S.pick.has(i);
     return `<li class="it${x.done&&!S.edit?" done":""}${sel?" sel":""}">${S.edit?`<input type="checkbox" class="chk selbox" data-pick="${i}"${sel?" checked":""} aria-label="${esc(x.term)} selecteren om te verwijderen">`:`<input type="checkbox" class="chk" data-done="${i}"${x.done?" checked":""} aria-label="${esc(x.term)} afvinken">`}
-    <div><div class="t">${esc(x.term)}</div><div class="p"><span class="shop">${esc(STORENAMES[x.s]||x.s)}</span> <a href="${esc(x.link)}" target="_blank" rel="noopener" data-out="${esc(x.s)}">${esc(x.name)}</a></div></div>
+    <div><div class="t">${esc(x.term)}</div><div class="p"><span class="shop">${esc(STORENAMES[x.s]||x.s)}</span> <a href="${esc(x.link)}" target="_blank" rel="noopener" data-out="${esc(x.s)}">${esc(x.name)}</a></div>${lijstActie(x)}</div>
     <div class="pq">${tag(c*q)}${q>1?`<span class="each">${q} × ${eur(c)}</span>`:""}${ch}<span class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Eén minder ${esc(x.term)}">−</button><span aria-label="Aantal">${q}</span><button type="button" data-q="${i}" data-d="1" aria-label="Eén meer ${esc(x.term)}">+</button></span></div><button type="button" class="del" data-del="${i}" aria-label="${esc(x.term)} verwijderen" title="Verwijderen">×</button></li>`}).join(""):
     `<li class="lempty">Je lijst is nog leeg. Zoek hierboven een product en tik op <b>+</b>.<p style="margin:10px 0 4px"><button type="button" class="btn" data-startlijst>🛒 Start met 15 gewone weekboodschappen</button></p><p class="hint" style="margin:0 0 8px">Melk, brood, eieren en meer. Daarna kun je alles aanpassen. Je lijst blijft bewaard.</p></li>`;
   renderBar();

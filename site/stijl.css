@@ -50,6 +50,8 @@ button{font:700 16px var(--text);cursor:pointer;border-radius:12px;border:2px so
 .tag.deal{background:var(--deal);color:var(--on-deal)}
 .was{color:var(--muted);font:600 15px var(--num);text-decoration:line-through;white-space:nowrap}
 .unit{color:var(--muted);font-size:14px;white-space:nowrap}
+.bijst{display:block;color:var(--ink,inherit);font-size:13px;font-weight:600;line-height:1.3}
+span.bijst{white-space:nowrap}
 .shop{display:inline-block;font:700 13px var(--text);color:var(--green-dark);background:var(--green-soft);padding:2px 8px;border-radius:6px;white-space:nowrap}
 .pill{display:inline-block;font:700 13px var(--text);color:var(--deal);background:var(--deal-soft);padding:2px 8px;border-radius:6px}
 .soon{display:inline-block;font:700 13px var(--text);color:var(--muted);background:var(--soft);padding:2px 8px;border-radius:6px}

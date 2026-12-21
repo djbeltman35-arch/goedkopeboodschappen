@@ -88,6 +88,17 @@ OKEY = {(o["s"], o["k"]): o for o in NU_GELDIG if o.get("k")}
 def offer_of(p):
     k = pkey(p); o = OKEY.get((stores[p[0]]["id"], k)) if k else None
     return o if o and o["p"] < p[3] - .004 else None
+def stuks_nodig(o):
+    """Actieprijs die pas geldt bij meer stuks ("4 voor 5,99", "1+1 gratis"): hoeveel moet je er kopen? 0 = geldt ook los. Zelfde regel als stuksNodig in site/index.html."""
+    l = (o.get("lbl") or "").lower(); n = 0
+    if m := re.search(r"(\d+)\s*\+\s*(\d+)\s*gratis", l):
+        n = int(m[1]) + int(m[2])
+        if re.search(rf"\b{n}\s*(x|-?pack|stuks)", o["n"] + " " + (o.get("sz") or ""), re.I): n = 0
+    elif re.search(r"2e\s+halve\s+prijs", l): n = 2
+    elif m := re.search(r"(\d+)\s+(?:([a-z]+)\s+){0,2}voor\s+€?\s*(\d+(?:[.,]\d+)?)", l):
+        if int(m[1]) and not re.fullmatch(r"gram|gr|g|kilo|kg|liter|l|ml", m[2] or "") and abs(float(m[3].replace(",", ".")) / int(m[1]) - o["p"]) < .02: n = int(m[1])
+    elif m := re.search(r"\bbij (\d+) (?:stuks|kratten)", l): n = int(m[1])
+    return n if 1 < n <= 12 else 0
 def eff(p):
     o = offer_of(p); return o["p"] if o else p[3]
 def eff_unit(p):
