@@ -1,0 +1,26 @@
+{
+ "stijl": "foto",
+ "haakbeeld": "media/p6633412.jpg",
+ "haak": {
+  "boven": "ENERGIE 2027",
+  "groot": "Zoveel energiebelasting betaal je"
+ },
+ "items": [
+  {
+   "punt": "Gas: € 0,7457 per m³",
+   "beeld": "media/p29548648.jpg"
+  },
+  {
+   "punt": "Stroom: € 0,1065 per kWh",
+   "beeld": "media/p10528767.jpg"
+  },
+  {
+   "punt": "Belastingvermindering: € 628,69 per jaar",
+   "beeld": "media/p3943732.jpg"
+  }
+ ],
+ "slot": {
+  "kop": "Alles over energie 2027",
+  "onder": "Gratis bespaargidsen"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "stijl": "foto",
+ "haakbeeld": "media/p4474003.jpg",
+ "haak": {
+  "boven": "KINDERBIJSLAG",
+  "groot": "Pas op 2 januari op je rekening"
+ },
+ "items": [
+  {
+   "punt": "De kinderbijslag over het 4e kwartaal komt op 2 januari",
+   "beeld": "media/p7118210.jpg"
+  },
+  {
+   "punt": "Je krijgt hem per kwartaal, achteraf",
+   "beeld": "media/p5900144.jpg"
+  },
+  {
+   "punt": "In 2027 zijn de bedragen iets hoger",
+   "beeld": "media/p12969361.jpg"
+  }
+ ],
+ "slot": {
+  "kop": "Bedragen per leeftijd",
+  "onder": "Gratis bespaargidsen"
+ }
+}

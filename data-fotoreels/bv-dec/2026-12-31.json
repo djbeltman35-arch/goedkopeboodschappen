@@ -1,0 +1,26 @@
+{
+ "stijl": "film",
+ "haakbeeld": "media/v15501200.mp4",
+ "haak": {
+  "boven": "NIEUW JAAR",
+  "groot": "3 bespaarvoornemens voor 2027"
+ },
+ "items": [
+  {
+   "punt": "Check je abonnementen",
+   "beeld": "media/v7055539.mp4"
+  },
+  {
+   "punt": "Vergelijk je energiecontract",
+   "beeld": "media/v10756221.mp4"
+  },
+  {
+   "punt": "Vraag toeslagen aan waar je recht op hebt",
+   "beeld": "media/v7821798.mp4"
+  }
+ ],
+ "slot": {
+  "kop": "Fijne jaarwisseling!",
+  "onder": "Gratis bespaargidsen"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "stijl": "foto",
+ "haakbeeld": "media/p12788370.jpg",
+ "haak": {
+  "boven": "HUUR 2027",
+  "groot": "Hoeveel mag je huur omhoog?"
+ },
+ "items": [
+  {
+   "punt": "Vrije sector: maximaal 4,1% vanaf 1 januari 2027",
+   "beeld": "media/p15558300.jpg"
+  },
+  {
+   "punt": "Middenhuur: maximaal 5,2% vanaf 1 januari 2027",
+   "beeld": "media/p4545943.jpg"
+  },
+  {
+   "punt": "Sociale huur: maximaal 3,7% vanaf 1 juli 2027",
+   "beeld": "media/p6633412.jpg"
+  }
+ ],
+ "slot": {
+  "kop": "Check je huurverhoging",
+  "onder": "Gratis bespaargidsen"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "stijl": "film",
+ "haakbeeld": "media/v10756221.mp4",
+ "haak": {
+  "boven": "VANAF 4 JANUARI",
+  "groot": "Hulp bij je energierekening"
+ },
+ "items": [
+  {
+   "punt": "Noodfonds Energie: € 120 tot € 1.800 steun",
+   "beeld": "media/p29726524.jpg"
+  },
+  {
+   "punt": "Aanvragen kan van 4 januari tot en met 7 mei 2027",
+   "beeld": "media/v7821798.mp4"
+  },
+  {
+   "punt": "Voor lage inkomens met hoge energiekosten",
+   "beeld": "media/v5487376.mp4"
+  }
+ ],
+ "slot": {
+  "kop": "Kijk of jij het krijgt",
+  "onder": "Gratis bespaargidsen"
+ }
+}
