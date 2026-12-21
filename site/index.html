@@ -542,7 +542,7 @@ function perStore(m){
 }
 const pickCache=new Map();
 // Een kaal woord dat vooral één ding betekent: "melk" is halfvolle melk, geen chocolademelk.
-const STANDAARD={"melk":"halfvolle melk"};
+const STANDAARD={"melk":"halfvolle melk","banaan":"bananen","wc papier":"toiletpapier","parmezaanse kaas":"parmigiano reggiano"};
 function pick(term){if(STANDAARD[norm(term)])term=STANDAARD[norm(term)];if(!pickCache.has(term)){const z=soortZoek(term);pickCache.set(term,z?soortPerWinkel(z):perStore(matches(term,false)))}const r=pickCache.get(term);for(const [p,b,s] of r.st||[]){p.bad=b;p.stuk=!!s}return r}
 
 // "Laagste prijs sinds juni": de prijs per eenheid ligt nu onder alles wat we bij deze winkel sinds de eerste meting zagen.
@@ -598,14 +598,27 @@ const SYNONIEM={"wc papier":"toiletpapier","wcpapier":"toiletpapier","wc rol":"t
   "kattengrit":"kattenbakvulling","kattegrit":"kattenbakvulling","kattengrid":"kattenbakvulling","kattegrid":"kattenbakvulling","kattengrint":"kattenbakvulling","kattenbakgrit":"kattenbakvulling","katten grit":"kattenbakvulling","klonterende kattenbakvulling":"kattenbakvulling klontvormend","klonterend kattenbakvulling":"kattenbakvulling klontvormend",
   "friese vlag koffiemelk":"friesche vlag koffiemelk","koffiemelk friese vlag":"friesche vlag koffiemelk","friese vlag halvamel":"friesche vlag halvamel","friese vlag koffiemelk halfvol":"friesche vlag halvamel","friese vlag halfvolle koffiemelk":"friesche vlag halvamel",
   "volkorenmeel":"volkoren tarwemeel","cacao ongezoet":"cacaopoeder","ongezoete cacao":"cacaopoeder","hasselback aardappels":"hasselback aardappelen","hasselbackaardappels":"hasselback aardappelen","hasselbackaardappelen":"hasselback aardappelen",
-  "snertpakket":"erwtensoepgroente","snert pakket":"erwtensoepgroente","snertgroente":"erwtensoepgroente","d.e. oploskoffie":"douwe egberts oploskoffie"};
+  "snertpakket":"erwtensoepgroente","snert pakket":"erwtensoepgroente","snertgroente":"erwtensoepgroente","d.e. oploskoffie":"douwe egberts oploskoffie",
+  "soyamelk":"sojadrink","soya melk":"sojadrink","prosecco alcoholvrij":"sparkling alcoholvrij","alcoholvrije prosecco":"sparkling alcoholvrij","prosecco 0,0":"sparkling alcoholvrij","alcoholvrije champagne":"sparkling alcoholvrij","champagne alcoholvrij":"sparkling alcoholvrij","alcoholvrije mousserende wijn":"sparkling alcoholvrij",
+  "runderhaas":"ossenhaas","gourmetvlees":"gourmetschotel","sinasappel":"sinaasappels","sinasappels":"sinaasappels","sinasappelen":"sinaasappels","geschilde aardappelen":"geschilde aardappeltjes","geschilde aardappels":"geschilde aardappeltjes","stampot aardappelen":"stamppot aardappelen","basilicumblaadjes":"basilicum","basilicumblaadje":"basilicum",
+  "parmezaansekaas":"parmigiano reggiano","parmazaansekaas":"parmigiano reggiano","parmazaanse kaas":"parmigiano reggiano","strooi parmezaanse kaas":"parmigiano reggiano geraspt","geraspte parmezaanse kaas":"parmigiano reggiano geraspt","parmezaanse kaas geraspt":"parmigiano reggiano geraspt","kaas rambol":"rambol","rambol kaas":"rambol",
+  "gesneden goudse belegen kaas":"goudse belegen plakken","goudse belegen kaas plakken":"goudse belegen plakken","dulce gusto":"dolce gusto","princess tonijn":"princes tonijn","tonijn in blik":"tonijn in water","blik tonijn":"tonijn in water","blikje tonijn":"tonijn in water","verse garnaaltjes":"garnalen","garnaaltjes":"garnalen","hygienische wegwerpzakjes":"hygienische zakjes","unox gelderse worst":"unox gelderse rookworst","unox gelderse worsten":"unox gelderse rookworst",
+  "heinz spaghetti saus":"heinz pastasaus","heinz spagetti saus":"heinz pastasaus","heinz spaghettisaus":"heinz pastasaus","pommes duchesse":"pom duchesse","pommes dushenne":"pom duchesse","pommes dushennes":"pom duchesse"};
 let VOCAB=null;
 function woordenlijst(){klaar();if(VOCAB&&VOCAB.n===S.prods.length)return VOCAB;const m=new Map();for(const p of S.prods)for(const w of p.hay)if(w.length>=3&&!/\d/.test(w))m.set(w,(m.get(w)||0)+1);VOCAB={m,n:S.prods.length};return VOCAB}
 function bewerkAfstand(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let v=Array.from({length:b.length+1},(_,i)=>i);
   for(let i=1;i<=a.length;i++){let prev=v[0],min=v[0]=i;for(let j=1;j<=b.length;j++){const t=v[j];v[j]=Math.min(v[j]+1,v[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t;if(v[j]<min)min=v[j]}if(min>max)return max+1}return v[b.length]}
+// Staat een bekend synoniem ergens in een langere zoekterm (closetpapier 3 laags, nescafe dulce gusto lungo), dan alleen dat deel vervangen.
+// Alleen als dat echt iets oplevert, en niet als het synoniem alleen maar woorden weglaat (coca cola → cola: dan raakt het merk kwijt).
+function synDeel(n){const V=woordenlijst().m,z=" "+n+" ";
+  for(const k of Object.keys(SYNONIEM).sort((a,b)=>b.length-a.length)){const v=SYNONIEM[k];if(!z.includes(" "+k+" ")||k.includes(v)||(!k.includes(" ")&&V.has(k)))continue;const r=z.replace(" "+k+" "," "+v+" ").trim();if(matches(r).length)return r}
+  return ""}
+// Verpakkingswoorden staan meestal niet in de productnaam (pot rodekool, tonijn blik in water).
+const VERPAK=/^(blik|blikje|blikjes|blikken|pot|potje|potjes|potten|pak|pakje|pakjes|pakken|zak|zakje|zakjes|zakken|doos|doosje|doosjes|fles|flesje|flesjes|flessen)$/;
 function verbeter(q){
   const n=norm(q); if(SYNONIEM[n]) return SYNONIEM[n];
   const ws=n.split(" ").filter(Boolean); if(!ws.length) return "";
+  const deel=synDeel(n); if(deel) return deel;
   // maat of aantal in de zoekterm (notenmix 500 gram, chocomel 1 ltr): zonder die maat zoeken
   const MAATW=/^(g|gr|gram|grams|kg|kilo|kilogram|l|lt|ltr|liter|liters|ml|cl|st|stuk|stuks|x|pak|pack)$/,maat=(w,i)=>/^\d+([,.]\d+)?(g|gr|gram|kg|kilo|l|ltr|liter|ml|cl|st|x)?$/.test(w)||(MAATW.test(w)&&i>0&&/\d/.test(ws[i-1]));
   if(ws.length>1&&ws.some(maat)){const rest=ws.filter((w,i)=>!maat(w,i)).join(" ");if(rest)return verbeter(rest)||rest}
@@ -623,9 +636,12 @@ function verbeter(q){
   if(veranderd)return uit.join(" ");
   // los geschreven samenstelling (koffie pads, half volle melk): twee woorden aan elkaar als dat een bekend woord is
   for(let i=0;i<ws.length-1;i++){const j=ws[i]+ws[i+1];if((V.get(j)||0)>=3)return ws.slice(0,i).concat(j,ws.slice(i+2)).join(" ")}
+  // idem, met enkelvoud (procureur lappen = procureurlap)
+  for(let i=0;i<ws.length-1;i++){const j=ws[i]+ws[i+1];for(const k of [j.replace(/([^aeiou])\1en$/,"$1"),j.replace(/(en|s)$/,"")])if(k!==j&&(V.get(k)||0)>=3){const r=ws.slice(0,i).concat(k,ws.slice(i+2)).join(" ");if(matches(r).length)return r}}
   // verkleinwoord (blikje cola, flesjes): het grondwoord als dat vaak in de productnamen staat
   const klein=w=>{if(w.length<5||!/je$|jes$/.test(w))return null;for(const b of [w.replace(/tjes?$/,""),w.replace(/jes?$/,"")])if(b.length>=3&&b!==w&&(V.get(b)||0)>=3)return b;return null};
   if(ws.some(klein))return ws.map(w=>klein(w)||w).join(" ");
+  const los=ws.filter((w,i)=>!VERPAK.test(w)&&!(/^(in|per|uit)$/.test(w)&&VERPAK.test(ws[i+1]||""))).join(" ");if(los&&los!==n&&matches(los).length)return los;
   return "";
 }
 // Prijsalarm: mail als een soort onder een gekozen prijs per kilo, liter of stuk komt (via de e-mailmeldingen).
