@@ -267,7 +267,65 @@ function nextJson(html) {
   const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
   return m ? JSON.parse(m[1]) : null;
 }
+// Sinds begin december 2026 geeft de aanbiedingenpagina automatische bezoekers een beveiligingspagina (niet omzeilen).
+// De acties staan ook als 'promotieproducten' in de categorie Aanbiedingen van de webwinkel-catalogus (dezelfde dienst
+// als voor de gewone prijzen); per actie staat in het veld 'metadata' de actieprijs, het label, de looptijd en de producten.
 async function hoogvliet() {
+  try { return await hoogvlietCatalogus(); }
+  catch (e) { console.warn('hoogvliet catalogus mislukt, probeer de pagina', e.message); }
+  return hoogvlietPagina();
+}
+async function hoogvlietCatalogus() {
+  const G = 'https://www.hoogvliet.com/graphql';
+  const vraag = async q => {
+    const d = await haal(G, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: q }) });
+    if (d?.errors?.length) throw new Error('graphql: ' + String(d.errors[0].message).slice(0, 120));
+    return d.data;
+  };
+  const cat = (await vraag('{categoryList(filters:{url_key:{eq:"aanbiedingen"}}){id name}}'))?.categoryList?.find(c => /aanbieding/i.test(c.name));
+  if (!cat) throw new Error('geen Hoogvliet-categorie Aanbiedingen');
+  const ruw = [];
+  for (let page = 1; page <= 10; page++) {
+    const d = await vraag(`{categoryList(filters:{ids:{eq:"${cat.id}"}}){products(pageSize:200,currentPage:${page}){page_info{total_pages} items{sku name categories{name} custom_attributesV2{items{code ... on AttributeValue{value}}}}}}}`);
+    const pr = d?.categoryList?.[0]?.products;
+    ruw.push(...(pr?.items || []));
+    if (!pr?.page_info || page >= pr.page_info.total_pages) break;
+    await slaap(600);
+  }
+  // Gewone productpagina's (voor de link als een actie maar één product heeft).
+  const pagina = new Map();
+  try {
+    for (const p of JSON.parse(fs.readFileSync(path.join(DATA, 'assortiment-hoogvliet.json'), 'utf8')).d || []) {
+      const m = String(p.l || '').match(/-(\d{6,})$/); if (m) pagina.set(m[1], p.l);
+    }
+  } catch (e) { console.warn('geen hoogvliet-assortiment', e.message); }
+  const BASE = 'https://www.hoogvliet.com';
+  const vd = vandaag();
+  const nu = new Date().toISOString();
+  const uit = [];
+  for (const it of ruw) {
+    const veld = (it.custom_attributesV2?.items || []).find(a => a.code === 'metadata')?.value;
+    if (!veld) continue;
+    let m; try { m = JSON.parse(veld); } catch { continue; }
+    const van = dagVan(m.valid_from), tot = dagVan(m.valid_to);
+    if (!tot || tot < vd) continue;                             // verlopen
+    if (m.visible_from && m.visible_from > nu) continue;        // nog niet aangekondigd
+    if (van && van > dagVan(Date.now() + 8 * 864e5)) continue;  // pas over meer dan een week
+    const prijs = getal(m.promotie_prijs ?? m.korting_label_prijs);
+    if (!(prijs > 0)) continue;
+    const regulier = String(m.prijs || '').split('-').map(getal).filter(x => x > 0);
+    const was = regulier.length === 1 && regulier[0] > prijs + .004 ? r2(regulier[0]) : null;
+    let producten = []; try { producten = JSON.parse(m.promo_products || '[]'); } catch {}
+    const eigen = producten.length === 1 ? pagina.get(String(producten[0])) : null;
+    const lbl = String(m.korting_label || '').trim();
+    const naam = String(m.promotie_naam || m.name || it.name || '').replace(/\s+/g, ' ').replace(/\. /g, ', ').trim();
+    uit.push({ s: 'hoogvliet', n: naam, sz: String(m.promotie_beschrijving || '').replace(/\s+/g, ' ').trim(), p: r2(prijs), was, lbl: lbl && !/^per\b/i.test(lbl) ? lbl : null, u: eigen ? `${BASE}/product/${eigen}` : `${BASE}/aanbiedingen`, t: tot, v: van && van > vd ? van : null, sc: [m.schap_label, ...(it.categories || []).map(c => c.name).filter(c => !/^aanbiedingen$/i.test(c))].filter(Boolean).join(' '), k: eigen ? eigen.replace(/-\d+$/, '') : null });
+  }
+  console.log('hoogvliet catalogus:', ruw.length, 'promoties,', uit.length, 'lopend of deze week');
+  if (uit.length < 20) throw new Error(`te weinig Hoogvliet-acties in de catalogus (${uit.length})`);
+  return uit;
+}
+async function hoogvlietPagina() {
   const BASE = 'https://www.hoogvliet.com';
   const html0 = await haal(`${BASE}/aanbiedingen`, {}, 'text');
   // Sinds 5-12-2026 krijgen automatische bezoekers soms een beveiligingspagina; dat melden we apart (niet omzeilen).
