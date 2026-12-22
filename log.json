@@ -3068,5 +3068,101 @@
    "media/p4261783.jpg"
   ],
   "video": "boodschappenvergelijk-2026-12-22-avond-fr.mp4"
+ },
+ {
+  "datum": "2026-12-22",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "onderwerp": "vandaag.json aanbiedingen",
+  "pagina": "/aanbiedingen/",
+  "tekst": "Goedkoop koken vandaag 💰",
+  "stijl": "film",
+  "beelden": [
+   "media/v4251604.mp4",
+   "media/p3171134.jpg",
+   "media/v9015595.mp4",
+   "media/v8801819.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-22-aanbiedingen-fr.mp4"
+ },
+ {
+  "datum": "2026-12-23",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "onderwerp": "/kerst/ (feestdagen)",
+  "pagina": "/kerst/",
+  "tekst": "Kerstdiner deze week? 🎄",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p29718953.jpg",
+   "media/v6210387.mp4",
+   "media/p4959926.jpg",
+   "media/p7129126.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-23-tip-fr.mp4"
+ },
+ {
+  "datum": "2026-12-24",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "onderwerp": "/nieuws/nettarieven-2027-netbeheerkosten-hoger/",
+  "pagina": "/nieuws/nettarieven-2027-netbeheerkosten-hoger/",
+  "tekst": "Netbeheerkosten 2027: gemiddeld 141 euro per jaar meer ⚡",
+  "stijl": "foto",
+  "beelden": [
+   "media/p316177.jpg",
+   "media/p7976722.jpg",
+   "media/p5900144.jpg",
+   "media/p3943735.jpg"
+  ],
+  "video": "bespaarvriend-2026-12-24-1600-fr.mp4"
+ },
+ {
+  "datum": "2026-12-24",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "onderwerp": "/nieuws/pakketjes-buiten-eu-extra-kosten/",
+  "pagina": "/nieuws/pakketjes-buiten-eu-extra-kosten/",
+  "tekst": "Pakketje besteld van buiten de EU? 📦",
+  "stijl": "film",
+  "beelden": [
+   "media/mx31297.mp4",
+   "media/v7055539.mp4",
+   "media/v4836355.mp4",
+   "media/mx42130.mp4"
+  ],
+  "video": "bespaarvriend-2026-12-24-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-24",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "onderwerp": "/gids/stroomprijs-per-kwartier/",
+  "pagina": "/gids/stroomprijs-per-kwartier/",
+  "tekst": "96 stroomprijzen per dag ⏱️",
+  "stijl": "foto",
+  "beelden": [
+   "media/p39593852.jpg",
+   "media/p18312457.jpg",
+   "media/p5337502.jpg",
+   "media/p13223714.jpg"
+  ],
+  "video": "stroomwekker-2026-12-24-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-24",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "onderwerp": "/bespaarcheck/",
+  "pagina": "/bespaarcheck/",
+  "tekst": "Wat scheelt een dynamisch contract voor jou? 🧮",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p18358118.jpg",
+   "media/p8101107.jpg",
+   "media/p35726122.jpg",
+   "media/p7282378.jpg"
+  ],
+  "video": "stroomwekker-2026-12-24-1800-fr.mp4"
  }
 ]
