@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="e0d5a73bd035a1c" content="277030417ea9ada19f69ae08c41fb74b">
 <title>Boodschappen en aanbiedingen vergelijken bij {{AANTAL}} supermarkten</title>
-<meta name="description" content="Gratis boodschappenvergelijker: vergelijk elke dag de prijzen en aanbiedingen van AH, Jumbo, Lidl, Aldi, PLUS, Dirk en {{AANDER}} andere supermarkten. Zonder reclame.">
+<meta name="description" content="Gratis boodschappenvergelijker: vergelijk elke dag de prijzen en aanbiedingen van AH, Jumbo, Lidl, Aldi, PLUS, Dirk en {{AANDER}} andere supermarkten. Gratis.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="msvalidate.01" content="D815850F902F1E4C0DE39B76F69135AF">
 <link rel="canonical" href="https://boodschappenvergelijk.nl/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:site_name" content="Boodschappenvergelijk">
 <meta property="og:url" content="https://boodschappenvergelijk.nl/">
 <meta property="og:title" content="Waar zijn je boodschappen het goedkoopst?">
-<meta property="og:description" content="Vergelijk {{AANTAL}} supermarkten in één keer. Gratis, zonder reclame en elke dag bijgewerkt.">
+<meta property="og:description" content="Vergelijk {{AANTAL}} supermarkten in één keer. Gratis en elke dag bijgewerkt.">
 <meta property="og:image" content="https://boodschappenvergelijk.nl/icons/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 
@@ -217,7 +217,7 @@
   <section class="wrap hero">
     <h1>Boodschappen vergelijken</h1>
     <p class="rustpromise">Elke dag nieuwe prijzen</p>
-    <ul class="usp" aria-label="Waarom Boodschappenvergelijk"><li>✓ Geen account of reclame</li><li><a href="#bulk" onclick="var b=document.getElementById('bulk');if(b)b.open=true">✓ Scan je papieren lijstje</a></li><li><a href="#lijst">✓ Deel je lijst met familie</a></li><li><a href="#voorraad">✓ Houd je voorraad bij</a></li></ul>
+    <ul class="usp" aria-label="Waarom Boodschappenvergelijk"><li>✓ Geen account nodig</li><li><a href="#bulk" onclick="var b=document.getElementById('bulk');if(b)b.open=true">✓ Scan je papieren lijstje</a></li><li><a href="#lijst">✓ Deel je lijst met familie</a></li><li><a href="#voorraad">✓ Houd je voorraad bij</a></li></ul>
     <div class="vrmelding" id="vrmelding" role="status" hidden></div>
     <script>/* Voorraad onder het minimum: meteen bij openen tonen, nog vóór de app geladen is (die laadt pas later). */(function(){if(location.hash==="#voorraad")addEventListener("DOMContentLoaded",function(){var d=document.getElementById("voorraad");if(d){d.open=true;d.scrollIntoView({block:"start"})}});try{var l=JSON.parse(localStorage.getItem("voorraad-v1")||"[]"),o=[];for(var i=0;i<l.length;i++){var x=l[i];if(x&&x.t&&(+x.n||0)<(+x.min||0))o.push(x)}if(!o.length)return;var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})},m=document.getElementById("vrmelding");
 m.innerHTML='<p><b>⚠️ Bijna op thuis:</b> '+o.slice(0,6).map(function(x){return e(x.t)+' <span class="vn">(nog '+(+x.n||0)+', min. '+(+x.min||0)+')</span>'}).join(", ")+(o.length>6?" en nog "+(o.length-6):"")+'</p><div class="vrknop"><button type="button" class="btn" data-vrlijst>🛒 Zet op mijn lijst</button><button type="button" class="btn-line" data-vropen>Voorraad bekijken</button></div><p class="hint" id="vrmsg" hidden></p>';m.hidden=false;

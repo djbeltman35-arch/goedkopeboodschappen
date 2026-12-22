@@ -186,7 +186,7 @@ if top:
     kaart(thema, f"De beste aanbiedingen van {datum}", top, "boodschappenvergelijk.nl", os.path.join(OUT, png))
     regels = "\n".join(f"🛒 {NAMEN[o['s']]}: {o['n']} voor {eur(o['p'])}" + (f" (was {eur(o['was'])})" if o.get("was") else "") for o in top)
     tekst = (f"{thema} 💰\n\nDe beste aanbiedingen van {datum}:\n\n{regels}\n\n"
-             f"Bekijk alle {len(nu)} aanbiedingen van {len(set(o['s'] for o in nu))} supermarkten en zie waar jouw boodschappenlijst het goedkoopst is. Gratis en zonder reclame.\n"
+             f"Bekijk alle {len(nu)} aanbiedingen van {len(set(o['s'] for o in nu))} supermarkten en zie waar jouw boodschappenlijst het goedkoopst is. Gratis. Supermarkten betalen ons niet.\n"
              f"👉 {SITE}/aanbiedingen/\n\n#aanbiedingen #boodschappen #besparen #supermarkt #korting")
     posts.append({"soort": "aanbiedingen", "tijd": "12:00", "tekst": tekst, "afbeelding": RAW + png, "link": f"{SITE}/aanbiedingen/"})
     # Elke dag ook als staande video: YouTube Shorts kan alleen video, en Reels bereiken ook niet-volgers.

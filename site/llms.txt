@@ -1,10 +1,10 @@
 # Boodschappenvergelijk (boodschappenvergelijk.nl)
 
-> Gratis Nederlandse boodschappenvergelijker zonder reclame. Vergelijkt elke dag de prijzen en aanbiedingen van {{AANTAL}} supermarkten ({{WINKELS}}), per product en per kilo, liter of stuk. Je zet producten op een boodschappenlijst en ziet bij welke supermarkt het totaal het laagst is.
+> Gratis Nederlandse boodschappenvergelijker. Vergelijkt elke dag de prijzen en aanbiedingen van {{AANTAL}} supermarkten ({{WINKELS}}), per product en per kilo, liter of stuk. Je zet producten op een boodschappenlijst en ziet bij welke supermarkt het totaal het laagst is.
 
 Laatst bijgewerkt: {{DATUM}}. Goedkoopste supermarkt voor een vast mandje basisboodschappen op dit moment: {{GOEDKOOPST}}.
 
-Prijzen komen elke dag uit de webwinkels van de supermarkten (eigen metingen, aangevuld met de open dataset van Checkjebon) en uit de actiefolders. De prijs aan de kassa is leidend. De site heeft geen advertenties, affiliatelinks of betaalde plaatsingen en gebruikt geen tracking-cookies; supermarkten kunnen geen plek in de vergelijking kopen. De kosten worden betaald door de maker en vrijwillige bijdragen.
+Prijzen komen elke dag uit de webwinkels van de supermarkten (eigen metingen, aangevuld met de open dataset van Checkjebon) en uit de actiefolders. De prijs aan de kassa is leidend. Supermarkten betalen de site niet en kunnen geen plek in de vergelijking kopen. De site gebruikt geen tracking-cookies. De zustersite Bespaarvriend verdient wel aan sommige links. De kosten worden betaald door de maker.
 
 ## Belangrijkste pagina's
 

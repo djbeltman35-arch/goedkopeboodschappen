@@ -35,7 +35,7 @@ _vr_faq = [
     ("Telt de voorraad vanzelf op als ik boodschappen doe?", "Ja. Vink je een product op je boodschappenlijst af, dan gaat je voorraad met dat aantal omhoog. Vink je het weer uit, dan gaat het er weer af."),
     ("Hoe kies ik een goed minimum?", "Neem wat je gebruikt tot je volgende keer boodschappen doet, plus een kleine reserve. Gebruik je 2 pakken koffie per week en doe je wekelijks boodschappen, dan is een minimum van 2 tot 3 handig. Tel in de eenheid waarin je koopt: pakken, flessen of rollen."),
     ("Waar worden mijn voorraadgegevens bewaard?", "Alleen in de browser op je eigen telefoon of computer. Deel je een lijst met 'Samen één lijst', dan staat de voorraad ook bij die gedeelde lijst, zonder naam of e-mailadres. Na 60 dagen zonder gebruik wordt een gedeelde lijst gewist."),
-    ("Kost de voorraadfunctie geld?", f"Nee. Boodschappenvergelijk is gratis, zonder account en zonder reclame. Je vergelijkt de prijzen bij {AANTAL} supermarkten."),
+    ("Kost de voorraadfunctie geld?", f"Nee. Boodschappenvergelijk is gratis en zonder account. Je vergelijkt de prijzen bij {AANTAL} supermarkten."),
 ]
 _vr_path = "/voorraad-bijhouden/"
 ch, cld = crumbs(("Voorraad bijhouden", None))
@@ -46,7 +46,7 @@ _vr_head = (ch + '<h1>Voorraad bijhouden: zie meteen wat bijna op is</h1>'
 _vr_body = (
     '<div class="panel"><p style="margin:0 0 6px"><b>In het kort</b></p><ul style="margin:0">'
     '<li><b>Wat:</b> een voorraadlijst voor thuis met een minimum per product en een melding als iets bijna op is.</li>'
-    '<li><b>Kosten:</b> gratis, zonder account en zonder reclame.</li>'
+    '<li><b>Kosten:</b> gratis en zonder account.</li>'
     '<li><b>Samen:</b> te delen met je huisgenoten via <a href="/#lijst">Samen één lijst</a>.</li>'
     f'<li><b>Boodschappen:</b> wat bijna op is, zet je in één tik op je lijst, met de prijzen van {AANTAL} supermarkten erbij.</li>'
     '<li><b>Werkt op:</b> telefoon, tablet en computer. Je kunt de site als app op je beginscherm zetten.</li></ul></div>'

@@ -1,6 +1,6 @@
 # Boodschappenvergelijk
 
-Gratis boodschappenvergelijker zonder reclame: https://boodschappenvergelijk.nl/
+Gratis boodschappenvergelijker: https://boodschappenvergelijk.nl/
 
 ## Hoe het werkt
 
@@ -24,6 +24,6 @@ Via [GoatCounter](https://goedkopeboodschappen.goatcounter.com/), zonder cookies
 gebeurtenissen geteld: `zoek/…` (zoekopdrachten), `lijst/…` (op de lijst gezet), `naar/<winkel>` (doorklik naar een
 supermarkt), `aanbiedingen/<winkel>`, `weergave/…`, `deel`, `print` en `winkels/<aantal>`.
 
-## Geen verdienmodel
+## Onafhankelijk
 
-Geen reclame, geen affiliatelinks, geen betaalde plekken. Links naar supermarkten zijn gewone links.
+Supermarkten betalen niet. Links naar supermarkten zijn gewone links. De links naar Bespaarvriend gaan naar een site die wel aan sommige links verdient.

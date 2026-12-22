@@ -67,7 +67,7 @@ FAQ = [("Hoe werkt de ingrediëntenscanner?", "Richt je camera op de streepjesco
        ("Wordt mijn camerabeeld bewaard?", "Nee. Het beeld blijft op je telefoon en wordt alleen gebruikt om de streepjescode te lezen. Alleen het nummer van de streepjescode gaat naar Open Food Facts of Open Beauty Facts om het product op te zoeken."),
        ("Wat betekenen de E-nummers?", "E-nummers zijn hulpstoffen die in de EU zijn toegestaan, zoals citroenzuur (E330) of lecithine (E322). De meeste zijn onschuldig. Bij een paar zetten we erbij waar je op kunt letten, bijvoorbeeld sulfiet bij astma of aspartaam bij PKU."),
        ("Kan ik ook de prijs vergelijken?", "Ja. Onder het product staat een knop om het op te zoeken in onze vergelijking. Dan zie je bij welke supermarkt het nu het goedkoopst is."),
-       ("Kost het iets?", "Nee. De scanner is gratis, zonder account en zonder reclame.")]
+       ("Kost het iets?", "Nee. De scanner is gratis en zonder account.")]
 
 HEAD = '''<h1>Ingrediëntenscanner</h1><p class="lead">Scan de streepjescode van eten, drinken of een verzorgingsproduct. Je ziet direct wat erin zit: ingrediënten, allergenen, E-nummers en de Nutri-Score.</p>
 <div class="iscan" id="iscan">

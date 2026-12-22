@@ -1570,26 +1570,26 @@ if PAK and os.path.exists(STEDEN_PAD):
     print("stadspagina's:", len(STADPAGINAS))
 
 # ---------- over en privacy ----------
-over = f'''<div class="panel"><h2 style="margin-top:0">Eerlijk vergelijken, zonder reclame</h2><p>Boodschappenvergelijk is een hobbyproject van Erik. Er staat geen reclame op, supermarkten kunnen geen plek kopen en er zitten geen affiliatelinks in: als je doorklikt naar een supermarkt, krijg ik daar niets voor. De volgorde is altijd gewoon: goedkoopste eerst. <a href="/zo-vergelijken-wij/">Lees precies hoe we vergelijken</a>.</p></div>
+over = f'''<div class="panel"><h2 style="margin-top:0">Eerlijk vergelijken</h2><p>Boodschappenvergelijk is een hobbyproject van Erik. Supermarkten betalen ons niet en kunnen geen plek kopen. Onze andere site Bespaarvriend, waar we naar linken, verdient wel aan sommige links. Als je doorklikt naar een supermarkt, krijg ik daar niets voor. De volgorde is altijd gewoon: goedkoopste eerst. <a href="/zo-vergelijken-wij/">Lees precies hoe we vergelijken</a>.</p></div>
 <h2>Waarom deze site?</h2><p>Boodschappen zijn duur en iedere supermarkt is ergens anders goedkoop. Met deze site zie je in een paar seconden waar jouw lijst het minst kost, zonder dat je zelf tien folders hoeft door te bladeren.</p>
 <h2>Waar komen de prijzen vandaan?</h2><p>Elke dag halen we automatisch de prijzen en aanbiedingen op van de webshops van {AANTAL} supermarkten: van {", ".join(NAMEN[s] for s in ACTIEF if s in NAMEN)} de prijzen en aanbiedingen, en van Nettorama de folderaanbiedingen. De gewone prijzen komen deels uit de open dataset van <a href="https://www.checkjebon.nl/" rel="noopener">Checkjebon</a> (MIT-licentie). Vomar en SPAR zetten niet al hun acties als losse prijzen online; daarvan tonen we de gewone prijzen en de acties die wel online staan. Coop is inmiddels PLUS geworden.</p>
 <p>Supermarkten kunnen in de winkel een andere prijs hanteren dan online. De prijs aan de kassa is altijd leidend.</p>
 <h2>Hoe vergelijken we?</h2><p>Per product zoeken we bij elke supermarkt het voordeligste vergelijkbare product en vergelijken we de prijs per kilo, liter of stuk. Varianten als lactosevrij of biologisch tellen alleen mee als je ernaar zoekt. Lopende aanbiedingen rekenen we mee.</p>
 <h2>Wie maakt dit?</h2><p>Erik Beltman uit Rijssen bouwt en onderhoudt de site in zijn vrije tijd. Hij krijgt niets van supermarkten of merken. De site kwam onder meer in het nieuws bij <a href="/in-de-media/">Hart van Nederland en RTV Oost</a>. Journalisten vinden cijfers en contact op de <a href="/pers/">perspagina</a>.</p>
 <h2>Contact</h2><p>Een fout gezien of een idee? Mail naar <a href="mailto:info@boodschappenvergelijk.nl">info@boodschappenvergelijk.nl</a>.</p>'''
-schrijf("/over/", page("/over/", "Over Boodschappenvergelijk: gratis, onafhankelijk, zonder reclame", "Boodschappenvergelijk is een gratis hobbyproject zonder reclame of commissie. Lees waar de prijzen vandaan komen en hoe we vergelijken.",
-    crumbs(("Over deze site", None))[0] + "<h1>Over deze site</h1><p class=\"lead\">Gratis, onafhankelijk en zonder reclame. Gemaakt om je geld te besparen, niet om aan je te verdienen.</p>", over,
+schrijf("/over/", page("/over/", "Over Boodschappenvergelijk: gratis en onafhankelijk", "Boodschappenvergelijk is een gratis hobbyproject. Supermarkten betalen ons niet. Lees waar de prijzen vandaan komen en hoe we vergelijken.",
+    crumbs(("Over deze site", None))[0] + "<h1>Over deze site</h1><p class=\"lead\">Gratis en onafhankelijk: supermarkten betalen ons niet. Gemaakt om je geld te besparen.</p>", over,
     [crumbs(("Over deze site", None))[1], {"@context": "https://schema.org", "@type": "AboutPage", "name": "Over Boodschappenvergelijk", "url": BASE + "/over/", "inLanguage": "nl-NL",
       "mainEntity": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE + "/", "logo": BASE + "/icons/icon-512.png", "email": "info@boodschappenvergelijk.nl",
-        "founder": {"@type": "Person", "name": "Erik Beltman", "homeLocation": {"@type": "Place", "name": "Rijssen"}}, "description": "Gratis, onafhankelijke vergelijker van supermarktprijzen zonder reclame, betaalde plekken of affiliatecommissie."}}]))
+        "founder": {"@type": "Person", "name": "Erik Beltman", "homeLocation": {"@type": "Place", "name": "Rijssen"}}, "description": "Gratis, onafhankelijke vergelijker van supermarktprijzen zonder betaalde plekken of commissie van supermarkten."}}]))
 # ---------- Zo vergelijken wij: open over de werkwijze, zodat iedereen ziet dat er geen winkel voorgaat ----------
 _nprod = sum(1 for p in prods if stores[p[0]].get("count"))
 zvw = (f'''<div class="panel"><h2 style="margin-top:0">Onze belofte</h2><ul class="beloftes">
 <li><b>Goedkoopste eerst, altijd.</b> De volgorde komt alleen uit de prijs per kilo, liter of stuk. Er is geen knop waarmee ik een winkel hoger kan zetten.</li>
 <li><b>Geen betaalde plekken.</b> Supermarkten en merken kunnen niets kopen: geen advertenties, geen gesponsorde producten, geen "uitgelicht".</li>
-<li><b>Geen commissie.</b> Klik je door naar een webshop, dan krijg ik daar niets voor. Er zitten geen affiliatelinks in.</li>
+<li><b>Geen commissie van supermarkten.</b> Klik je door naar de webshop van een supermarkt, dan krijg ik daar niets voor. Onze andere site Bespaarvriend verdient wel aan sommige links.</li>
 <li><b>Voor elke winkel dezelfde regels.</b> Albert Heijn, Lidl of Vomar: alles gaat door dezelfde berekening.</li>
-<li><b>Gratis.</b> Dit is een hobbyproject van Erik, zonder reclame of abonnement. De kosten betaal ik zelf.</li></ul></div>
+<li><b>Gratis.</b> Dit is een hobbyproject van Erik, zonder abonnement. De kosten betaal ik zelf.</li></ul></div>
 <h2>Waar komen de prijzen vandaan?</h2><p>Elke dag halen we automatisch de prijzen en aanbiedingen op van de webshops van {AANTAL} supermarkten: van {", ".join(NAMEN[s] for s in ACTIEF if s in NAMEN)} de prijzen en aanbiedingen, en van Nettorama de folderaanbiedingen. Een deel van de gewone prijzen komt uit de open dataset van <a href="https://www.checkjebon.nl/" rel="noopener">Checkjebon</a>. Nu zitten er <b>{_nprod:,}</b> producten in de vergelijking; de laatste update was op {DATUM}.</p>
 <p>Online prijzen kunnen afwijken van de winkel. De prijs aan de kassa is altijd leidend.</p>
 <h2>Hoe kiezen we het vergelijkbare product?</h2><ul>
@@ -1608,10 +1608,10 @@ zvw = (f'''<div class="panel"><h2 style="margin-top:0">Onze belofte</h2><ul clas
 <h2>Hoe vaak in de aanbieding?</h2><p>Bij een actie staat hoe vaak hetzelfde product bij dezelfde supermarkt de weken ervoor in de aanbieding was, en over hoeveel weken we dat weten. Eén actie telt één keer, ook als hij over twee kalenderweken loopt. "Vaak in de aanbieding" betekent: in minstens de helft van die weken. Dan hoef je niet te hamsteren. We houden dit bij sinds oktober 2026.</p><h2>Complete maaltijden</h2><p>Bij maaltijden rekenen we met <b>hele verpakkingen</b>, zoals aan de kassa: heb je 300 gram nodig en zit het per 500 gram, dan betaal je 500 gram. Olie, zout en kruiden uit de voorraadkast tellen niet mee. Is een optioneel ingrediënt niet bij elke supermarkt te koop, dan telt het bij geen enkele winkel mee, zodat je overal hetzelfde krijgt voor de prijs. De recepten komen van bekende receptensites; bij elk gerecht staat de bron.</p>
 <h2>Fout gezien?</h2><p>Bij elk product staat een knop <b>Klopt niet?</b>. Daarmee meld je met één tik een verkeerde prijs of een product dat niet klopt. Ik kijk elke melding na. Je kunt ook mailen naar <a href="mailto:info@boodschappenvergelijk.nl">info@boodschappenvergelijk.nl</a>.</p>
 <p><a href="/over/">Over deze site</a> · <a href="/goedkoopste-supermarkt/">Goedkoopste supermarkt</a> · <a href="/privacy/">Privacy</a></p>''').replace(f"{_nprod:,}", f"{_nprod:,}".replace(",", "."))
-_zfaq = [("Waarom staan Nettorama, Picnic en Crisp er niet bij?", "Nettorama heeft geen webwinkel; daarvan tonen we alleen de aanbiedingen uit de weekfolder, met het label 'Folderaanbieding'. Picnic en Crisp tonen hun prijzen alleen in hun eigen app, na inloggen. Zonder openbare prijzen kunnen we niet eerlijk vergelijken. Wel vergelijken we hun bezorgkosten en prijsniveau op de pagina 'Online boodschappen vergelijken'. Van Lidl tonen we alleen de aanbiedingen van deze week, met het label 'aanbieding'. Lidl zet de gewone prijzen van de meeste boodschappen niet online."), ("Krijgt Boodschappenvergelijk geld van supermarkten?", "Nee. Er is geen reclame, er zijn geen betaalde plekken en geen affiliatelinks. De site is gratis."),
+_zfaq = [("Waarom staan Nettorama, Picnic en Crisp er niet bij?", "Nettorama heeft geen webwinkel; daarvan tonen we alleen de aanbiedingen uit de weekfolder, met het label 'Folderaanbieding'. Picnic en Crisp tonen hun prijzen alleen in hun eigen app, na inloggen. Zonder openbare prijzen kunnen we niet eerlijk vergelijken. Wel vergelijken we hun bezorgkosten en prijsniveau op de pagina 'Online boodschappen vergelijken'. Van Lidl tonen we alleen de aanbiedingen van deze week, met het label 'aanbieding'. Lidl zet de gewone prijzen van de meeste boodschappen niet online."), ("Krijgt Boodschappenvergelijk geld van supermarkten?", "Nee. Supermarkten betalen ons niet, ook niet als je doorklikt, en ze kunnen geen plek kopen. De site is gratis. Onze andere site Bespaarvriend verdient wel aan sommige links."),
          ("Kan een supermarkt hoger in de lijst komen?", "Nee. De volgorde komt alleen uit de prijs per kilo, liter of stuk. Voor elke winkel gelden dezelfde regels."),
          ("Hoe vaak worden de prijzen bijgewerkt?", "Elke dag, automatisch. Aanbiedingen tellen alleen mee in de dagen dat ze geldig zijn.")]
-schrijf("/zo-vergelijken-wij/", page("/zo-vergelijken-wij/", "Zo vergelijken wij: onafhankelijk en zonder betaalde plekken", "Hoe Boodschappenvergelijk prijzen vergelijkt: elke dag nieuwe prijzen, prijs per kilo of liter, geen reclame, geen commissie en voor elke supermarkt dezelfde regels.",
+schrijf("/zo-vergelijken-wij/", page("/zo-vergelijken-wij/", "Zo vergelijken wij: onafhankelijk en zonder betaalde plekken", "Hoe Boodschappenvergelijk prijzen vergelijkt: elke dag nieuwe prijzen, prijs per kilo of liter, geen betaalde plekken en voor elke supermarkt dezelfde regels.",
     crumbs(("Over deze site", "/over/"), ("Zo vergelijken wij", None))[0] + "<h1>Zo vergelijken wij</h1><p class=\"lead\">Hoe we prijzen ophalen en vergelijken. En waarom geen supermarkt voorgaat.</p>", zvw + faq_html(_zfaq), [crumbs(("Over deze site", "/over/"), ("Zo vergelijken wij", None))[1], faq_ld(_zfaq),
       {"@context": "https://schema.org", "@type": "Article", "headline": "Zo vergelijken wij", "inLanguage": "nl-NL", "dateModified": datetime.date.today().isoformat(),
        "author": {"@type": "Person", "name": "Erik Beltman"}, "publisher": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE + "/"}, "mainEntityOfPage": BASE + "/zo-vergelijken-wij/"}]))
@@ -1665,7 +1665,7 @@ catch(x){m.textContent="Dat lukte niet. Controleer je internet en probeer het no
 _kfaq = [("Kan ik mijn kassabon scannen om te zien waar het goedkoper is?", f"Ja. Maak een foto van je kassabon of boodschappenlijstje; de site leest de producten en zet ze op je lijst. Daarna zie je per supermarkt wat je boodschappen kosten, bij {AANTAL} supermarkten."),
          ("Werkt het ook met een handgeschreven lijstje?", "Ja, ook handgeschreven lijstjes worden gelezen. Kijk de lijst na het scannen even na: afkortingen op een kassabon worden niet altijd goed herkend."),
          ("Wordt mijn foto bewaard?", "Nee. De foto wordt alleen gebruikt om de tekst te lezen en daarna niet bewaard. Je hebt geen account nodig."),
-         ("Kost het iets?", "Nee, scannen en vergelijken is gratis en zonder reclame.")]
+         ("Kost het iets?", "Nee, scannen en vergelijken is gratis.")]
 ch, cld = crumbs(("Kassabon scannen", None))
 schrijf("/kassabon-scannen/", page("/kassabon-scannen/", "Kassabon scannen en vergelijken: waar ben je goedkoper uit?",
     f"Scan je kassabon of boodschappenlijstje en zie direct bij welke van de {AANTAL} supermarkten je boodschappen het goedkoopst zijn. Gratis, zonder account.",
@@ -1711,7 +1711,7 @@ media = f"""<h2>Radio Oost: Bij Oost in de middag</h2>
 <h2>Voor journalisten</h2>
 <div class="panel"><ul>
 <li>Boodschappenvergelijk (boodschappenvergelijk.nl) vergelijkt elke dag de prijzen en aanbiedingen van {AANTAL} supermarkten.</li>
-<li>Gratis, zonder account, zonder reclame en zonder geld van supermarkten.</li>
+<li>Gratis, zonder account en zonder geld van supermarkten.</li>
 <li>Gemaakt door Erik Beltman uit Rijssen, naast zijn gewone baan.</li>
 </ul>
 <p>Vragen of een interview? Mail naar <a href="mailto:info@boodschappenvergelijk.nl">info@boodschappenvergelijk.nl</a>.</p></div>"""
@@ -1723,7 +1723,7 @@ made += [("/in-de-media/", "0.4")]
 # ---------- nieuwsbrief ----------
 _nb_winkels = "".join(f'<label class="nbw"><input type="checkbox" name="w" value="{w}"> {n}</label>' for w, n in [("ah","Albert Heijn"),("jumbo","Jumbo"),("lidl","Lidl"),("aldi","Aldi"),("plus","PLUS"),("dirk","Dirk"),("hoogvliet","Hoogvliet"),("dekamarkt","DekaMarkt"),("vomar","Vomar"),("spar","SPAR"),("poiesz","Poiesz")])
 nieuwsbrief = f"""<div class="panel"><h2 style="margin-top:0">📬 De beste aanbiedingen in je mail</h2>
-<p>Elke maandag (of als je wilt elke ochtend) een korte mail met de aanbiedingen met de grootste korting. Alleen boodschappen, geen reclame. Afmelden kan met één klik onderaan elke mail.</p>
+<p>Elke maandag (of als je wilt elke ochtend) een korte mail met de aanbiedingen met de grootste korting. Alleen boodschappen. Afmelden kan met één klik onderaan elke mail.</p>
 <form id="nbform" class="nbform" novalidate>
 <label for="nbmail"><b>Je e-mailadres</b></label><input id="nbmail" type="email" autocomplete="email" required placeholder="naam@voorbeeld.nl">
 <fieldset><legend><b>Hoe vaak?</b></legend><label><input type="radio" name="nieuws" value="week" checked> Elke maandag</label> <label><input type="radio" name="nieuws" value="dag"> Elke ochtend</label></fieldset>
@@ -1744,7 +1744,7 @@ if(j.status==="wacht")u.textContent="Bijna klaar! We hebben je een mail gestuurd
 else if(j.status==="bevestigd")u.textContent="Gelukt: je krijgt de nieuwsbrief vanaf nu.";
 else u.textContent=j.fout||"Dat lukte niet. Probeer het later nog eens.";}}catch(x){{u.textContent="Dat lukte niet. Controleer je internetverbinding."}}}});}})();
 </script>"""
-schrijf("/nieuwsbrief/", page("/nieuwsbrief/", "Nieuwsbrief: de beste aanbiedingen in je mail | Boodschappenvergelijk", "Elke ochtend of elke maandag de supermarktaanbiedingen met de grootste korting in je mail. Gratis, zonder reclame, afmelden met één klik.",
+schrijf("/nieuwsbrief/", page("/nieuwsbrief/", "Nieuwsbrief: de beste aanbiedingen in je mail | Boodschappenvergelijk", "Elke ochtend of elke maandag de supermarktaanbiedingen met de grootste korting in je mail. Gratis, afmelden met één klik.",
     crumbs(("Nieuwsbrief", None))[0] + "<h1>Nieuwsbrief</h1><p class=\"lead\">Gratis de beste supermarktaanbiedingen in je mail, elke ochtend of elke maandag.</p>", nieuwsbrief))
 made += [("/nieuwsbrief/", "0.5")]
 
@@ -1761,7 +1761,7 @@ faq = [("Welke supermarkt is het goedkoopst?", f"In {MAAND} is {nm(PAK[0]['si'])
        ("Welke supermarkten kun je vergelijken?", "Op dit moment: " + ", ".join(NAMEN[s] + ("" if s in ACTIEF and s != "lidl" else " (vooral aanbiedingen)" if s == "lidl" else " (alleen aanbiedingen)") for s in sorted(set(ACTIEF) | {o["s"] for o in NU_GELDIG if o.get("s") in NAMEN}, key=lambda s: NAMEN[s].lower()) if s in NAMEN) + "."),
        # Search Console (dec 2026): lange vragen als "bestaat er een app die automatisch de goedkoopste supermarkt kiest" en "beste app om je boodschappenbudget te verlagen" (plek 4-6).
        ("Is er een app die automatisch de goedkoopste supermarkt kiest?", "Ja, dat doet Boodschappenvergelijk. Zet je boodschappen op je lijst en je ziet het totaal van die lijst per supermarkt, met de goedkoopste bovenaan. Zo kun je alles bij één winkel halen, zonder langs meerdere supermarkten te rijden. Het werkt in de browser van je telefoon of computer en je kunt het als app op je beginscherm zetten."),
-       ("Is Boodschappenvergelijk gratis?", "Ja. Er is geen account nodig en er staat geen reclame op. Supermarkten betalen niet voor een plek."),
+       ("Is Boodschappenvergelijk gratis?", "Ja. Er is geen account nodig. Supermarkten betalen ons niet."),
        ("Waarom staan Nettorama, Picnic en Crisp er niet bij?", "Nettorama heeft geen webwinkel; daarvan tonen we alleen de aanbiedingen uit de weekfolder, met het label 'Folderaanbieding'. Picnic en Crisp tonen hun prijzen alleen in hun eigen app, na inloggen. Zonder openbare prijzen kunnen we niet eerlijk vergelijken. Wel vergelijken we hun bezorgkosten en prijsniveau op de pagina 'Online boodschappen vergelijken'. Van Lidl tonen we alleen de aanbiedingen van deze week, met het label 'aanbieding'. Lidl zet de gewone prijzen van de meeste boodschappen niet online."),
        ("Hoe actueel zijn de prijzen?", "De prijzen en aanbiedingen worden elke dag automatisch opgehaald van de webshops van de supermarkten. De prijs aan de kassa is leidend."),
        *([("Hoe vergelijk ik kerstboodschappen en gourmetpakketten?", "Op de kerstpagina staan kant-en-klare kerstmenu's (luxe, budget en gourmet) met de totaalprijs per supermarkt; met één tik zet je alle ingrediënten op je lijst. Luxe producten zoals rollade, hertenbiefstuk en gourmetschotels vergelijken we op prijs per kilo, zodat een grote en een kleine verpakking eerlijk naast elkaar staan. Tijdelijke kerstproducten en kerstaanbiedingen tellen mee zolang ze in de webshop staan.")] if "11-15" <= VANDAAG[5:] <= "12-26" else []),
@@ -2981,7 +2981,7 @@ _tip_body = (_tip_form + '<h2>Waar kun je mee helpen?</h2><ul class="links"><li>
              + faq_html(_tip_faq))
 schrijf("/tips/", page("/tips/", "Tips en contact: help boodschappen goedkoper te maken",
     "Heb je een bespaartip, mis je een product of winkel, of zie je een fout? Laat het weten via het tipsformulier van Boodschappenvergelijk. Gratis en zonder account.",
-    ch + "<h1>💡 Heb jij een tip? Ik hoor het graag!</h1><p class=\"lead\">Ik maak deze site om iedereen te helpen besparen op boodschappen, gratis en zonder er iets aan te verdienen. Jouw tip helpt mij én alle andere bezoekers.</p>", _tip_body,
+    ch + "<h1>💡 Heb jij een tip? Ik hoor het graag!</h1><p class=\"lead\">Ik maak deze site om iedereen te helpen besparen op boodschappen, gratis. Jouw tip helpt mij én alle andere bezoekers.</p>", _tip_body,
     [cld, faq_ld(_tip_faq), {"@context": "https://schema.org", "@type": "ContactPage", "name": "Tips en contact", "url": f"{BASE}/tips/",
      "mainEntity": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE, "email": "info@boodschappenvergelijk.nl"}}]))
 made.append(("/tips/", "0.6"))
@@ -3015,12 +3015,12 @@ _heeft_bedrag = all(k in _g for k in ("bedrag", "lo", "_wm", "avond_pp"))
 _hv_rows = ("".join(f'<tr><td><b>{n} {"persoon" if n == 1 else "personen"}</b></td><td class="p">{eur(bedrag(n, lo[1]))}</td><td class="p">{eur(bedrag(n, lo[1]) * 52 / 12)}</td></tr>' for n in (1, 2, 3, 4))
             if _heeft_bedrag else "")
 ch, cld = crumbs(("Voor hulpverleners", None))
-_hv_faq = [("Is het echt gratis?", "Ja. Er is geen reclame, geen abonnement en geen betaalde plek voor supermarkten."),
+_hv_faq = [("Is het echt gratis?", "Ja. Er is geen abonnement en supermarkten betalen ons niet."),
            ("Moet mijn klant een account maken?", "Nee. Er is geen account, geen e-mailadres en geen cookies nodig. De boodschappenlijst blijft alleen op de eigen telefoon of computer."),
            ("Kloppen de prijzen?", "De prijzen komen elke dag van de webshops van de supermarkten, inclusief aanbiedingen. In de winkel kan een prijs soms anders zijn; de kassa is leidend."),
            ("Mag ik naar de site verwijzen of hem in een folder zetten?", "Graag! Gebruik de tekst of de printversie op deze pagina. Een vraag of idee? Mail naar info@boodschappenvergelijk.nl."),
            ("Werkt het ook voor mensen die niet handig zijn met internet?", "Ja. Zoek een product, tik op + en je ziet welke winkel het goedkoopst is. De lijst kun je printen of via WhatsApp delen, zodat iemand anders kan meekijken.")]
-_hv_deel = "Bespaar op je boodschappen. Op boodschappenvergelijk.nl zie je gratis bij welke supermarkt je boodschappen het goedkoopst zijn. Met weekmenu's en boodschappenlijst. Geen reclame, geen account."
+_hv_deel = "Bespaar op je boodschappen. Op boodschappenvergelijk.nl zie je gratis bij welke supermarkt je boodschappen het goedkoopst zijn. Met weekmenu's en boodschappenlijst. Geen account nodig."
 _hv_body = ('<div class="hvkaart"><h2>Wat heeft je klant eraan?</h2><ul>'
     f'<li><b>Prijzen van {AANTAL} supermarkten</b>, bijgewerkt op {DATUM}.</li>'
     '<li><b>Boodschappenlijst</b>: je ziet meteen welke winkel voor de hele lijst het goedkoopst is.</li>'
@@ -3042,12 +3042,12 @@ _hv_body = ('<div class="hvkaart"><h2>Wat heeft je klant eraan?</h2><ul>'
       '<li><a href="/allergie/">Boodschappen bij een allergie</a></li></ul>'
     + f'<h2>Tekst om te delen</h2><div class="hvdeel"><p id="hvtekst">{esc(_hv_deel)}</p><button type="button" class="btn" data-kopieer="hvtekst">📋 Kopieer tekst</button></div>'
     + '<h2>Folder om uit te printen</h2><p>Een A4’tje om mee te geven of op te hangen.</p><p><button type="button" class="btn btn-line" onclick="document.body.classList.add(\'printfolder\');window.print();setTimeout(()=>document.body.classList.remove(\'printfolder\'),500)">🖨️ Print de folder</button></p>'
-    + f'<div class="folder"><p class="fkop">🛒 Goedkoper boodschappen doen?</p><p class="furl">boodschappenvergelijk.nl</p><ul><li>Zie bij welke supermarkt je boodschappen het goedkoopst zijn</li><li>Prijzen van {AANTAL} supermarkten, elke dag nieuw</li><li>Goedkope weekmenu’s met boodschappenlijst</li><li>Gratis, geen reclame, geen account</li></ul><p class="fhoe"><b>Zo werkt het:</b> zoek een product, tik op <b>+</b> en zie waar je het minst betaalt.</p></div>'
+    + f'<div class="folder"><p class="fkop">🛒 Goedkoper boodschappen doen?</p><p class="furl">boodschappenvergelijk.nl</p><ul><li>Zie bij welke supermarkt je boodschappen het goedkoopst zijn</li><li>Prijzen van {AANTAL} supermarkten, elke dag nieuw</li><li>Goedkope weekmenu’s met boodschappenlijst</li><li>Gratis, geen account nodig</li></ul><p class="fhoe"><b>Zo werkt het:</b> zoek een product, tik op <b>+</b> en zie waar je het minst betaalt.</p></div>'
     + faq_html(_hv_faq)
     + '<script>document.addEventListener("click",e=>{const b=e.target.closest("[data-kopieer]");if(!b)return;const t=document.getElementById(b.dataset.kopieer).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="✓ Gekopieerd"}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.kopieer));const s=getSelection();s.removeAllRanges();s.addRange(r)})});</script>')
 schrijf("/voor-hulpverleners/", page("/voor-hulpverleners/", "Gratis boodschappentool voor budgetcoaches en schuldhulpverlening",
-    f"Gratis hulpmiddel voor budgetcoaches, schuldhulpverleners en maatschappelijk werk: boodschappen vergelijken bij {AANTAL} supermarkten, weekmenu's met boodschappenlijst en echte bedragen per week. Geen reclame, geen account.",
-    ch + "<h1>Voor budgetcoaches en schuldhulpverlening</h1><p class=\"lead\">Een gratis hulpmiddel voor mensen met een krap budget. Geen reclame, geen account, geen cookies.</p>",
+    f"Gratis hulpmiddel voor budgetcoaches, schuldhulpverleners en maatschappelijk werk: boodschappen vergelijken bij {AANTAL} supermarkten, weekmenu's met boodschappenlijst en echte bedragen per week. Geen account nodig.",
+    ch + "<h1>Voor budgetcoaches en schuldhulpverlening</h1><p class=\"lead\">Een gratis hulpmiddel voor mensen met een krap budget. Geen account, geen cookies.</p>",
     _hv_body, [cld, faq_ld(_hv_faq)]))
 made.append(("/voor-hulpverleners/", "0.8"))
 
@@ -3066,7 +3066,7 @@ _al_body = ('<div class="letop"><b>Let op:</b> we kijken naar de productnaam, ni
     + '<ul class="alkaart">' + "".join(f'<li><p class="alkop">{ic} <b>{esc(t)}</b></p><p class="sub">{esc(u)}</p><p class="allinks">' + " · ".join(f'<a href="{h}">{esc(n)}</a>' for h, n in ls) + '</p></li>' for ic, t, u, ls in _al) + '</ul>'
     + '<h2>Feestdagen zonder allergenen</h2><ul class="links"><li><a href="/sinterklaas/">🎁 Sinterklaas</a>: glutenvrije en vegan pepernoten en chocoladeletters</li><li><a href="/kerst/">🎄 Kerst</a>: allergievrije varianten van het kerstdiner</li><li><a href="/feestdagen/">Alle feestdagen</a></li></ul>'
     + '<p class="note">In de app tik je bij een categorie op <b>⚙️ Filter</b> om alleen glutenvrij, lactosevrij of vegan te zien.</p>'
-    + '<h2>Voor diëtisten en allergie-organisaties</h2><p>Verwijs gerust naar deze pagina. De site is gratis, zonder reclame en zonder account. Vragen of tips: <a href="mailto:info@boodschappenvergelijk.nl">info@boodschappenvergelijk.nl</a>.</p>'
+    + '<h2>Voor diëtisten en allergie-organisaties</h2><p>Verwijs gerust naar deze pagina. De site is gratis en zonder account. Vragen of tips: <a href="mailto:info@boodschappenvergelijk.nl">info@boodschappenvergelijk.nl</a>.</p>'
     + faq_html(_al_faq))
 schrijf("/allergie/", page("/allergie/", "Boodschappen bij allergie: glutenvrij, zuivelvrij en eivrij",
     f"Voedselallergie of intolerantie? Vergelijk glutenvrije, lactosevrije, zuivelvrije (koemelkallergie) en eivrije producten bij {AANTAL} supermarkten en zie waar ze het goedkoopst zijn.",
@@ -3200,7 +3200,7 @@ try:
     _kop = f"Goedkoopste supermarkt van {MAAND}: {nm(_pk[0]['si'])}" if _pk else f"Boodschappenprijzen {MAAND}"
     _tekst = (f"<p><b>{esc(_kop)}</b></p><p>Rijssen, {DATUM} – " + " ".join(esc(x) for x in _pb)
               + f" Dat blijkt uit de dagelijkse prijsvergelijking van boodschappenvergelijk.nl, die de prijzen van {AANTAL} supermarkten per kilo, liter of stuk vergelijkt.</p>"
-              "<p>De gratis site zonder reclame is gemaakt door Erik Beltman uit Rijssen. Supermarkten kunnen geen plek in de vergelijking kopen; de goedkoopste staat altijd bovenaan.</p>")
+              "<p>De gratis site is gemaakt door Erik Beltman uit Rijssen. Supermarkten kunnen geen plek in de vergelijking kopen; de goedkoopste staat altijd bovenaan.</p>")
     _body = ('<h2>Persbericht met de cijfers van vandaag</h2><div style="border:1px solid #cfdccf;border-radius:12px;padding:4px 16px;background:#fff">' + _tekst + '</div>'
              '<p class="note">Deze tekst wordt elke dag opnieuw berekend. Cijfers en tekst mogen vrij worden overgenomen, met bronvermelding (boodschappenvergelijk.nl) en een link.</p>'
              '<h2>Meer cijfers</h2><ul class="links"><li><a href="/prijsindex/">Prijsindex: worden boodschappen duurder?</a> (met tabel per product per maand)</li>'
