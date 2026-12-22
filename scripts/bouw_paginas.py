@@ -806,10 +806,10 @@ def offers_page(cur, lst):
             title = f"Nettorama folder deze week (week {_wk}): alle " + (f"{nlg(len(nu_))} " if nu_ else "") + "aanbiedingen"
             desc = (f"De Nettorama folder van week {_wk} als lijst: {nlg(len(nu_))} aanbiedingen" + (f", zoals {beste['n']} voor {eur(beste['p'])}" if beste else "") + ". Met prijs per kilo en vergeleken met andere supermarkten. Elke week vernieuwd.")
             h1 = f"Nettorama folder en aanbiedingen deze week (week {_wk})"
-        lead = (f"<span id=\"cnt\">{nlg(len(nu_))}</span> acties van {esc(nm)}, de grootste korting eerst." + (f" Plus {nlg(len(straks))} acties die binnenkort beginnen." if straks else "")
+        lead = (f"<span id=\"cnt\">{nlg(len(nu_))}</span> acties van {esc(nm)}, de grootste korting eerst." + (f" Plus {'1 actie die binnenkort begint' if len(straks) == 1 else nlg(len(straks)) + ' acties die binnenkort beginnen'}." if straks else "")
                 + (f" Wij vergelijken elke actie met de andere supermarkten: <b>{n_top}</b> {'is' if n_top == 1 else 'zijn'} de laagste prijs per kilo van allemaal" + (f", bij {n_let} is een vergelijkbaar product zonder actie al goedkoper" if n_let else "") + "." if n_top or n_let else ""))
         if not nu_ and cur != "nettorama":
-            lead = f"De acties van {esc(nm)} staan hier normaal elke dag bijgewerkt, met de grootste korting eerst en per actie of het elders goedkoper is." + (f" Wel al bekend: {nlg(len(straks))} acties die binnenkort beginnen." if straks else "")
+            lead = f"De acties van {esc(nm)} staan hier normaal elke dag bijgewerkt, met de grootste korting eerst en per actie of het elders goedkoper is." + (f" Wel al bekend: {'1 actie die binnenkort begint' if len(straks) == 1 else nlg(len(straks)) + ' acties die binnenkort beginnen'}." if straks else "")
     else:
         _met = [s_ for s_ in winkels_o if any(o["s"] == s_ for o in nu_)]  # alleen winkels met acties tellen mee
         title = f"Supermarkt aanbiedingen week {datetime.date.fromisoformat(VANDAAG).isocalendar()[1]}: {nlg(len(nu_))} acties bij {len(_met)} winkels"
@@ -911,7 +911,7 @@ def offers_page(cur, lst):
             faq.append((f"Op welke dag beginnen de nieuwe {nmw} {actie}?", f"De meeste weekacties van {nmw} lopen tot en met {DAGN[ed]}; de nieuwe {actie} beginnen dus op {DAGN[(ed + 1) % 7]}. Deze pagina werkt elke ochtend bij."))
         b_ = max(_eten or nu_, key=lambda o: o["pct"])
         faq.append((f"Wat is de grootste korting bij {nmw} deze week?", f"{b_['n']} voor {eur(b_['p'])}" + (f" in plaats van {eur(b_['was'])}" if b_.get('was') else "") + (f" ({round(b_['pct'] * 100)}% korting)." if b_['pct'] else ".")))
-        faq.append((f"Hoeveel aanbiedingen heeft {nmw} deze week?", f"In week {datetime.date.fromisoformat(VANDAAG).isocalendar()[1]} heeft {nmw} {nlg(len(nu_))} acties" + (f", en {nlg(len(straks))} acties die binnenkort beginnen." if straks else ".")))
+        faq.append((f"Hoeveel aanbiedingen heeft {nmw} deze week?", f"In week {datetime.date.fromisoformat(VANDAAG).isocalendar()[1]} heeft {nmw} {nlg(len(nu_))} acties" + (f", en {'1 actie die binnenkort begint' if len(straks) == 1 else nlg(len(straks)) + ' acties die binnenkort beginnen'}." if straks else ".")))
         if n_top or n_let:
             faq.append((f"Zijn de {nmw} {actie} echt goedkoop?", f"Niet altijd. We vergelijken elke actie met dezelfde soort producten bij de andere supermarkten. Deze week {'is' if n_top == 1 else 'zijn'} {n_top} van de {nlg(len(nu_))} acties de laagste prijs per kilo of liter van alle supermarkten"
                         + (f"; bij {n_let} acties is een vergelijkbaar product zonder actie al goedkoper, ook bij {nmw} zelf." if n_let else ".") + " Dat staat bij elke actie op deze pagina."))
@@ -922,6 +922,7 @@ def offers_page(cur, lst):
     if cur:
         vpath = f"/aanbiedingen/{cur}/volgende-week/"; vwk = (datetime.date.fromisoformat(VANDAAG) + datetime.timedelta(days=7)).isocalendar()[1]  # niet "% 52 + 1": 2026 heeft 53 weken, op 21 dec stond er dan "week 1"
         vbeg = min(o["v"] for o in straks) if straks else None
+        _vact1 = (f"1 actie die vanaf {kortdag(vbeg)} begint" if len(straks) == 1 else f"{nlg(len(straks))} acties die vanaf {kortdag(vbeg)} beginnen") if straks else ""
         _vnaam = "AH Bonus" if cur == "ah" else f"{NAMEN[cur]} folder"
         # Week van de bekende acties zelf (een actieweek die op zondag begint, hoort bij de week erna). Beginnen ze deze week al
         # (DekaMarkt, Dirk: halverwege de week), dan geen weeknummer: "week 53" klopte dan niet.
@@ -929,9 +930,11 @@ def offers_page(cur, lst):
         _vweek = f"Week {vwk}: " if _vw == vwk else ""
         vch, vcld = crumbs(("Aanbiedingen", "/aanbiedingen/"), (NAMEN[cur], path), ("Volgende week", None))
         if straks:
-            vtitle = f"{_vnaam} volgende week: {nlg(len(straks))} aanbiedingen vanaf {kortdag(vbeg)}"
-            if len(vtitle) > 60: vtitle = vtitle.replace(" aanbiedingen vanaf ", " acties vanaf ")  # Google kort na ± 60 tekens af
-            vdesc = f"De {nlg(len(straks))} aanbiedingen van {NAMEN[cur]} die vanaf {kortdag(vbeg)} beginnen, de grootste korting eerst, zoals {straks[0]['n'][:50]} voor {eur(straks[0]['p'])}. Nu al bekijken en op je lijst zetten."
+            # Eén actie: enkelvoud ("1 aanbieding", niet "1 aanbiedingen").
+            _vaanb = "aanbieding" if len(straks) == 1 else "aanbiedingen"
+            vtitle = f"{_vnaam} volgende week: {nlg(len(straks))} {_vaanb} vanaf {kortdag(vbeg)}"
+            if len(vtitle) > 60: vtitle = vtitle.replace(f" {_vaanb} vanaf ", " actie vanaf " if len(straks) == 1 else " acties vanaf ")  # Google kort na ± 60 tekens af
+            vdesc = (f"De aanbieding van {NAMEN[cur]} die vanaf {kortdag(vbeg)} begint:" if len(straks) == 1 else f"De {nlg(len(straks))} aanbiedingen van {NAMEN[cur]} die vanaf {kortdag(vbeg)} beginnen, de grootste korting eerst, zoals") + f" {straks[0]['n'][:50]} voor {eur(straks[0]['p'])}. Nu al bekijken en op je lijst zetten."
         else:
             vtitle = f"{_vnaam} volgende week (week {vwk}): alle aanbiedingen"
             vdesc = f"De {NAMEN[cur]} aanbiedingen van volgende week (week {vwk}) op een rij, zodra {NAMEN[cur]} ze online zet. Elke ochtend bijgewerkt, met de prijs per kilo en de goedkoopste supermarkt."
@@ -957,7 +960,7 @@ def offers_page(cur, lst):
             vfaq.append((f"Wanneer beginnen de {NAMEN[cur]} {_vact} van volgende week?", f"De meeste weekacties van {NAMEN[cur]} lopen nu tot en met {_DAGN[_ed]}; de nieuwe {_vact} beginnen dus op {_DAGN[(_ed + 1) % 7]}. Zodra {NAMEN[cur]} ze online zet, staan ze op deze pagina. Die werkt elke ochtend bij."))
         if straks:
             _vt = max(straks, key=lambda o: o["pct"])
-            vfaq.append((f"Hoeveel aanbiedingen heeft {NAMEN[cur]} volgende week?", f"Nu al bekend ({DATUM}): {nlg(len(straks))} acties die vanaf {kortdag(vbeg)} beginnen."
+            vfaq.append((f"Hoeveel aanbiedingen heeft {NAMEN[cur]} volgende week?", f"Nu al bekend ({DATUM}): {_vact1}."
                          + (f" De grootste korting: {_vt['n']} voor {eur(_vt['p'])}" + (f" in plaats van {eur(_vt['was'])}" if _vt.get("was") else "") + f" ({round(_vt['pct'] * 100)}% korting)." if _vt.get("pct") else "")))
         else:
             vfaq.append((f"Staan de {NAMEN[cur]} {_vact} van volgende week er al?", f"Nog niet (stand {DATUM}). Zodra {NAMEN[cur]} de nieuwe acties online zet, verschijnen ze hier. Tot die tijd zie je op deze pagina de beste acties van deze week, met de einddatum erbij."))
@@ -966,11 +969,14 @@ def offers_page(cur, lst):
         # en hoeveel acties er nu lopen, i.p.v. alleen "zodra ... online zet" (Bing: "aldi folder volgende week" 106x getoond, 1 klik).
         if not straks:
             _vstart = _DAGN[(max(_eindd, key=_eindd.get) + 1) % 7] if _eindd and not any("volgende week" in q[0] for q in WINKEL_FAQ.get(cur, [])) else ""
-            _vd = (f"Nieuwe {NAMEN[cur]} {_vact} van week {vwk}" + (f" beginnen op {_vstart}" if _vstart else "") + f": hier zodra {NAMEN[cur]} ze online zet."
+            # Met het woord "folder" (Bing: "jumbo folder volgende week" 57x getoond, 0 klikken; zoekwoorden worden in de omschrijving vet).
+            _vd = (((f"Nieuwe {NAMEN[cur]} {_vact} van week {vwk}" + (f" beginnen op {_vstart}" if _vstart else "") + f": hier zodra {NAMEN[cur]} ze online zet.") if cur == "ah" else
+                    (f"De nieuwe {NAMEN[cur]} folder van week {vwk}" + (f" begint op {_vstart}" if _vstart else "") + f": alle aanbiedingen hier zodra {NAMEN[cur]} ze online zet."))
                    + (f" Tot dan de {nlg(len(nu_))} acties van deze week, met einddatum." if nu_ else ""))
             if len(_vd) > 160: _vd = _vd.replace(", met einddatum.", ".")
+            if len(_vd) > 160: _vd = _vd.replace(": alle aanbiedingen hier zodra ", ": hier zodra ")
             if len(_vd) <= 160: vdesc = _vd
-        schrijf(vpath, page(vpath, vtitle, vdesc, vch + f"<h1>{esc(_vnaam)} volgende week</h1><p class=\"lead\">" + (f"{_vweek}{nlg(len(straks))} acties die vanaf {kortdag(vbeg)} beginnen, de grootste korting eerst." if straks else f"Week {vwk}: de nieuwe acties verschijnen hier zodra {esc(NAMEN[cur])} ze bekendmaakt.") + "</p>" + deel_html(f"{NAMEN[cur]} aanbiedingen volgende week", vpath), vbody, [vcld, faq_ld(vfaq)], actief="/aanbiedingen/"))
+        schrijf(vpath, page(vpath, vtitle, vdesc, vch + f"<h1>{esc(_vnaam)} volgende week</h1><p class=\"lead\">" + (f"{_vweek}{_vact1}" + (", de grootste korting eerst." if len(straks) > 1 else ".") if straks else f"Week {vwk}: de nieuwe acties verschijnen hier zodra {esc(NAMEN[cur])} ze bekendmaakt.") + "</p>" + deel_html(f"{NAMEN[cur]} aanbiedingen volgende week", vpath), vbody, [vcld, faq_ld(vfaq)], actief="/aanbiedingen/"))
         made.append((vpath, "0.7"))
     body += '<h2>Aanbiedingen per product</h2><ul class="links">' + "".join(f'<li><a href="/aanbieding/{s_}/">{n_} aanbieding</a></li>' for s_, n_ in AP_LINKS) + "</ul>" + '<h2>Populaire merken in de aanbieding</h2><ul class="links">' + "".join(f'<li><a href="/aanbieding/{s_}/">{esc(n_)} aanbieding</a></li>' for s_, n_ in AP_MERKEN) + "</ul>" + '<h2>Feestdagen</h2><ul class="links"><li><a href="/sinterklaas/">🎁 Sinterklaas: pepernoten en chocoladeletters</a></li><li><a href="/kerst/">🎄 Kerst: gourmet, wild en bubbels</a></li><li><a href="/oud-en-nieuw/">🎆 Oud en nieuw: oliebollen en champagne</a></li></ul>'
     # Links: van wanneer tot wanneer de acties gelden (afgeleid uit de meest voorkomende einddatum); rechts: delen.
