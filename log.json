@@ -3052,5 +3052,21 @@
   "stijl": "film",
   "tekst": "Home Assistant of Homey in huis? 🏠",
   "video": "stroomwekker-2026-12-23-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-22",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "onderwerp": "vandaag.json avond",
+  "pagina": "/",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "foto",
+  "beelden": [
+   "media/p5498225.jpg",
+   "media/p12586599.jpg",
+   "media/v6540258.mp4",
+   "media/p4261783.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-22-avond-fr.mp4"
  }
 ]
