@@ -1076,3 +1076,8 @@ html body.hasdock{padding-bottom:140px!important}
 .nwform label{font-size:14px;font-weight:700}
 .nwform select{display:block;width:100%;min-height:44px;margin-top:4px;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:4px 10px}
 .nwform .btn{grid-column:1/-1;min-height:46px}
+/* Weekbudget-blok met kleurige, vage maaltijd als achtergrond (foto CC0) */
+html body .nieuwblok.wbfoto{background:linear-gradient(rgba(20,10,5,.6),rgba(20,10,5,.3)),url(/maaltijden-foto/weekbudget-achtergrond.webp) center 48%/150% #7a1512;border-color:#7a1512;color:#fff}
+html body .nieuwblok.wbfoto summary b,html body .nieuwblok.wbfoto p,html body .nieuwblok.wbfoto label{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.75)}
+html body .nieuwblok.wbfoto summary::after{border-color:#fff}
+html body .nieuwblok.wbfoto select{text-shadow:none;border-color:transparent}

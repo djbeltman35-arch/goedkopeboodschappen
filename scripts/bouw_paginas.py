@@ -1790,7 +1790,7 @@ try:
 except Exception as _e:
     print("Bezorgdata niet geladen:", _e); BEZORGDATA = "null"
 # NIEUW-blok op de startpagina (tot en met 31 januari 2027): weekmenu binnen je budget, met budget en personen direct invulbaar (staat standaard open).
-NIEUWBLOK = ('<details class="seizoenblok nieuwblok nwklap" open><summary><span class="nwlabel">NIEUW</span><b>Weekmenu binnen je budget</b></summary>'
+NIEUWBLOK = ('<details class="seizoenblok nieuwblok wbfoto nwklap" open><summary><span class="nwlabel">NIEUW</span><b>Weekmenu binnen je budget</b></summary>'
              '<p>Vul in wat je per week wilt uitgeven. Je krijgt een weekmenu met boodschappenlijst, met echte prijzen.</p>'
              '<form class="nwform" action="/weekbudget/" method="get"><label>Budget per week<select name="b">'
              + "".join(f'<option value="{b_}"{" selected" if b_ == 100 else ""}>€ {b_}</option>' for b_ in (30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 250))

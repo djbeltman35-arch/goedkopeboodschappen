@@ -134,7 +134,12 @@ _wb_css = """.wbkaart{background:var(--surface);border:1px solid var(--line);bor
 .wbsom p{margin:0 0 8px}.wbkop{font-weight:700}.wbtot{font-size:20px}.wbtot b:first-child{font:800 42px/1 var(--num)}
 .wbmenu{list-style:none;padding:0;margin:10px 0}.wbmenu li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.wbmenu img,.wbg{width:84px;height:63px;object-fit:cover;border-radius:10px;flex:none;background:var(--green-soft);display:grid;place-items:center;font-size:28px}
 .wbmenu li>div{flex:1;min-width:0}.wbmenu a{font-weight:700;color:var(--ink);text-decoration:none;display:block;line-height:1.25}.wbmenu .sub{display:block;font-size:14px;color:var(--muted)}.wban{flex:none;min-height:44px;padding:8px 10px;font-size:14px}
-@media(min-width:900px){.wbkaart{max-width:640px}}"""
+@media(min-width:900px){.wbkaart{max-width:640px}}
+main{position:relative;isolation:isolate}
+main::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:860px;background:linear-gradient(rgba(20,10,5,.62),rgba(20,10,5,.38) 260px,rgba(20,10,5,.12) 60%,transparent 70%),url(/maaltijden-foto/weekbudget-achtergrond.webp) center 30%/cover;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.pagehead h1,.pagehead .lead{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.pagehead .crumbs,.pagehead .crumbs a,.pagehead [aria-label=Kruimelpad],.pagehead [aria-label=Kruimelpad] a{color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.wbkaart{box-shadow:0 10px 34px rgba(0,0,0,.28)}"""
 ch, cld = crumbs(("Complete maaltijden", "/maaltijden/"), ("Weekbudget", None))
 _wb_head = ch + f'<h1>Weekmenu binnen je budget</h1><p class="lead">Kies wat je per week wilt uitgeven. Je krijgt een weekmenu met boodschappenlijst, met de echte prijzen bij {len(_wb_w)} supermarkten.</p>'
 _wb_body = (f'<form class="wbkaart" id="wbform" data-src="/data/weekbudget.json?v={quote(VERSIE)}"><label class="wbv" for="wbb">Wat is je budget per week?</label>'
