@@ -3229,7 +3229,7 @@ except Exception as e:
     print("llms.txt niet bijgewerkt:", e)
 
 # ---------- 404, sitemap, robots ----------
-schrijf("/404.html", page("/404.html", "Pagina niet gevonden | Boodschappenvergelijk", "Deze pagina bestaat niet (meer).", "<h1>Deze pagina bestaat niet</h1><p class=\"lead\">Misschien is het product verplaatst. Zoek het gewoon opnieuw.</p>",
+schrijf("/404.html", page("/404.html", "Pagina niet gevonden | Boodschappenvergelijk", "Deze pagina bestaat niet (meer).", "<script>(window.goatcounter=window.goatcounter||{}).path=\"404\"+location.pathname</script><h1>Deze pagina bestaat niet</h1><p class=\"lead\">Misschien is het product verplaatst. Zoek het gewoon opnieuw.</p>",
     '<form action="/" class="tools" style="max-width:520px"><label><span class="sr">Zoek een product</span><input type="search" name="q" placeholder="Bijvoorbeeld pindakaas"></label></form><a class="cta" href="/">Naar de startpagina</a>'))
 _beeld = lambda p: "".join(f"<image:image><image:loc>{u}</image:loc></image:image>" for u in MAAL_BEELDEN.get(p, []))
 # Eerlijke lastmod: alleen een nieuwe datum als de inhoud van de pagina echt veranderd is (prijzen, acties, tekst).

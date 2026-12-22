@@ -455,6 +455,44 @@
   to = "/aanbiedingen/"
   status = 302
 
+# Veel geraden adressen die niet bestaan (404's in de logs van 22 dec 2026). Niet geforceerd: een echte pagina wint.
+[[redirects]]
+  from = "/over-ons"
+  to = "/over/"
+  status = 301
+[[redirects]]
+  from = "/hoe-we-vergelijken"
+  to = "/zo-vergelijken-wij/"
+  status = 301
+[[redirects]]
+  from = "/diepvries/ijs"
+  to = "/categorie/ijs/"
+  status = 301
+[[redirects]]
+  from = "/vergelijk/ola"
+  to = "/categorie/ijs/"
+  status = 302
+[[redirects]]
+  from = "/vergelijk/raket"
+  to = "/vergelijk/waterijs/"
+  status = 302
+[[redirects]]
+  from = "/vergelijk/raketjes"
+  to = "/vergelijk/waterijs/"
+  status = 302
+[[redirects]]
+  from = "/vergelijk/ola-raket"
+  to = "/vergelijk/waterijs/"
+  status = 302
+[[redirects]]
+  from = "/vergelijk/festini"
+  to = "/vergelijk/waterijs/"
+  status = 302
+[[redirects]]
+  from = "/vergelijk/perenijs"
+  to = "/vergelijk/waterijs/"
+  status = 302
+
 # Botverkeer: bezoekers uit landen waar de site geen echte bezoekers heeft, krijgen een 403 (geen functie nodig, kost geen credits).
 [[redirects]]
   from = "/*"
