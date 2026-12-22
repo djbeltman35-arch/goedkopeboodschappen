@@ -1167,5 +1167,61 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties 100: boodschappenvergelijk.nl alle drie, bespaarvriend.nl /zorgverzekering-overstappen, stroomwekker.eu /gasprijs-vandaag en /stroomprijs-vandaag; 99: bespaarvriend.nl home en /huurtoeslag-2027, stroomwekker.eu home"
+ },
+ {
+  "datum": "2026-12-22",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~2.105 t/m 21 dec ochtend (log) + 21 dec nachtdeploys goedkopeboodschappen, bespaarvriend, stroomwekker + bespaarvriend [deploy] 18:44 + 22 dec nieuws bespaarvriend = ~2.180; 9,5 dagen à ~3,6 deploys/dag",
+  "resultaat": "eind december ~2.690: net onder 2.700. Naar main ZONDER [deploy] (geen extra credits; live met de nachtdeploy): goedkopeboodschappen a650e90, bespaarvriend 3d882a9, stroomwekker f15941f. Morgen geen [deploy]-commits meer."
+ },
+ {
+  "datum": "2026-12-22",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (14-20 dec tegen 7-13 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 279 tegen 261, klikken 32 tegen 20; bespaarvriend.nl 93 tegen 100, klikken 21 tegen 19; stroomwekker.eu 6 tegen 36 vertoningen (onder de drempel van 100)",
+  "resultaat": "geen daling boven de drempels; Googlebot-UA 200 met index,follow op de gecontroleerde pagina's"
+ },
+ {
+  "datum": "2026-12-22",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "/aanbiedingen/<winkel>/volgende-week/: omschrijving met 'De nieuwe <winkel> folder van week 53 begint op ...' (niet voor AH: Bonusaanbiedingen); enkelvoud bij één actie ('1 aanbieding', '1 actie die ... begint') in titel, omschrijving, kop, vraag en op /aanbiedingen/<winkel>/",
+  "waarom": "Bing 28 dagen: 'jumbo folder volgende week' 57 vertoningen 0 klikken, 'aldi folder volgende week' 264 vertoningen 4 klikken; Lidl stond als '1 aanbiedingen vanaf zo 27 dec'",
+  "resultaat": "lokale build: sitemap 2.645 (live 2.646; verschil = 2 productpagina's uit de prijzen van vandaag, niet door deze wijziging), 390 px zonder scrollen, 0 JS-fouten, JSON-LD geldig; halfvolle melk 70 resultaten, op lijst zetten en tegel Aanbiedingen werken. Live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-22",
+  "site": "bespaarvriend.nl",
+  "wat": "/huurtoeslag-2027/: titel 'Huurtoeslag 2027 omhoog? Huurgrens € 959,71 + vermogensgrens' (60 tekens; was 'Vermogensgrens al bekend + rekenhulp')",
+  "waarom": "Search Console 28 dagen: 'huurtoeslag 2027 omhoog' 81 vertoningen op plek 10 met 1 klik (plus ~40 varianten); bedrag stond al op de pagina",
+  "resultaat": "volledige build: sitemap 1.150, 0 ongeldige JSON-LD, 390 px zonder scrollen en 0 JS-fouten (NL/EN/AR/PL); live met de nachtdeploy. Na 1-2 weken CTR vergelijken"
+ },
+ {
+  "datum": "2026-12-22",
+  "site": "bespaarvriend.nl",
+  "wat": "Vertalingen: 37 ontbrekende teksten per taal (nieuws 22 dec, datums, nieuwe titel) vertaald in en/pl/tr/uk/ar",
+  "waarom": "anders zakken pagina's onder 90% dekking",
+  "resultaat": "9.003/9.003, 0 afgekeurd"
+ },
+ {
+  "datum": "2026-12-22",
+  "site": "stroomwekker.eu",
+  "wat": "Startpagina: vraag 'Welke slimme stekker werkt met een dynamisch tarief?' (ook FAQPage, link naar /gids/slimme-stekker-kiezen/); zichtbare vraag 'Zie ik ook hoeveel stroom mijn apparaat gebruikt?' ontbrak in FAQPage, toegevoegd",
+  "waarom": "Search Console: 'slimme stekker dynamisch tarief' plek 23, 'apparaten automatisch schakelen lage stroomprijs' plek 56; zichtbare vragen en FAQPage moeten gelijk zijn",
+  "resultaat": "17 vragen zichtbaar = 17 in FAQPage, JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten; live met de nachtdeploy"
+ },
+ {
+  "datum": "2026-12-22",
+  "site": "alle",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "'<product> lidl' (amandelmeel, lijnzaad: Lidl verkoopt het niet of alleen in acties; vraag staat er al), 'kortlopende reisverzekering' en huurtoeslag-vragen (pagina's al volledig), 'goedkope thee', 'hoogvliet betalen met creditcard' (geen gegevens, niets verzinnen)",
+  "resultaat": "-"
+ },
+ {
+  "datum": "2026-12-22",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3; lage pagina's opnieuw gemeten zonder build ernaast)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties 100: boodschappenvergelijk.nl /zo-vergelijken-wij en /goedkoopste-supermarkt, bespaarvriend.nl home en /zorgverzekering-overstappen, stroomwekker.eu /gasprijs-vandaag en /stroomprijs-vandaag; 99: boodschappenvergelijk.nl home, bespaarvriend.nl /huurtoeslag-2027; 98: stroomwekker.eu home (blokkeertijd door grote pagina/opmaak, geen script)"
  }
 ]
