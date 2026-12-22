@@ -267,7 +267,84 @@ function nextJson(html) {
   const m = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
   return m ? JSON.parse(m[1]) : null;
 }
+// Sinds begin december 2026 geeft de aanbiedingenpagina automatische bezoekers een beveiligingspagina (niet omzeilen).
+// De acties staan ook als 'promotieproducten' in de categorie Aanbiedingen van de webwinkel-catalogus (dezelfde dienst
+// als voor de gewone prijzen); per actie staat in het veld 'metadata' de actieprijs, het label, de looptijd en de producten.
 async function hoogvliet() {
+  try { return await hoogvlietCatalogus(); }
+  catch (e) { console.warn('hoogvliet catalogus mislukt, probeer de pagina', e.message); }
+  return hoogvlietPagina();
+}
+// Afdelingen van Hoogvliet -> onze hoofdgroepen (de eerste is de standaard als de productnaam niets beters geeft).
+const HV_AFDELING = {
+  'bier, wijn': ['Bier en wijn'], 'slijterij': ['Bier en wijn'], 'huishouden': ['Huishouden'], 'frisdrank, sappen': ['Frisdrank en sap'],
+  'koffie, thee': ['Koffie en thee'], 'diepvries': ['Diepvries'], 'koek, snoep, chocolade': ['Koek en snoep'], 'chips, zoutjes, noten': ['Chips en noten'],
+  'gezondheid, drogisterij': ['Verzorging en baby'], 'baby, kind': ['Verzorging en baby'], 'huisdier': ['Huisdieren'], 'vlees, vis, vegetarisch': ['Vlees en vis'],
+  'pasta, rijst, olien, wereldkeuken': ['Pasta, rijst en wereldkeuken', 'Sauzen, olie en kruiden'], 'bakkerij': ['Brood en ontbijt'],
+  'kaas, vleeswaren, tapas': ['Vleeswaren en tapas', 'Kaas'], 'aardappelen, groente, fruit': ['Groente en aardappelen', 'Fruit'],
+  'zuivel, eieren, boter': ['Zuivel en eieren'], 'soepen, conserven, sauzen, kruiden': ['Soep, conserven en bakken', 'Sauzen, olie en kruiden'],
+  'ontbijt, broodbeleg': ['Broodbeleg', 'Brood en ontbijt'],
+};
+async function hoogvlietCatalogus() {
+  const G = 'https://www.hoogvliet.com/graphql';
+  const vraag = async q => {
+    const d = await haal(G, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: q }) });
+    if (d?.errors?.length) throw new Error('graphql: ' + String(d.errors[0].message).slice(0, 120));
+    return d.data;
+  };
+  const cat = (await vraag('{categoryList(filters:{url_key:{eq:"aanbiedingen"}}){id name}}'))?.categoryList?.find(c => /aanbieding/i.test(c.name));
+  if (!cat) throw new Error('geen Hoogvliet-categorie Aanbiedingen');
+  const ruw = [];
+  for (let page = 1; page <= 10; page++) {
+    const d = await vraag(`{categoryList(filters:{ids:{eq:"${cat.id}"}}){products(pageSize:200,currentPage:${page}){page_info{total_pages} items{sku name categories{name} custom_attributesV2{items{code ... on AttributeValue{value}}}}}}}`);
+    const pr = d?.categoryList?.[0]?.products;
+    ruw.push(...(pr?.items || []));
+    if (!pr?.page_info || page >= pr.page_info.total_pages) break;
+    await slaap(600);
+  }
+  // Gewone productpagina's (voor de link als een actie maar één product heeft).
+  const pagina = new Map();
+  try {
+    for (const p of JSON.parse(fs.readFileSync(path.join(DATA, 'assortiment-hoogvliet.json'), 'utf8')).d || []) {
+      const m = String(p.l || '').match(/-(\d{6,})$/); if (m) pagina.set(m[1], p.l);
+    }
+  } catch (e) { console.warn('geen hoogvliet-assortiment', e.message); }
+  const BASE = 'https://www.hoogvliet.com';
+  const vd = vandaag();
+  const nu = new Date().toISOString();
+  const uit = [];
+  for (const it of ruw) {
+    const veld = (it.custom_attributesV2?.items || []).find(a => a.code === 'metadata')?.value;
+    if (!veld) continue;
+    let m; try { m = JSON.parse(veld); } catch { continue; }
+    const van = dagVan(m.valid_from), tot = dagVan(m.valid_to);
+    if (!tot || tot < vd) continue;                             // verlopen
+    if (m.visible_from && m.visible_from > nu) continue;        // nog niet aangekondigd
+    if (van && van > dagVan(Date.now() + 8 * 864e5)) continue;  // pas over meer dan een week
+    // promotie_prijs en prijs gelden voor de hele actie ("2 voor": samen; "1 + 1 gratis": voor 2 stuks) en zijn soms
+    // een bereik ("2.55 - 2.76"); we tonen de laagste prijs per stuk, zoals bij de andere winkels.
+    const laagste = v => Math.min(...String(v ?? '').split(/\s+-\s+/).map(getal).filter(x => x > 0));
+    const kl = String(m.korting_label || '').replace(/\s+/g, ' ').trim();
+    const nVoor = kl.match(/^(\d+) voor$/i), gratis = kl.match(/^(\d+) ?\+ ?(\d+) gratis$/i);
+    const stuks = nVoor ? +nVoor[1] : gratis ? +gratis[1] + +gratis[2] : 1;
+    const totaal = laagste(m.promotie_prijs ?? m.korting_label_prijs);
+    if (!(totaal > 0) || !isFinite(totaal)) continue;
+    const prijs = totaal / stuks;
+    const regulier = laagste(m.prijs) / stuks;
+    const was = isFinite(regulier) && regulier > prijs + .004 ? r2(regulier) : null;
+    const lbl = nVoor ? `${nVoor[1]} voor ${totaal.toFixed(2).replace('.', ',')}` : gratis ? `${gratis[1]}+${gratis[2]} gratis` : kl && !/^per\b/i.test(kl) ? kl : null;
+    let producten = []; try { producten = JSON.parse(m.promo_products || '[]'); } catch {}
+    const eigen = producten.length === 1 ? pagina.get(String(producten[0])) : null;
+    const naam = String(m.promotie_naam || m.name || it.name || '').replace(/\s+/g, ' ').replace(/\. /g, ', ').trim();
+    // "Krat met 24 flesjes van 0,3 liter" -> "Krat met 24 x 0,3 liter", zodat de literprijs over de hele krat gaat.
+    const sz = String(m.promotie_beschrijving || '').replace(/\s+/g, ' ').trim().replace(/\bmet (\d+) (?:flesjes|flessen|blikken|blikjes|stuks|pakjes|zakjes|bekers|kuipjes)(?: of (?:flesjes|flessen|blikken|blikjes))? van (?=\d)/i, 'met $1 x ');
+    uit.push({ s: 'hoogvliet', n: naam, sz, p: r2(prijs), was, lbl, u: eigen ? `${BASE}/product/${eigen}` : `${BASE}/aanbiedingen`, t: tot, v: van && van > vd ? van : null, cv: HV_AFDELING[String(m.schap_label || '').toLowerCase().trim()], sc: [m.schap_label, ...(it.categories || []).map(c => c.name).filter(c => !/^aanbiedingen$/i.test(c))].filter(Boolean).join(' '), k: eigen ? eigen.replace(/-\d+$/, '') : null });
+  }
+  console.log('hoogvliet catalogus:', ruw.length, 'promoties,', uit.length, 'lopend of deze week');
+  if (uit.length < 20) throw new Error(`te weinig Hoogvliet-acties in de catalogus (${uit.length})`);
+  return uit;
+}
+async function hoogvlietPagina() {
   const BASE = 'https://www.hoogvliet.com';
   const html0 = await haal(`${BASE}/aanbiedingen`, {}, 'text');
   // Sinds 5-12-2026 krijgen automatische bezoekers soms een beveiligingspagina; dat melden we apart (niet omzeilen).
@@ -548,7 +625,11 @@ function opschonen(lijst) {
       if (i && i.eenheid === 'kg' && i.hoeveelheid > 0 && !/\d\s*-\s*\d/.test(o.sz || '')) o.p = r2(kg * i.hoeveelheid);  // niet bij "schalen à 300-800 g"
     }
     const [pp, eh] = kg ? [r2(kg), 'kg'] : perEenheid(o.p, o.sz || o.n);
-    if (pp != null && pp < 2000) { o.pp = pp; o.eh = eh; }
+    // "Pak met 4 of 6 blikken van 0,33 l": niet te zeggen hoeveel liter de prijs is, dus geen literprijs.
+    // Zo ook bij sterk uiteenlopende maten ("pak van 250, 550 of 700 g", "schalen à 300-800 g").
+    const maten = (String(o.sz || '').match(/\d+(?:[.,]\d+)?(?=(?:\s*-\s*|,\s+|\s+of\s+)\d+(?:[.,]\d+)?\s*(?:kg|g|gram|ml|cl|l|liter)\b)|\d+(?:[.,]\d+)?(?=\s*(?:kg|g|gram|ml|cl|l|liter)\b)/gi) || []).map(getal).filter(x => x > 0);
+    const onzeker = !kg && (/\b\d+ of \d+ (?:blik|fles|stuk|pak|rol|kuip|zak)/i.test(o.sz || '') || (maten.length > 1 && Math.max(...maten) / Math.min(...maten) > 1.5));
+    if (pp != null && pp < 2000 && !onzeker) { o.pp = pp; o.eh = eh; }
     if (o.was != null && !(o.was > o.p + .004)) o.was = null;
     // Labels als "VOOR 0.99" of "1+1 GRATIS" -> "Voor 0,99", "1+1 gratis"
     if (o.lbl) {
@@ -610,10 +691,12 @@ const overgeslagen = new Set(vorigAanbod.map(o => o.s).filter(id => !(id in aanb
 for (const o of vorigAanbod) if (overgeslagen.has(o.s)) (aanbod[o.s] ||= []).push(o);
 
 const vd = vandaag();
-const offers = opschonen(Object.values(aanbod).flat().filter(o => o.n && o.p > 0 && (!o.t || o.t >= vd))).map(({ sc, ...o }) => {
+const offers = opschonen(Object.values(aanbod).flat().filter(o => o.n && o.p > 0 && (!o.t || o.t >= vd))).map(({ sc, cv, ...o }) => {
   // Eerst op de productnaam; lukt dat niet, dan op de afdeling van de supermarkt zelf.
   let c = categorieVan(o.n + ' ' + (o.sz || ''));
   if (c === 'Overig' && sc) c = categorieVan(sc);
+  // Geeft de winkel zelf een duidelijke afdeling (cv: toegestane groepen), dan blijft de actie binnen die afdeling.
+  if (cv?.length && !cv.includes(c)) c = cv[0];
   return { ...o, c };
 });
 schrijf('aanbiedingen.json', { updated: nu, offers });
