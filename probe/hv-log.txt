@@ -1,0 +1,4 @@
+hoogvliet catalogus: 1040 promoties, 211 lopend of deze week
+hoogvliet {"ok":true,"aanbiedingen":211,"tijd":"2026-12-22T08:03:55.057Z","sec":18}
+klaar: 6365 aanbiedingen, Aldi-assortiment niet bijgewerkt
+categorieën {"Bier en wijn":546,"Overig":994,"Koffie en thee":308,"Frisdrank en sap":331,"Zuivel en eieren":211,"Kaas":266,"Sauzen, olie en kruiden":265,"Soep, conserven en bakken":200,"Vleeswaren en tapas":265,"Fruit":218,"Groente en aardappelen":284,"Brood en ontbijt":185,"Verzorging en baby":554,"Huishouden":341,"Diepvries":173,"Koek en snoep":333,"Chips en noten":202,"Vlees en vis":425,"Huisdieren":36,"Broodbeleg":101,"Pasta, rijst en wereldkeuken":127}
