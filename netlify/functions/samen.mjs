@@ -15,7 +15,7 @@ function schoon(lijst) {
     term: kort(x?.term, 80), s: kort(x?.s, 12), name: kort(x?.name, 160), link: kort(x?.link, 400),
     price: Math.round((+x?.price || 0) * 100) / 100,
     ...(x?.q > 1 ? { q: Math.min(99, Math.round(+x.q)) } : {}), ...(x?.done ? { done: true } : {}),
-    ...(x?.m ? { m: kort(x.m, 80) } : {}), ...(x?.offerTill ? { offerTill: kort(x.offerTill, 10) } : {}),
+    ...(x?.fr > 0 && x.fr < 20 ? { fr: +x.fr } : {}), ...(x?.m ? { m: kort(x.m, 80) } : {}), ...(x?.offerTill ? { offerTill: kort(x.offerTill, 10) } : {}),
   })).filter(x => x.term && x.link && x.s);
 }
 function schoonMaal(maal) {

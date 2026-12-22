@@ -28,7 +28,7 @@ LISTJS = '''<script>(function(){const o=()=>{const h=location.hash.slice(1);if(!
 <script>(()=>{const K="lijst-erbij",get=()=>{try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return []}},put=v=>{try{localStorage.setItem(K,JSON.stringify(v));return true}catch(e){return false}},
 cnt=()=>{try{return (JSON.parse(localStorage.getItem("lijst-v3")||"[]")||[]).length}catch(e){return 0}};
 window.mark=()=>{const q=get(),u=new Set(q.map(x=>x.u));document.querySelectorAll(".add[data-o]").forEach(b=>{const o=JSON.parse(b.dataset.o);if(u.has(o.u)){b.textContent="✓ Klaar voor je lijst";b.classList.add("on")}});
-const n=q.length,m=cnt(),d=document.getElementById("dock");if(!d)return;d.hidden=false;document.body.classList.add("hasdock");document.getElementById("dockt").innerHTML=n?"<b>"+n+(n===1?" artikel":" artikelen")+"</b> klaar voor je lijst":m?"<b>Mijn lijst</b>: "+m+(m===1?" artikel":" artikelen"):"<b>Mijn lijst</b> is nog leeg"};
+const n=q.length,m=cnt(),d=document.getElementById("dock");if(!d)return;d.hidden=!(n||m);document.body.classList.toggle("hasdock",!!(n||m));document.getElementById("dockt").innerHTML=n?"<b>"+n+(n===1?" artikel":" artikelen")+"</b> klaar voor je lijst":m?"<b>Mijn lijst</b>: "+m+(m===1?" artikel":" artikelen"):"<b>Mijn lijst</b> is nog leeg"};
 const gc=(p,t)=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t||p,event:true})}catch(e){}};
 document.addEventListener("click",ev=>{const out=ev.target.closest("[data-out]");if(out){gc("naar/"+out.dataset.out,"Doorklik");return}const b=ev.target.closest(".add[data-o]");if(!b)return;const o=JSON.parse(b.dataset.o),q=get();if(!q.some(x=>x.u===o.u)){q.push(o);if(!put(q)){b.textContent="Bewaren lukt niet in deze browser";return}gc("lijst/"+(o.term||o.n).toLowerCase(),"Op lijst")}mark()});mark()})()</script>'''
 _VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -1791,10 +1791,9 @@ except Exception as _e:
     print("Bezorgdata niet geladen:", _e); BEZORGDATA = "null"
 # NIEUW-blok op de startpagina (tot en met 31 januari 2027): weekmenu binnen je budget, met budget en personen direct invulbaar (staat standaard open).
 NIEUWBLOK = ('<details class="seizoenblok nieuwblok wbfoto nwklap" open><summary><span class="nwlabel">NIEUW</span><b>Weekmenu binnen je budget</b></summary>'
-             '<p>Vul in wat je per week wilt uitgeven. Je krijgt een weekmenu met boodschappenlijst, met echte prijzen.</p>'
-             '<form class="nwform" action="/weekbudget/" method="get"><label>Budget per week<select name="b">'
-             + "".join(f'<option value="{b_}"{" selected" if b_ == 100 else ""}>€ {b_}</option>' for b_ in (30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 250))
-             + '</select></label><label>Personen<select name="v">' + "".join(f'<option{" selected" if n_ == 2 else ""}>{n_}</option>' for n_ in range(1, 9))
+             '<p>Schuif naar je weekbedrag. Je krijgt een menu met boodschappenlijst dat erbinnen past.</p>'
+             '<form class="nwform" action="/weekbudget/" method="get"><label class="nwbud">Budget per week <output id="nwb">€ 80</output><input type="range" name="b" min="20" max="250" step="5" value="80" oninput="nwb.textContent=\'€ \'+value;style.setProperty(\'--p\',(value-20)/2.3+\'%\')"></label>'
+             + '<label class="nwper">Personen<select name="v">' + "".join(f'<option{" selected" if n_ == 2 else ""}>{n_}</option>' for n_ in range(1, 9))
              + '</select></label><button type="submit" class="btn">Maak mijn weekmenu</button></form></details>') if VANDAAG <= "2027-01-31" else ""
 POPCHIPS = ('<nav class="popchips" aria-label="Vaak gezocht"><span class="popk">Vaak gezocht:</span>' + "".join(f'<a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a>' for t in _popchips_t) + '</nav>') if _popchips_t else ""
 snel = ('<details class="subblok pop"><summary><h2 class="subnaam">Populair</h2></summary><div class="subin"><ul class="links">' + "".join(f'<li><a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a></li>' for t in pop) + '<li><a href="/vergelijk/">Alle producten</a></li></ul></div></details>')
