@@ -116,6 +116,15 @@ for p in prods:
 def words(p): return sum(1 for x in p[7] if not re.match(r"^[\d,.%+]+[a-z]*$", x) and x not in UNITW)
 # "Original taste" is gewoon de standaardversie (Coca-Cola Original taste): bij de keuze binnen een winkel telt dat als één woord. Zelfde regel als in de app.
 def orig_taste(p): return 1 if "original taste" in " ".join(p[7]) else 0
+# Huismerken met een naam van meer woorden (De Zaanse Hoeve Halfvolle melk bij AH, 1 de Beste Basmatirijst bij Dirk): bij de keuze binnen een winkel telt de merknaam als één woord,
+# net als "AH" of "Zuivelmeester". Anders valt de goedkopere huismerkversie weg tegen een korter A-merk. Zelfde regel als in site/index.html.
+HUIS_LANG = ("1 de beste", "daily chef", "de zaanse hoeve")
+def huis_extra(p):
+    # Niet voor diepvries of kant-en-klare maaltijden (1 de Beste Sperziebonen diepvries, Daily Chef Pita shoarma): dat is een ander product.
+    n = str(p[1]).lower()
+    if re.search(r"diepvries|maaltijd", str(p[2]).lower()): return 0
+    h = next((h for h in HUIS_LANG if n.startswith(h + " ")), None)
+    return sum(1 for x in h.split() if not re.match(r"^[\d,.%+]+[a-z]*$", x)) - 1 if h else 0
 # Woordindex: per woord de producten waarin het voorkomt (veel sneller dan alle 100.000 producten langslopen).
 WOORDINDEX = {}
 for _i, _p in enumerate(prods):
@@ -280,7 +289,8 @@ def per_store(m, t=None):
     bad = mark_bad(full, los)
     gmin = min(words(p) for p in los); by = {}
     for p in m:
-        if words(p) > gmin + 2: continue
+        # Lange huismerknaam: telt ook mee als de naam zonder dat merk niet langer is dan de kortste treffer (De Zaanse Hoeve Halfvolle melk).
+        if words(p) > gmin + 2 and not (huis_extra(p) and words(p) - huis_extra(p) - 1 <= gmin): continue
         by.setdefault(p[0], []).append(p)
     cand = [p for p in full if words(p) <= gmin + 2]
     ok = redden(cand, gmin, bad, words, [p for p in cand if id(p) not in paar] or cand)
@@ -293,7 +303,7 @@ def per_store(m, t=None):
     res, kand = {}, {}
     for si, arr in by.items():
         mn = min(words(p) for p in arr)
-        kand[si] = sorted([p for p in arr if words(p) - orig_taste(p) <= mn + 1], key=key)
+        kand[si] = sorted([p for p in arr if words(p) - orig_taste(p) - huis_extra(p) <= mn + 1], key=key)
         res[si] = kand[si][0]
     # Is de bio-versie bij die winkel goedkoper per kilo/liter/stuk dan de gewone (Vomar: Bio+ gebroken lijnzaad), dan gaat die voor.
     # Alleen met dezelfde eenheid, een even korte naam (plus het woord bio) en hooguit de helft goedkoper (anders klopt de maat niet). Zelfde regel als in site/index.html.
