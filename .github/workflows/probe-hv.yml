@@ -1,0 +1,18 @@
+name: probe hoogvliet
+on:
+  push:
+    branches: [probe-hoogvliet-1222]
+permissions:
+  contents: write
+jobs:
+  p:
+    if: "!contains(github.event.head_commit.message, 'uitvoer')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node probe/hv.mjs
+      - run: |
+          git config user.name probe; git config user.email probe@users.noreply.github.com
+          git add probe/*.json; git commit -m "probe uitvoer [skip netlify]"; git push
