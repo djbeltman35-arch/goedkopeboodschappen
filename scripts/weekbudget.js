@@ -44,7 +44,7 @@ const WB = (() => {
   function plan(D, o) {
     const rnd = o.rnd || Math.random, P = pool(D, o);
     if (P.length < o.dagen) return { fout: "keus", aantal: P.length };
-    const minW = Math.min(3, o.winkels.length), perSoort = Math.max(2, Math.ceil(o.dagen / 3));
+    const minW = Math.min(3, o.winkels.length), nS = new Set(P.map(m => m.t)).size, perSoort = Math.max(2, Math.ceil(o.dagen / 3), nS < 4 ? Math.ceil(o.dagen / nS) + 1 : 0);
     const past = (ms, m, w, streng) => { if (ms.some(a => a.s === m.s)) return false; let x = m.x, n = 1; for (const a of ms) { x &= a.x; if (a.t === m.t) n++; } return bits(x) >= w && (!streng || n <= perSoort); };
     const hus = P.map(m => [rnd(), m]).sort((a, b) => a[0] - b[0]).map(a => a[1]);
     let ms = [];
@@ -91,7 +91,13 @@ if (typeof document !== "undefined") (() => {
   if (sp.has("b")) { K.b = sp.get("b"); if (sp.has("v")) { K.v = sp.get("v"); K.k = sp.get("k") || 0 } history.replaceState(null, "", location.pathname) }
   K.b = klem(K.b, 20, 250, 100); K.v = klem(K.v, 1, 8, 2); K.k = klem(K.k, 0, 8, 0); K.d = klem(K.d, 3, 7, 7); if (!Array.isArray(K.f)) K.f = [];
   const porties = () => K.v + K.k * WB.KIND;
-  const F = { vega: m => !m.d.length, vegan: m => m.l.includes("vg"), gv: m => m.l.includes("gv"), lv: m => m.l.includes("lv"), halal: m => m.l.includes("hl"), varken: m => !m.d.includes("varken"), vis: m => !m.d.includes("vis"), snel: m => m.tijd <= 30 };
+  // Drie groepen. Binnen "vlees, vis of vega" en "soort gerecht" is het of-of; dieetwensen gelden allemaal tegelijk.
+  const DIER = { kip: m => m.d.includes("kip"), rund: m => m.d.includes("rund"), varken: m => m.d.includes("varken"), vis: m => m.d.includes("vis"), vega: m => !m.d.length };
+  const SOORT = ["pasta", "rijst", "aardappel", "oven", "wereld", "soep", "salade"];
+  const F = { vegan: m => m.l.includes("vg"), gv: m => m.l.includes("gv"), lv: m => m.l.includes("lv"), halal: m => m.l.includes("hl"), koosjer: m => m.l.includes("ks"), arm: m => m.k <= 550, eiwit: m => m.l.includes("ew"), geenvarken: m => !m.d.includes("varken"), geenvis: m => !m.d.includes("vis"), snel: m => m.tijd <= 30 };
+  const mag = f => { const d = f.filter(x => DIER[x]), s = f.filter(x => SOORT.includes(x)), r = f.filter(x => F[x]); return m => (!d.length || d.some(x => DIER[x](m))) && (!s.length || s.includes(m.t)) && r.every(x => F[x](m)) };
+  K.f = K.f.filter(x => DIER[x] || SOORT.includes(x) || F[x]);
+  const EMO = { pasta: "🍝", rijst: "🍛", aardappel: "🥔", oven: "🥘", wereld: "🌍", soep: "🍲", salade: "🥗" };
   const MIN = { v: 1, k: 0, d: 3 }, MAX = { v: 8, k: 8, d: 7 };
   function toon() {
     $("wbb").value = K.b; $("wbbt").textContent = K.b; $("wbb").style.setProperty("--p", (K.b - 20) / 2.3 + "%");
@@ -99,14 +105,16 @@ if (typeof document !== "undefined") (() => {
     for (const x of ["v", "k", "d"]) { $("wb" + x).textContent = K[x]; form.querySelector(`[data-st="${x}-"]`).disabled = K[x] <= MIN[x]; form.querySelector(`[data-st="${x}+"]`).disabled = K[x] >= MAX[x] }
     $("wbo").checked = K.o; $("wbw").value = K.w; if ($("wbw").selectedIndex < 0) { K.w = ""; $("wbw").value = "" }
     form.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", K.f.includes(b.dataset.f)));
-    $("wbfn").textContent = K.f.length || K.w ? ` (${K.f.length + (K.w ? 1 : 0)} gekozen)` : "";
+    $("wbfn").textContent = K.w ? ": " + $("wbw").selectedOptions[0].textContent : "";
+    $("wbwis").hidden = !K.f.length;
+    if (D) { const n = D.m.filter(mag(K.f)).length; $("wbtel").textContent = K.f.length ? `${n} ${n === 1 ? "gerecht past" : "gerechten passen"} bij je keuze` : `Keuze uit ${n} gerechten` }
     zet("weekbudget", K);
   }
   function opties() {
     const uit = new Set(lees("winkels-uit", []) || []);
     let win = D.w.map((s, i) => i).filter(i => K.w ? D.w[i] === K.w : !uit.has(D.w[i]));
     const geen = !win.length; if (geen) win = D.w.map((s, i) => i);
-    return { geen, budget: K.b, dagen: K.d, porties: porties(), ontbijt: K.o, winkels: win, mag: m => K.f.every(f => F[f](m)) };
+    return { geen, budget: K.b, dagen: K.d, porties: porties(), ontbijt: K.o, winkels: win, mag: mag(K.f) };
   }
   const wn = w => D.n[w];
   function teken() {
@@ -117,11 +125,11 @@ if (typeof document !== "undefined") (() => {
     el.innerHTML = `<div class="wbsom ${over < 0 ? "wbte" : ""}"><p class="wbkop">${over >= 0 ? "✓ Past binnen je budget" : "Dit budget is net te krap"}</p><p class="wbtot"><b>${eur(t)}</b> bij <b>${h(wn(w))}</b></p>
 <p>${over >= 0 ? `Je houdt <b>${eur(over)}</b> over van € ${K.b}.` : `Dit is het voordeligste menu dat we vonden: <b>${eur(-over)}</b> boven je budget.${K.d > 3 ? " Kies minder dagen" : ""}${K.f.length || K.w ? (K.d > 3 ? " of" : " Kies") + " minder wensen" : ""}${K.d > 3 || K.f.length || K.w ? "." : ""}`} ${ms.length} avondmaaltijden voor ${wie}${K.o ? ", plus ontbijt en lunch" : ""}.</p>
 <button type="button" class="btn wbop" id="wbop">🛒 Zet alles op mijn lijst</button> <button type="button" class="btn-line wbnw" id="wbnw">🔄 Ander menu</button></div>
-<h2>Je weekmenu</h2><ol class="wbmenu">${ms.map((m, i) => `<li>${m.f ? `<img src="/maaltijden-foto/${m.s}-kaart${m.f > 1 ? "-s" : ""}.${m.f > 1 ? "webp" : "jpg"}" alt="" width="96" height="72" loading="lazy" decoding="async">` : `<span class="wbg" aria-hidden="true">🍽️</span>`}<div><a href="/maaltijden/${m.s}/">${h(m.n)}</a><span class="sub">${m.tijd} min · ${m.k} kcal p.p.</span></div><button type="button" class="btn-line wban" data-an="${i}" aria-label="Ander gerecht dan ${h(m.n)}">🔄<span> Ander</span></button></li>`).join("")}</ol><p class="note" id="wbmeld" role="status"></p>
+<h2>Je weekmenu</h2><ol class="wbmenu">${ms.map((m, i) => `<li>${m.f ? `<img src="/maaltijden-foto/${m.s}-kaart${m.f > 1 ? "-s" : ""}.${m.f > 1 ? "webp" : "jpg"}" alt="" width="96" height="72" loading="lazy" decoding="async">` : `<span class="wbg" aria-hidden="true">${EMO[m.t] || "🍽️"}</span>`}<div><a href="/maaltijden/${m.s}/">${h(m.n)}</a><span class="sub">${m.tijd} min · ${m.k} kcal p.p.</span></div><button type="button" class="btn-line wban" data-an="${i}" aria-label="Ander gerecht dan ${h(m.n)}">🔄<span> Ander</span></button></li>`).join("")}</ol><p class="note" id="wbmeld" role="status"></p>
 <details class="subblok"><summary><h2 class="subnaam">Boodschappenlijst bij ${h(wn(w))} (${L.length})</h2></summary><div class="subin"><div class="tblwrap"><table class="ptable"><tbody>${L.map(x => `<tr><td>${h(x.naam)}<span class="sub"><a href="${h(x.p[4])}" rel="nofollow noopener" target="_blank" data-out="${D.w[w]}">${h(x.p[2])}</a>${x.p[3] ? " · " + h(x.p[3]) : ""}${x.n > 1 ? ` · ${x.n}x` : ""}${x.p[7] && x.n >= x.p[7] ? " · aanbieding" : ""}</span></td><td class="p">${eur(x.k)}</td></tr>`).join("")}</tbody><tfoot><tr><td><b>Totaal</b></td><td class="p"><b>${eur(t)}</b></td></tr></tfoot></table></div><p class="note">Hele verpakkingen, zoals aan de kassa. Olie, zout, kruiden en andere voorraadkastspullen tellen niet mee. Recepten schrijven soms iets extra's voor "naar wens"; dat staat er niet bij.</p></div></details>
 ${o.geen ? '<p class="note">Van de supermarkten die jij hebt aangevinkt, vinden we online te weinig prijzen voor een compleet menu. Daarom zie je hier de andere supermarkten.</p>' : ""}
 ${r.length > 1 ? `<details class="subblok" open><summary><h2 class="subnaam">Zelfde menu per supermarkt</h2></summary><div class="subin"><div class="tblwrap"><table class="ptable"><tbody>${r.map(([x, p], i) => `<tr${i ? "" : ' class="win"'}><td><b>${i + 1}. ${h(wn(x))}</b></td><td class="p">${eur(p)}</td><td class="p">${i ? "+ " + eur(p - t) : "goedkoopst"}</td></tr>`).join("")}</tbody></table></div><p class="note">Supermarkten waar we niet alle ingrediënten online vinden, staan er niet bij.</p></div></details>` : ""}
-${K.f.includes("gv") || K.f.includes("lv") ? '<p class="note">Heb je een allergie of coeliakie? Controleer altijd het etiket, ook van sauzen, bouillon en kruiden.</p>' : ""}`;
+${K.f.includes("halal") || K.f.includes("koosjer") ? `<p class="note">Kies bij vlees en kip een product met ${K.f.includes("halal") ? "een halal-keurmerk" : "een hechsjer"}. Wij letten alleen op de ingrediënten van het recept.</p>` : ""}${K.f.includes("gv") || K.f.includes("lv") ? '<p class="note">Heb je een allergie of coeliakie? Controleer altijd het etiket, ook van sauzen, bouillon en kruiden.</p>' : ""}`;
     el.dataset.w = w; zet("weekbudget-menu", { s: ms.map(m => m.s) });
   }
   function maak(scrol) {
@@ -138,7 +146,8 @@ ${K.f.includes("gv") || K.f.includes("lv") ? '<p class="note">Heb je een allergi
   $("wbw").addEventListener("change", e => { K.w = e.target.value; gewijzigd() });
   form.addEventListener("click", e => { const s = e.target.closest("[data-st]"), f = e.target.closest("[data-f]");
     if (s) { const x = s.dataset.st[0]; K[x] = Math.min(MAX[x], Math.max(MIN[x], K[x] + (s.dataset.st[1] === "+" ? 1 : -1))); gewijzigd() }
-    if (f) { const x = f.dataset.f; K.f = K.f.includes(x) ? K.f.filter(a => a !== x) : [...K.f, x]; gewijzigd() } });
+    if (f) { const x = f.dataset.f; K.f = K.f.includes(x) ? K.f.filter(a => a !== x) : [...K.f, x]; gewijzigd() }
+    if (e.target.closest("#wbwis")) { K.f = []; gewijzigd() } });
   form.addEventListener("submit", e => { e.preventDefault(); if (D) { maak(true); gc("maak", "Weekbudget: menu gemaakt") } });
   $("wbuit").addEventListener("click", e => {
     const an = e.target.closest("[data-an]");
@@ -158,7 +167,7 @@ ${K.f.includes("gv") || K.f.includes("lv") ? '<p class="note">Heb je een allergi
   });
   toon();
   fetch(form.dataset.src).then(r => { if (!r.ok) throw 0; return r.json() }).then(d => {
-    D = d; const v = lees("weekbudget-menu", null)?.s || [], oud = v.map(s => D.m.find(m => m.s === s)).filter(Boolean), o = opties();
+    D = d; toon(); const v = lees("weekbudget-menu", null)?.s || [], oud = v.map(s => D.m.find(m => m.s === s)).filter(Boolean), o = opties();
     if (oud.length === K.d && oud.every(o.mag) && WB.goedkoopst(D, oud, o)[1] <= K.b) { ms = oud; teken() } else maak();
   }).catch(() => { $("wbuit").innerHTML = '<div class="panel"><p style="margin:0">De prijzen konden niet laden. Controleer je internet en open de pagina opnieuw. Of bekijk het <a href="/maaltijden/weekmenu/">goedkope weekmenu</a>.</p></div>' });
 })();

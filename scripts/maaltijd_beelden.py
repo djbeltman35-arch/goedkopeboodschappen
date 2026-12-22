@@ -31,6 +31,6 @@ def maak(m, w, h, naam):
     d.text((m_, ty - int(h * .07)), "boodschappenvergelijk.nl", font=lettertype("tekst-r", int(h * .035)), fill=ZACHT)
     im.save(os.path.join(OUT, naam), optimize=True)
 
-for m in MAALTIJDEN:
+for m in [x for x in MAALTIJDEN if not os.path.exists(os.path.join(OUT, x["slug"] + "-1x1.png")) or "--alles" in sys.argv]:
     maak(m, 1200, 675, f"{m['slug']}-16x9.png"); maak(m, 1200, 1200, f"{m['slug']}-1x1.png")
 print(len(MAALTIJDEN) * 2, "afbeeldingen in", OUT)

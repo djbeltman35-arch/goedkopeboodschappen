@@ -121,7 +121,7 @@ def gluten(m):
     return ("bevat" if bevat else "vrij"), sorted(set(let))
 
 # Eiwit per 100 gram van de ingrediënten (NEVO-richtwaarden), voor het label eiwitrijk.
-EIWIT_ING = {"gehakt": 18, "rundergehakt": 20, "kipfilet": 23, "kipdijfilet": 19, "kipfilet stuks": 23, "kipfiletblokjes": 23, "kalkoenfilet": 23,
+EIWIT_ING = {"kipgehakt": 19, "falafel": 8, "hoemoes": 7, "paneermeel": 11, "gehakt": 18, "rundergehakt": 20, "kipfilet": 23, "kipdijfilet": 19, "kipfilet stuks": 23, "kipfiletblokjes": 23, "kalkoenfilet": 23,
     "zalm": 20, "tonijn": 25, "kabeljauw": 18, "gerookte vis": 21, "gerookte kip": 22, "kippenbouten": 17, "rookworst": 12, "spekreepjes": 15,
     "ontbijtspek": 13, "ham": 18, "eieren": 12.5, "eidooiers": 13, "geraspte kaas": 25, "parmezaanse kaas": 33, "parmezaanse snippers": 33,
     "pecorino": 30, "feta": 15, "mozzarella": 18, "geitenkaas": 12, "ricotta": 8, "halfvolle melk": 3.5, "yoghurt": 4, "griekse yoghurt": 6,
@@ -145,7 +145,7 @@ def eiwit(m):
         g += r[1] * schaal * 1000 * e / 100
     return round(g / 4)
 # Zuivel (lactose) in de ingrediënten; voor het label lactosevrij.
-ZUIVEL = {"halfvolle melk", "roomboter", "kookroom", "slagroom", "creme fraiche", "yoghurt", "griekse yoghurt", "geraspte kaas", "parmezaanse kaas",
+ZUIVEL = {"aardappelpuree", "halfvolle melk", "roomboter", "kookroom", "slagroom", "creme fraiche", "yoghurt", "griekse yoghurt", "geraspte kaas", "parmezaanse kaas",
           "parmezaanse snippers", "pecorino", "feta", "mozzarella", "geitenkaas", "ricotta", "roomkaas kruiden", "zure room", "besciamelsaus", "pesto",
           "tzatziki", "caesar dressing", "mayonaise", "kruidnoten", "croutons", "volkorenbrood", "stokbrood", "pannenkoeken"}
 ZUIVEL_WOORDEN = ("melk", "boter", "room", "kaas", "yoghurt", "kwark")
@@ -159,7 +159,7 @@ def lactosevrij(m):
     return True
 # Halal en koosjer: geen varkensvlees en geen alcohol; koosjer ook geen vlees samen met zuivel. Vlees moet wel halal of koosjer zijn (staat op de pagina).
 VARKEN = {"spekreepjes", "ontbijtspek", "ham", "rookworst", "varkenshaas", "hamlappen", "gyros", "slavink", "karbonade", "speklapjes", "saucijzen", "varkensreepjes", "schnitzel"}
-VLEES = {"gehakt", "rundergehakt", "kipfilet", "kipdijfilet", "kipfilet stuks", "kipfiletblokjes", "kalkoenfilet", "biefstuk", "runderlappen",
+VLEES = {"kipgehakt", "gehakt", "rundergehakt", "kipfilet", "kipdijfilet", "kipfilet stuks", "kipfiletblokjes", "kalkoenfilet", "biefstuk", "runderlappen",
          "kippenbouten", "gerookte kip", "rookworst", "spekreepjes", "ontbijtspek", "ham", "kogelbiefstuk"} | VARKEN
 ALCOHOL = ("wijn", "bier", "rum", "cognac", "port", "sherry")
 def _actief(m):
@@ -175,19 +175,22 @@ def halal(m):
     return True
 def koosjer(m):
     if not halal(m): return False
+    if any(r[0] in ("garnalen", "mosselen") for r in _actief(m)): return False  # schaal- en schelpdieren zijn niet koosjer
     vlees = any(r[0] in VLEES for r in _actief(m))
     return not (vlees and not lactosevrij(m))
 # Welk vlees of welke vis zit erin? (gemengd gehakt is rund en varken)
-DIERSOORT = {"kip": {"kipfilet", "kipdijfilet", "kipfilet stuks", "kipfiletblokjes", "kalkoenfilet", "kippenbouten", "gerookte kip"},
+DIERSOORT = {"kip": {"kipfilet", "kipdijfilet", "kipfilet stuks", "kipfiletblokjes", "kalkoenfilet", "kippenbouten", "gerookte kip", "kipgehakt"},
              "rund": {"rundergehakt", "biefstuk", "runderlappen", "gehakt", "kogelbiefstuk"},
              "varken": {"spekreepjes", "ontbijtspek", "ham", "rookworst", "gehakt", "varkenshaas", "hamlappen", "gyros", "slavink", "karbonade", "speklapjes", "saucijzen", "varkensreepjes", "schnitzel"},
-             "vis": {"zalm", "tonijn", "kabeljauw", "gerookte vis", "garnalen", "vissticks", "mosselen", "kibbeling"}}
+             "vis": {"zalm", "tonijn", "kabeljauw", "kabeljauwfilet", "gerookte vis", "garnalen", "vissticks", "mosselen", "kibbeling"}}
 def diersoorten(m):
     ks = {r[0] for r in _actief(m)}
     uit = {d for d, keys in DIERSOORT.items() if ks & keys}
     # gehakt waarvan de naam zegt dat het rund of lam is: geen varken
     if "varken" in uit and not (ks & (DIERSOORT["varken"] - {"gehakt"})):
         if all(("rund" in r[2].lower() or "lams" in r[2].lower()) for r in _actief(m) if r[0] == "gehakt"): uit.discard("varken")
+    # Bouillon, vissaus of ansjovis van dieren: dan is het gerecht niet vegetarisch.
+    if not uit and any(re.search(r"kippenbouillon|runderbouillon|visbouillon|vissaus|ansjovis|oestersaus|worcester", r[2].lower()) for r in _actief(m)): uit.add("overig")
     return sorted(uit)
 MAAL = []
 for m in MAALTIJDEN:

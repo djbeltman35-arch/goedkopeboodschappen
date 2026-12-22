@@ -69,7 +69,7 @@ for m in MAAL:
     f_ = 0
     if m["slug"] in FOTO: f_ = 2 if os.path.exists(os.path.join(ROOT, "site", "maaltijden-foto", m["slug"] + "-kaart-s.webp")) else 1
     _wb_m.append({"s": m["slug"], "n": m["naam"], "t": m["soort"], "tijd": m["tijd"], "k": m["kcal"], "d": m.get("dier", []), "f": f_,
-                  "l": [c for c, v in (("gv", "glutenvrij"), ("vg", "vegan"), ("lv", "lactosevrij"), ("hl", "halal")) if m.get(v)], "i": sorted(ing.items())})
+                  "l": [c for c, v in (("gv", "glutenvrij"), ("vg", "vegan"), ("lv", "lactosevrij"), ("hl", "halal"), ("ks", "koosjer"), ("ew", "eiwitrijk")) if m.get(v)], "i": sorted(ing.items())})
 for k, _, n in WB_ONTBIJT:
     if k[0] == "_":
         e_ = _wb_eigen(k); _wb_idx[k] = len(_wb_i); _wb_i.append([n, [e_.get(si) or 0 for si in _wb_w]])
@@ -109,10 +109,14 @@ _wb_faq = [("Hoeveel weekbudget heb je nodig voor boodschappen?", _wb_f1),
     ("Zijn het echte prijzen?", "Ja. We rekenen met de prijzen en aanbiedingen uit de webwinkels van de supermarkten, elke dag bijgewerkt. Geldt een actie pas bij meer stuks en heb je er minder nodig, dan rekenen we de gewone prijs. De prijs aan de kassa is leidend."),
     ("Kan ik een gerecht vervangen dat ik niet lekker vind?", "Ja. Tik bij het gerecht op Ander. Je krijgt dan een ander gerecht dat ook binnen je budget past."),
     ("Waarom staat mijn supermarkt er niet bij?", f"De planner rekent met {', '.join(nm(si) for si in _wb_w[:-1])} en {nm(_wb_w[-1])}. Van andere supermarkten, zoals Lidl en Vomar, vinden we online te weinig prijzen om een compleet weekmenu te maken."),
+    ("Kan ik kiezen wat voor gerechten ik krijg?", "Ja. Kies gevogelte, rundvlees, varkensvlees, vis of vegetarisch, en het soort gerecht: pasta, rijst, aardappel, ovenschotel, wereldkeuken, soep of salade. Je kunt ook filteren op caloriearm, halal, koosjer, vegan, glutenvrij en lactosevrij. Halal en koosjer betekent hier zonder verboden ingrediënten; kies zelf vlees met het juiste keurmerk."),
     ("Hoe tellen kinderen mee?", "Een kind telt voor ongeveer twee derde van een portie voor een volwassene. Eten je kinderen net zoveel als jij, tel ze dan als volwassenen."),
     ("Kost de planner geld?", "Nee. Hij is gratis en je hebt geen account nodig. Je keuzes blijven in je eigen browser.")]
 def _wb_st(x, lbl, sub=""):
     return (f'<div class="wbrij"><span>{lbl}{f"<small>{sub}</small>" if sub else ""}</span><span class="wbst"><button type="button" data-st="{x}-" aria-label="{lbl}: minder">−</button><output id="wb{x}" aria-live="polite">{dict(v=2, k=0, d=7)[x]}</output><button type="button" data-st="{x}+" aria-label="{lbl}: meer">+</button></span></div>')
+WB_KEUZES = [("Vlees, vis of vegetarisch", (("kip", "🍗 Gevogelte"), ("rund", "🥩 Rundvlees"), ("varken", "🥓 Varkensvlees"), ("vis", "🐟 Vis"), ("vega", "🥕 Vegetarisch"))),
+    ("Soort gerecht", (("pasta", "🍝 Pasta"), ("rijst", "🍛 Rijst en noedels"), ("aardappel", "🥔 Aardappel"), ("oven", "🥘 Ovenschotel"), ("wereld", "🌍 Wereldkeuken"), ("soep", "🍲 Soep"), ("salade", "🥗 Salade"))),
+    ("Dieet en wensen", (("arm", "Caloriearm"), ("eiwit", "💪 Eiwitrijk"), ("halal", "Halal"), ("koosjer", "Koosjer"), ("vegan", "🌱 Vegan"), ("gv", "🌾 Glutenvrij"), ("lv", "🥛 Lactosevrij"), ("snel", "⏱️ Tot 30 min"), ("geenvarken", "Geen varkensvlees"), ("geenvis", "Geen vis")))]
 _wb_css = """.wbkaart{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(14,60,36,.08)}
 .wbkaart label.wbv{font-weight:700;font-size:18px}.wbbed{font:800 58px/1 var(--num);color:var(--green);margin:6px 0 2px}.wbbed small{font-size:30px;margin-right:4px}
 .wbkaart input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;margin:0;cursor:pointer}
@@ -124,7 +128,7 @@ _wb_css = """.wbkaart{background:var(--surface);border:1px solid var(--line);bor
 .wbrij small{display:block;font-weight:400;color:var(--muted);font-size:13px}.wbst{display:flex;align-items:center;gap:4px;flex:none}.wbst output{min-width:32px;text-align:center;font:800 24px/1 var(--num)}
 .wbst button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:var(--green);font-size:24px;line-height:1;font-weight:700;padding:0;cursor:pointer}.wbst button:disabled{opacity:.35;cursor:default}
 .wbrij input[type=checkbox]{width:26px;height:26px;accent-color:var(--green);flex:none}.wbkaart details{border-top:1px solid var(--line);padding:12px 0}.wbkaart summary{font-weight:700;cursor:pointer}
-.wbkaart details .chips{flex-wrap:wrap;margin:10px 0;overflow:visible}.wbkaart select{width:100%;min-height:44px;font:inherit;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:6px 10px;margin-top:4px}
+.wbkeus{border-top:1px solid var(--line);padding:12px 0 4px}.wbkk{font-weight:700;font-size:18px;margin:0;display:flex;justify-content:space-between;align-items:center;min-height:32px}.wbkk button{background:none;border:0;color:var(--green);font:inherit;font-size:15px;text-decoration:underline;padding:6px;cursor:pointer}.wbgr{margin:10px 0 0;font-size:14px;color:var(--muted);font-weight:700}.wbkeus .chips{flex-wrap:wrap;margin:6px 0;overflow:visible;gap:7px}html body .wbkeus .chip{min-height:38px}.wbkeus .note{margin:8px 0}.wbkaart select{width:100%;min-height:44px;font:inherit;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:6px 10px;margin-top:4px}
 .wbkaart .wbgo{width:100%;margin-top:6px;font-size:18px;padding:14px}.wbgo,.wbop{background:var(--green);color:var(--on-green);border:0;border-radius:12px;font-weight:700;cursor:pointer}.wbop{padding:12px 16px;font-size:16px}.wbnw{padding:11px 14px;margin-top:8px}
 #wbuit{scroll-margin-top:12px;margin-top:18px;min-height:480px}.wbsom{background:var(--green-soft);border:2px solid var(--green);border-radius:18px;padding:16px 18px}.wbsom.wbte{background:var(--deal-soft);border-color:var(--deal)}
 .wbsom p{margin:0 0 8px}.wbkop{font-weight:700}.wbtot{font-size:20px}.wbtot b:first-child{font:800 42px/1 var(--num)}
@@ -137,16 +141,17 @@ _wb_body = (f'<form class="wbkaart" id="wbform" data-src="/data/weekbudget.json?
     '<p class="wbbed"><small>€</small><span id="wbbt">100</span></p><input type="range" id="wbb" min="20" max="250" step="5" value="100"><div class="wbuitersten"><span>€ 20</span><span id="wbpp"></span><span>€ 250</span></div>'
     + _wb_st("v", "Volwassenen") + _wb_st("k", "Kinderen", "tot 12 jaar") + _wb_st("d", "Avondmaaltijden", "per week")
     + '<label class="wbrij"><span>Ook ontbijt en lunch<small>brood, beleg, zuivel, eieren en fruit</small></span><input type="checkbox" id="wbo"></label>'
-    '<details><summary>Wensen en supermarkt<span id="wbfn"></span></summary><div class="chips">'
-    + "".join(f'<button type="button" class="chip" data-f="{k}" aria-pressed="false">{t}</button>' for k, t in (("vega", "🥕 Vegetarisch"), ("vegan", "🌱 Vegan"), ("gv", "🌾 Glutenvrij"), ("lv", "🥛 Lactosevrij"), ("halal", "Halal"), ("varken", "Geen varkensvlees"), ("vis", "Geen vis"), ("snel", "⏱️ Hooguit 30 min")))
-    + '</div><label for="wbw">Supermarkt</label><select id="wbw"><option value="">De goedkoopste voor mij</option>' + "".join(f'<option value="{stores[si]["id"]}">{esc(nm(si))}</option>' for si in _wb_w) + '</select></details>'
+    '<div class="wbkeus"><p class="wbkk">Waar heb je zin in? <button type="button" id="wbwis" hidden>Wis keuze</button></p>'
+    + "".join(f'<p class="wbgr" id="wbg{i_}">{t_}</p><div class="chips" role="group" aria-labelledby="wbg{i_}">' + "".join(f'<button type="button" class="chip" data-f="{k}" aria-pressed="false">{t}</button>' for k, t in l_) + "</div>" for i_, (t_, l_) in enumerate(WB_KEUZES))
+    + '<p class="note" id="wbtel" role="status"></p></div><details><summary>Supermarkt kiezen<span id="wbfn"></span></summary>'
+    + '<label for="wbw">Supermarkt</label><select id="wbw"><option value="">De goedkoopste voor mij</option>' + "".join(f'<option value="{stores[si]["id"]}">{esc(nm(si))}</option>' for si in _wb_w) + '</select></details>'
     '<button type="submit" class="wbgo">Maak mijn weekmenu</button></form><div id="wbuit" aria-label="Je weekmenu"><p class="note">Je weekmenu wordt gemaakt…</p><noscript>Zet JavaScript aan om de planner te gebruiken, of bekijk het <a href="/maaltijden/weekmenu/">goedkope weekmenu</a>.</noscript></div>'
     + _wb_tab + '<h2>Zo werkt het</h2><ol><li>Schuif naar het bedrag dat je per week wilt uitgeven.</li><li>Kies met hoeveel mensen je eet en voor hoeveel dagen.</li><li>Je krijgt een menu dat binnen je budget past. Vind je iets niet lekker, tik dan op Ander.</li><li>Zet alles in één tik op je boodschappenlijst.</li></ol>'
     '<h2>Meer hulp bij een klein budget</h2><ul class="links"><li><a href="/maaltijden/weekmenu/">Goedkoop weekmenu van deze week</a></li><li><a href="/eten-voor-50-euro-per-week/">Eten voor 50 euro per week</a></li><li><a href="/boodschappen-per-week/">Wat kosten boodschappen per week?</a></li><li><a href="/maaltijden/goedkoop-avondeten/">De 10 goedkoopste maaltijden</a></li><li><a href="/besparen/">Besparen op boodschappen</a></li></ul>'
     + faq_html(_wb_faq) + f'<script src="/weekbudget/planner.js?v={quote(VERSIE)}" defer></script>')
 _wb_app = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Weekbudget-planner – Boodschappenvergelijk", "url": BASE + _wb_path, "applicationCategory": "LifestyleApplication",
     "operatingSystem": "Alle (werkt in de browser)", "inLanguage": "nl-NL", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-    "featureList": ["Weekmenu binnen een zelfgekozen weekbudget", f"Prijzen van {len(_wb_w)} supermarkten", "Boodschappenlijst met hele verpakkingen", "Filters voor vegetarisch, vegan, glutenvrij, lactosevrij en halal", "Geen account nodig"],
+    "featureList": ["Weekmenu binnen een zelfgekozen weekbudget", f"Prijzen van {len(_wb_w)} supermarkten", "Boodschappenlijst met hele verpakkingen", "Kiezen uit gevogelte, rundvlees, varkensvlees, vis en vegetarisch", "Kiezen uit pasta, rijst, aardappel, ovenschotel, soep en salade", "Filters voor caloriearm, halal, koosjer, vegan, glutenvrij en lactosevrij", "Geen account nodig"],
     "publisher": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE + "/"}, "author": {"@type": "Person", "name": "Erik Beltman"}, "datePublished": "2026-12-23", "dateModified": VANDAAG}
 schrijf(_wb_path, page(_wb_path, "Weekmenu binnen je budget maken, met boodschappenlijst", f"Vul je weekbudget in en krijg een weekmenu met boodschappenlijst dat erbinnen past. Echte prijzen van {len(_wb_w)} supermarkten. Gratis, zonder account.",
     _wb_head, _wb_body, [cld, _wb_app, faq_ld(_wb_faq)], actief="/maaltijden/", extra_css=_wb_css, og_title="Weekmenu binnen je budget"))

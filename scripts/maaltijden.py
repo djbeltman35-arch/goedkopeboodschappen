@@ -324,9 +324,11 @@ NOTITIE = {"couscous-kip-dadels": "Het recept van het Voedingscentrum is voor 2 
 
 # Extra recepten (glutenvrij en caloriearm), zie maaltijden_extra.py.
 from maaltijden_extra import I_EXTRA, MAALTIJDEN_EXTRA, NOTITIE_EXTRA, GLUTEN_EXTRA, LET_OP_EXTRA, LET_OP_WOORDEN_EXTRA
-I.update(I_EXTRA); MAALTIJDEN += MAALTIJDEN_EXTRA; NOTITIE.update(NOTITIE_EXTRA)
+from maaltijden_eigen import I_EIGEN, laad as _laad_eigen
+I.update(I_EXTRA); I.update(I_EIGEN); MAALTIJDEN += MAALTIJDEN_EXTRA; MAALTIJDEN += [m for m in _laad_eigen(I) if m["slug"] not in {x["slug"] for x in MAALTIJDEN}]; NOTITIE.update(NOTITIE_EXTRA)
 GLUTEN |= GLUTEN_EXTRA; LET_OP |= LET_OP_EXTRA; LET_OP_WOORDEN += LET_OP_WOORDEN_EXTRA
 # Vegan maaltijden die al in de lijst stonden (helemaal plantaardig; bij chili sin carne plantaardig gehakt kiezen).
 VEGAN_BESTAAND = {"linzendahl", "zoete-aardappelcurry", "turkse-linzensoep", "bulgursalade-kisir", "couscoussalade-kikkererwten", "ratatouille", "poke-bowl-tofu", "wraps-guacamole-kidneybonen", "chili-sin-carne"}
 for _m in MAALTIJDEN:
     if _m["slug"] in VEGAN_BESTAAND: _m["vegan"] = True
+GLUTEN = set(GLUTEN) | {"paneermeel"}; LET_OP = set(LET_OP) | {"falafel", "hoemoes"}
