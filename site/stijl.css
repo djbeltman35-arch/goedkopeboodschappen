@@ -1070,3 +1070,9 @@ html body.hasdock{padding-bottom:140px!important}
 .nwklap .nwga{display:inline-block;margin:0 14px 12px;font-weight:700;color:#0e7c4a}
 .kerstklap summary::after{border-color:#8a2e12}
 .kerstklap .nwga{color:#8a2e12}
+
+/* Weekbudget op de startpagina (NIEUW-blok) */
+.nwform{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 14px}
+.nwform label{font-size:14px;font-weight:700}
+.nwform select{display:block;width:100%;min-height:44px;margin-top:4px;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:4px 10px}
+.nwform .btn{grid-column:1/-1;min-height:46px}

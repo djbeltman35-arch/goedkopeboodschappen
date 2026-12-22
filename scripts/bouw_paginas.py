@@ -18,7 +18,7 @@ def header(actief="", hier=""):
     return f'<header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="Boodschappenvergelijk, naar de startpagina"><img src="/icons/icon.svg" alt="" width="34" height="34"><span>Boodschappenvergelijk</span></a><nav class="nav rustig drie" aria-label="Menu">{links}</nav></div></header>'
 FOOTER = f'''<footer class="foot"><div class="wrap"><p class="free">Boodschappenvergelijk is gratis en onafhankelijk. Geen reclame, geen betaalde plekken en geen commissie.</p>
 <nav aria-label="Supermarkten"><a href="/supermarkt/ah/">Albert Heijn</a><a href="/supermarkt/jumbo/">Jumbo</a><a href="/supermarkt/lidl/">Lidl</a><a href="/supermarkt/aldi/">Aldi</a><a href="/supermarkt/plus/">PLUS</a><a href="/supermarkt/dirk/">Dirk</a><a href="/supermarkt/hoogvliet/">Hoogvliet</a><a href="/supermarkt/dekamarkt/">DekaMarkt</a><a href="/supermarkt/vomar/">Vomar</a><a href="/supermarkt/spar/">SPAR</a><a href="/supermarkt/poiesz/">Poiesz</a></nav>
-<nav aria-label="Over"><a href="/over/">Over deze site</a><a href="/zo-vergelijken-wij/">Zo vergelijken wij</a><a href="/ingredienten-scanner/">Ingrediëntenscanner</a><a href="/privacy/">Privacy</a><a href="/gebruiksvoorwaarden/">Gebruiksvoorwaarden</a><a href="/aanbiedingen/">Aanbiedingen</a><a href="/aanbiedingen/nettorama/">Nettorama aanbiedingen</a><a href="/nieuwsbrief/">📬 Nieuwsbrief</a><a href="/in-de-media/">In de media</a><a href="/pers/">Pers</a><a href="/goedkoopste-supermarkt-in/">Supermarkt per stad</a><a href="/maaltijden/">Complete maaltijden</a><a href="/besparen/">Besparen op boodschappen</a><a href="/dieet/">Dieet en leefstijl</a><a href="/allergie/">Allergie</a><a href="/kennisbank/">Kennisbank</a><a href="/voor-hulpverleners/">Voor budgetcoaches en hulpverleners</a><a href="/sinterklaas/">Sinterklaas</a><a href="/kerst/">Kerst</a><a href="/oud-en-nieuw/">Oud en nieuw</a><a href="/goedkoopste-supermarkt/">Goedkoopste supermarkt</a><a href="/online-boodschappen/">Online boodschappen</a><a href="/prijsindex/">Prijsindex</a><a href="/merkproducten/">Merkproducten</a><a href="/supermarkt-van-de-week/">Supermarkt van de week</a><a href="/vergelijk/">Alle producten</a><a href="/tips/">Tips en contact</a><a href="/kassabon-scannen/">Kassabon scannen</a><a href="/voorraad-bijhouden/">Voorraad bijhouden</a><a href="/lidl-bon/">Lidl-bon scannen</a><a href="/contact/">Contact</a></nav>
+<nav aria-label="Over"><a href="/over/">Over deze site</a><a href="/zo-vergelijken-wij/">Zo vergelijken wij</a><a href="/ingredienten-scanner/">Ingrediëntenscanner</a><a href="/privacy/">Privacy</a><a href="/gebruiksvoorwaarden/">Gebruiksvoorwaarden</a><a href="/aanbiedingen/">Aanbiedingen</a><a href="/aanbiedingen/nettorama/">Nettorama aanbiedingen</a><a href="/nieuwsbrief/">📬 Nieuwsbrief</a><a href="/in-de-media/">In de media</a><a href="/pers/">Pers</a><a href="/goedkoopste-supermarkt-in/">Supermarkt per stad</a><a href="/maaltijden/">Complete maaltijden</a><a href="/besparen/">Besparen op boodschappen</a><a href="/dieet/">Dieet en leefstijl</a><a href="/allergie/">Allergie</a><a href="/kennisbank/">Kennisbank</a><a href="/voor-hulpverleners/">Voor budgetcoaches en hulpverleners</a><a href="/sinterklaas/">Sinterklaas</a><a href="/kerst/">Kerst</a><a href="/oud-en-nieuw/">Oud en nieuw</a><a href="/goedkoopste-supermarkt/">Goedkoopste supermarkt</a><a href="/online-boodschappen/">Online boodschappen</a><a href="/prijsindex/">Prijsindex</a><a href="/merkproducten/">Merkproducten</a><a href="/supermarkt-van-de-week/">Supermarkt van de week</a><a href="/vergelijk/">Alle producten</a><a href="/tips/">Tips en contact</a><a href="/kassabon-scannen/">Kassabon scannen</a><a href="/weekbudget/">Weekmenu binnen je budget</a><a href="/voorraad-bijhouden/">Voorraad bijhouden</a><a href="/lidl-bon/">Lidl-bon scannen</a><a href="/contact/">Contact</a></nav>
 <p class="small">Gemaakt door Erik. Prijzen van de webshops van de supermarkten, bijgewerkt op {DATUM}. De prijs aan de kassa is leidend.</p><p class="small auteursrecht">© {datetime.date.today().year} Boodschappenvergelijk – Erik Beltman. Alle rechten voorbehouden. <a href="/gebruiksvoorwaarden/">Auteursrecht en gebruiksvoorwaarden</a></p></div></footer>'''
 # Supermarktpagina's die vandaag niet gebouwd worden (geen producten, bijv. als het ophalen mislukt) niet in de footer
 # linken: anders wijst elke pagina naar een 404.
@@ -1789,16 +1789,13 @@ try:
     BEZORGDATA = json.dumps(_bzd, ensure_ascii=False)
 except Exception as _e:
     print("Bezorgdata niet geladen:", _e); BEZORGDATA = "null"
-# NIEUW-blokken op de startpagina (tot en met 31 januari 2027), als uitklapmenu.
-NIEUWBLOK = (_nwklap("Houd je voorraad thuis bij",
-                     "Vul in wat je minimaal in huis wilt hebben. Bijna op? Dan zie je het meteen als je de site opent, en zet je het in één tik op je lijst. Ook samen met je huisgenoten.",
-                     "#voorraad", "Naar mijn voorraad",
-                     ' onclick="var d=document.getElementById(\'voorraad\');if(d){d.open=true;d.scrollIntoView({block:\'start\'})}return false"',
-                     extra='<a class="nwga" href="/voorraad-bijhouden/">Zo werkt het</a>')
-             + _nwklap("Online supermarkten vergelijken",
-                       "Albert Heijn, Jumbo, PLUS, Picnic en Crisp: bezorgkosten, abonnementen en wat je echt betaalt"
-                       + (f". Nu het voordeligst bezorgd: {globals()['ONLINE_WIN']}." if globals().get("ONLINE_WIN") else "."),
-                       "/online-boodschappen/", "Bekijk de vergelijking")) if VANDAAG <= "2027-01-31" else ""
+# NIEUW-blok op de startpagina (tot en met 31 januari 2027): weekmenu binnen je budget, met budget en personen direct invulbaar.
+NIEUWBLOK = ('<details class="seizoenblok nieuwblok nwklap"><summary><span class="nwlabel">NIEUW</span><b>Weekmenu binnen je budget</b></summary>'
+             '<p>Vul in wat je per week wilt uitgeven. Je krijgt een weekmenu met boodschappenlijst, met echte prijzen.</p>'
+             '<form class="nwform" action="/weekbudget/" method="get"><label>Budget per week<select name="b">'
+             + "".join(f'<option value="{b_}"{" selected" if b_ == 100 else ""}>€ {b_}</option>' for b_ in (30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 250))
+             + '</select></label><label>Personen<select name="v">' + "".join(f'<option{" selected" if n_ == 2 else ""}>{n_}</option>' for n_ in range(1, 9))
+             + '</select></label><button type="submit" class="btn">Maak mijn weekmenu</button></form></details>') if VANDAAG <= "2027-01-31" else ""
 POPCHIPS = ('<nav class="popchips" aria-label="Vaak gezocht"><span class="popk">Vaak gezocht:</span>' + "".join(f'<a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a>' for t in _popchips_t) + '</nav>') if _popchips_t else ""
 snel = ('<details class="subblok pop"><summary><h2 class="subnaam">Populair</h2></summary><div class="subin"><ul class="links">' + "".join(f'<li><a href="/vergelijk/{slug(t)}/">{esc(cap(t))}</a></li>' for t in pop) + '<li><a href="/vergelijk/">Alle producten</a></li></ul></div></details>')
 seo = (f'<section class="wrap seo" aria-labelledby="sh"><div class="seokaart"><h2 id="sh">Boodschappen vergelijken bij {AANTAL} supermarkten</h2>'
@@ -2451,7 +2448,7 @@ if _wm and len(_wk_rij) >= 3:
     print("/boodschappen-per-week/:", eur(bedrag(1, lo[1])), "pp")
     # Budgetpagina's: eten voor 50 euro per week en studentenboodschappen (zelfde rekenvoorbeeld, echte prijzen van vandaag)
     _wm_si = _wm[1]
-    _tips = ('<h2>Zo blijf je binnen je budget</h2><ul><li><b>Kook met een weekmenu</b> en koop alles in één keer: ingrediënten die in meer gerechten zitten koop je maar één keer. <a href="/maaltijden/weekmenu/">Bekijk het goedkope weekmenu met boodschappenlijst</a>.</li>'
+    _tips = ('<h2>Zo blijf je binnen je budget</h2><ul><li><b>Begin bij je budget</b>: vul je weekbedrag in en krijg <a href="/weekbudget/">een weekmenu dat erbinnen past</a>, met boodschappenlijst.</li><li><b>Kook met een weekmenu</b> en koop alles in één keer: ingrediënten die in meer gerechten zitten koop je maar één keer. <a href="/maaltijden/weekmenu/">Bekijk het goedkope weekmenu met boodschappenlijst</a>.</li>'
              '<li><b>Kies huismerken</b>: die zijn vaak een derde goedkoper. <a href="/huismerk-of-a-merk/">Huismerk of A-merk per product</a>.</li>'
              '<li><b>Kook voor meer dagen</b> en vries porties in; dat scheelt geld en tijd.</li>'
              '<li><b>Let op de prijs per kilo</b>, niet op de prijs van het pak. En check of een aanbieding echt goedkoper is: daarvoor tonen we bij elk product of de prijs lager of hoger is dan normaal.</li>'
@@ -3077,6 +3074,7 @@ schrijf("/allergie/", page("/allergie/", "Boodschappen bij allergie: glutenvrij,
     ch + "<h1>Boodschappen bij een allergie</h1><p class=\"lead\">Glutenvrij, lactosevrij, zonder koemelk of zonder ei. Zie per product waar het het goedkoopst is.</p>",
     _al_body, [cld, faq_ld(_al_faq)]))
 made.append(("/allergie/", "0.8"))
+exec(open(os.path.join(ROOT, "scripts", "weekbudget.py")).read())
 exec(open(os.path.join(ROOT, "scripts", "kennisbank.py")).read())
 
 # ---------- Merkproducten: hetzelfde product (merk, naam, inhoud) naast elkaar bij alle supermarkten ----------

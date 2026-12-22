@@ -77,7 +77,7 @@ I_EXTRA.update({
     "basilicum": (["verse basilicum", "basilicum"], 25, None, ["gedroogd", "pesto", "saus", "tomaten", "pasta", "olie", "kaas", "gemalen", "blokjes", "diepvries", "dip", "spread", "melba", "toast", "cracker", "crackers", "polpa", "aioli", "mutti", "kleintje", "passata", "olijven", "wasa", "sandwich"]),
     "amandelschaafsel": (["amandelschaafsel", "geschaafde amandelen", "amandelen geschaafd"], 600, None, ["chocolade", "koek", "melk", "drink", "spijs"]),
     "kalkoenfilet": (["kalkoenfilet", "kalkoen filet", "kalkoenschnitzel"], 110, None, ["gerookt", "gerookte", "plakjes", "beleg", "vleeswaren", "gebraden", "kat", "hond", "paneer"]),
-    "volkorenbrood": (["volkoren brood", "volkorenbrood", "volkoren boterhammen", "tarwe volkoren"], 230, .035, ["beschuit", "crackers", "toast", "glutenvrij", "pita", "wraps", "stokbrood", "bollen", "broodjes", "mix", "meel"]),
+    "volkorenbrood": (["volkoren brood", "volkorenbrood", "volkoren boterhammen", "tarwe volkoren"], 230, .4, ["beschuit", "crackers", "toast", "glutenvrij", "pita", "wraps", "stokbrood", "bollen", "broodjes", "mix", "meel"]),
     "snijbonen": (["snijbonen"], 30, None, ["pot", "blik", "glas", "zuur"]),
     "rode peper": (["rode peper", "rode pepers", "chilipeper", "spaanse peper"], 40, .02, ["saus", "poeder", "gedroogd", "vlokken", "pasta", "chips", "kaas", "gemalen", "worst", "zoete", "flakes", "olie", "sambal", "wokgroente", "groente", "kipfilet", "kip", "chilipeper kip", "harissa", "pesto"]),
     "tomaten blik": (["gepelde tomaten", "san marzano", "tomaten in blik", "tomatenblokjes"], 25, None, ["kruiden", "basilicum", "knoflook", "paprika", "cherry", "puree"]),
