@@ -1223,5 +1223,54 @@
   "wat": "Lighthouse live (mediaan van 3; lage pagina's opnieuw gemeten zonder build ernaast)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties 100: boodschappenvergelijk.nl /zo-vergelijken-wij en /goedkoopste-supermarkt, bespaarvriend.nl home en /zorgverzekering-overstappen, stroomwekker.eu /gasprijs-vandaag en /stroomprijs-vandaag; 99: boodschappenvergelijk.nl home, bespaarvriend.nl /huurtoeslag-2027; 98: stroomwekker.eu home (blokkeertijd door grote pagina/opmaak, geen script)"
+ },
+ {
+  "datum": "2026-12-23",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~2.180 t/m 22 dec ochtend (log) + goedkopeboodschappen 22 dec nachtdeploy + 3 [deploy]-commits van Erik (weekbudget-planner) + 23 dec nachtdeploy, bespaarvriend 22 dec nachtdeploy + 23 dec nieuws, stroomwekker 22 dec nachtdeploy = 8 x 15 = ~2.300; 8,5 dagen à ~3,5 deploys/dag",
+  "resultaat": "eind december ~2.750: boven 2.700, dus niets naar main. Wijzigingen op branch 'verbeteringen' (goedkopeboodschappen a8f765a, zonder [deploy], kost niets); Erik gevraagd of ze live mogen"
+ },
+ {
+  "datum": "2026-12-23",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (15-21 dec tegen 8-14 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 244 tegen 278 (-12%), klikken 31 tegen 21; bespaarvriend.nl 92 tegen 70, klikken 21 tegen 21; stroomwekker.eu 3 tegen 25 (onder de drempel)",
+  "resultaat": "geen daling boven de drempels; Googlebot-UA 200 op de drie startpagina's en /weekbudget/"
+ },
+ {
+  "datum": "2026-12-23",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Startpagina en /weekbudget/: <link rel=preload fetchpriority=high> voor /maaltijden-foto/weekbudget-achtergrond.webp",
+  "waarom": "Lighthouse live startpagina zakte naar 95 (was 99): sinds 22 dec is het weekbudget-blok met achtergrondfoto het grootste element (LCP), de foto werd pas na de CSS ontdekt (laadvertraging 670-910 ms); /weekbudget/ 98 om dezelfde reden",
+  "resultaat": "lokale meting: laadvertraging van de foto 547 -> 10 ms; op branch verbeteringen, nog niet live"
+ },
+ {
+  "datum": "2026-12-23",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Omschrijving startpagina eindigt op 'Zonder account.' in plaats van een tweede 'Gratis.'",
+  "waarom": "omschrijving begon en eindigde met 'Gratis'; 'Geen account nodig' staat al op de pagina",
+  "resultaat": "op branch verbeteringen, nog niet live"
+ },
+ {
+  "datum": "2026-12-23",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Controle na de wijzigingen (lokale build)",
+  "waarom": "regels dagelijkse ronde",
+  "resultaat": "sitemap 2.831 (gelijk aan live), 0 ongeldige JSON-LD, 0 dubbele titels, 390 px zonder horizontaal scrollen en 0 JS-fouten (start, /weekbudget/); halfvolle melk geeft resultaten, op lijst zetten werkt, tegel Aanbiedingen toont 6.227 acties"
+ },
+ {
+  "datum": "2026-12-23",
+  "site": "bespaarvriend.nl + stroomwekker.eu",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "bespaarvriend: kortlopende reisverzekering (plek 20-23), energietoeslag (noodfonds), aanvullende verzekering, wegenbelasting 2027: titels en vragen staan er al, lage plekken (80+) zijn geen pagina-probleem; stroomwekker: 19 vertoningen in 28 dagen",
+  "resultaat": "niets gepusht. Opgemerkt, niet aangepast: DekaMarkt-productlinks met '&amp;' in het adres (o.a. Ben & Jerry's, M&M's) komen zo uit de opgehaalde data; niet te controleren vanaf hier"
+ },
+ {
+  "datum": "2026-12-23",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site, plus het nieuwe /weekbudget/",
+  "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties 100: boodschappenvergelijk.nl /zo-vergelijken-wij en /goedkoopste-supermarkt, bespaarvriend.nl home en /zorgverzekering-overstappen, stroomwekker.eu /gasprijs-vandaag en /stroomprijs-vandaag; 99 stroomwekker.eu home; 98 bespaarvriend.nl /huurtoeslag-2027 (lange taak installeerbalk) en boodschappenvergelijk.nl /weekbudget/; 95 boodschappenvergelijk.nl home (opgelost op branch)"
  }
 ]
