@@ -1992,6 +1992,9 @@ app = app.replace('sizes="(min-width: 760px) 270px, 94vw"', 'sizes="(min-width: 
 # Alleen het kleine winkelbestand vooraf; de grote prijsbestanden zouden de pagina zelf vertragen.
 _pre = '<link rel="preload" href="/winkels.json" as="fetch" crossorigin>'
 if _pre not in app: app = app.replace("</head>", _pre + "</head>", 1)
+# Het weekbudget-blok met achtergrondfoto is op de telefoon het grootste element (LCP): foto vooraf laden.
+if "wbfoto" in app and "weekbudget-achtergrond.webp\" as=\"image\"" not in app:
+    app = app.replace("</head>", '<link rel="preload" href="/maaltijden-foto/weekbudget-achtergrond.webp" as="image" type="image/webp" fetchpriority="high"></head>', 1)
 open(os.path.join(OUT, "index.html"), "w").write(app)
 made.insert(0, ("/", "1.0"))
 
