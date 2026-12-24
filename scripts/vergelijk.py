@@ -135,6 +135,9 @@ _VREEMD = {}
 SAMEN4 = {"soep", "gold"}
 def samen_ok(w): return len(w) >= 5 or w in SAMEN4
 def els_alt(w): return w[:-2] + "s" if len(w) >= 6 and w.endswith("elen") else None
+# En andersom: -els telt ook als -elen (sinaasappels = perssinaasappelen); als eind van een samengesteld woord pas vanaf 8 letters
+# (appels ≠ aardappelen). Zelfde regel als elenAlt in site/index.html.
+def elen_alt(w): return w[:-1] + "en" if len(w) >= 6 and w.endswith("els") else None
 BIO = {"bio", "biologisch", "biologische"}
 def _vreemd_woord(x, t):
     k = (x, t)
@@ -238,6 +241,9 @@ def matches(term, basis=False):
         if els_alt(w):
             for x in _VOCAB:
                 if x.endswith(els_alt(w)): ids.update(WOORDINDEX[x])
+        if elen_alt(w):
+            for x in ([x for x in _VOCAB if x.endswith(elen_alt(w))] if len(w) >= 8 else [elen_alt(w)]):
+                ids.update(WOORDINDEX.get(x, ()))
         sets.append(ids)
     # Twee zoekwoorden die in de productnaam aan elkaar staan tellen ook (vanille vla = vanillevla). Zelfde regel als in site/index.html.
     paren = tuple(t[i] + t[i + 1] for i in range(len(t) - 1))
@@ -260,7 +266,7 @@ def matches(term, basis=False):
                     sets[k].add(j); los[k].add(j); delen += [a, b]
     m = [prods[i] for i in sorted(set.intersection(*sets))]
     # Een zoekwoord met of zonder -e is geen ander product (biologisch/biologische, houdbaar/houdbare).
-    tv = t + tuple(a for a in map(els_alt, t) if a) + paren + tuple(delen) + tuple(w[:-1] if w.endswith("e") else w + "e" for w in t + paren[:-1] if len(w) >= 5)
+    tv = t + tuple(a for a in map(els_alt, t) if a) + tuple(a for a in map(elen_alt, t) if a) + paren + tuple(delen) + tuple(w[:-1] if w.endswith("e") else w + "e" for w in t + paren[:-1] if len(w) >= 5)
     clean0 = [p for p in m if not any(_vreemd_woord(x, tv) for x in p[7])]
     clean1 = [p for p in clean0 if not _erin(p[7], t, paren)]
     # Heeft een winkel het alleen biologisch (Dirk: Bio+ lijnzaad gebroken), dan telt de bio-versie voor die winkel toch mee. Zelfde regel als in site/index.html.

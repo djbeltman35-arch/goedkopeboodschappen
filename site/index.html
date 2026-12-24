@@ -465,8 +465,8 @@ function matches0(q,prefix=true,pool=S.prods,basis=false){klaar();
   // Een zoekwoord past als heel woord, als eind van een samengesteld woord (scharreleieren, roomboter) of, voor het laatste woord, als begin.
   // Een bijvoeglijk naamwoord vóór het laatste zoekwoord telt met of zonder -e (glutenvrij/glutenvrije spaghetti, gekookte/gekookt).
   const bijv=(x,w)=>w.length>=5&&(x===w+"e"||(w.endsWith("e")&&x===w.slice(0,-1)));
-  // Meervoud op -elen telt ook als -els (appelen = appels, handappels). Zelfde regel als in vergelijk.py.
-  const fit=(x,w,last,adj=!last)=>x===w||x===w+"."||(samenOk(w)&&x.endsWith(w))||(adj&&bijv(x,w))||(prefix&&last&&x.startsWith(w))||(!!elsAlt(w)&&x.endsWith(elsAlt(w)));
+  // Meervoud op -elen telt ook als -els (appelen = appels, handappels), en andersom (sinaasappels = perssinaasappelen; als eind van een samengesteld woord pas vanaf 8 letters: appels ≠ aardappelen). Zelfde regel als in vergelijk.py.
+  const fit=(x,w,last,adj=!last)=>x===w||x===w+"."||(samenOk(w)&&x.endsWith(w))||(adj&&bijv(x,w))||(prefix&&last&&x.startsWith(w))||(!!elsAlt(w)&&x.endsWith(elsAlt(w)))||(!!elenAlt(w)&&(x===elenAlt(w)||(w.length>=8&&x.endsWith(elenAlt(w)))));
   // Twee zoekwoorden die in de productnaam aan elkaar staan tellen ook (vanille vla = vanillevla, kip filet = kipfilet). Zelfde regel als in vergelijk.py.
   // Een bijvoeglijk naamwoord dat zo aan elkaar staat telt met of zonder -e (lactose vrije melk = lactosevrij/lactosevrije melk). Zelfde regel als in vergelijk.py.
   const paren=t.slice(0,-1).map((w,i)=>w+t[i+1]),inPaar=(p,i,pre)=>[i-1,i].some(j=>j>=0&&j<paren.length&&p.hay.some(x=>x===paren[j]||(j<paren.length-1&&bijv(x,paren[j]))||(pre&&j===paren.length-1&&x.startsWith(paren[j]))));
@@ -476,7 +476,7 @@ function matches0(q,prefix=true,pool=S.prods,basis=false){klaar();
   // Bij meer zoekwoorden telt ook het laatste woord met of zonder -e (roomboter biologisch = biologische roomboter).
   if(prefix&&t[t.length-1].length>=6){const sterk=m.filter(p=>t.every((w,i)=>p.hay.some(x=>fit(x,w,false,t.length>1))||inPaar(p,i,false)||los2(p,w)));if(new Set(sterk.map(p=>p[0])).size>=3)m=sterk}
   const delen=[];for(const p of m)p.hay.forEach((x,j)=>{const y=p.hay[j+1];if(y&&t.includes(x+y)&&x.length>=3&&y.length>=3)delen.push(x,y)});
-  const tv=t.concat(t.map(elsAlt).filter(Boolean),paren,delen,t.concat(paren.slice(0,-1)).filter(w=>w.length>=5).map(w=>w.endsWith("e")?w.slice(0,-1):w+"e")),clean0=m.filter(p=>!p.hay.some(x=>vreemd(x,tv))),clean1=clean0.filter(p=>!erin(p.hay,t,paren));
+  const tv=t.concat(t.map(elsAlt).filter(Boolean),t.map(elenAlt).filter(Boolean),paren,delen,t.concat(paren.slice(0,-1)).filter(w=>w.length>=5).map(w=>w.endsWith("e")?w.slice(0,-1):w+"e")),clean0=m.filter(p=>!p.hay.some(x=>vreemd(x,tv))),clean1=clean0.filter(p=>!erin(p.hay,t,paren));
   // Heeft een winkel het alleen biologisch (Dirk: Bio+ lijnzaad gebroken), dan telt de bio-versie voor die winkel toch mee. Zelfde regel als in vergelijk.py.
   // Wat de uitsluitwoorden van de zoekterm (verfijn.json) weghalen telt niet als gewone versie (AH: alleen stemgember, verse gember alleen biologisch).
   const heeft=new Set(verfijn(clean1,t).map(p=>p[0])),bioAlt=clean1.length?m.filter(p=>!heeft.has(p[0])&&p.hay.some(x=>BIO.has(x)&&!tv.includes(x))&&!p.hay.some(x=>!BIO.has(x)&&vreemd(x,tv))&&!erin(p.hay,t,paren)):[];
@@ -497,7 +497,7 @@ const verfijn=(m,t)=>{const niet=(VERFIJN[t.join(" ")]||[]).filter(n=>!t.some(w=
 // Woorden van 4 letters die als eind van een samengesteld woord hetzelfde soort product blijven (tomatensoep is soep).
 const BIO=new Set(["bio","biologisch","biologische"]);
 // "gold" ook als eind van sungold (Zespri Kiwi sungold bij Dirk = kiwi gold). Zelfde regel als in vergelijk.py.
-const SAMEN4=new Set(["soep","gold"]),samenOk=w=>w.length>=5||SAMEN4.has(w),elsAlt=w=>w.length>=6&&w.endsWith("elen")?w.slice(0,-2)+"s":null;
+const SAMEN4=new Set(["soep","gold"]),samenOk=w=>w.length>=5||SAMEN4.has(w),elsAlt=w=>w.length>=6&&w.endsWith("elen")?w.slice(0,-2)+"s":null,elenAlt=w=>w.length>=6&&w.endsWith("els")?w.slice(0,-1)+"en":null;
 // Zoekwoord staat pas na "in" (tonijn in zonnebloemolie, bonen in tomatensaus): dan is het de saus of olie waar iets anders in zit. Zelfde regel als in vergelijk.py.
 const erin=(h,t,paren)=>{const hit=x=>paren.includes(x)||t.some(w=>x===w||(samenOk(w)&&x.endsWith(w)));const i=h.findIndex(hit);return i>=2&&h[i-1]==="in"};
 const vreemd=(x,t)=>!t.includes(x)&&(EXCL.has(x)||!t.some(w=>samenOk(w)&&x.endsWith(w))&&(ENDS.some(e=>x.endsWith(e)&&x!==e.replace(/s$/,""))||STARTS.some(e=>x.startsWith(e))));
