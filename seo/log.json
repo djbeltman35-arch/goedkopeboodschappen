@@ -1272,5 +1272,47 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site, plus het nieuwe /weekbudget/",
   "resultaat": "toegankelijkheid, best practices en SEO overal 100. Prestaties 100: boodschappenvergelijk.nl /zo-vergelijken-wij en /goedkoopste-supermarkt, bespaarvriend.nl home en /zorgverzekering-overstappen, stroomwekker.eu /gasprijs-vandaag en /stroomprijs-vandaag; 99 stroomwekker.eu home; 98 bespaarvriend.nl /huurtoeslag-2027 (lange taak installeerbalk) en boodschappenvergelijk.nl /weekbudget/; 95 boodschappenvergelijk.nl home (opgelost op branch)"
+ },
+ {
+  "datum": "2026-12-24",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~2.300 t/m 23 dec ochtend (log) + bespaarvriend 6 deploys (23 dec 09:13, 09:18, 09:34 geldfoto, 12:44 nacht, 17:20 hub Verbouwen, 24 dec 05:27 nieuws) + plaatselijkevergunning minstens 5 upload-deploys op 23 dec (telt mee voor hetzelfde tegoed) = ~2.465; 7,5 dagen à ~3,5 deploys/dag",
+  "resultaat": "eind december ~2.860: boven 2.700, dus niets naar main; wijzigingen op branch 'verbeteringen' (zonder [deploy], kost niets). Als plaatselijkevergunning zo vaak blijft deployen, komt 3.000 dichtbij"
+ },
+ {
+  "datum": "2026-12-24",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (16-22 dec tegen 9-15 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 182 tegen 324 (-44%), klikken 35 tegen 17 (verdubbeld); daling zit vrijwel helemaal in lange zoekwoorden op plek 30-100 (0 klikken), merkzoekopdrachten blijven op 1. bespaarvriend.nl 97 tegen 62, klikken 25 tegen 18; stroomwekker.eu 3 tegen 25 (onder de drempel). Google meldt de December 2026 core update van 2 t/m 18 dec en een spam update 8-9 dec: valt samen met de val van bespaarvriend op 2 dec (eerder als mogelijk handmatige actie gezien) en met de lange-staart-daling van boodschappenvergelijk vanaf 16 dec",
+  "resultaat": "geen siteprobleem: Googlebot-UA 200, index,follow en juiste canonical op 9 gecontroleerde pagina's, robots.txt laat Google toe, alle sitemap-adressen 200 (stroomwekker 27, bespaarvriend 1.158, boodschappenvergelijk 2.831)"
+ },
+ {
+  "datum": "2026-12-24",
+  "site": "stroomwekker.eu",
+  "wat": "Reserve voor de prijzen van voorbije dagen (periodeVeilig in netlify/lib/data.mjs): valt Energy-Charts uit, dan per dag uit het dagarchief (opgeslagen dagen, anders EnergyZero-uurprijzen); gebruikt door /api/bespaar, /api/vastetijd en het maandoverzicht /stroomprijs/<maand>/",
+  "waarom": "Lighthouse live startpagina best practices 96: /api/bespaar gaf 502 (Energy-Charts 503), ook /api/vastetijd 502 en /stroomprijs/2026-12/ toonde 'Prijzen even niet beschikbaar'",
+  "resultaat": "lokaal getest: bespaar 200 (1,5 s), vaste timer 200 (28 dagen), maand december 23 dagen. Op branch verbeteringen 4a2185e (oude branch was al in main), nog niet live"
+ },
+ {
+  "datum": "2026-12-24",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Aldi ophalen: acties die nog moeten beginnen (promotionPrices met validFrom na vandaag) ook als 'binnenkort' (v) in de aanbiedingen; de prijs van nu blijft gelden",
+  "waarom": "Bing 28 dagen: 'aldi folder volgende week' 264 vertoningen / 4 klikken, maar /aanbiedingen/aldi/volgende-week/ toonde nooit komende Aldi-acties (de scraper liet ze weg)",
+  "resultaat": "proef met de Aldi-aanbiedingenpagina van vandaag: nu 1 komende actie (champagne vanaf 28 dec); dezelfde pagina gerekend vanaf 20 dec gaf 160 komende acties. Build: 0 JS-fouten, 390 px zonder scrollen, JSON-LD geldig, halfvolle melk 140 resultaten, op lijst zetten werkt, tegel Aanbiedingen 6.282 acties; sitemap 2.827 tegen 2.831 live: 5 blikjes-pagina's vallen weg door de prijsdata van vandaag (niet door de wijziging). Op branch verbeteringen e4f568a, samen met die van 23 dec"
+ },
+ {
+  "datum": "2026-12-24",
+  "site": "bespaarvriend.nl",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "energietoeslag (noodfonds) en kortlopende reisverzekering al gedaan; lage plekken (75-95) door de core update, geen pagina-probleem; losse CSS-bestand is bewuste keuze (verklein.py)",
+  "resultaat": "niets gepusht"
+ },
+ {
+  "datum": "2026-12-24",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "toegankelijkheid en SEO overal 100. Prestaties 100: boodschappenvergelijk.nl /over/ en /zo-vergelijken-wij/, stroomwekker.eu /gasprijs-vandaag en /stroomprijs-vandaag; 99 bespaarvriend.nl home, /zorgverzekering-overstappen/, /reisverzekering-doorlopend-of-kortlopend/; 98 stroomwekker.eu home; 93 boodschappenvergelijk.nl home (blokkeertijd ~300 ms, stijl en opmaak; fix van 23 dec op branch). Best practices 96 stroomwekker.eu home (502 van /api/bespaar, opgelost op branch), verder 100"
  }
 ]
