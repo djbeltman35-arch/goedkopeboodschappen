@@ -162,8 +162,10 @@ _wb_app = {"@context": "https://schema.org", "@type": "WebApplication", "name": 
     "operatingSystem": "Alle (werkt in de browser)", "inLanguage": "nl-NL", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
     "featureList": ["Weekmenu binnen een zelfgekozen weekbudget", f"Prijzen van {len(_wb_w)} supermarkten", "Boodschappenlijst met hele verpakkingen", "Kiezen uit gevogelte, rundvlees, varkensvlees, vis en vegetarisch", "Kiezen uit pasta, rijst, aardappel, ovenschotel, soep en salade", "Filters voor caloriearm, halal, koosjer, vegan, glutenvrij en lactosevrij", "Aanvinken wat je al in huis hebt", "Goedkopere ruil per gerecht", "Geen account nodig"],
     "publisher": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE + "/"}, "author": {"@type": "Person", "name": "Erik Beltman"}, "datePublished": "2026-12-23", "dateModified": VANDAAG}
+# De achtergrondfoto is het grootste element (LCP); vooraf laden scheelt Lighthouse ~0,7 s wachttijd (dec 2026).
+WB_FOTO_PRELOAD = '<link rel="preload" href="/maaltijden-foto/weekbudget-achtergrond.webp" as="image" type="image/webp" fetchpriority="high">'
 schrijf(_wb_path, page(_wb_path, "Weekmenu binnen je budget maken, met boodschappenlijst", f"Vul je weekbudget in en krijg een weekmenu met boodschappenlijst dat erbinnen past. Echte prijzen van {len(_wb_w)} supermarkten. Gratis, zonder account.",
-    _wb_head, _wb_body, [cld, _wb_app, faq_ld(_wb_faq)], actief="/maaltijden/", extra_css=_wb_css, og_title="Weekmenu binnen je budget"))
+    _wb_head, _wb_body, [cld, _wb_app, faq_ld(_wb_faq)], actief="/maaltijden/", extra_css=_wb_css, og_title="Weekmenu binnen je budget").replace("</head>", WB_FOTO_PRELOAD + "</head>", 1))
 made.append((_wb_path, "0.9"))
 print("/weekbudget/:", len(_wb_m), "maaltijden,", len(_wb_i), "ingrediënten,", os.path.getsize(_wb_json) // 1024, "kB;", _wb_vb and [(x[0], x[1], round(x[2], 2), _wb_data["w"][x[3]]) for x in _wb_vb])
 for i, q in _wb_o: print("  ontbijt:", _wb_i[i][0], {_wb_data["w"][j]: min(WB_, key=lambda z: z[0])[:3] for j, x in enumerate(_wb_i[i][1]) if x for WB_ in [x]}, "ontbreekt:", [_wb_data["w"][j] for j, x in enumerate(_wb_i[i][1]) if not x])

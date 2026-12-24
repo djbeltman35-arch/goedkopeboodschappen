@@ -154,6 +154,16 @@ async function aldi() {
     } else {
       producten.push([naam, link, r2(prijs), sz, ppe, eh]);
     }
+    // Actie die nog moet beginnen (de nieuwe folder staat vaak al vóór maandag online): als 'binnenkort' (v),
+    // voor /aanbiedingen/aldi/volgende-week/. De prijs van nu (hierboven) blijft gelden tot de actie begint.
+    const kom = (p.promotionPrices || []).filter(x => x.validFromLocalDate > vd && x.priceValue > 0).sort((a, b) => a.validFromLocalDate < b.validFromLocalDate ? -1 : 1)[0];
+    if (kom) {
+      const label = (kom.priceTagLabels || {}).promoText1 || '';
+      const tweeVoor = /^2\s*voor$/i.test(label.trim());
+      const p1 = r2(kom.priceValue / (tweeVoor ? 2 : 1));
+      const strike = kom.strikePrice?.strikePriceValue || (!per && prijs > p1 ? prijs : null);
+      aanbod.push({ s: 'aldi', k: String(p.objectID || id).replace(/\D/g, '') || null, n: naam, sz, p: p1, was: strike > p1 ? r2(strike / (tweeVoor && kom.strikePrice ? 2 : 1)) : null, lbl: tweeVoor ? `2 voor ${String(kom.priceValue.toFixed(2)).replace('.', ',')}` : label || null, u: link, t: kom.validUntilLocalDate || null, v: kom.validFromLocalDate });
+    }
   }
   if (!producten.length && !aanbod.length) throw new Error(`geen Aldi-producten gevonden (${paginas.length} pagina's, ${zonderData} zonder data)`);
   return { producten, aanbod };
