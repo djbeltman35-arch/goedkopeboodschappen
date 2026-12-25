@@ -1314,5 +1314,61 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "toegankelijkheid en SEO overal 100. Prestaties 100: boodschappenvergelijk.nl /over/ en /zo-vergelijken-wij/, stroomwekker.eu /gasprijs-vandaag en /stroomprijs-vandaag; 99 bespaarvriend.nl home, /zorgverzekering-overstappen/, /reisverzekering-doorlopend-of-kortlopend/; 98 stroomwekker.eu home; 93 boodschappenvergelijk.nl home (blokkeertijd ~300 ms, stijl en opmaak; fix van 23 dec op branch). Best practices 96 stroomwekker.eu home (502 van /api/bespaar, opgelost op branch), verder 100"
+ },
+ {
+  "datum": "2026-12-25",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~2.465 t/m 24 dec ochtend (log) + sinds dan 11 productie-deploys: bespaarvriend 3 (24 dec 12:50 nacht, 14:06 gemeentelijke belastingen, 25 dec 04:33 nieuws), goedkopeboodschappen 2 (24 dec 14:21, 25 dec 03:49), stroomwekker 1, plaatselijkevergunning 3 uploads (24 dec 09:38, 12:56, 14:07), euroroadrules 1, repareerwijzer-site 1 = ~2.630; 6,5 dagen à ~4,5 deploys/dag (nu 6 sites met nachtdeploy)",
+  "resultaat": "eind december ~3.070: boven 2.700 én boven 3.000, ook zonder extra pushes. Niets naar main; wijzigingen op branch 'verbeteringen'. Erik gewaarschuwd"
+ },
+ {
+  "datum": "2026-12-25",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (16-22 dec tegen 9-15 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 182 tegen 324 (-44%), klikken 35 tegen 17: zelfde lange-staart-daling na de December 2026 core update als gisteren (17-23 dec: -36%); bespaarvriend.nl 97 tegen 62; euroroadrules.eu 173 tegen 81; foutcodezoeker.nl 34 tegen 22; stroomwekker.eu en plaatselijkevergunning.nl onder de drempel",
+  "resultaat": "geen siteprobleem: Googlebot-UA 200 op de 6 startpagina's en toppagina's, sitemaps gelijk aan gisteren"
+ },
+ {
+  "datum": "2026-12-25",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Startpagina: preload van de weekbudgetfoto vóór de ingevoegde CSS (± 75 kB) i.p.v. aan het eind van <head>",
+  "waarom": "Lighthouse live 91 (blokkeertijd ~300 ms, laadvertraging foto 730 ms, opmaak 0,9 s). Lettertypes vooraf laden geprobeerd: opmaak 273 -> 177 ms, maar Lighthouse lokaal 93 tegen 96 (verdringt de foto), dus niet gedaan",
+  "resultaat": "lokaal 96-97 tegen 96 (gelijk of iets beter); op branch verbeteringen 0376128, niet live"
+ },
+ {
+  "datum": "2026-12-25",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "/oud-en-nieuw/: 'Waar koop je oliebollen het goedkoopst?' noemt de goedkoopste en tweede winkel met prijs per stuk uit de prijzen van de dag (vandaag Aldi € 1,99, € 0,20 per stuk; daarna Hoogvliet € 0,50 per stuk)",
+  "waarom": "Search Console: 'welke supermarkt heeft de lekkerste oliebollen' op plek 3 (/categorie/bakken/), 0 klikken; antwoord zei alleen 'hierboven'; oud en nieuw over 6 dagen",
+  "resultaat": "build: sitemap 2.829 = live, JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten; halfvolle melk geeft resultaten, op lijst zetten werkt, tegel Aanbiedingen 6.940 acties. Op branch verbeteringen 0376128"
+ },
+ {
+  "datum": "2026-12-25",
+  "site": "bespaarvriend.nl",
+  "wat": "Alle 341 gemeentepagina's: vraag 'Kan ik in <gemeente> kwijtschelding van gemeentelijke belastingen krijgen?' (ook FAQPage), alleen met wat op /kwijtschelding-gemeentelijke-belastingen/ staat",
+  "waarom": "Search Console: 'kwijtschelding gemeentelijke belastingen leiden' (14) en 'gouda' (10) kwamen alleen op de algemene pagina uit, plek 78-85",
+  "resultaat": "build: sitemap 1.522 = live, JSON-LD geldig, rekenhulp werkt, 390 px zonder scrollen, 0 JS-fouten; Lighthouse Leiden 99/100/100/100 (gelijk aan live). Op branch verbeteringen 7a8219b (oude branch zat al in main)"
+ },
+ {
+  "datum": "2026-12-25",
+  "site": "stroomwekker.eu",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "fix van 24 dec (Energy-Charts-reserve) staat live: /api/bespaar 200, best practices home weer 100; 31 vertoningen in 28 dagen",
+  "resultaat": "niets gepusht"
+ },
+ {
+  "datum": "2026-12-25",
+  "site": "plaatselijkevergunning.nl + euroroadrules.eu + foutcodezoeker.nl",
+  "wat": "Alleen live gecontroleerd",
+  "waarom": "repo's plaatselijkevergunning, euroroadrules en repareerwijzer zijn niet aan deze geplande taak gekoppeld (GitHub 403)",
+  "resultaat": "Lighthouse: plaatselijkevergunning home 100/97/100/100 (contrast: #trap summary small, link in #kosten); euroroadrules home 82/100/96/100 (LCP 3,2 s, 403 op een script), /nl/motorroutes/lofoten-e10/ 99/96/96/100, /no/danmark/ 96/96/96/100 (aanraakdoel te klein); foutcodezoeker home 97/96/100/100 (contrast span.h1-sub)"
+ },
+ {
+  "datum": "2026-12-25",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "boodschappenvergelijk.nl home 91, /zo-vergelijken-wij/ 99, /goedkoopste-supermarkt/ 99; bespaarvriend.nl home 98, /zorgverzekering-overstappen/ en /reisverzekering-doorlopend-of-kortlopend/ 100; stroomwekker.eu home 97, /gasprijs-vandaag en /stroomprijs-vandaag/ 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
  }
 ]
