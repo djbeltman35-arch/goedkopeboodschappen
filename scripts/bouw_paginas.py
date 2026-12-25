@@ -1993,8 +1993,10 @@ app = app.replace('sizes="(min-width: 760px) 270px, 94vw"', 'sizes="(min-width: 
 _pre = '<link rel="preload" href="/winkels.json" as="fetch" crossorigin>'
 if _pre not in app: app = app.replace("</head>", _pre + "</head>", 1)
 # Het weekbudget-blok met achtergrondfoto is op de telefoon het grootste element (LCP): foto vooraf laden.
+# Vóór de ingevoegde CSS (± 75 kB), anders ontdekt de browser de foto pas aan het eind van de <head>.
+# (Lettertypes ook vooraf laden is geprobeerd: Lighthouse lokaal 93 tegen 96, ze verdringen de foto. Dus niet.)
 if "wbfoto" in app and "weekbudget-achtergrond.webp\" as=\"image\"" not in app:
-    app = app.replace("</head>", '<link rel="preload" href="/maaltijden-foto/weekbudget-achtergrond.webp" as="image" type="image/webp" fetchpriority="high"></head>', 1)
+    app = app.replace("<style>", '<link rel="preload" href="/maaltijden-foto/weekbudget-achtergrond.webp" as="image" type="image/webp" fetchpriority="high"><style>', 1)
 open(os.path.join(OUT, "index.html"), "w").write(app)
 made.insert(0, ("/", "1.0"))
 
@@ -2850,6 +2852,18 @@ seizoenpagina("/kerst/", "Kerst", f"Kerstboodschappen {_KJ}: kerstdiner en kerst
      (f"Zijn supermarkten open met kerst {_KJ}?", f"Eerste kerstdag ({kortdag(_kerstdag.isoformat())}) en tweede kerstdag zijn veel supermarkten dicht of korter open, maar steeds meer filialen zijn wel open. Dat verschilt per winkel en per gemeente; kijk in de winkelzoeker op de site van je eigen supermarkt. Op kerstavond sluiten veel winkels eerder.")],
     boven=_MENUS + _KM, lead_extra=_KM_LEAD_NU, faq_voor=_KM_FAQ,
     extra=_KERSTMENU, acties_html=_KERST_ACTIES)
+# Oliebollen: antwoord uit de prijzen van vandaag (goedkoopste en tweede winkel per stuk), i.p.v. alleen "hierboven".
+# Search Console: "welke supermarkt heeft de lekkerste oliebollen" op plek 3, 0 klikken; mensen willen weten waar ze heen moeten.
+def _oliebol_antw():
+    _alg = "Oliebollen uit de supermarkt verschillen veel in prijs per stuk. Hierboven zie je per supermarkt de voordeligste zak; vlak voor oud en nieuw komen er vaak extra acties bij."
+    _pk = PICKED.get("oliebollen") or []
+    if not _pk: return _alg
+    _si, _p = _pk[0]; _pu = per(*toon_unit(_p))
+    _a = f"Op {DATUM} het voordeligst bij {nm(_si)}: {_p[1]} voor {eur(eff(_p))}" + (f" ({_pu})" if _pu else "") + "."
+    if len(_pk) > 1:
+        _si2, _p2 = _pk[1]; _pu2 = per(*toon_unit(_p2))
+        _a += f" Daarna {nm(_si2)}: {eur(eff(_p2))}" + (f" ({_pu2})" if _pu2 else "") + "."
+    return _a + " Vlak voor oud en nieuw komen er vaak extra acties bij; deze pagina werkt elke dag bij."
 # Jaartal van de jaarwisseling (in januari nog de vorige): mensen zoeken op "oud en nieuw 2026", "oliebollen 2026".
 _OJ = datetime.date.fromisoformat(VANDAAG).year - (1 if VANDAAG[5:7] == "01" else 0)
 seizoenpagina("/oud-en-nieuw/", "Oud en nieuw", f"Oud en nieuw {_OJ}: oliebollen, champagne en krat bier vergelijken",
@@ -2857,7 +2871,7 @@ seizoenpagina("/oud-en-nieuw/", "Oud en nieuw", f"Oud en nieuw {_OJ}: oliebollen
     f"Oud en nieuw {_OJ}: oliebollen, appelflappen, champagne, cava, prosecco, krat bier, chips en borrelhapjes bij alle supermarkten naast elkaar.",
     ["oliebollen", "appelflappen", "champagne", "cava", "prosecco", "pils krat 24 flesjes", "pils blikjes 33 cl tray 24", "chips naturel", "chips paprika", "nootjes", "bitterballen", "kaasstengels", "advocaat"],
     ["oliebol", "appelflap", "champagne", "cava", "prosecco", "krat", "bitterbal", "kaasstengel", "borrel"],
-    [("Waar koop je oliebollen het goedkoopst?", "Oliebollen uit de supermarkt verschillen veel in prijs per stuk. Hierboven zie je per supermarkt de voordeligste zak; vlak voor oud en nieuw komen er vaak extra acties bij."),
+    [("Waar koop je oliebollen het goedkoopst?", _oliebol_antw()),
      ("Wanneer zijn de oud-en-nieuwacties?", "De meeste supermarkten hebben hun oud-en-nieuwacties in de laatste week van december. Deze pagina werkt dagelijks bij.")])
 
 seizoenpagina("/ramadan/", "Ramadan", "Ramadan en Suikerfeest: iftar-boodschappen vergelijken",
