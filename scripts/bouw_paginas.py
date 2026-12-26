@@ -1780,6 +1780,16 @@ def _nwklap(titel, tekst, href, knop, onclick="", label="NIEUW", klas="nieuwblok
 KERSTBLOK = _nwklap("🎄 Kerstdiner vergelijken",
                     " · ".join(f"{m['naam']} vanaf {eur(m['res'][0]['tot'])}" for m in KERSTMENUS) + " (4 personen). In één tik op je lijst.",
                     "/kerst/#kerstmenus", "Bekijk de kerstmenu's", label="", klas="kerstklap") if _KERSTTIJD and KERSTMENUS else ""
+# Na kerst (27 t/m 31 dec): zelfde plek, nu oud en nieuw, met de goedkoopste oliebollen van vandaag.
+_OUDNIEUWTIJD = "12-27" <= VANDAAG[5:] <= "12-31"
+if _OUDNIEUWTIJD and not KERSTBLOK:
+    _obk = PICKED.get("oliebollen") or []
+    if _obk:
+        _obsi, _obp = _obk[0]; _obpu = per(*toon_unit(_obp))
+        _obt = f"Goedkoopste oliebollen: {eur(eff(_obp))} bij {esc(nm(_obsi))}" + (f" ({_obpu})" if _obpu else "") + ". Ook appelflappen, champagne, krat bier en borrelhapjes per supermarkt."
+    else:
+        _obt = "Oliebollen, appelflappen, champagne, krat bier en borrelhapjes per supermarkt naast elkaar."
+    KERSTBLOK = _nwklap("🎆 Oud en nieuw vergelijken", _obt, "/oud-en-nieuw/", "Bekijk oud en nieuw", label="", klas="kerstklap")
 # Bezorgkosten voor de boodschappenlijst op de startpagina (knop "Laten bezorgen").
 try:
     _bzd = {}
@@ -1997,6 +2007,11 @@ if _pre not in app: app = app.replace("</head>", _pre + "</head>", 1)
 # (Lettertypes ook vooraf laden is geprobeerd: Lighthouse lokaal 93 tegen 96, ze verdringen de foto. Dus niet.)
 if "wbfoto" in app and "weekbudget-achtergrond.webp\" as=\"image\"" not in app:
     app = app.replace("<style>", '<link rel="preload" href="/maaltijden-foto/weekbudget-achtergrond.webp" as="image" type="image/webp" fetchpriority="high"><style>', 1)
+# Menulink in de kop volgt het seizoen: kerst tot en met 26 dec, daarna oud en nieuw, na de jaarwisseling alle feestdagen.
+_kerstlnk = '<a class="lnk kerstlnk" href="/kerst/"><span class="emo">🎄 </span>Kerstboodschappen</a>'
+if not _KERSTTIJD:
+    app = app.replace(_kerstlnk, '<a class="lnk kerstlnk" href="/oud-en-nieuw/"><span class="emo">🎆 </span>Oud en nieuw</a>' if _OUDNIEUWTIJD
+                      else '<a class="lnk" href="/feestdagen/">Feestdagen</a>')
 open(os.path.join(OUT, "index.html"), "w").write(app)
 made.insert(0, ("/", "1.0"))
 
