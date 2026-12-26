@@ -1370,5 +1370,54 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "boodschappenvergelijk.nl home 91, /zo-vergelijken-wij/ 99, /goedkoopste-supermarkt/ 99; bespaarvriend.nl home 98, /zorgverzekering-overstappen/ en /reisverzekering-doorlopend-of-kortlopend/ 100; stroomwekker.eu home 97, /gasprijs-vandaag en /stroomprijs-vandaag/ 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
+ },
+ {
+  "datum": "2026-12-26",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~2.630 t/m 25 dec ochtend (log) + sinds dan minstens 8 productie-deploys: bespaarvriend 3 (25 dec 12:41 nacht, 19:22 vergunningslinks, 26 dec 05:29 nieuws), plaatselijkevergunning minstens 5 uploads op 25 dec (18:10, 18:23, 19:12, 19:17, 21:54; connector toont er maar 5) = ~2.750; 5,7 dagen à ~4,5 deploys/dag",
+  "resultaat": "eind december ~3.130: boven 2.700 en boven 3.000. Niets naar main; wijzigingen op branch 'verbeteringen'. Erik opnieuw gewaarschuwd"
+ },
+ {
+  "datum": "2026-12-26",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (18-24 dec tegen 11-17 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 186 tegen 281 (-34%, onder de drempel), klikken 34 tegen 18; bespaarvriend.nl 102 tegen 69; euroroadrules.eu 183 tegen 93; foutcodezoeker.nl 25 tegen 28; stroomwekker.eu en plaatselijkevergunning.nl onder de drempel (plaatselijkevergunning 306 vertoningen op 24 dec). December 2026 core update (2-18 dec) is klaar",
+  "resultaat": "geen daling boven de drempel; interne links van 40 willekeurige sitemap-pagina's + home per site: 0 kapot op alle 6 sites"
+ },
+ {
+  "datum": "2026-12-26",
+  "site": "bespaarvriend.nl",
+  "wat": "/rondkomen/sociaal-minimum/: titel 'Sociaal minimum 2027: bijstand alleenstaande € 1.448 netto', omschrijving met de bedragen van de pagina, vraag 'Is het bestaansminimum hetzelfde als het sociaal minimum?' (ook FAQPage), synoniem bestaansminimum. Daarnaast: build.py gebruikte desc= van kennisbankpagina's niet; 7 pagina's (o.a. huurtoeslag berekenen, uurprijs kinderopvang, drempelinkomen, alleenstaande-ouderkop, huurverhoging) hebben nu hun eigen omschrijving i.p.v. een afgekapte eerste zin",
+  "waarom": "Search Console: 'bestaansminimum' (plek 2, 0 klikken) en 'sociaal minimum netto alleenstaande' (plek 98) kwamen uit op /minimaregelingen/individuele-inkomenstoeslag/; huurtoeslag-berekenen had live een omschrijving van 113 tekens",
+  "resultaat": "build: sitemap 1.525 = live, 8.017 JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten (7 pagina's), Lighthouse 100/100/100/100 live; 10 nieuwe teksten vertaald in en/pl/tr/uk/ar (0 afgekeurd; 167 andere ontbrekende teksten per taal komen uit nieuws/commits op main, niet vertaald). Op branch verbeteringen 79559ec (met 28decde = kwijtschelding van 25 dec, op nieuwe main gezet)"
+ },
+ {
+  "datum": "2026-12-26",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Startpagina na kerst: van 27 t/m 31 dec blok 'Oud en nieuw vergelijken' met de goedkoopste oliebollen van de dag op de plek van het kerstblok; menulink 'Kerstboodschappen' (vast in site/index.html) volgt het seizoen: kerst t/m 26 dec, oud en nieuw 27-31 dec, daarna Feestdagen",
+  "waarom": "live startpagina toont op 26 dec nog kerstblok en menulink Kerst; na 26 dec verdween het kerstblok zonder vervanging en bleef de menulink het hele jaar 'Kerstboodschappen'",
+  "resultaat": "build met datum 27 dec: blok 'Goedkoopste oliebollen: € 2,00 bij Aldi (€ 0,20 per stuk)', menulink /oud-en-nieuw/; 390 px zonder scrollen, 0 JS-fouten, halfvolle melk 12 treffers, op lijst zetten werkt (lijst-v3), tegel Aanbiedingen 6.959 acties, JSON-LD geldig, Lighthouse lokaal 96 = 96; sitemap 2.827 tegen 2.829 live: gamba, groene asperges, pepernoten weg en 1 cola erbij door de prijsdata van vandaag. Op branch verbeteringen 696f487 (met 685acdd = 25 dec op nieuwe main gezet). Tijdgevoelig: alleen nuttig als het vóór 31 dec live gaat"
+ },
+ {
+  "datum": "2026-12-26",
+  "site": "stroomwekker.eu",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "30 vertoningen in 28 dagen; titels en vragen voor de zoekwoorden al gedaan; /api/bespaar werkt (best practices 100)",
+  "resultaat": "niets gepusht"
+ },
+ {
+  "datum": "2026-12-26",
+  "site": "plaatselijkevergunning.nl + euroroadrules.eu + foutcodezoeker.nl",
+  "wat": "Alleen live gecontroleerd",
+  "waarom": "repo's plaatselijkevergunning, euroroadrules en repareerwijzer niet aan deze geplande taak gekoppeld (GitHub 403)",
+  "resultaat": "hoofdfuncties werken (foutcodezoeker: 'Bosch E18' vindt de pagina; headless-browser krijgt bewust botblok). Lighthouse: plaatselijkevergunning home 100/97/96/100 (contrast <small> en link #mijn; console: prefetch van /quiz/, /gemeenten/, /app/ ERR_CACHE_MISS), /boom/ en /tiny/ 100/100/96/100 (zelfde prefetch); euroroadrules home (/en/) 94/100/96/100 (script geeft 403), /nl/motorroutes/lofoten-e10/ 100/96/96/100 (contrast small), /pl/holandia/ 97/96/96/100 (aanraakdoel /pl/samochodem/ te klein); foutcodezoeker home 99/96/100/100 (contrast span.h1-sub)"
+ },
+ {
+  "datum": "2026-12-26",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site (bespaarvriend: /elektronica/ stuurt door naar Elektrovergelijk, dus de volgende 2)",
+  "resultaat": "boodschappenvergelijk.nl home 98, /zo-vergelijken-wij/ en /over/ 100; bespaarvriend.nl home, /aanvullende-verzekering/wat-is-het/, /energie/vast-variabel-dynamisch-contract/ 100; stroomwekker.eu home 99, /gasprijs-vandaag/ en /stroomprijs-vandaag/ 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
  }
 ]
