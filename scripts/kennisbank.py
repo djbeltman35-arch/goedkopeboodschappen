@@ -124,7 +124,7 @@ KB = [
   [("Hoeveel statiegeld?", '<div class="tblwrap"><table class="ptable"><tbody><tr><td>Blikje</td><td class=p><b>€ 0,15</b></td></tr><tr><td>Plastic fles tot 1 liter</td><td class=p><b>€ 0,15</b></td></tr><tr><td>Plastic fles groter dan 1 liter</td><td class=p><b>€ 0,25</b></td></tr><tr><td>Glazen bierflesje</td><td class=p><b>€ 0,10</b></td></tr><tr><td>Bierkrat (met flesjes)</td><td class=p><b>€ 3,90</b></td></tr></tbody></table></div>'),
    ("Waar lever je ze in?", "<p>Bij bijna elke supermarkt, in de inleverautomaat. Je krijgt een bon die je bij de kassa verrekent.</p>"),
    ("Telt statiegeld mee in de prijs?", "<p>Op deze site vergelijken we de prijs zonder statiegeld, zoals de supermarkten die tonen. Je krijgt het statiegeld terug als je inlevert.</p>")],
-  [("Hoeveel statiegeld op een blikje?", "15 cent."), ("Hoeveel statiegeld op een grote fles?", "25 cent voor plastic flessen groter dan 1 liter.")],
+  [("Hoeveel statiegeld op een blikje?", "Op een blikje zit 15 cent statiegeld."), ("Hoeveel statiegeld op een grote fles?", "25 cent voor plastic flessen groter dan 1 liter.")],
   [("/categorie/frisdrank-en-sap/", "Frisdrank en sap vergelijken")]),
  ("seizoensgroente", "Seizoensgroente: wat is nu goedkoop?", "🥕",
   "Groente uit het seizoen is vaak goedkoper en lekkerder. Hier zie je wat er per seizoen veel is.",

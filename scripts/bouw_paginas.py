@@ -93,6 +93,23 @@ VR_GROEPEN = [
 VR_PAD = {f"/vergelijk/{slug(t)}/": t for _g, _ts in VR_GROEPEN for t in _ts}
 VR_LINK_PADEN = ("/besparen/", "/boodschappen-per-week/", "/kassabon-scannen/", "/online-boodschappen/", "/eten-voor-50-euro-per-week/", "/studentenboodschappen/",
                  "/kennisbank/klein-budget/", "/kennisbank/invriezen/", "/kennisbank/tht-en-tgt/", "/kennisbank/goedkoop-boodschappen-gezin/", "/kennisbank/echte-aanbieding-herkennen/", "/voor-hulpverleners/")
+# Te korte omschrijvingen (Ahrefs, 26 dec 2026: 126 pagina's) aanvullen met een zin die op dat soort pagina klopt.
+# Van lang naar kort: de eerste die binnen 160 tekens past.
+DESC_AANVULLING = [
+    (("/product/", "/vergelijk/"), ("Vergelijk de prijs per supermarkt en zet het op je lijst. Elke dag bijgewerkt.", "Vergelijk de prijs per supermarkt, elke dag bijgewerkt.", "Elke dag bijgewerkt.")),
+    (("/merkproducten/",), ("Vergelijk A-merken bij alle supermarkten, elke dag bijgewerkt.", "Elke dag bijgewerkt.")),
+    (("/maaltijden/",), ("Bekijk de ingrediënten en de prijs per supermarkt.", "Met prijs per supermarkt.")),
+    (("/aanbieding/", "/aanbiedingen/"), ("Zie meteen waar je het meest bespaart, elke dag bijgewerkt.", "Elke dag bijgewerkt.")),
+    (("/glutenvrij/", "/vegan/", "/halal/", "/categorie/"), ("Zie direct welke supermarkt het goedkoopst is. Elke dag bijgewerkt.", "Zie direct waar je het minst betaalt.", "Elke dag bijgewerkt.")),
+]
+def vul_desc(path, desc):
+    if len(desc) >= 110: return desc
+    for z in next((zs for ps, zs in DESC_AANVULLING if path.startswith(ps)), ()):
+        if "bijgewerkt" in z and "bijgewerkt" in desc: continue
+        if z.startswith("Vergelijk") and "Vergelijk " in desc: continue
+        nieuw = desc.rstrip() + ("" if desc.rstrip()[-1:] in ".!?…" else ".") + " " + z
+        if len(nieuw) <= 160: return nieuw
+    return desc
 def page(path, title, desc, head_html, body_html, ld=None, actief="", extra_css="", og_title=None, og_img=None):
     # Google toont ongeveer 60 tekens titel en 155 tekens omschrijving: te lange titels zonder maand/jaar, omschrijvingen netjes inkorten.
     # Maand/jaar en merknaam achteraan zijn het minst waard: die vallen al weg boven 60 tekens (de rest pas boven 65).
@@ -112,6 +129,7 @@ def page(path, title, desc, head_html, body_html, ld=None, actief="", extra_css=
         if zin >= 60: desc = stuk[:zin + 1]
         elif deel >= 90: desc = stuk[:deel].rstrip(",;:–- ") + "."
         else: desc = desc[:desc.rfind(" ", 0, 155)].rstrip(",;:") + "…"
+    desc = vul_desc(path, desc)
     body_html = uitklap(body_html)
     # Interne links naar de kennisbank die bij het onderwerp van de pagina passen (goed voor bezoekers en Google).
     _kb = next((v for k, v in KB_LINKS if path.startswith(k)), None)
@@ -444,11 +462,11 @@ for t, rows in PICKED.items():
             + ('' if "Lidl" in _wk else f'<p class="note">🧾 Geen Lidl-prijs? Lidl zet die niet online. <a href="/lidl-bon/">Help mee met een foto van je Lidl-bon</a>.</p>')
             + f'{actie_html}{prijsverloop(t, min((eff_unit(p) for _, p in goed if eff_unit(p) is not None and vergelijkbaar(t, p)), default=None))}{faq_html(faq)}{maalhtml}{relhtml}')
     # Eén product (de soort) met een AggregateOffer: zo kan Google de prijsrange "van € x tot € y bij n winkels" tonen.
+    # Geen losse Offers per winkel: dan ziet Google (en Ahrefs, 26 dec 2026: 4.211 pagina's) de pagina als verkooppagina, en
+    # daarvoor is o.a. een productfoto verplicht. Wij verkopen niets; de prijzen per winkel staan gewoon in de tabel.
     _pr = [eff(p) for _, p in rows]
     ld = [cld, faq_ld(faq), {"@context": "https://schema.org", "@type": "Product", "name": cap(name), "description": desc,
-          "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": f"{min(_pr):.2f}", "highPrice": f"{max(_pr):.2f}", "offerCount": len(rows),
-                     "offers": [{"@type": "Offer", "name": p[1], "price": f"{eff(p):.2f}", "priceCurrency": "EUR", "url": plink(p), "availability": "https://schema.org/InStock",
-                                 "seller": {"@type": "Organization", "name": NAMEN.get(stores[si]["id"], stores[si]["name"])}} for si, p in rows]}}]
+          "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": f"{min(_pr):.2f}", "highPrice": f"{max(_pr):.2f}", "offerCount": len(rows)}}]
     _html = page(path, title, desc, head, body, ld, og_title=f"{name}: waar is het goedkoopst?")
     # Bij maar één supermarkt valt er niets te vergelijken: pagina blijft voor bezoekers, maar niet in Google en niet in de sitemap
     # (dunne pagina's drukken de kwaliteit van de hele site). Zodra een tweede winkel het product heeft, komt hij vanzelf terug.
@@ -3143,8 +3161,7 @@ try:
         ch, cld = crumbs(("Merkproducten", "/merkproducten/"), (titel_, None))
         path = f"/product/{sl}/"
         prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": titel_, "url": BASE + path,
-                   "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": round(lo, 2), "highPrice": round(hi, 2), "offerCount": len(rij),
-                              "offers": [{"@type": "Offer", "price": round(eff(p_), 2), "priceCurrency": "EUR", "seller": {"@type": "Organization", "name": nm(p_[0])}, "url": plink(p_), "availability": "https://schema.org/InStock"} for p_ in rij]}}
+                   "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR", "lowPrice": round(lo, 2), "highPrice": round(hi, 2), "offerCount": len(rij)}}
         _tt = f"{titel_}: prijs vergelijken bij {len(rij)} supermarkten"
         if len(_tt) > 60: _tt = f"{titel_}: prijs bij {len(rij)} supermarkten"  # Google toont ± 60 tekens; de productnaam blijft heel
         # Hier staan geen winkelnamen in de titel, dus 'winkels' i.p.v. 'supermarkten' kost niets: alles max. 60 tekens (was 65; 85 titels van 61-65 tekens, dec 2026).
