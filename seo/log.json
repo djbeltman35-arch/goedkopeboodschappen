@@ -1419,5 +1419,61 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site (bespaarvriend: /elektronica/ stuurt door naar Elektrovergelijk, dus de volgende 2)",
   "resultaat": "boodschappenvergelijk.nl home 98, /zo-vergelijken-wij/ en /over/ 100; bespaarvriend.nl home, /aanvullende-verzekering/wat-is-het/, /energie/vast-variabel-dynamisch-contract/ 100; stroomwekker.eu home 99, /gasprijs-vandaag/ en /stroomprijs-vandaag/ 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
+ },
+ {
+  "datum": "2026-12-27",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~2.750 t/m 26 dec ochtend (log) + sinds dan 7 productie-deploys: bespaarvriend 2 (26 dec 11:30 vergunningslinks, 27 dec 04:31 nieuws), plaatselijkevergunning 1 upload (26 dec 11:29), repareerwijzer-site 1 (26 dec nacht), goedkopeboodschappen 2 nachtdeploys (26, 27 dec), euroroadrules 0 = ~2.855; 4,5 dagen à ~4,5 deploys/dag",
+  "resultaat": "eind december ~3.150: boven 2.700 en boven 3.000. Niets naar main; wijzigingen op branch 'verbeteringen' (op de nieuwste main gezet)"
+ },
+ {
+  "datum": "2026-12-27",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (19-25 dec tegen 12-18 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 177 tegen 285 (-38%, onder de drempel), klikken 27 tegen 25; bespaarvriend.nl 91 tegen 88; euroroadrules.eu 162 tegen 103; plaatselijkevergunning.nl 850 (vooral 24-25 dec) tegen 0; foutcodezoeker.nl 25 tegen 31 en stroomwekker.eu 2 tegen 7 onder de drempel",
+  "resultaat": "geen daling boven de drempel"
+ },
+ {
+  "datum": "2026-12-27",
+  "site": "bespaarvriend.nl",
+  "wat": "Vertalingen: 114 ontbrekende teksten per taal (nieuws 26-27 dec, hub Verbouwen, vergunningslinks) vertaald in en/pl/tr/uk/ar",
+  "waarom": "8.651/8.765 teksten per taal; /verbouwen/ was in geen enkele taal publiceerbaar",
+  "resultaat": "8.765/8.765, 0 afgekeurd, 184 pagina's publiceerbaar (was 183); sitemap 1.533 tegen 1.528 live (+5: /en|pl|tr|uk|ar/verbouwen/), JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten. Op branch verbeteringen 1e57d84"
+ },
+ {
+  "datum": "2026-12-27",
+  "site": "bespaarvriend.nl",
+  "wat": "Verlopen deadlines na de jaarwisseling: tegel zorgverzekeraars ('Overstappen kan tot en met 31 december') wordt in januari 'Op tijd opgezegd? Dan kun je tot en met 31 januari nog een nieuwe kiezen.' en daarna zonder datum; omschrijving /zorgverzekering/ 'Zo stap je vóór 31 december over' alleen in nov-dec, anders 'Zo werkt overstappen.'; tegel Warmtepomp op de startpagina na 31 dec 'Kosten en subsidie 2027' i.p.v. 'Koop vóór 31 dec voor meer subsidie'",
+  "waarom": "deze teksten stonden vast in build.py en kloppen vanaf 1 januari niet meer; regels uit de eigen pagina /zorgverzekering-overstappen/",
+  "resultaat": "build vandaag ongewijzigd (sitemap 1.533), proefbuild met datum 5 jan 2027 geeft de nieuwe teksten; 0 JS-fouten, 390 px. Op branch verbeteringen 17eb407. Moet vóór 1 januari op main staan"
+ },
+ {
+  "datum": "2026-12-27",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Startpagina: carrouseltegel Zorgverzekering (vast in site/index.html) toont na 31 december 'Premies <jaar> op een rij' i.p.v. 'Overstappen vóór 31 dec'",
+  "waarom": "vaste deadline-tekst klopt vanaf 1 januari niet meer; nieuwe tekst = titel van bespaarvriend.nl/zorgverzekering/",
+  "resultaat": "build: sitemap 2.828 = live, JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten, halfvolle melk geeft resultaten, op lijst zetten werkt (lijst-v3), tegel Aanbiedingen 6.898 acties; proef met datum 2 jan: 2 tegels vervangen. Op branch verbeteringen 46450d0 (met de wijzigingen van 25-26 dec, op nieuwe main gezet)"
+ },
+ {
+  "datum": "2026-12-27",
+  "site": "stroomwekker.eu",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "30 vertoningen in 28 dagen; titels en vragen al gedaan; geen jaargebonden teksten die op 1 januari verlopen",
+  "resultaat": "niets gepusht"
+ },
+ {
+  "datum": "2026-12-27",
+  "site": "plaatselijkevergunning.nl + euroroadrules.eu + foutcodezoeker.nl",
+  "wat": "Alleen live gecontroleerd",
+  "waarom": "repo's niet aan deze geplande taak te koppelen (add_repo ontbreekt in deze sessie)",
+  "resultaat": "Lighthouse: plaatselijkevergunning home, /boom/, /familiewoning/ 100/100/96/100 (console: prefetch /quiz/, /gemeenten/, /app/ ERR_CACHE_MISS); euroroadrules /en/ 95/100/96/100, /nl/motorroutes/lofoten-e10/ 100/96/96/100 (contrast), /pl/holandia/ 98/96/96/100 (aanraakdoel); 403 op een script; foutcodezoeker home 99/96/100/100 (contrast)"
+ },
+ {
+  "datum": "2026-12-27",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "boodschappenvergelijk.nl home 99, /zo-vergelijken-wij/ en /over/ 100; bespaarvriend.nl home 99, /aanvullende-verzekering/wat-is-het/ en /energie/vast-variabel-dynamisch-contract/ 100; stroomwekker.eu home 98, /gasprijs-vandaag/ en /stroomprijs-vandaag/ 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
  }
 ]
