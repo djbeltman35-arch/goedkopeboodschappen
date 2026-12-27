@@ -10,6 +10,8 @@ for poging in range(10):  # wacht tot de nieuwe versie live staat
     except Exception as e: print("wacht op site:", e)
     time.sleep(60)
 urls = re.findall(r"<loc>([^<]+)</loc>", haal(f"{SITE}/sitemap.xml"))
+try: urls += re.findall(r"<loc>([^<]+)</loc>", haal(f"{SITE}/sitemap-overig.xml"))  # niet in Google, wel in Bing
+except Exception as e: print("sitemap-overig niet gelezen:", e)
 print(len(urls), "urls")
 for i in range(0, len(urls), 10000):
     body = json.dumps({"host": "boodschappenvergelijk.nl", "key": KEY, "keyLocation": f"{SITE}/{KEY}.txt", "urlList": urls[i:i + 10000]}).encode()

@@ -27,3 +27,7 @@ supermarkt), `aanbiedingen/<winkel>`, `weergave/…`, `deel`, `print` en `winkel
 ## Onafhankelijk
 
 Supermarkten betalen niet. Links naar supermarkten zijn gewone links. De links naar Bespaarvriend gaan naar een site die wel aan sommige links verdient.
+
+## Welke pagina's in Google staan
+Sinds 27 december 2026 staan alleen de sterke pagina's in Google (zie `scripts/google_selectie.py`). De keuze staat in
+`data/google-selectie.json`. Nieuwe product-, maaltijd- en plaatspagina's staan standaard uit. Maak ze niet in grote aantallen bij.
