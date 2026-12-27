@@ -3610,5 +3610,37 @@
    "media/p8774416.jpg"
   ],
   "video": "stroomwekker-2026-12-28-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-27",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "pagina": "/",
+  "onderwerp": "avond-deals",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "foto",
+  "beelden": [
+   "media/p5498225.jpg",
+   "media/p31898590.jpg",
+   "media/v9474086.mp4",
+   "media/mx8830.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-27-avond-fr.mp4"
+ },
+ {
+  "datum": "2026-12-27",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "pagina": "/aanbiedingen/",
+  "onderwerp": "aanbiedingen",
+  "tekst": "Alvast voor volgende week 💰",
+  "stijl": "film",
+  "beelden": [
+   "media/v4081583.mp4",
+   "media/v4251604.mp4",
+   "media/v9015595.mp4",
+   "media/v6540258.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-27-aanbiedingen-fr.mp4"
  }
 ]
