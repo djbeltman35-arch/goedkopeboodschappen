@@ -1475,5 +1475,61 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "boodschappenvergelijk.nl home 99, /zo-vergelijken-wij/ en /over/ 100; bespaarvriend.nl home 99, /aanvullende-verzekering/wat-is-het/ en /energie/vast-variabel-dynamisch-contract/ 100; stroomwekker.eu home 98, /gasprijs-vandaag/ en /stroomprijs-vandaag/ 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
+ },
+ {
+  "datum": "2026-12-28",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~2.855 t/m 27 dec ochtend (log) + sinds dan 5 productie-deploys: bespaarvriend 2 (27 dec 12:10 nacht, 28 dec 04:33 nieuws), plaatselijkevergunning 1 upload (27 dec 12:12), goedkopeboodschappen 1 (28 dec nacht), euroroadrules 1 (28 dec weekcontrole) = ~2.930; 3,7 dagen à ~4,5 deploys/dag",
+  "resultaat": "eind december ~3.180: boven 2.700 en boven 3.000. Niets naar main; wijzigingen op branch 'verbeteringen' (op de nieuwste main gezet). Erik opnieuw gevraagd"
+ },
+ {
+  "datum": "2026-12-28",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (20-26 dec tegen 13-19 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 167 tegen 275 (-39%, net onder de drempel; kerstdagen), klikken 22 tegen 29; bespaarvriend.nl 82 tegen 92; euroroadrules.eu 166 tegen 120; plaatselijkevergunning.nl 1.368 (vooral 24-26 dec) tegen 0; foutcodezoeker.nl 23 tegen 30 en stroomwekker.eu 4 tegen 3 onder de drempel",
+  "resultaat": "geen daling boven de drempel; Googlebot-UA 200 met juiste canonical op de 6 startpagina's en toppagina's; sitemaps gelijk aan live"
+ },
+ {
+  "datum": "2026-12-28",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Sjabloon /vergelijk/<product>/: vraag 'Wat kost een kilo/liter <product>?' (ook FAQPage) met de prijs per kilo of liter van de voordeligste en duurste supermarkt, alleen als beide in dezelfde eenheid",
+  "waarom": "Bing 28 dagen: veel zoekvragen als 'wat kost een kilo suiker', 'prijs kilo suiker', 'tomaten prijs per kg', 'kipfilet prijs per kilo'",
+  "resultaat": "build: 1.918 pagina's met de vraag, sitemap 2.827 = live, 7.864 JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten, halfvolle melk 12 treffers, op lijst zetten werkt (lijst-v3), tegel Aanbiedingen 6.102 acties; Lighthouse lokaal /vergelijk/suiker/ 97/100/100/100. Op branch verbeteringen 6ec6fbb (met 25-27 dec, op nieuwe main gezet)"
+ },
+ {
+  "datum": "2026-12-28",
+  "site": "bespaarvriend.nl",
+  "wat": "/aanvullende-verzekering/wat-is-het/: titel 'Aanvullende zorgverzekering: wat is het, wat wordt vergoed?' (59), omschrijving met fysio/tandarts/bril, vragen 'Wat wordt vergoed vanuit een aanvullende verzekering?' en 'Hoe werkt een aanvullende verzekering?' (ook FAQPage), alleen uit de tekst van de pagina",
+  "waarom": "Search Console: 79 vertoningen, 0 klikken; 'wat wordt vergoed vanuit aanvullende verzekering' plek 18, 'hoe werkt aanvullende verzekering' plek 15",
+  "resultaat": "build: sitemap 621 = live, 8.061 JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten; Lighthouse lokaal 98/100/100/100. Op branch verbeteringen 2944b0a"
+ },
+ {
+  "datum": "2026-12-28",
+  "site": "bespaarvriend.nl",
+  "wat": "Vertalingen: 110 ontbrekende teksten per taal (nieuws 28 dec, aanvullende zorgverzekering) vertaald in en/pl/tr/uk/ar",
+  "waarom": "9.098/9.208 per taal",
+  "resultaat": "9.208/9.208, 0 afgekeurd, 184 pagina's publiceerbaar; JSON-LD geldig, 0 JS-fouten. Op branch verbeteringen fe73114"
+ },
+ {
+  "datum": "2026-12-28",
+  "site": "stroomwekker.eu",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "30 vertoningen in 28 dagen; 'wie heeft de laagste gasprijs' vraagt om een leveranciersvergelijking waarvoor geen bron op de site staat",
+  "resultaat": "niets gepusht"
+ },
+ {
+  "datum": "2026-12-28",
+  "site": "plaatselijkevergunning.nl + euroroadrules.eu + foutcodezoeker.nl",
+  "wat": "Alleen live gecontroleerd",
+  "waarom": "repo's niet aan deze geplande taak te koppelen (add_repo ontbreekt, git clone geweigerd)",
+  "resultaat": "Lighthouse: plaatselijkevergunning home 100/100/96/100, /boom/ 99/100/96/100, /familiewoning/ 100/100/96/100 (console: prefetch ERR_CACHE_MISS); euroroadrules /en/ 91/100/96/100, /nl/motorroutes/lofoten-e10/ 100/96/96/100 (contrast small), /pl/holandia/ 98/96/96/100 (aanraakdoel); script geeft 403; foutcodezoeker home 99/96/100/100 (contrast span.h1-sub, script 403). foutcodezoeker: maar 6 vertoningen in 28 dagen"
+ },
+ {
+  "datum": "2026-12-28",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "boodschappenvergelijk.nl home 99, /zo-vergelijken-wij/ en /over/ 100; bespaarvriend.nl home, /aanvullende-verzekering/wat-is-het/, /energie/vast-variabel-dynamisch-contract/ 100; stroomwekker.eu home 99, /gasprijs-vandaag/ en /stroomprijs-vandaag/ 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
  }
 ]
