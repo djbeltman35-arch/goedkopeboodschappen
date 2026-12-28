@@ -1531,5 +1531,12 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "boodschappenvergelijk.nl home 99, /zo-vergelijken-wij/ en /over/ 100; bespaarvriend.nl home, /aanvullende-verzekering/wat-is-het/, /energie/vast-variabel-dynamisch-contract/ 100; stroomwekker.eu home 99, /gasprijs-vandaag/ en /stroomprijs-vandaag/ 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
+ },
+ {
+  "datum": "2026-12-28",
+  "site": "boodschappenvergelijk.nl + bespaarvriend.nl",
+  "wat": "Branch 'verbeteringen' (25-28 dec) op Eriks akkoord naar main gezet, per repo één commit zonder [deploy]",
+  "waarom": "tijdgevoelige teksten (oud en nieuw, jaarwisseling) moeten vóór 31 dec live; zonder [deploy] geen extra credits",
+  "resultaat": "main: goedkopeboodschappen c442cbc, bespaarvriend 3f7c0ce; Netlify sloeg de bouw over (0 credits). Live met de nachtdeploy van 29 dec; volgende ronde controleren"
  }
 ]
