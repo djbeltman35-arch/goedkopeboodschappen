@@ -421,6 +421,11 @@ for t, rows in PICKED.items():
     actie_html = (f'<h2>{esc(name)} in de aanbieding</h2><ul class="offers">' + "".join(offer_card(o) for o in acties) + "</ul>") if acties else ""
     faq = [(f"Waar is {t} het goedkoopst?", f"{name} is nu het goedkoopst bij {win}: {p0[1]} kost {eur(eff(p0))}" + (f", dat is {per(u0, e0)}" if u0 else "") + "."),
            (f"Wat kost {t} bij de supermarkt?", f"Bij {len(rows)} supermarkten kost het voordeligste product tussen {eur(min(eff(p) for _, p in rows))} en {eur(max(eff(p) for _, p in rows))}, afhankelijk van merk en verpakking." if len(rows) > 1 else f"{name} is op dit moment alleen bij {win} te koop, voor {eur(eff(p0))}.")]
+    # Zoekvraag "wat kost een kilo suiker" / "tomaten prijs per kg" (Bing 28 dagen: tientallen van zulke vragen): de prijs per kilo of liter
+    # van het voordeligste en het duurste vergelijkbare product, alleen als beide in dezelfde eenheid staan.
+    if eh in ("kilo", "liter") and u0 and uN and e0 == eN:
+        faq.insert(2, (f"Wat kost een {eh} {t}?", (f"{name} kost nu van {per(u0, e0)} bij {win} tot {per(uN, eN)} bij {loser}" if uN > u0 * 1.02 else f"{name} kost nu {per(u0, e0)} bij {win}")
+                       + f". Dat is per supermarkt het voordeligste vergelijkbare product, omgerekend naar 1 {eh}. Prijzen van {DATUM}."))
     # Zoekvraag "welke supermarkt heeft de beste aanbieding voor <product>": antwoord uit de acties van deze week (gesorteerd op prijs per kilo/liter).
     if acties:
         _b = acties[0]; _bw = NAMEN.get(_b["s"], _b["s"]); _ws = sorted({NAMEN.get(o["s"], o["s"]) for o in acties})
@@ -1798,6 +1803,16 @@ def _nwklap(titel, tekst, href, knop, onclick="", label="NIEUW", klas="nieuwblok
 KERSTBLOK = _nwklap("🎄 Kerstdiner vergelijken",
                     " · ".join(f"{m['naam']} vanaf {eur(m['res'][0]['tot'])}" for m in KERSTMENUS) + " (4 personen). In één tik op je lijst.",
                     "/kerst/#kerstmenus", "Bekijk de kerstmenu's", label="", klas="kerstklap") if _KERSTTIJD and KERSTMENUS else ""
+# Na kerst (27 t/m 31 dec): zelfde plek, nu oud en nieuw, met de goedkoopste oliebollen van vandaag.
+_OUDNIEUWTIJD = "12-27" <= VANDAAG[5:] <= "12-31"
+if _OUDNIEUWTIJD and not KERSTBLOK:
+    _obk = PICKED.get("oliebollen") or []
+    if _obk:
+        _obsi, _obp = _obk[0]; _obpu = per(*toon_unit(_obp))
+        _obt = f"Goedkoopste oliebollen: {eur(eff(_obp))} bij {esc(nm(_obsi))}" + (f" ({_obpu})" if _obpu else "") + ". Ook appelflappen, champagne, krat bier en borrelhapjes per supermarkt."
+    else:
+        _obt = "Oliebollen, appelflappen, champagne, krat bier en borrelhapjes per supermarkt naast elkaar."
+    KERSTBLOK = _nwklap("🎆 Oud en nieuw vergelijken", _obt, "/oud-en-nieuw/", "Bekijk oud en nieuw", label="", klas="kerstklap")
 # Bezorgkosten voor de boodschappenlijst op de startpagina (knop "Laten bezorgen").
 try:
     _bzd = {}
@@ -2011,8 +2026,19 @@ app = app.replace('sizes="(min-width: 760px) 270px, 94vw"', 'sizes="(min-width: 
 _pre = '<link rel="preload" href="/winkels.json" as="fetch" crossorigin>'
 if _pre not in app: app = app.replace("</head>", _pre + "</head>", 1)
 # Het weekbudget-blok met achtergrondfoto is op de telefoon het grootste element (LCP): foto vooraf laden.
+# Vóór de ingevoegde CSS (± 75 kB), anders ontdekt de browser de foto pas aan het eind van de <head>.
+# (Lettertypes ook vooraf laden is geprobeerd: Lighthouse lokaal 93 tegen 96, ze verdringen de foto. Dus niet.)
 if "wbfoto" in app and "weekbudget-achtergrond.webp\" as=\"image\"" not in app:
-    app = app.replace("</head>", '<link rel="preload" href="/maaltijden-foto/weekbudget-achtergrond.webp" as="image" type="image/webp" fetchpriority="high"></head>', 1)
+    app = app.replace("<style>", '<link rel="preload" href="/maaltijden-foto/weekbudget-achtergrond.webp" as="image" type="image/webp" fetchpriority="high"><style>', 1)
+# Menulink in de kop volgt het seizoen: kerst tot en met 26 dec, daarna oud en nieuw, na de jaarwisseling alle feestdagen.
+_kerstlnk = '<a class="lnk kerstlnk" href="/kerst/"><span class="emo">🎄 </span>Kerstboodschappen</a>'
+if not _KERSTTIJD:
+    app = app.replace(_kerstlnk, '<a class="lnk kerstlnk" href="/oud-en-nieuw/"><span class="emo">🎆 </span>Oud en nieuw</a>' if _OUDNIEUWTIJD
+                      else '<a class="lnk" href="/feestdagen/">Feestdagen</a>')
+# Carrouseltegel Zorgverzekering (vast in site/index.html): "Overstappen vóór 31 dec" klopt alleen in november en december
+# (bespaarvriend.nl/zorgverzekering/: opzeggen uiterlijk 31 december). Daarna de titel van die pagina: premies van het jaar op een rij.
+if VANDAAG[5:7] not in ("11", "12"):
+    app = app.replace("<small>Overstappen vóór 31 dec</small>", f"<small>Premies {VANDAAG[:4]} op een rij</small>")
 open(os.path.join(OUT, "index.html"), "w").write(app)
 made.insert(0, ("/", "1.0"))
 
@@ -2868,6 +2894,18 @@ seizoenpagina("/kerst/", "Kerst", f"Kerstboodschappen {_KJ}: kerstdiner en kerst
      (f"Zijn supermarkten open met kerst {_KJ}?", f"Eerste kerstdag ({kortdag(_kerstdag.isoformat())}) en tweede kerstdag zijn veel supermarkten dicht of korter open, maar steeds meer filialen zijn wel open. Dat verschilt per winkel en per gemeente; kijk in de winkelzoeker op de site van je eigen supermarkt. Op kerstavond sluiten veel winkels eerder.")],
     boven=_MENUS + _KM, lead_extra=_KM_LEAD_NU, faq_voor=_KM_FAQ,
     extra=_KERSTMENU, acties_html=_KERST_ACTIES)
+# Oliebollen: antwoord uit de prijzen van vandaag (goedkoopste en tweede winkel per stuk), i.p.v. alleen "hierboven".
+# Search Console: "welke supermarkt heeft de lekkerste oliebollen" op plek 3, 0 klikken; mensen willen weten waar ze heen moeten.
+def _oliebol_antw():
+    _alg = "Oliebollen uit de supermarkt verschillen veel in prijs per stuk. Hierboven zie je per supermarkt de voordeligste zak; vlak voor oud en nieuw komen er vaak extra acties bij."
+    _pk = PICKED.get("oliebollen") or []
+    if not _pk: return _alg
+    _si, _p = _pk[0]; _pu = per(*toon_unit(_p))
+    _a = f"Op {DATUM} het voordeligst bij {nm(_si)}: {_p[1]} voor {eur(eff(_p))}" + (f" ({_pu})" if _pu else "") + "."
+    if len(_pk) > 1:
+        _si2, _p2 = _pk[1]; _pu2 = per(*toon_unit(_p2))
+        _a += f" Daarna {nm(_si2)}: {eur(eff(_p2))}" + (f" ({_pu2})" if _pu2 else "") + "."
+    return _a + " Vlak voor oud en nieuw komen er vaak extra acties bij; deze pagina werkt elke dag bij."
 # Jaartal van de jaarwisseling (in januari nog de vorige): mensen zoeken op "oud en nieuw 2026", "oliebollen 2026".
 _OJ = datetime.date.fromisoformat(VANDAAG).year - (1 if VANDAAG[5:7] == "01" else 0)
 seizoenpagina("/oud-en-nieuw/", "Oud en nieuw", f"Oud en nieuw {_OJ}: oliebollen, champagne en krat bier vergelijken",
@@ -2875,7 +2913,7 @@ seizoenpagina("/oud-en-nieuw/", "Oud en nieuw", f"Oud en nieuw {_OJ}: oliebollen
     f"Oud en nieuw {_OJ}: oliebollen, appelflappen, champagne, cava, prosecco, krat bier, chips en borrelhapjes bij alle supermarkten naast elkaar.",
     ["oliebollen", "appelflappen", "champagne", "cava", "prosecco", "pils krat 24 flesjes", "pils blikjes 33 cl tray 24", "chips naturel", "chips paprika", "nootjes", "bitterballen", "kaasstengels", "advocaat"],
     ["oliebol", "appelflap", "champagne", "cava", "prosecco", "krat", "bitterbal", "kaasstengel", "borrel"],
-    [("Waar koop je oliebollen het goedkoopst?", "Oliebollen uit de supermarkt verschillen veel in prijs per stuk. Hierboven zie je per supermarkt de voordeligste zak; vlak voor oud en nieuw komen er vaak extra acties bij."),
+    [("Waar koop je oliebollen het goedkoopst?", _oliebol_antw()),
      ("Wanneer zijn de oud-en-nieuwacties?", "De meeste supermarkten hebben hun oud-en-nieuwacties in de laatste week van december. Deze pagina werkt dagelijks bij.")])
 
 seizoenpagina("/ramadan/", "Ramadan", "Ramadan en Suikerfeest: iftar-boodschappen vergelijken",
