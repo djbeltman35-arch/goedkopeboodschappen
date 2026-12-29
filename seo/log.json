@@ -1538,5 +1538,68 @@
   "wat": "Branch 'verbeteringen' (25-28 dec) op Eriks akkoord naar main gezet, per repo één commit zonder [deploy]",
   "waarom": "tijdgevoelige teksten (oud en nieuw, jaarwisseling) moeten vóór 31 dec live; zonder [deploy] geen extra credits",
   "resultaat": "main: goedkopeboodschappen c442cbc, bespaarvriend 3f7c0ce; Netlify sloeg de bouw over (0 credits). Live met de nachtdeploy van 29 dec; volgende ronde controleren"
+ },
+ {
+  "datum": "2026-12-29",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~2.930 t/m 28 dec ochtend (log) + sinds dan 3 productie-deploys: goedkopeboodschappen 1 (28 dec 17:15 nacht), bespaarvriend 2 (28 dec 14:53 nacht, 29 dec 04:34 nieuws); plaatselijkevergunning, euroroadrules, repareerwijzer-site, stroomwekker 0 = ~2.975",
+  "resultaat": "boven 2.700: geen extra deploy. Wijzigingen zonder [deploy] op main (Netlify: 'Canceled build due to no content change', 0 credits); eind december ~3.050-3.100 door nacht- en nieuwsdeploys"
+ },
+ {
+  "datum": "2026-12-29",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (21-27 dec tegen 14-20 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 145 tegen 279 (-48%), klikken 17 tegen 32 (-47%): boven de drempel. Googlebot-UA 200, index,follow, juiste titels, robots.txt in orde; daling zit in de kerstweek en valt samen met het einde van de December 2026 core update (16 dagen) en een spam-update; merkzoekopdrachten blijven op plek 1. Vanaf 28 dec ook googlebot-noindex voor ~2.265 zwakke pagina's (bewuste keuze 27 dec), dus verdere daling in Google verwacht. bespaarvriend.nl 79 tegen 93; euroroadrules.eu 156 tegen 144; plaatselijkevergunning.nl 1.408 tegen 0 (27 dec maar 20, mogelijk nog onvolledig); foutcodezoeker.nl 21 tegen 28 en stroomwekker.eu 4 tegen 3 onder de drempel",
+  "resultaat": "geen fout aan de site gevonden; niets hersteld"
+ },
+ {
+  "datum": "2026-12-29",
+  "site": "boodschappenvergelijk.nl + bespaarvriend.nl",
+  "wat": "Wijzigingen van 28 dec live gecontroleerd",
+  "waarom": "nachtdeploys 28 dec ready",
+  "resultaat": "live: /vergelijk/suiker/ met 'Wat kost een kilo', /oud-en-nieuw/ titel 2026, bespaarvriend /aanvullende-verzekering/wat-is-het/ nieuwe titel"
+ },
+ {
+  "datum": "2026-12-29",
+  "site": "bespaarvriend.nl",
+  "wat": "/hypotheek/risicoklasse/: rekenhulp 'In welke risicoklasse val je?' (schuld en waarde -> LTV, klasse 60/70/80/90/100% zoals op de pagina, en hoeveel nodig is voor de volgende klasse); via KB_REKENHULP in rekenhulpen.py",
+  "waarom": "Search Console: 'risicoklasse hypotheek' plek 18,8 en 'risicoklasse hypotheek berekenen' plek 16; titel belooft 'berekenen' maar er was geen rekenhulp",
+  "resultaat": "build: sitemap 625 = vóór, 0 kapotte interne links, JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten, rekenvoorbeeld 270.000/400.000 = 67,5% klopt; Lighthouse lokaal 98-99/100/100/100 vóór en 99/100/100/100 na. main a0d1cdd (zonder [deploy], live met de nachtdeploy)"
+ },
+ {
+  "datum": "2026-12-29",
+  "site": "bespaarvriend.nl",
+  "wat": "Vertalingen: 33 ontbrekende teksten per taal (nieuws 29 dec, rekenhulp risicoklasse) vertaald in en/pl/tr/uk/ar",
+  "waarom": "9.191/9.224 per taal",
+  "resultaat": "9.224/9.224, 0 afgekeurd, 184 pagina's publiceerbaar; /en/hypotheek/risicoklasse/ rekent goed. In main a0d1cdd"
+ },
+ {
+  "datum": "2026-12-29",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "/chanoeka/: vraag 'Wanneer is Chanoeka in 2027?' (24 dec 2027 's avonds t/m 1 jan 2028) i.p.v. de voorbije data van 2026",
+  "waarom": "verouderd antwoord; andere seizoenpagina's (Ramadan, Pesach, Pasen) noemen al 2027. Bron: hebcal.com/holidays/chanukah-2027",
+  "resultaat": "build: sitemap 561 + 2.265 (live 561 + 2.266: /vergelijk/badschuim/ valt weg door de prijzen van vandaag, niet door de wijziging), 0 kapotte interne links, JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten, halfvolle melk 12 treffers, op lijst zetten werkt (lijst-v3), tegel Aanbiedingen 6.130 acties. main 61abd6a (zonder [deploy])"
+ },
+ {
+  "datum": "2026-12-29",
+  "site": "stroomwekker.eu",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "30 vertoningen in 28 dagen; Lighthouse alles 99-100",
+  "resultaat": "niets gepusht"
+ },
+ {
+  "datum": "2026-12-29",
+  "site": "plaatselijkevergunning.nl + euroroadrules.eu + foutcodezoeker.nl",
+  "wat": "Alleen live gecontroleerd",
+  "waarom": "repo's niet aan deze geplande taak gekoppeld (GitHub 403, add_repo ontbreekt)",
+  "resultaat": "Googlebot-UA 200 op de startpagina's. Lighthouse: plaatselijkevergunning home 100/100/96/100, /boom/ 97/100/96/100, /familiewoning/ 100/100/96/100 (console: prefetch ERR_CACHE_MISS); euroroadrules home 92/100/96/100 (script 403), /nl/motorroutes/lofoten-e10/ 99/96/96/100 (contrast), /pl/holandia/ 97/96/96/100 (aanraakdoel); foutcodezoeker home 99/96/100/100 (contrast span.h1-sub)"
+ },
+ {
+  "datum": "2026-12-29",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "boodschappenvergelijk.nl home 99, /over/ en /zo-vergelijken-wij/ 100; bespaarvriend.nl home 99, /aanvullende-verzekering/wat-is-het/ en /energie/vast-variabel-dynamisch-contract/ 100; stroomwekker.eu home 99, /gasprijs-vandaag en /stroomprijs-vandaag 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
  }
 ]
