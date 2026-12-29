@@ -3834,5 +3834,117 @@
    "media/p20769736.jpg"
   ],
   "video": "stroomwekker-2026-12-30-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-29",
+  "merk": "boodschappenvergelijk",
+  "slot": "16:00 avond (alleen YT)",
+  "pagina": "/",
+  "onderwerp": "avond-deals",
+  "tekst": "Morgen boodschappen doen? Check eerst waar het goedkoopst is 👇",
+  "stijl": "foto",
+  "beelden": [
+   "media/p5498225.jpg",
+   "media/v4251604.mp4",
+   "media/p9127737.jpg",
+   "media/v9474086.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-29-avond-fr.mp4"
+ },
+ {
+  "datum": "2026-12-29",
+  "merk": "boodschappenvergelijk",
+  "slot": "18:00 aanbiedingen",
+  "pagina": "/aanbiedingen/",
+  "onderwerp": "aanbiedingen",
+  "tekst": "Goedkoop koken vandaag 💰",
+  "stijl": "film",
+  "beelden": [
+   "media/v9015595.mp4",
+   "media/v7126552.mp4",
+   "media/v6540258.mp4",
+   "media/mx8830.mp4"
+  ],
+  "video": "boodschappenvergelijk-2026-12-29-aanbiedingen-fr.mp4"
+ },
+ {
+  "datum": "2026-12-30",
+  "merk": "boodschappenvergelijk",
+  "slot": "10:00 tip",
+  "pagina": "/allergie/",
+  "onderwerp": "allergie",
+  "tekst": "Boodschappen doen met een allergie? 🌾",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p4262004.jpg",
+   "media/v5757797.mp4",
+   "media/p33366967.jpg",
+   "media/p5425795.jpg"
+  ],
+  "video": "boodschappenvergelijk-2026-12-30-tip-fr.mp4"
+ },
+ {
+  "datum": "2026-12-31",
+  "merk": "bespaarvriend",
+  "slot": "16:00",
+  "pagina": "/nieuws/huurtoeslag-vermogensgrens-2027/",
+  "onderwerp": "Huurtoeslag 2027: vermogensgrens 39.480 euro",
+  "tekst": "Spaargeld en huurtoeslag in 2027? 🏠",
+  "stijl": "polaroid",
+  "beelden": [
+   "media/p15558300.jpg",
+   "media/p3943735.jpg",
+   "media/p3943732.jpg",
+   "media/p5900081.jpg"
+  ],
+  "video": "bespaarvriend-2026-12-31-1600-fr.mp4"
+ },
+ {
+  "datum": "2026-12-31",
+  "merk": "bespaarvriend",
+  "slot": "12:00 FB + 18:00",
+  "pagina": "/nieuws/960-miljoen-energiecoaches-warmtefonds-lage-inkomens/",
+  "onderwerp": "Energiecoaches en Warmtefonds voor lage inkomens",
+  "tekst": "Hulp nodig bij een lagere energierekening? 💡",
+  "stijl": "foto",
+  "beelden": [
+   "media/p11104347.jpg",
+   "media/p29548648.jpg",
+   "media/p6633412.jpg",
+   "media/v5487376.mp4"
+  ],
+  "video": "bespaarvriend-2026-12-31-1800-fr.mp4"
+ },
+ {
+  "datum": "2026-12-31",
+  "merk": "stroomwekker",
+  "slot": "10:00",
+  "pagina": "/gids/thuisbatterij-dynamisch-contract/",
+  "onderwerp": "Thuisbatterij met dynamisch contract",
+  "tekst": "Laad je thuisbatterij als stroom goedkoop is 🔋",
+  "stijl": "film",
+  "beelden": [
+   "media/v12554522.mp4",
+   "media/v12661861.mp4",
+   "media/p316177.jpg",
+   "media/v9788591.mp4"
+  ],
+  "video": "stroomwekker-2026-12-31-1000-fr.mp4"
+ },
+ {
+  "datum": "2026-12-31",
+  "merk": "stroomwekker",
+  "slot": "12:00 FB + 18:00 IG",
+  "pagina": "/gids/wasmachine-slim-aansturen/",
+  "onderwerp": "Wasmachine slim aansturen",
+  "tekst": "Wasmachine op een slimme stekker? Let op ⚠️",
+  "stijl": "foto",
+  "beelden": [
+   "media/p8101107.jpg",
+   "media/p8774416.jpg",
+   "media/p11216260.jpg",
+   "media/p10528767.jpg"
+  ],
+  "video": "stroomwekker-2026-12-31-1800-fr.mp4"
  }
 ]
