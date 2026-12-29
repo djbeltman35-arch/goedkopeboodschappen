@@ -2931,7 +2931,7 @@ seizoenpagina("/chanoeka/", "Chanoeka", "Chanoeka: donuts, latkes en feestboodsc
     "Voor Chanoeka eet je traditioneel gerechten met olie: sufganiot (donuts) en latkes (aardappelkoekjes) met appelmoes of zure room. Alle producten bij de supermarkten naast elkaar.",
     ["donuts", "rösti", "aardappelen", "uien", "eieren", "zonnebloemolie", "appelmoes", "zure room", "kaas", "zalmfilet"],
     ["donut", "rösti", "rosti", "appelmoes", "zure room"],
-    [("Wanneer is Chanoeka in 2026?", "Chanoeka begint in 2026 op de avond van 4 december en duurt acht dagen, tot en met 12 december."),
+    [("Wanneer is Chanoeka in 2027?", "Chanoeka begint in 2027 op de avond van vrijdag 24 december en duurt acht dagen, tot en met zaterdag 1 januari 2028."),  # bron: hebcal.com/holidays/chanukah-2027
      ("Wat eet je met Chanoeka?", "Gerechten die in olie gebakken zijn, als herinnering aan het wonder van de olie: sufganiot (gevulde donuts) en latkes (aardappelkoekjes), vaak met appelmoes of zure room.")],
     extra='<h2>Koosjer koken</h2><p><a href="/koosjer/">Koosjer boodschappen en maaltijden</a> · <a href="/maaltijden/koosjer/">Koosjere maaltijden met prijs per supermarkt</a> · <a href="/maaltijden/weekmenu-koosjer/">Koosjer weekmenu</a></p>')
 seizoenpagina("/pesach/", "Pesach", "Pesach: matzes en seiderboodschappen vergelijken",
