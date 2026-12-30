@@ -2,18 +2,17 @@ name: Prijzen ophalen
 
 # Elke ochtend Aldi-assortiment en aanbiedingen ophalen en in data/ zetten.
 # De site leest data/*.json rechtstreeks van raw.githubusercontent.com.
-# Netlify-credits: alleen de commits van maandag, woensdag en vrijdag starten een build (maandag beginnen de nieuwe
-# actieweken van AH, Jumbo, Aldi en Lidl en de nieuwe weekmenu's; vrijdag staan o.a. de Lidl-folder van volgende week en de weekendacties erin);
+# Sinds 30 dec 2026 (keuze van Erik): elke nacht live, direct na het ophalen. De commit hieronder telt elke dag als
+# wijziging; nachtdeploy.yml start zodra deze workflow klaar is en doet dan één Netlify-deploy (15 credits).
 # De weekmenu's zetten we op maandag hier meteen aan: de aparte workflow start bij GitHub vaak pas 's middags of 's avonds,
 # waardoor op maandag de hele dag de aanbiedingen van vorige week op de aanbiedingenpagina's stonden (21 dec 2026).
-# de andere dagen "[skip netlify]" - de app toont nieuwe prijzen toch, want die komen live van GitHub.
 on:
   # Geen GitHub-schedule meer: die startte sinds 17 nov 2026 uren te laat (tot 17 uur).
   # Een geplande Claude-taak start deze workflow elke ochtend via de API met automatisch=ja.
   workflow_dispatch:
     inputs:
       automatisch:
-        description: "ja = ochtendstart door de planner (gedraagt zich als de oude schedule: alleen ma/wo/vr een Netlify-build)"
+        description: "ja = nachtelijke start door de planner (maakt geen verschil meer: elke dag live)"
         default: "nee"
 
 permissions:
@@ -58,12 +57,10 @@ jobs:
         run: |
           git config user.name "prijzen-bot"
           git config user.email "prijzen-bot@users.noreply.github.com"
-          SKIP=" [skip netlify]"
           DAG=$(TZ=Europe/Amsterdam date +%u)
           [ "$DAG" = "1" ] && TZ=Europe/Amsterdam date +%G-W%V > data/weekmenu.txt
-          if [ "$DAG" = "1" ] || [ "$DAG" = "3" ] || [ "$DAG" = "5" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.automatisch }}" != "ja" ]; }; then SKIP=""; fi
           git add data
-          git diff --cached --quiet || git commit -m "Prijzen bijgewerkt $(date -u +%F)$SKIP"
+          git diff --cached --quiet || git commit -m "Prijzen bijgewerkt $(date -u +%F)"
           git pull --rebase -X theirs origin main
           git push
       # Melden bij Bing (IndexNow) gebeurt in nachtdeploy.yml: die deployt pas als deze workflow klaar is.
