@@ -438,11 +438,13 @@ for t, rows in PICKED.items():
     if kt: faq.append((f"Hoeveel calorieën zitten er in {t}?", f"{name} bevat gemiddeld ongeveer {kt}" + (f". Het goedkoopste product, {p0[1]} ({p0[4] or 'per stuk'}), is in totaal ongeveer {format(kp, ',').replace(',', '.')} kcal" if kp else "") + ". Dat is een richtwaarde; de precieze waarde staat op de verpakking."))
     if besp >= 5: faq.append((f"Hoeveel bespaar je op {t}?", f"Per {eh} is {win} {besp}% goedkoper dan {loser} ({per(u0, e0)} tegen {per(uN, eN)})."))
     # Mensen zoeken vooral op "<product> lidl prijs" of "<product> jumbo": geef per veelgezochte winkel een eigen antwoord.
+    # Dirk erbij (30 dec 2026): Search Console/Bing "garam masala dirk" (plek 12), "gerookte zalm dirk", "dirk-prijzen"; Dirk-prijzen worden sinds 30 dec dagelijks volledig opgehaald.
+    _VEEL = ("lidl", "ah", "jumbo", "aldi", "dirk")
     _per_winkel = {}
     for _si, _p in rows:
         _id = stores[_si]["id"]
-        if _id in ("lidl", "ah", "jumbo", "aldi") and _id not in _per_winkel and _si != si0: _per_winkel[_id] = (_si, _p)
-    for _id in ("lidl", "ah", "jumbo", "aldi"):
+        if _id in _VEEL and _id not in _per_winkel and _si != si0: _per_winkel[_id] = (_si, _p)
+    for _id in _VEEL:
         if _id not in _per_winkel: continue
         _si, _p = _per_winkel[_id]; _wn = NAMEN.get(_id, stores[_si]["name"]); _o = offer_of(_p)
         _u, _e = toon_unit(_p) if vergelijkbaar(t, _p) else (None, None)
