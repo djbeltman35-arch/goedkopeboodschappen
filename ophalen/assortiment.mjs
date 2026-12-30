@@ -324,14 +324,16 @@ async function tekst(url) {
 const vandaag = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(new Date());
 // Algemeen: een lijst productpagina's, per dag een deel bekijken (eerst nooit bekeken, dan de langst niet bekeken).
 // lees(html, id) geeft { n, p, s } of null. Prijzen blijven 21 dagen geldig als een pagina niet opnieuw aan de beurt was.
-async function roterend(id, naam, urls, lees, perDag) {
+async function roterend(id, naam, urls, lees, perDag, vooraf) {
   if (urls.length < 1000) throw new Error(`te weinig ${naam}-producten gevonden (${urls.length})`);
   const pad = path.join(DATA, `assortiment-${id}.json`);
   let vorig = {}; try { vorig = JSON.parse(fs.readFileSync(pad, 'utf8')).bekeken || {}; } catch {}
   const vd = vandaag();
   const grens = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10);
   const pid = u => u.match(/(\d+)\/?$/)[1];
-  const rij = urls.slice().sort((a, b) => String(vorig[pid(a)]?.dag || '').localeCompare(String(vorig[pid(b)]?.dag || '')));
+  // Eerst de overzichtspagina's (als de winkel die heeft): wat daar vandaag al een prijs kreeg, hoeft niet meer per stuk.
+  if (vooraf) await vooraf(vorig, new Map(urls.map(u => [pid(u), u])), vd);
+  const rij = urls.filter(u => !(vooraf && vorig[pid(u)]?.dag === vd)).sort((a, b) => String(vorig[pid(a)]?.dag || '').localeCompare(String(vorig[pid(b)]?.dag || '')));
   let n = 0, fout = 0;
   // Normaal één pagina tegelijk; bij een inhaalslag (WERKERS) een paar tegelijk.
   const taken = rij.slice(0, +process.env.PER_DAG || perDag);
@@ -365,17 +367,51 @@ const leesDetailresult = (html, k) => {
   const p = zoek(nuxtData(html), x => x && String(x.productId) === k && x.normalPrice != null && x.productInformation);
   return p ? { n: p.productInformation?.headerText || '', p: p.normalPrice, s: p.productInformation?.packaging || '' } : null;
 };
-function detailresult(id, naam, site, perDag, maakLink = u => u) {
+// Overzichtspagina's per categorie (±130): daar staan alle producten met hun gewone prijs (price.normalPrice) in de
+// Nuxt-gegevens. Zo is elke prijs elke dag vers. Per productpagina duurde een ronde 6 dagen, waardoor een prijswijziging
+// dagenlang gemist kon worden (melding 30 dec 2026: halvarine Dirk € 0,55 terwijl het € 0,64 was).
+const alleMet = (node, test, uit = [], gezien = new Set()) => {
+  if (!node || typeof node !== 'object' || gezien.has(node)) return uit;
+  gezien.add(node);
+  if (test(node)) uit.push(node);
+  for (const v of Object.values(node)) alleMet(v, test, uit, gezien);
+  return uit;
+};
+const perCategorie = (naam, maakCat) => async (vorig, urls, vd) => {
+  const cats = [...new Set([...urls.values()].map(u => maakCat(u.split('/').slice(0, -2).join('/'))))];
+  let n = 0, anders = 0, leeg = 0, fout = 0;
+  for (const c of cats) {
+    try {
+      const html = await tekst(encodeURI(decodeURI(c)));
+      const ps = html ? alleMet(nuxtData(html), x => x.productId && x.headerText && x.price?.normalPrice > 0) : [];
+      if (!ps.length) leeg++;
+      for (const p of ps) {
+        const k = String(p.productId), u = urls.get(k);
+        if (!u) continue;
+        const prijs = r2(p.price.normalPrice);
+        if (vorig[k]?.p > 0 && vorig[k].p !== prijs) anders++;
+        if (vorig[k]?.dag !== vd) n++;
+        vorig[k] = { dag: vd, n: p.headerText.replace(/\s+/g, ' ').trim(), l: u, p: prijs, s: String(p.packaging || '').trim() };
+      }
+    } catch (e) {
+      if (++fout > 10) { console.warn(`${naam}: categoriepagina's gestopt na ${fout} fouten (${e.message})`); break; }
+    }
+    await slaap(1000);
+  }
+  console.log(`${naam}: ${n} prijzen via ${cats.length} categoriepagina's, ${anders} gewijzigd, ${leeg} pagina's leeg, ${fout} fouten`);
+};
+function detailresult(id, naam, site, perDag, maakLink = u => u, maakCat = c => c) {
   return async () => {
     const sm = await tekst(`${site}/products-sitemap.xml`);
     const urls = [...String(sm || '').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => maakLink(m[1].trim())).filter(u => /\/(\d+)$/.test(u));
-    return roterend(id, naam, urls, leesDetailresult, perDag);
+    return roterend(id, naam, urls, leesDetailresult, perDag, perCategorie(naam, maakCat));
   };
 }
 // Dirk weert te veel verzoeken tegelijk (403): altijd één tegelijk, met wat meer tijd ertussen.
 const dirk = detailresult('dirk', 'Dirk', 'https://www.dirk.nl', 1400);
-// In de sitemap van DekaMarkt staat "/boodschappen/producten/..."; de werkende link is zonder "/producten".
-const dekamarkt = detailresult('dekamarkt', 'DekaMarkt', 'https://www.dekamarkt.nl', 1400, u => u.replace('/boodschappen/producten/', '/boodschappen/'));
+// In de sitemap van DekaMarkt staat "/boodschappen/producten/..."; de werkende link is zonder "/producten",
+// de categoriepagina's staan juist onder "/producten/...".
+const dekamarkt = detailresult('dekamarkt', 'DekaMarkt', 'https://www.dekamarkt.nl', 1400, u => u.replace('/boodschappen/producten/', '/boodschappen/'), c => c.replace('/boodschappen/', '/producten/'));
 
 /* ---------- Vomar: productpagina's, gevonden via hun categoriepagina's ---------- */
 async function vomar() {
