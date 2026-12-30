@@ -1601,5 +1601,75 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "boodschappenvergelijk.nl home 99, /over/ en /zo-vergelijken-wij/ 100; bespaarvriend.nl home 99, /aanvullende-verzekering/wat-is-het/ en /energie/vast-variabel-dynamisch-contract/ 100; stroomwekker.eu home 99, /gasprijs-vandaag en /stroomprijs-vandaag 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
+ },
+ {
+  "datum": "2026-12-30",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~2.975 t/m 29 dec ochtend (log) + sinds dan 5 productie-deploys: goedkopeboodschappen 3 (29 dec 15:26 nacht, 30 dec 03:56 nacht, 30 dec 06:13 'Verse prijzen Dirk en DekaMarkt live [deploy]' van een andere taak), bespaarvriend 2 (29 dec 14:00 nacht, 30 dec 04:34 nieuws); overige 0 = ~3.050",
+  "resultaat": "boven 2.700 en boven 3.000: geen extra deploy. Wijzigingen zonder [deploy] op main; Netlify: 'Canceled build due to no content change' (0 credits)"
+ },
+ {
+  "datum": "2026-12-30",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (22-28 dec tegen 15-21 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 141 tegen 244 (-42%), klikken 15 tegen 31 (-52%): boven de drempel, zelfde oorzaak als 29 dec (kerstweek, December 2026 core- en spam-update, googlebot-noindex voor ~2.265 zwakke pagina's sinds 28 dec); merkzoekopdrachten plek 1. plaatselijkevergunning.nl 306/531/518 (24-26 dec) en daarna 20 en 14 per dag: piek na de start, geen fout (Googlebot-UA 200, robots.txt staat Googlebot toe, canonical goed, geen noindex). bespaarvriend.nl 79 tegen 92, euroroadrules.eu 147 tegen 162, foutcodezoeker.nl 21 tegen 30 en stroomwekker.eu 4 tegen 3",
+  "resultaat": "geen fout aan de sites; niets hersteld"
+ },
+ {
+  "datum": "2026-12-30",
+  "site": "boodschappenvergelijk.nl + bespaarvriend.nl",
+  "wat": "Wijzigingen van 29 dec live gecontroleerd",
+  "waarom": "nachtdeploys 29 dec ready",
+  "resultaat": "live: /chanoeka/ 'Wanneer is Chanoeka in 2027?', bespaarvriend /hypotheek/risicoklasse/ rekenhulp"
+ },
+ {
+  "datum": "2026-12-30",
+  "site": "bespaarvriend.nl",
+  "wat": "/kwijtschelding-gemeentelijke-belastingen/: blok 'Kwijtschelding in jouw gemeente' met links naar alle 341 gemeentepagina's (A-Z, in een uitklapblok; gemeentenamen niet vertaald via class nt in vertaal.py)",
+  "waarom": "Search Console: 'kwijtschelding gemeentelijke belastingen leiden' 26 vertoningen plek 86, gouda 15 (77), venlo 7 (72), alkmaar (77) landen op de algemene pagina; de gemeentepagina's hebben sinds 25 dec een eigen kwijtscheldingsvraag maar kregen van hier maar 10 links",
+  "resultaat": "build: 348 gemeentelinks, 0 kapot, sitemap 628 = live, 8.095 JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten (ook /en/); Lighthouse live vóór 100/100/100/100, lokaal na 98/100/100/100 (lokale server zonder compressie). main ee339fe (zonder [deploy])"
+ },
+ {
+  "datum": "2026-12-30",
+  "site": "bespaarvriend.nl",
+  "wat": "/energiecontract-vergelijken/: vragen 'Energiecontract 1 of 3 jaar vast: wat is beter?' en 'Hoe vergelijk ik vaste energiecontracten?' (ook FAQPage), omschrijving met 'Vast energiecontract vergelijken: 1 of 3 jaar', 'In het kort' zegt nu 'bijvoorbeeld 1 of 3 jaar' i.p.v. '1, 3 of 5 jaar' (gelijk aan kennisbank)",
+  "waarom": "Search Console: 'energiecontract 1 of 3 jaar' plek 18,5, 'vast energiecontract vergelijken' plek 24,5; alleen wat al op de pagina en /energiecontract-opzeggen/ staat",
+  "resultaat": "build en tests als hierboven; Lighthouse live vóór 100, lokaal na 98/100/100/100 (zonder compressie). In main ee339fe"
+ },
+ {
+  "datum": "2026-12-30",
+  "site": "bespaarvriend.nl",
+  "wat": "Vertalingen: 53 ontbrekende teksten per taal (nieuws 30 dec, kwijtschelding, energiecontract) vertaald in en/pl/tr/uk/ar",
+  "waarom": "9.200/9.253 per taal",
+  "resultaat": "9.253/9.253, 0 afgekeurd, 184 pagina's publiceerbaar. In main ee339fe"
+ },
+ {
+  "datum": "2026-12-30",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Sjabloon /vergelijk/<product>/: vraag 'Wat kost <product> bij Dirk?' (ook FAQPage) naast Lidl, AH, Jumbo en Aldi, met de voordeligste Dirk-prijs van de dag en het verschil met de goedkoopste winkel",
+  "waarom": "Search Console 'garam masala dirk' plek 12; Bing 'gerookte zalm dirk', 'diepvries ratatouille dirk', 'dirk-prijzen' 6x; Dirk-prijzen sinds 30 dec dagelijks volledig",
+  "resultaat": "build: 819 pagina's met de vraag, sitemap 561 + 2.269 = live, 3.980 JSON-LD geldig op /vergelijk/, 390 px zonder scrollen, 0 JS-fouten, halfvolle melk 76 knoppen, op lijst zetten werkt (lijst-v3), tegel Aanbiedingen 6.151 acties; Lighthouse live vóór 100, lokaal na 96/100/100/100 (lokale server zonder compressie: 190 tegen 92 KiB, CLS en TBT 0). main 91e5018 (zonder [deploy])"
+ },
+ {
+  "datum": "2026-12-30",
+  "site": "stroomwekker.eu",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "30 vertoningen in 28 dagen; Lighthouse home 99, /gasprijs-vandaag en /stroomprijs-vandaag 100",
+  "resultaat": "niets gepusht"
+ },
+ {
+  "datum": "2026-12-30",
+  "site": "plaatselijkevergunning.nl + euroroadrules.eu + foutcodezoeker.nl",
+  "wat": "Alleen live gecontroleerd",
+  "waarom": "repo's plaatselijkevergunning, euroroadrules en repareerwijzer niet aan deze geplande taak gekoppeld (GitHub 403; een geplande run kan geen repo's toevoegen)",
+  "resultaat": "Googlebot-UA 200 op de startpagina's. Lighthouse: plaatselijkevergunning home, /boom/, /familiewoning/ 100/100/96/100 (console: ERR_CACHE_MISS bij prefetch); euroroadrules home 93/100/96/100 (script 403), /nl/motorroutes/lofoten-e10/ 100/96/96/100 (contrast small in #sisPartners), /it/italia/ 98/96/96/100 (aanraakdoel); foutcodezoeker home 99/96/100/100 (contrast)"
+ },
+ {
+  "datum": "2026-12-30",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "boodschappenvergelijk.nl home 98, /over/ en /zo-vergelijken-wij/ 100; bespaarvriend.nl home, /aanvullende-verzekering/wat-is-het/, /over/ 100; stroomwekker.eu home 99, rest 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
  }
 ]
