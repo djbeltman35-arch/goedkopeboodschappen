@@ -436,7 +436,12 @@ async function poiesz() {
   // validUntil is het begin van de dag ná de laatste actiedag.
   const t = tot ? new Date(new Date(tot + 'T12:00:00Z').getTime() - 864e5).toISOString().slice(0, 10) : null;
   const uit = [];
-  for (const c of blok.categories) for (const o of c.offers || []) {
+  // Sinds 31 dec 2026 heten de velden anders (title, mechanism, price, products); die zetten we om naar de oude namen.
+  const omzetten = o => !o.mechanism && !o.price ? o : { offerTypeLine1: o.mechanism?.line1, offerTypeLine2: o.mechanism?.line2, newPriceLow: o.price?.offerFrom, oldPriceLow: o.price?.regularFrom,
+    commercialTextLine1: o.title, commercialTextDetailsLine2: o.packaging, commercialTextDetailsLine1: o.subtitle, van: dagVan(o.validFrom),
+    overviewProducts: (o.products || []).map(p => ({ id: p.id, name: [p.brand, p.name].filter(Boolean).join(' '), packageDescription: p.packaging, price: p.price?.amount, strikeThroughPrice: p.price?.regular > p.price?.amount ? p.price.regular : null })) };
+  const vdag = vandaag();
+  for (const c of blok.categories) for (const o of (c.offers || []).map(omzetten)) {
     const regel1 = String(o.offerTypeLine1 || '').trim(), regel2 = String(o.offerTypeLine2 || '').trim().toLowerCase();
     const prods = (o.overviewProducts || []).filter(Boolean);
     const een = prods.length === 1 ? prods[0] : null;
@@ -449,7 +454,7 @@ async function poiesz() {
     if (!(p > 0)) continue;
     const naam = String(o.commercialTextLine1 || een?.name || '').replace(/\s+/g, ' ').trim();
     const sz = String(o.commercialTextDetailsLine2 || o.commercialTextDetailsLine1 || een?.packageDescription || '').replace(/\s+/g, ' ').trim();
-    uit.push({ s: 'poiesz', n: naam, sz, p: r2(p), was: was > p + .004 ? r2(was) : null, lbl, u: een ? `https://webwinkel.poiesz-supermarkten.nl/boodschappen/producten/${een.id}` : 'https://webwinkel.poiesz-supermarkten.nl/aanbiedingen', t, k: een ? String(een.id) : null, sc: c.name || '' });
+    uit.push({ s: 'poiesz', n: naam, sz, p: r2(p), was: was > p + .004 ? r2(was) : null, lbl, u: een ? `https://webwinkel.poiesz-supermarkten.nl/boodschappen/producten/${een.id}` : 'https://webwinkel.poiesz-supermarkten.nl/aanbiedingen', t, v: o.van && o.van > vdag ? o.van : null, k: een ? String(een.id) : null, sc: c.name || '' });
   }
   if (!uit.length) throw new Error('0 Poiesz-aanbiedingen');
   return uit;
@@ -458,24 +463,32 @@ async function poiesz() {
 /* ---------- Jumbo: open GraphQL-zoekdienst, filter aanbiedingen ---------- */
 async function jumbo() {
   const H = { 'content-type': 'application/json', 'apollographql-client-name': 'JUMBO_WEB-search', 'apollographql-client-version': 'master-v29.4.0-web' };
-  const Q = 'query($input:ProductSearchInput!){searchProducts(input:$input){count products{id title subtitle packSizeDisplay price{price promoPrice} promotions{tags{text} end{iso}}}}}';
-  const uit = [];
+  const Q = 'query($input:ProductSearchInput!){searchProducts(input:$input){count products{id title subtitle packSizeDisplay price{price promoPrice} promotions{tags{text} start{iso} end{iso}}}}}';
+  // Op 31 dec 2026 hernoemde Jumbo de filterwaarde 'Alle aanbiedingen' naar 'Aanbiedingen' (gaf 0 resultaten). We proberen beide.
+  let filter = 'Aanbiedingen';
+  const uit = [], vd = vandaag();
   for (let off = 0, count = 1; off < count && off < 4000; off += 200) {
-    const j = await haal('https://www.jumbo.com/api/graphql', { method: 'POST', headers: H, body: JSON.stringify({ query: Q, variables: { input: { searchType: 'keyword', searchTerms: '*', offSet: off, limit: 200, filters: [{ key: 'Aanbiedingen', values: ['Alle aanbiedingen'] }] } } }) });
+    const j = await haal('https://www.jumbo.com/api/graphql', { method: 'POST', headers: H, body: JSON.stringify({ query: Q, variables: { input: { searchType: 'keyword', searchTerms: '*', offSet: off, limit: 200, filters: [{ key: 'Aanbiedingen', values: [filter] }] } } }) });
     const d = j?.data?.searchProducts;
     if (!d) throw new Error(j?.errors?.[0]?.message || 'onverwacht antwoord van Jumbo');
     count = d.count;
+    if (!off && !count && filter === 'Aanbiedingen') { filter = 'Alle aanbiedingen'; off = -200; count = 1; continue; }
     for (const p of d.products || []) {
       const normaal = p.price?.price != null ? p.price.price / 100 : null;
-      const promo = (p.promotions || []).find(x => x.tags?.length) || (p.promotions || [])[0];
+      // Liefst de actie die nu loopt; anders de eerstvolgende (die krijgt een begindatum mee: 'binnenkort').
+      const ps = [...(p.promotions || [])].sort((a, b) => String(a.start?.iso || '').localeCompare(String(b.start?.iso || '')));
+      const promo = ps.find(x => x.tags?.length) || ps[0];
+      const van = dagVan(promo?.start?.iso);
       const tags = (promo?.tags || []).map(t => t.text).filter(t => t && !/^alleen online$/i.test(t));
       const prijs = p.price?.promoPrice != null ? p.price.promoPrice / 100 : tags.map(t => actiePrijs(t, normaal)).find(x => x != null) ?? normaal;
       if (!(prijs > 0)) continue;
-      uit.push({ s: 'jumbo', n: p.title, sz: p.subtitle || p.packSizeDisplay || '', p: r2(prijs), was: normaal > prijs + .004 ? r2(normaal) : null, lbl: tags.join(', ') || null, u: `https://www.jumbo.com/producten/${slug(p.title)}-${p.id}`, t: dagVan(promo?.end?.iso), k: String(p.id) });
+      if (!promo && !(normaal > prijs + .004)) continue;  // geen actie
+      uit.push({ s: 'jumbo', n: p.title, sz: p.subtitle || p.packSizeDisplay || '', p: r2(prijs), was: normaal > prijs + .004 ? r2(normaal) : null, lbl: tags.join(', ') || null, u: `https://www.jumbo.com/producten/${slug(p.title)}-${p.id}`, t: dagVan(promo?.end?.iso), v: van && van > vd ? van : null, k: String(p.id) });
     }
     if (!(d.products || []).length) break;
     await slaap(400);
   }
+  if (!uit.length) throw new Error('0 Jumbo-aanbiedingen');
   return uit;
 }
 
