@@ -1671,5 +1671,68 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "boodschappenvergelijk.nl home 98, /over/ en /zo-vergelijken-wij/ 100; bespaarvriend.nl home, /aanvullende-verzekering/wat-is-het/, /over/ 100; stroomwekker.eu home 99, rest 100. Toegankelijkheid, best practices en SEO van deze drie sites overal 100"
+ },
+ {
+  "datum": "2026-12-31",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "~3.050 t/m 30 dec ochtend (log) + sinds dan 4 productie-deploys: goedkopeboodschappen 2 (30 dec 14:42 nacht, 31 dec 03:47 nacht), bespaarvriend 2 (30 dec 13:13 nacht, 31 dec 04:32 nieuws); overige 0 = ~3.110",
+  "resultaat": "boven 2.700: geen extra deploy; wijzigingen zonder [deploy] op main (nachtdeploy 1 jan; januari begint met een nieuw tegoed)"
+ },
+ {
+  "datum": "2026-12-31",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (23-29 dec tegen 16-22 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 135 tegen 182 (-26%), klikken 12 tegen 35 (-66%); bespaarvriend.nl vertoningen 70 tegen 97, klikken 3 tegen 24 (-88%). Klikken zijn vrijwel allemaal merkzoekopdrachten (boodschappen vergelijken nl, bespaarvriend): kerstweek na de mediapiek, plus December 2026 core- en spam-update. euroroadrules 157 tegen 173, plaatselijkevergunning piek 24-26 dec voorbij, foutcodezoeker 19 tegen 34 (<100)",
+  "resultaat": "geen fout aan de sites (Googlebot-UA 200, index,follow, canonical goed op gecontroleerde pagina's); niets hersteld"
+ },
+ {
+  "datum": "2026-12-31",
+  "site": "boodschappenvergelijk.nl + bespaarvriend.nl",
+  "wat": "Wijzigingen van 30 dec live gecontroleerd",
+  "waarom": "nachtdeploys 30 en 31 dec ready",
+  "resultaat": "live: kwijtscheldingsblok met gemeentelinks, energiecontract 1 of 3 jaar vast, 'Wat kost <product> bij Dirk?' (bv. /vergelijk/garam-masala/)"
+ },
+ {
+  "datum": "2026-12-31",
+  "site": "bespaarvriend.nl",
+  "wat": "Jaarwisseling: vanaf 1 januari 2027 de verleden tijd voor wat op die dag gebeurde (salderen gestopt, vermogensgrens kindgebonden budget omlaag gegaan, extra verlaging niet ingegaan, energierekening veranderd) via NA_JW/JW_TEKST in build.py, toegepast op de hele pagina (ook omschrijving en JSON-LD) en llms.txt, niet op /nieuws/",
+  "waarom": "13 teksten op o.a. /salderen-2027/, /energie/, /zonnepanelen/, /energiecontract-vergelijken/, /kindgebonden-budget/ zeiden 'stopt op 1 januari 2027'; na de jaarwisseling klopt dat niet meer",
+  "resultaat": "proefbuild met BV_JW=1: 0 oude zinnen over; 58 ontbrekende teksten per taal vooraf vertaald (en/pl/tr/uk/ar, 0 afgekeurd), 9.261/9.261, 184 pagina's publiceerbaar; normale build ongewijzigd. main 89ff4ec (zonder [deploy])"
+ },
+ {
+  "datum": "2026-12-31",
+  "site": "bespaarvriend.nl",
+  "wat": "paginadatums.json bijgewerkt (scripts/datums.py): 374 pagina's die sinds 25 dec veranderden (o.a. gemeentelinks kwijtschelding) hebben weer een vaste datum",
+  "waarom": "build meldde 'LET OP: 374 pagina's gewijzigd zonder bijgewerkte datum': die kregen elke dag de bouwdatum in 'Bijgewerkt op', dateModified en sitemap-lastmod (en elke dag nieuwe vertaalteksten)",
+  "resultaat": "build zonder LET OP; sitemap 631 = live; 390 px zonder scrollen, 0 JS-fouten, JSON-LD geldig op 10 pagina's (ook /en/, /ar/). In main 89ff4ec"
+ },
+ {
+  "datum": "2026-12-31",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Januari = Veganuary: seizoenstegel 'Veganuary' (/vegan/, t/m 31 jan) in de app en de vaste startpagina-HTML; SEIZOEN_CAT-link naar /vegan/melk/, /vegan/vlees/, /vegan/yoghurt/ op /categorie/melk/, /gehakt-en-burgers/ en /yoghurt-kwark-en-vla/ (alleen als die soortpagina gebouwd wordt); op /vegan/ in januari een tip naar het vegan weekmenu en de vraag 'Wat is Veganuary?' (ook FAQPage)",
+  "waarom": "na oud en nieuw schoof de tegel naar Ramadan (maart); vegan zoekvragen (Bing 'magnetron maaltijden vegan supermarkt', 'chocolade ijs vegan supermarkt') en januari is de vegan-maand",
+  "resultaat": "build: sitemap 561 + 2.266 = live, 390 px zonder scrollen, 0 JS-fouten, JSON-LD geldig; halfvolle melk 70 resultaten, op lijst zetten werkt (lijst-v3), tegel Aanbiedingen 3.889 acties; proefbuild op 2 jan 2027: tegel en links verschijnen. Lighthouse live /vegan/ n.v.t., lokaal 98/100/100/100 (zonder compressie). main 77c4eb2 (zonder [deploy])"
+ },
+ {
+  "datum": "2026-12-31",
+  "site": "stroomwekker.eu",
+  "wat": "Gecontroleerd zonder wijziging",
+  "waarom": "35 vertoningen in 28 dagen; zoekwoorden ('apparaten automatisch schakelen lage stroomprijs', 'slimme stekker dynamisch tarief') staan al in titel en vragen",
+  "resultaat": "niets gepusht"
+ },
+ {
+  "datum": "2026-12-31",
+  "site": "plaatselijkevergunning.nl + euroroadrules.eu + foutcodezoeker.nl",
+  "wat": "Alleen live gecontroleerd",
+  "waarom": "repo's plaatselijkevergunning, euroroadrules en repareerwijzer niet aan deze geplande taak gekoppeld (GitHub 403)",
+  "resultaat": "steekproef 295/1.105/785 interne links: 0 kapot. Lighthouse: plaatselijkevergunning home en /familiewoning/ 100/100/96/100, /boom/ 98/100/96/100 (console-fout); euroroadrules home 91/100/96/100 (console-fout, LCP/TBT), /nl/motorroutes/lofoten-e10/ 99/96/96/100 (contrast), /it/italia/ 95/96/96/100 (aanraakdoel); foutcodezoeker home 99/96/100/100 (contrast)"
+ },
+ {
+  "datum": "2026-12-31",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
+  "resultaat": "boodschappenvergelijk.nl home 97 (LCP/TBT), /over/ en /zo-vergelijken-wij/ 100; bespaarvriend.nl home, /aanvullende-verzekering/wat-is-het/, /over/ 100; stroomwekker.eu home 98, /gasprijs-vandaag en /stroomprijs-vandaag 100. Toegankelijkheid, best practices en SEO van deze drie overal 100. Steekproef interne links boodschappenvergelijk 697, bespaarvriend 314, stroomwekker 78: 0 kapot"
  }
 ]
