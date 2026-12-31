@@ -356,7 +356,11 @@ SEIZOEN_TERMEN = {"oliebol": ("11-15", "12-31"), "appelflap": ("11-15", "12-31")
                   "marsepein": ("10-15", "12-31"), "paasei": ("02-15", "04-25"), "advocaat": ("11-15", "12-31"), "champagne": ("12-01", "12-31")}
 # Categorie -> (van, tot, feestdagpagina, linktekst): in die periode bovenaan de categoriepagina een link naar de feestdagpagina.
 SEIZOEN_CAT = {"bakken": ("11-15", "12-31", "/oud-en-nieuw/", "🎆 Oliebollen en appelflappen voor oud en nieuw: alle supermarkten vergeleken"),
-               "snoep-en-drop": ("09-01", "12-05", "/sinterklaas/", "🎁 Pepernoten en chocoladeletters voor Sinterklaas: alle supermarkten vergeleken")}
+               "snoep-en-drop": ("09-01", "12-05", "/sinterklaas/", "🎁 Pepernoten en chocoladeletters voor Sinterklaas: alle supermarkten vergeleken"),
+               # Januari = Veganuary (een maand plantaardig eten): link naar de vegan soortpagina, alleen als die gebouwd wordt (VG_LIJST).
+               "melk": ("01-01", "01-31", "/vegan/melk/", "🌱 Veganuary: plantaardige melk en drinks bij alle supermarkten vergeleken"),
+               "gehakt-en-burgers": ("01-01", "01-31", "/vegan/vlees/", "🌱 Veganuary: vegan vleesvervangers en tofu bij alle supermarkten vergeleken"),
+               "yoghurt-kwark-en-vla": ("01-01", "01-31", "/vegan/yoghurt/", "🌱 Veganuary: plantaardige yoghurt en toetjes bij alle supermarkten vergeleken")}
 made = []  # (pad, prioriteit)
 from maaltijd_kosten import MAAL, I as MAAL_ING
 # Per product de complete maaltijden waarin het zit (voor links vanaf de productpagina's).
@@ -635,7 +639,7 @@ for g, gic in GROEPEN:
         # In het seizoen: link naar de feestdagpagina (Search Console: "welke supermarkt heeft de lekkerste oliebollen" kwam op /categorie/bakken/ uit,
         # terwijl de oliebollen op /oud-en-nieuw/ staan; de losse oliebollenpagina is te dun en staat op noindex).
         _sc = SEIZOEN_CAT.get(slug(c[0]))
-        if _sc and _sc[0] <= VANDAAG[5:] <= _sc[1]: body = f'<p class="tiplink"><a href="{_sc[2]}">{_sc[3]}</a></p>' + body
+        if _sc and _sc[0] <= VANDAAG[5:] <= _sc[1] and (not _sc[2].startswith("/vegan/") or _sc[2].split("/")[2] in {x[0] for x in VG_LIJST}): body = f'<p class="tiplink"><a href="{_sc[2]}">{_sc[3]}</a></p>' + body
         _faq = cat_faq(c[0], items); body += faq_html(_faq)
         ld = [cld, faq_ld(_faq), {"@context": "https://schema.org", "@type": "ItemList", "name": c[0], "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}/vergelijk/{slug(t)}/", "name": cap(t)} for i, t in enumerate(items)]}]
         schrijf(path, page(path, title, desc, head, body, ld, actief="/categorie/"))
@@ -1928,7 +1932,7 @@ def _volgend_feest():
         r += [("/sinterklaas/", "🎁", "Sinterklaas", datetime.date(y, 12, 5)), ("/kerst/", "🎄", "Kerst", datetime.date(y, 12, 26)),
               ("/oud-en-nieuw/", "🎆", "Oud en nieuw", datetime.date(y, 12, 31)), ("/ramadan/", "🌙", "Ramadan", md(sk)),
               ("/pasen/", "🐣", "Pasen", _pasen(y) + datetime.timedelta(days=1)), ("/pesach/", "🫓", "Pesach", md(ps)),
-              ("/bbq/", "🍖", "Barbecue", datetime.date(y, 8, 31)), ("/chanoeka/", "🕎", "Chanoeka", md(ch))]
+              ("/bbq/", "🍖", "Barbecue", datetime.date(y, 8, 31)), ("/chanoeka/", "🕎", "Chanoeka", md(ch)), ("/vegan/", "🌱", "Veganuary", datetime.date(y, 1, 31))]
     r = sorted((x for x in r if x[3] and x[3] >= vd), key=lambda x: x[3])
     u, gezien = [], set()
     for x in r:
@@ -2235,8 +2239,10 @@ if VG_LIJST:
     faq = [("Welke supermarkt heeft de meeste vegan producten?", f"Online vinden we nu de meeste vegan producten bij {nm(ww[0][0])} ({ww[0][1]}), gevolgd door {nm(ww[1][0])} ({ww[1][1]})." if len(ww) > 1 else ""),
            ("Wat is het verschil tussen vegan en vegetarisch?", "Vegetarisch is zonder vlees en vis. Vegan is helemaal plantaardig: ook zonder melk, kaas, eieren en honing. Niet alle vegetarische vleesvervangers zijn vegan; sommige bevatten ei of melk."),
            ("Is vegan ook lactosevrij?", "Ja, vegan producten bevatten geen melk en dus geen lactose. Daarom staan ze ook op de pagina lactosevrij."),
+           *([("Wat is Veganuary?", "Veganuary is een jaarlijkse campagne waarbij mensen in januari een maand plantaardig eten. Op deze pagina zie je per soort waar vegan boodschappen het goedkoopst zijn; met het vegan weekmenu heb je meteen 5 avondmaaltijden met boodschappenlijst.")] if VANDAAG[5:7] == "01" else []),
            ("Hoe weten jullie dat het vegan is?", "We kijken naar de productnaam (vegan, 100% plantaardig, plantaardige drink of kaas, tofu, tempeh, seitan) en naar merken die alleen plantaardig maken. Controleer bij twijfel altijd het etiket.")]
-    body = (f'<ul class="links">{blok}</ul>'
+    body = (('<p class="tiplink">🌱 Doe je in januari mee met <b>Veganuary</b>? Begin met het <a href="/maaltijden/weekmenu-vegan/">vegan weekmenu met boodschappenlijst</a> en kies hieronder per soort de goedkoopste supermarkt.</p>' if VANDAAG[5:7] == "01" else "")
+            + f'<ul class="links">{blok}</ul>'
             + '<h2>Vegan koken</h2><p><a href="/maaltijden/weekmenu-vegan/">📅 Vegan weekmenu</a>: 5 plantaardige avondmaaltijden, samen ingekocht, met boodschappenlijst.</p><p><a href="/maaltijden/vegan/">🍽️ Vegan maaltijden met prijs per supermarkt</a>: complete avondmaaltijden zonder vlees, vis, zuivel en ei, met de goedkoopste winkel voor alle ingrediënten. In de app kun je bij elke categorie ook op <b>🌱 Alleen vegan</b> tikken.</p>'
             + f'<p class="note">Bijgewerkt op {DATUM}.</p>' + faq_html(faq) + '<p><a href="/lactosevrij/">Lactosevrij</a> · <a href="/glutenvrij/">Glutenvrij</a> · <a href="/eiwitrijk/">Eiwitrijk</a></p>')
     schrijf("/vegan/", page("/vegan/", f"Vegan boodschappen: {nlg(_vg_n)} producten vergeleken bij {len(ww)} supermarkten", f"Plantaardige melk, vegan kaas, vleesvervangers, tofu en meer: {nlg(_vg_n)} vegan producten bij {len(ww)} supermarkten naast elkaar op prijs per kilo of liter. Prijzen van {DATUM}.", head, body, [cld, faq_ld(faq)], og_title="Vegan boodschappen: waar is het goedkoopst?"))

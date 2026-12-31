@@ -776,14 +776,14 @@ function quick(){
     `<div class="klaprij"><details class="subblok catklap"${S.catOpen?" open":""}><summary><h2 class="subnaam">Categorieën</h2></summary><div class="subin"><div class="cats">`+extra+catVolgorde().map(i=>i<0?`<a class="chip" href="/dieet/"><span class="ic">🥗</span>Dieet en leefstijl</a>`:`<button type="button" class="chip" data-view="${i}" aria-pressed="${S.view===String(i)}"><span class="ic">${GROEPEN[i][1]}</span>${esc(GROEPEN[i][0])}</button>`).join("")+`</div></div></details></div>`;
   if(pop)$("quick").querySelector(".klaprij").append(pop);const d=$("quick").querySelector(".catklap");if(d)d.addEventListener("toggle",()=>{S.catOpen=d.open});
 }
-// Seizoenstegels: Sinterklaas tot 5 december, kerst vanaf half november, oud en nieuw in de laatste weken van het jaar.
+// Seizoenstegels: Sinterklaas tot 5 december, kerst vanaf half november, oud en nieuw in de laatste weken van het jaar, Veganuary (vegan) in januari.
 // Seizoenstegel: altijd het eerstvolgende feest. Is de feestdag voorbij, dan schuift de tegel vanzelf door naar het volgende feest.
 function pasen(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
 const SUIKER={2026:"03-20",2027:"03-10",2028:"02-27",2029:"02-15",2030:"02-05",2031:"01-25"}, PESACH={2026:"04-09",2027:"04-29",2028:"04-18",2029:"04-07",2030:"04-25",2031:"04-15"}, CHANOEKA={2026:"12-12",2027:"12-31",2028:"12-20",2029:"12-09",2030:"12-28",2031:"12-17"};
 function feestDatums(y){const d=(md)=>md?new Date(y+"-"+md+"T23:59:59"):null,r=[
   ["/sinterklaas/","🎁","Sinterklaas",new Date(y,11,5,23,59)],["/kerst/","🎄","Kerst",new Date(y,11,26,23,59)],["/oud-en-nieuw/","🎆","Oud en nieuw",new Date(y,11,31,23,59)],
   ["/ramadan/","🌙","Ramadan",d(SUIKER[y])],["/pasen/","🐣","Pasen",(p=>(p.setDate(p.getDate()+1),p.setHours(23,59),p))(pasen(y))],["/pesach/","🫓","Pesach",d(PESACH[y])],
-  ["/bbq/","🍖","Barbecue",new Date(y,7,31,23,59)],["/chanoeka/","🕎","Chanoeka",d(CHANOEKA[y])]];
+  ["/bbq/","🍖","Barbecue",new Date(y,7,31,23,59)],["/chanoeka/","🕎","Chanoeka",d(CHANOEKA[y])],["/vegan/","🌱","Veganuary",new Date(y,0,31,23,59)]];
   return r.filter(x=>x[3])}
 function feestLijst(){const nu=new Date(),y=nu.getFullYear();
   const t=[...feestDatums(y),...feestDatums(y+1)].filter(x=>x[3]>=nu).sort((a,b)=>a[3]-b[3]);const gezien=new Set(),u=[];
