@@ -11,11 +11,13 @@ from vergelijk import json, re, html, datetime, itertools, statistics, quote, qu
 FONT = ''
 FAV = '<link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">'
 GC = '<script data-goatcounter="https://goedkopeboodschappen.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
-NAV = [("/nieuwsbrief/", "📬 Nieuwsbrief", "nbpil"), ("/aanbiedingen/", "Aanbiedingen", "lnk"), ("/maaltijden/", "Maaltijden", "lnk wide"), ("/kerst/", "🎄 Kerst", "lnk")]
+NAV = [("/nieuwsbrief/", "📬 Nieuwsbrief", "nbpil"), ("/aanbiedingen/", "Aanbiedingen", "lnk"), ("/maaltijden/", "Maaltijden", "lnk wide")]
+import hoofdmenu
+def _menu_winkels(): return [(w, KORT.get(w, NAMEN.get(w, w))) for w in ("ah", "jumbo", "lidl", "aldi", "plus", "dirk", "hoogvliet", "dekamarkt", "poiesz", "nettorama") if w == "nettorama" or w in ACTIEF]
 def header(actief="", hier=""):
     # De link naar de pagina waar je al bent laten we weg: die staat er toch al.
     links = "".join(f'<a href="{h}"{' class="' + c + '"' if c else ""}{" aria-current=page" if h == actief else ""}{' target="_blank" rel="noopener"' if h.startswith("http") else ""}>{t}</a>' for h, t, c in NAV if h != hier)
-    return f'<header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="Boodschappenvergelijk, naar de startpagina"><img src="/icons/icon.svg" alt="" width="34" height="34"><span>Boodschappenvergelijk</span></a><nav class="nav rustig drie" aria-label="Menu">{links}</nav></div></header>'
+    return f'<header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="Boodschappenvergelijk, naar de startpagina"><img src="/icons/icon.svg" alt="" width="34" height="34"><span>Boodschappenvergelijk</span></a><nav class="nav rustig drie" aria-label="Snel naar">{links}</nav>{hoofdmenu.menu(_menu_winkels())}</div></header>{hoofdmenu.MENU_JS}'
 FOOTER = f'''<footer class="foot"><div class="wrap"><p class="free">Boodschappenvergelijk is gratis. Aan links met ‘Advertentie’ verdienen we iets, net als onze andere site Bespaarvriend. De volgorde in de vergelijking blijft: goedkoopste eerst.</p>
 <nav aria-label="Supermarkten"><a href="/supermarkt/ah/">Albert Heijn</a><a href="/supermarkt/jumbo/">Jumbo</a><a href="/supermarkt/lidl/">Lidl</a><a href="/supermarkt/aldi/">Aldi</a><a href="/supermarkt/plus/">PLUS</a><a href="/supermarkt/dirk/">Dirk</a><a href="/supermarkt/hoogvliet/">Hoogvliet</a><a href="/supermarkt/dekamarkt/">DekaMarkt</a><a href="/supermarkt/vomar/">Vomar</a><a href="/supermarkt/spar/">SPAR</a><a href="/supermarkt/poiesz/">Poiesz</a></nav>
 <nav aria-label="Over"><a href="/over/">Over deze site</a><a href="/zo-vergelijken-wij/">Zo vergelijken wij</a><a href="/ingredienten-scanner/">Ingrediëntenscanner</a><a href="/privacy/">Privacy</a><a href="/gebruiksvoorwaarden/">Gebruiksvoorwaarden</a><a href="/aanbiedingen/">Aanbiedingen</a><a href="/aanbiedingen/nettorama/">Nettorama aanbiedingen</a><a href="/nieuwsbrief/">📬 Nieuwsbrief</a><a href="/in-de-media/">In de media</a><a href="/pers/">Pers</a><a href="/goedkoopste-supermarkt-in/">Supermarkt per stad</a><a href="/maaltijden/">Complete maaltijden</a><a href="/besparen/">Besparen op boodschappen</a><a href="/dieet/">Dieet en leefstijl</a><a href="/allergie/">Allergie</a><a href="/kennisbank/">Kennisbank</a><a href="/voor-hulpverleners/">Voor budgetcoaches en hulpverleners</a><a href="/sinterklaas/">Sinterklaas</a><a href="/kerst/">Kerst</a><a href="/oud-en-nieuw/">Oud en nieuw</a><a href="/goedkoopste-supermarkt/">Goedkoopste supermarkt</a><a href="/online-boodschappen/">Online boodschappen</a><a href="/prijsindex/">Prijsindex</a><a href="/merkproducten/">Merkproducten</a><a href="/supermarkt-van-de-week/">Supermarkt van de week</a><a href="/vergelijk/">Alle producten</a><a href="/tips/">Tips en contact</a><a href="/kassabon-scannen/">Kassabon scannen</a><a href="/weekbudget/">Weekmenu binnen je budget</a><a href="/voorraad-bijhouden/">Voorraad bijhouden</a><a href="/lidl-bon/">Lidl-bon scannen</a><a href="/contact/">Contact</a></nav>
@@ -1983,6 +1985,10 @@ if _m:
     app = app[:_m.start()] + _lader + app[_m.end():]
 else:
     print("LET OP: app-script niet apart gezet")
+# Uitklapmenu rechtsboven, hetzelfde als op de andere pagina's (scripts/hoofdmenu.py; de seizoenslink staat daarin).
+# Vóór het snoeien van de CSS hieronder, anders verdwijnt de opmaak van het menu.
+assert app.count("<!--HOOFDMENU-->") == 1, "plek van het menu ontbreekt in site/index.html"
+app = app.replace("<!--HOOFDMENU-->", hoofdmenu.menu(_menu_winkels())).replace("</header>", "</header>" + hoofdmenu.MENU_JS, 1)
 # Startpagina: stijlblad direct in de HTML (geen apart verzoek dat het eerste beeld ophoudt; PageSpeed: renderblokkering).
 _css = open(os.path.join(ROOT, "site", "stijl.css"), encoding="utf-8").read()
 _css = re.sub(r"/\*.*?\*/", "", _css, flags=re.S); _css = re.sub(r"\s+", " ", _css); _css = re.sub(r"\s*([{};,>])\s*", r"\1", _css).replace(";}", "}").strip()
@@ -2037,11 +2043,6 @@ if _pre not in app: app = app.replace("</head>", _pre + "</head>", 1)
 # (Lettertypes ook vooraf laden is geprobeerd: Lighthouse lokaal 93 tegen 96, ze verdringen de foto. Dus niet.)
 if "wbfoto" in app and "weekbudget-achtergrond.webp\" as=\"image\"" not in app:
     app = app.replace("<style>", '<link rel="preload" href="/maaltijden-foto/weekbudget-achtergrond.webp" as="image" type="image/webp" fetchpriority="high"><style>', 1)
-# Menulink in de kop volgt het seizoen: kerst tot en met 26 dec, daarna oud en nieuw, na de jaarwisseling alle feestdagen.
-_kerstlnk = '<a class="lnk kerstlnk" href="/kerst/"><span class="emo">🎄 </span>Kerstboodschappen</a>'
-if not _KERSTTIJD:
-    app = app.replace(_kerstlnk, '<a class="lnk kerstlnk" href="/oud-en-nieuw/"><span class="emo">🎆 </span>Oud en nieuw</a>' if _OUDNIEUWTIJD
-                      else '<a class="lnk" href="/feestdagen/">Feestdagen</a>')
 # Carrouseltegel Zorgverzekering (vast in site/index.html): "Overstappen vóór 31 dec" klopt alleen in november en december
 # (bespaarvriend.nl/zorgverzekering/: opzeggen uiterlijk 31 december). Daarna de titel van die pagina: premies van het jaar op een rij.
 if VANDAAG[5:7] not in ("11", "12"):
