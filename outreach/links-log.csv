@@ -9,10 +9,10 @@ datum;soort;organisatie;site;adres;pagina-op-hun-site;status
 2026-12-14;bespaarsite;Verbruikwijzer;verbruikwijzer.nl;redactie@verbruikwijzer.nl;https://www.verbruikwijzer.nl/beste-bespaarwebsites-budgetblogs/;herinnerd
 2026-12-14;receptenblog;Get fat with me;getfatwithme.nl;info@getfatwithme.nl;https://www.getfatwithme.nl/goedkoop-boodschappen-doen/;herinnerd
 2026-12-14;vakbond;CNV;cnv.nl;cnvinfo@cnv.nl;https://www.cnv.nl/themas/besparen/4-handige-websites-met-tips-om-grip-te-krijgen-op-je-inkomen/;herinnerd
-2026-12-15;techsite;iCulture;iculture.nl;redactie@iculture.nl;https://www.iculture.nl/gids/boodschappen-besparen/;herinnerd
-2026-12-15;techsite;Androidworld;androidworld.nl;redactie@androidworld.nl;https://androidworld.nl/apps/4-apps-om-te-helpen-met-boodschappen-doen/;herinnerd
-2026-12-15;techsite;iPhoned;iphoned.nl;redactie@iphoned.nl;https://www.iphoned.nl/apps/boodschappen-apps/;herinnerd
-2026-12-15;bespaarblog;The Happy Investors;thehappyinvestors.nl;info@thehappyinvestors.nl;https://thehappyinvestors.nl/geld-besparen-op-boodschappen/;herinnerd
+2026-12-15;techsite;iCulture;iculture.nl;redactie@iculture.nl;https://www.iculture.nl/gids/boodschappen-besparen/;herinnerd (dubbel: 2 herinneringen op 31 dec door parallelle runs)
+2026-12-15;techsite;Androidworld;androidworld.nl;redactie@androidworld.nl;https://androidworld.nl/apps/4-apps-om-te-helpen-met-boodschappen-doen/;herinnerd (dubbel: 2 herinneringen op 31 dec door parallelle runs)
+2026-12-15;techsite;iPhoned;iphoned.nl;redactie@iphoned.nl;https://www.iphoned.nl/apps/boodschappen-apps/;herinnerd (dubbel: 2 herinneringen op 31 dec door parallelle runs)
+2026-12-15;bespaarblog;The Happy Investors;thehappyinvestors.nl;info@thehappyinvestors.nl;https://thehappyinvestors.nl/geld-besparen-op-boodschappen/;herinnerd (dubbel: 2 herinneringen op 31 dec door parallelle runs)
 2026-12-15;bespaarblog;Saldodomper;saldodomper.nl;info@saldodomper.nl;https://saldodomper.nl/krap-zitten-en-toch-rondkomen/;bounce
 2026-12-15;studentensite;Universiteitstart;universiteitstart.nl;info@universiteitstart.nl;https://www.universiteitstart.nl/studeren-en-geld/;bounce
 2026-12-15;bespaarblog;GeldGenius;geldgenius.nl;info@geldgenius.nl;https://geldgenius.nl/geld-besparen-boodschappen;verstuurd
@@ -115,5 +115,10 @@ datum;soort;organisatie;site;adres;pagina-op-hun-site;status
 2026-12-31;jongerensite;JAM;jamwerkt.nl;info@jamwerkt.nl;https://jamwerkt.nl/tips/hoe-doe-je-goedkoop-je-boodschappen;verstuurd
 2026-12-31;regionale nieuwssite;Samen1;samen1.nl;redactie@samen1.nl;https://samen1.nl/regio/88780/wie-slim-boodschappen-doet-bespaart-flink-op-het-kerstdiner;verstuurd
 2026-12-31;bedrijfsblog;Butlon;butlon.com;hallo@butlon.com;https://butlon.com/blog/boodschappen-met-een-klein-budget;verstuurd
-2026-12-31;studentensite;TKMST;tkmst.nl;info@tkmst.nl;https://www.tkmst.nl/blogs/wonen-op-kamers/eerste-hulp-bij-voor-het-eerst-op-jezelf-wonen/2301/;verstuurd
+2026-12-31;studentensite;TKMST;tkmst.nl;info@tkmst.nl;https://www.tkmst.nl/blogs/wonen-op-kamers/eerste-hulp-bij-voor-het-eerst-op-jezelf-wonen/2301/;verstuurd (dubbel: parallelle run stuurde op 31 dec een 2e mail)
 2026-12-31;budgetcoach;Grip op je Knip;gripopjeknip.nl;info@gripopjeknip.nl;https://gripopjeknip.nl/blog/goedkoop-boodschappen-doen;overgeslagen (al buiten deze log gemaild op 25 dec)
+2026-12-31;studentensite;Slimme centen voor studenten;slimmecentenvoorstudenten.nl;info@slimmecentenvoorstudenten.nl;https://www.slimmecentenvoorstudenten.nl/5-makkelijke-budgetrecepten/;verstuurd
+2026-12-31;receptenblog;Gewoon wat een studentje 's avonds eet;gewoonwateenstudentjesavondseet.nl;gewoonwateenstudentjeeet@gmail.com;https://gewoonwateenstudentjesavondseet.nl/2018/05/goedkope-recepten.html;verstuurd
+2026-12-31;bespaarsite;De HuishoudCoach;dehuishoudcoach.nl;info@dehuishoudcoach.nl;https://dehuishoudcoach.nl/originele-bespaartips/;verstuurd
+2026-12-31;receptenblog;Aan tafel allemaal;aantafelallemaal.nl;info@aantafelallemaal.nl;https://aantafelallemaal.nl/budget-weekmenu-voor-het-gezin/;verstuurd
+2026-12-31;gezinsblog;Family Blog;familyblog.nl;info@familyblog.nl;https://familyblog.nl/besparen-boodschappen-gezin-tips/;overgeslagen (al buiten deze log gemaild op 15 dec)
