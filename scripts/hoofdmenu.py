@@ -5,10 +5,11 @@ import datetime
 DOEN = [("/#f", "🔎", "Prijs opzoeken", "Zoek een product en zie waar het het goedkoopst is"),
         ("/#lijst", "🛒", "Mijn boodschappenlijst", "Zie welke supermarkt het goedkoopst is voor jouw lijst"),
         ("/aanbiedingen/", "🔥", "Aanbiedingen", "Alle acties van deze week, per supermarkt"),
-        ("/goedkoopste-supermarkt/", "🏆", "Goedkoopste supermarkt", "De ranglijst van vandaag")]
+        ("/goedkoopste-supermarkt/", "🏆", "Goedkoopste supermarkt", "De ranglijst van vandaag"),
+        ("/boodschappen-thuisbezorgd/", "🚚", "Thuis laten bezorgen", "Boodschappen, streekbox of maaltijdbox: wat past bij jou?")]
 GROEPEN = [("Goedkoop eten", [("/weekbudget/", "Weekmenu binnen je budget"), ("/maaltijden/", "Goedkope maaltijden"), ("/eten-voor-50-euro-per-week/", "Eten voor € 50 per week"), ("/besparen/", "Bespaartips")]),
            ("Handige hulpjes", [("/kassabon-scannen/", "Kassabon scannen"), ("/voorraad-bijhouden/", "Voorraad bijhouden"), ("/ingredienten-scanner/", "Ingrediënten checken"), ("/goedkoopste-supermarkt-in/", "Goedkoopste in jouw stad")]),
-           ("Thuis laten bezorgen", [("/online-boodschappen/", "Bezorgkosten vergelijken"), ("/boodschappen-thuisbezorgd/", "Maaltijdbox of streekbox")]),
+           ("Online supermarkten", [("/online-boodschappen/", "Bezorgkosten vergelijken"), ("/supermarkt-van-de-week/", "Supermarkt van de week")]),
            ("Dieet en feest", [("/dieet/", "Glutenvrij, vegan, halal en meer"), ("/allergie/", "Allergie"), ("/feestdagen/", "Feestdagen")])]
 
 def seizoen():
