@@ -24,9 +24,10 @@ Via [GoatCounter](https://goedkopeboodschappen.goatcounter.com/), zonder cookies
 gebeurtenissen geteld: `zoek/…` (zoekopdrachten), `lijst/…` (op de lijst gezet), `naar/<winkel>` (doorklik naar een
 supermarkt), `aanbiedingen/<winkel>`, `weergave/…`, `deel`, `print` en `winkels/<aantal>`.
 
-## Onafhankelijk
+## Advertenties
 
-Supermarkten betalen niet. Links naar supermarkten zijn gewone links. De links naar Bespaarvriend gaan naar een site die wel aan sommige links verdient.
+Sinds 31 december 2026 staan er partnerlinks op de site (Awin 102995, in opdracht van Erik): een blok op de startpagina en op `/online-boodschappen/`, en de bestellink bij de bezorgschatting in de lijst.
+Zet er altijd "Advertentie" bij en gebruik `rel="sponsored"`. De volgorde in de vergelijking is niet te koop. Schrijf dus nergens meer dat supermarkten ons niet betalen of dat er geen reclame is.
 
 ## Welke pagina's in Google staan
 Sinds 27 december 2026 staan alleen de sterke pagina's in Google (zie `scripts/google_selectie.py`). De keuze staat in

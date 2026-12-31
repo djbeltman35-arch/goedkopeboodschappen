@@ -4,7 +4,7 @@
 
 Laatst bijgewerkt: {{DATUM}}. Goedkoopste supermarkt voor een vast mandje basisboodschappen op dit moment: {{GOEDKOOPST}}.
 
-Prijzen komen elke dag uit de webwinkels van de supermarkten (eigen metingen, aangevuld met de open dataset van Checkjebon) en uit de actiefolders. De prijs aan de kassa is leidend. Supermarkten betalen de site niet en kunnen geen plek in de vergelijking kopen. De site gebruikt geen tracking-cookies. De zustersite Bespaarvriend verdient wel aan sommige links. De kosten worden betaald door de maker.
+Prijzen komen elke dag uit de webwinkels van de supermarkten (eigen metingen, aangevuld met de open dataset van Checkjebon) en uit de actiefolders. De prijs aan de kassa is leidend. Supermarkten kunnen geen plek in de vergelijking kopen. Links met het label Advertentie zijn partnerlinks waaraan de site verdient. De site gebruikt geen tracking-cookies. De zustersite Bespaarvriend verdient ook aan sommige links.
 
 ## Belangrijkste pagina's
 
