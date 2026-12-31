@@ -29,6 +29,12 @@ supermarkt), `aanbiedingen/<winkel>`, `weergave/…`, `deel`, `print` en `winkel
 Sinds 31 december 2026 staan er partnerlinks op de site (Awin 102995, in opdracht van Erik): een blok op de startpagina en op `/online-boodschappen/`, en de bestellink bij de bezorgschatting in de lijst.
 Zet er altijd "Advertentie" bij en gebruik `rel="sponsored"`. De volgorde in de vergelijking is niet te koop. Schrijf dus nergens meer dat supermarkten ons niet betalen of dat er geen reclame is.
 
+## Verdeling met Bespaarvriend (sites versterken elkaar)
+
+- Boodschappenvergelijk: alles met prijzen. "Wat kost het?": `/online-boodschappen/` (bezorgkosten) en `/boodschappen-thuisbezorgd/` (maaltijdbox, streekbox, rekenhulp; `scripts/thuisbezorgd.py`).
+- Bespaarvriend: het huishoudboekje. "Past het bij mijn gezin?": `/boodschappen/` en `/boodschappen/online-bestellen/`. Daar geen tweede maaltijdboxgids maken, maar hierheen linken.
+- Zelfde drie partners, eigen teksten en eigen clickref (`boodschappenvergelijk-...` en `bespaarvriend-...`).
+
 ## Welke pagina's in Google staan
 Sinds 27 december 2026 staan alleen de sterke pagina's in Google (zie `scripts/google_selectie.py`). De keuze staat in
 `data/google-selectie.json`. Nieuwe product-, maaltijd- en plaatspagina's staan standaard uit. Maak ze niet in grote aantallen bij.

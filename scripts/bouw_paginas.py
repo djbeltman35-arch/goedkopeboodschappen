@@ -1203,7 +1203,7 @@ if PAK:
                 f'<div class="tblwrap"><table class="ptable"><thead><tr><th>Supermarkt</th><th style="text-align:right">Totaal bezorgd</th></tr></thead><tbody>{_trs}</tbody></table></div>'
                 f'<p class="note">Prijzen bijgewerkt op {DATUM}, bezorgopties gecontroleerd op {_gcs}. <a href="#methode">Zo rekenen wij</a>.</p>'
                 + _calc
-                + '''<aside class="panel adtegel" aria-label="Advertentie"><p class="adlabel">Advertentie</p><b class="adkop">Boodschappen online bestellen en gratis thuisbezorgd</b><p>Vanaf € 45, zonder abonnement. Je bestelt in een app met ook recepten voor het hele gezin. In de app zie je of ze bij jou bezorgen.</p><a class="btn" href="https://www.awin1.com/cread.php?awinmid=102995&amp;awinaffid=3152283&amp;clickref=boodschappenvergelijk-online" target="_blank" rel="sponsored noopener" data-bestel="advertentie">Bekijken →</a><p class="note">Bestel je via deze link, dan krijgen wij een vergoeding. Jij betaalt niets extra.</p></aside>'''
+                + '''<aside class="panel adtegel" aria-label="Advertentie"><p class="adlabel">Advertentie</p><b class="adkop">Boodschappen online bestellen en gratis thuisbezorgd</b><p>Vanaf € 45, zonder abonnement. Je bestelt in een app met ook recepten voor het hele gezin. In de app zie je of ze bij jou bezorgen.</p><a class="btn" href="https://www.awin1.com/cread.php?awinmid=102995&amp;awinaffid=3152283&amp;clickref=boodschappenvergelijk-online" target="_blank" rel="sponsored noopener" data-bestel="advertentie">Bekijken →</a><p class="note">Bestel je via deze link, dan krijgen wij een vergoeding. Jij betaalt niets extra.</p><p class="admeer"><a href="/boodschappen-thuisbezorgd/">Ook bekijken: streekboxen en maaltijdboxen</a></p></aside>'''
                 + '<h2 id="vergelijking">Alle bezorgopties naast elkaar</h2><p>Bezorgkosten, minimumbedrag, gratis bezorging, abonnementen, ophalen en bezorggebied in één overzicht. Op je telefoon kun je de tabel opzij schuiven.</p>' + _vgl
                 + '<div class="panel"><p style="margin:0"><b>Lidl, Aldi, Dirk, Vomar, DekaMarkt en Nettorama</b> bezorgen geen boodschappen aan huis. '
                 'Juist bij die supermarkten ben je vaak het goedkoopst uit: <a href="/goedkoopste-supermarkt/">bekijk de goedkoopste supermarkt</a>.</p></div>'
@@ -3076,6 +3076,10 @@ schrijf("/contact/", page("/contact/", "Contact | Boodschappenvergelijk", "Neem 
     [cld, faq_ld(_c_faq), {"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact", "url": f"{BASE}/contact/",
      "mainEntity": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE, "email": "info@boodschappenvergelijk.nl"}}]))
 made.append(("/contact/", "0.5"))
+
+# ---------- Gids thuisbezorgd met partneradvertenties (scripts/thuisbezorgd.py) ----------
+import thuisbezorgd
+thuisbezorgd.pagina(globals())
 
 # ---------- Voor budgetcoaches en schuldhulpverlening ----------
 _g = globals()
