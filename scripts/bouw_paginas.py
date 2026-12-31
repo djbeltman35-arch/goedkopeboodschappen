@@ -1259,7 +1259,7 @@ if PAK:
         body += faq_html(faq)
         ld = [cld, faq_ld(faq),
               {"@context": "https://schema.org", "@type": "Article", "headline": "Online boodschappen vergelijken: wie bezorgt het goedkoopst?", "description": desc,
-               "url": BASE + path, "datePublished": "2026-12-14", "dateModified": VANDAAG, "inLanguage": "nl-NL", "author": {"@type": "Person", "name": "Erik"},
+               "url": BASE + path, "datePublished": "2026-12-14", "dateModified": VANDAAG, "inLanguage": "nl-NL", "author": {"@type": "Person", "name": "Erik Beltman"},
                "publisher": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE + "/"}, "mainEntityOfPage": BASE + path},
               {"@context": "https://schema.org", "@type": "ItemList", "name": "Online supermarkten: € 75 aan boodschappen bezorgd", "numberOfItems": len(_met),
                "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": r_["naam"], "url": f"{BASE}{path}#{_slug(r_['naam'])}"} for i, r_ in enumerate(_met)]}]
@@ -1440,7 +1440,7 @@ if SVW:
     body += faq_html(faq)
     ld = [cld, faq_ld(faq), {"@context": "https://schema.org", "@type": "Article", "headline": f"Supermarkt van de week {_wk}: {nm_}", "description": desc, "url": BASE + path,
           "datePublished": _ma.isoformat(), "dateModified": VANDAAG, "inLanguage": "nl-NL",
-          "author": {"@type": "Person", "name": "Erik"}, "publisher": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE + "/"},
+          "author": {"@type": "Person", "name": "Erik Beltman"}, "publisher": {"@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE + "/"},
           "about": {"@type": "GroceryStore", "name": nm_}, "mainEntityOfPage": BASE + path}]
     schrijf(path, page(path, title, desc, head, body, ld, actief="/goedkoopste-supermarkt/"))
     made.append((path, "0.8"))
@@ -1844,7 +1844,7 @@ seo = (f'<section class="wrap seo" aria-labelledby="sh"><div class="seokaart"><h
 ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Boodschappenvergelijk", "alternateName": ["Boodschappenvergelijk.nl", "Goedkope Boodschappen", "Boodschappenvergelijker", "Boodschappen vergelijken"], "url": BASE + "/", "inLanguage": "nl-NL",
        "potentialAction": {"@type": "SearchAction", "target": BASE + "/?q={search_term_string}", "query-input": "required name=search_term_string"}},
       {"@context": "https://schema.org", "@type": "Organization", "name": "Boodschappenvergelijk", "url": BASE + "/", "logo": BASE + "/icons/icon-512.png", "email": "info@boodschappenvergelijk.nl",
-       "founder": {"@type": "Person", "name": "Erik"}, "sameAs": ["https://www.instagram.com/goedkopeboodschappen.nl/", "https://www.facebook.com/profile.php?id=1302002309673064"],
+       "founder": {"@type": "Person", "name": "Erik Beltman"}, "sameAs": ["https://www.instagram.com/goedkopeboodschappen.nl/", "https://www.facebook.com/profile.php?id=1302002309673064"],
        "subjectOf": [{"@type": "NewsArticle", "headline": "Goedkoop boodschappen doen? Erik bouwt vergelijker", "url": HVN_URL, "publisher": {"@type": "Organization", "name": "Hart van Nederland"}, "datePublished": "2026-11-16"},
                      {"@type": "NewsArticle", "headline": "Rijssenaar Erik Beltman rekent af met dure boodschappen in vergelijkingswebsite", "url": OOST_URL, "publisher": {"@type": "Organization", "name": "RTV Oost"}, "datePublished": "2026-11-16"}]},
       {"@context": "https://schema.org", "@type": "WebApplication", "name": "Boodschappenvergelijk", "url": BASE + "/", "applicationCategory": "ShoppingApplication", "operatingSystem": "Alle (werkt in de browser, te installeren als app)",
