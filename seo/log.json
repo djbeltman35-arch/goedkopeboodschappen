@@ -1734,5 +1734,75 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen per site",
   "resultaat": "boodschappenvergelijk.nl home 97 (LCP/TBT), /over/ en /zo-vergelijken-wij/ 100; bespaarvriend.nl home, /aanvullende-verzekering/wat-is-het/, /over/ 100; stroomwekker.eu home 98, /gasprijs-vandaag en /stroomprijs-vandaag 100. Toegankelijkheid, best practices en SEO van deze drie overal 100. Steekproef interne links boodschappenvergelijk 697, bespaarvriend 314, stroomwekker 78: 0 kapot"
+ },
+ {
+  "datum": "2027-01-01",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "nieuwe maand: in januari tot nu 2 productie-deploys (goedkopeboodschappen nacht 1 jan 03:51, bespaarvriend nieuws 1 jan 05:27) = ~30 credits; stroomwekker 0; plaatselijkevergunning/euroroadrules/repareerwijzer-site niet te zien (repo's niet gekoppeld)",
+  "resultaat": "ruim onder 2.700; geen storing, dus geen extra deploy: wijzigingen zonder [deploy] op main voor de nachtdeploy van 2 jan"
+ },
+ {
+  "datum": "2027-01-01",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (24-30 dec tegen 17-23 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 108 tegen 192 (-44%), klikken 7 tegen 35 (-80%); bespaarvriend.nl vertoningen 69 tegen 102 (-32%), klikken 3 tegen 24 (-88%). Klikken vrijwel alleen merkzoekopdrachten; kerstweek, December 2026 core- en spamupdate (seroundtable, searchenginejournal). euroroadrules 158 tegen 183, plaatselijkevergunning 1.417 tegen 13 (piek 24-26 dec), foutcodezoeker 20 tegen 25, stroomwekker <100",
+  "resultaat": "Googlebot-UA 200, index,follow op alle 6 startpagina's; geen fout aan de sites gevonden, niets hersteld"
+ },
+ {
+  "datum": "2027-01-01",
+  "site": "boodschappenvergelijk.nl + bespaarvriend.nl",
+  "wat": "Wijzigingen van 31 dec live gecontroleerd",
+  "waarom": "nachtdeploys 1 jan",
+  "resultaat": "live: Veganuary-tegel en 'Wat is Veganuary?' op /vegan/; bespaarvriend /salderen-2027/ 'Salderen is op 1 januari 2027 gestopt'"
+ },
+ {
+  "datum": "2027-01-01",
+  "site": "bespaarvriend.nl",
+  "wat": "/belastingen-2027/algemene-heffingskorting/: titel 'Algemene heffingskorting 2027: maximaal € 3.164' (TITEL_KORT), inleiding/omschrijving en rekenvoorbeeld met de 2027-bedragen die al op de pagina stonden (€ 3.164, grens € 30.910, 6,340%, nul vanaf € 80.819; 2026 ernaast)",
+  "waarom": "jaarcontrole van titels/omschrijvingen met '2026' op 1 jan: omschrijving zei nog 'In 2026 is die maximaal € 3.115'",
+  "resultaat": "build: JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten; main 8a93905 (zonder [deploy])"
+ },
+ {
+  "datum": "2027-01-01",
+  "site": "bespaarvriend.nl",
+  "wat": "levendig.css: links in de lead van de donkere paginakop (.lv-kop .lead a) wit met onderstreping",
+  "waarom": "Lighthouse live /kwijtschelding-gemeentelijke-belastingen/ toegankelijkheid 96: link #1a3358 op #0f2340 (contrast 1,24)",
+  "resultaat": "lokaal toegankelijkheid 100; main 8a93905"
+ },
+ {
+  "datum": "2027-01-01",
+  "site": "bespaarvriend.nl",
+  "wat": "Vertalingen: 103 ontbrekende teksten per taal (nieuws 1 jan, levendige laag, heffingskorting) in en/pl/tr/uk/ar; vertaal.py keurt JSON-blokken (script type=application/json, vragen van levendig) nu goed als geldige JSON met dezelfde sleutels",
+  "waarom": "9.222/9.324 per taal; het JSON-segment werd altijd afgekeurd door node --check",
+  "resultaat": "9.325/9.325, 0 afgekeurd, 185 pagina's publiceerbaar (was 184); sitemap 635 = live. Let op: knoppen Ja/Nee en 'Volgende vraag' staan vast in levendig.js en blijven Nederlands op /en/ enz."
+ },
+ {
+  "datum": "2027-01-01",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "Aanbiedingen: 'DOBAR Vogelvoermix dennenappels' werd door 'appels' Fruit; namen met vogel/vetbol/voedersilo zonder groep zoeken nu alleen bij Huisdieren. Voorbeeld in de omschrijving van /aanbiedingen/<winkel>/ valt terug op een levensmiddel zonder bekende korting als er geen met korting is",
+  "waarom": "omschrijving /aanbiedingen/lidl/ noemde 'DOBAR Vogelvoermix dennenappels voor € 52,99'",
+  "resultaat": "nu 'zoals Mini appelbeignets voor € 0,49'; van 6.945 acties alleen deze ene anders ingedeeld. Build: sitemap 562 + 2.267, 390 px, 0 JS-fouten, JSON-LD geldig, halfvolle melk 79 knoppen, op lijst zetten werkt (lijst-v3), tegel Aanbiedingen 4.596 acties. main 17bb624"
+ },
+ {
+  "datum": "2027-01-01",
+  "site": "stroomwekker.eu",
+  "wat": "/api/bespaar: eerste aanvraag van een nieuwe dag rekent max. 7 s; lukt dat niet, dan de 30-dagengemiddelden van gisteren, 5 min gecachet (daarna opnieuw)",
+  "waarom": "Lighthouse startpagina: 1 van 3 metingen 504 op /api/bespaar (console-fout, best practices); daarna 200",
+  "resultaat": "getest met nagebootste opslag: met gisteren 200 na 7 s, zonder 502 zoals voorheen; main 908c73b (zonder [deploy], nachtdeploy 05:55)"
+ },
+ {
+  "datum": "2027-01-01",
+  "site": "plaatselijkevergunning.nl + euroroadrules.eu + foutcodezoeker.nl",
+  "wat": "Alleen live gecontroleerd",
+  "waarom": "repo's plaatselijkevergunning, euroroadrules en repareerwijzer niet aan deze geplande taak gekoppeld (add_repo ontbreekt, git clone geweigerd)",
+  "resultaat": "Googlebot-UA 200. Lighthouse: plaatselijkevergunning home, /boom/, /familiewoning/ 100/100/96/100 (console ERR_CACHE_MISS); euroroadrules home 92/100/96/100, /nl/motorroutes/lofoten-e10/ 99/96/96/100 (contrast #sisPartners small), /it/italia/ 97/96/96/100 (aanraakdoel), console 403 op een script; foutcodezoeker home 99/96/100/100 (contrast .h1-sub)"
+ },
+ {
+  "datum": "2027-01-01",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen",
+  "resultaat": "boodschappenvergelijk.nl home 99/100/100/100, /categorie/diepvriesfruit/ en /zo-vergelijken-wij/ 100; bespaarvriend.nl home en /over/ 100, /kwijtschelding-gemeentelijke-belastingen/ toegankelijkheid 96 (opgelost); stroomwekker.eu home, /gasprijs-vandaag, /stroomprijs-vandaag 100"
  }
 ]
