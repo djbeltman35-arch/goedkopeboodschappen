@@ -679,7 +679,10 @@ made.append(("/vergelijk/", "0.6"))
 # Elke aanbieding krijgt de subcategorie (sc) van de producten, zodat ze dezelfde indeling hebben. De app leest data/aanbiedingen.json.
 def _deel_in(o):
     naam = o["n"] + " " + (o.get("sz") or "")
-    c = subcat_van(naam, o.get("c") or "Overig")  # zonder groep ("Overig") wordt in alle groepen gezocht
+    groep = o.get("c") or "Overig"
+    # Vogelvoer met fruit in de naam ("Vogelvoermix dennenappels") is geen fruit: dan alleen bij de huisdieren zoeken.
+    if groep == "Overig" and re.search(r"\bvogel|\bvetbol|voedersilo", naam.lower()): groep = "Huisdieren"
+    c = subcat_van(naam, groep)  # zonder groep ("Overig") wordt in alle groepen gezocht
     if not c and eerste_woord(o["n"]) in MERKKAART:  # geen soort gevonden: dan de soort die bij het merk hoort
         k = MERKKAART[eerste_woord(o["n"])]; c = (k, 0, None)
     if c:
@@ -811,7 +814,10 @@ def offers_page(cur, lst):
     eind = max(eind_tel, key=eind_tel.get) if eind_tel else None
     beste = nu_[0] if nu_ else None
     # Als voorbeeld liefst een levensmiddel (geen kweekkast of wasmiddel in de zoekresultaten).
-    _eten = [o for o in nu_ if (o.get("c") or "Overig") not in ("Overig", "Huishouden", "Verzorging en baby", "Huisdieren") and o["pct"] <= .75]
+    _geen_eten = ("Overig", "Huishouden", "Verzorging en baby", "Huisdieren")
+    _eten = [o for o in nu_ if (o.get("c") or "Overig") not in _geen_eten and o["pct"] <= .75]
+    # Lidl zet bij eten vaak geen van-prijs online: dan liever een levensmiddel zonder bekende korting dan vogelvoer van € 52,99.
+    if not _eten: _eten = [o for o in nu_ if (o.get("c") or "Overig") not in _geen_eten]
     if _eten: beste = _eten[0]
     # Wat ons onderscheidt van een folder: we vergelijken elke actie met de andere supermarkten.
     n_top = sum(1 for o in nu_ if o.get("ds") == "top"); n_let = sum(1 for o in nu_ if o.get("ds") == "let")
