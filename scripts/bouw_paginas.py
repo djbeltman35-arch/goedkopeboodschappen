@@ -1006,6 +1006,13 @@ def offers_page(cur, lst):
         # en hoeveel acties er nu lopen, i.p.v. alleen "zodra ... online zet" (Bing: "aldi folder volgende week" 106x getoond, 1 klik).
         if not straks:
             _vstart = _DAGN[(max(_eindd, key=_eindd.get) + 1) % 7] if _eindd and not any("volgende week" in q[0] for q in WINKEL_FAQ.get(cur, [])) else ""
+            # Titel met de datum waarop de nieuwe acties beginnen (zelfde afleiding als hierboven), zoals bij Aldi als die al bekend zijn
+            # (Bing: "jumbo folder volgende week" 113x getoond, 0 klikken; "aldi folder volgende week" met datum in de titel wel klikken).
+            if _vstart:
+                _vd0 = datetime.date.fromisoformat(VANDAAG) + datetime.timedelta(days=1)
+                while _DAGN[_vd0.weekday()] != _vstart: _vd0 += datetime.timedelta(days=1)
+                _vt2 = f"{_vnaam} volgende week (week {vwk}): vanaf {kortdag(_vd0.isoformat())}"
+                if _vd0.isocalendar()[1] == vwk and len(_vt2) <= 60: vtitle = _vt2
             # Met het woord "folder" (Bing: "jumbo folder volgende week" 57x getoond, 0 klikken; zoekwoorden worden in de omschrijving vet).
             _vd = (((f"Nieuwe {NAMEN[cur]} {_vact} van week {vwk}" + (f" beginnen op {_vstart}" if _vstart else "") + f": hier zodra {NAMEN[cur]} ze online zet.") if cur == "ah" else
                     (f"De nieuwe {NAMEN[cur]} folder van week {vwk}" + (f" begint op {_vstart}" if _vstart else "") + f": alle aanbiedingen hier zodra {NAMEN[cur]} ze online zet."))
