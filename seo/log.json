@@ -1804,5 +1804,61 @@
   "wat": "Lighthouse live (mediaan van 3)",
   "waarom": "homepage + 2 pagina's met de meeste vertoningen",
   "resultaat": "boodschappenvergelijk.nl home 99/100/100/100, /categorie/diepvriesfruit/ en /zo-vergelijken-wij/ 100; bespaarvriend.nl home en /over/ 100, /kwijtschelding-gemeentelijke-belastingen/ toegankelijkheid 96 (opgelost); stroomwekker.eu home, /gasprijs-vandaag, /stroomprijs-vandaag 100"
+ },
+ {
+  "datum": "2027-01-02",
+  "site": "alle",
+  "wat": "Netlify-tegoed doorgerekend",
+  "waarom": "januari tot nu 7 productie-deploys (goedkopeboodschappen 3, bespaarvriend 3, stroomwekker 1; plaatselijkevergunning, euroroadrules, repareerwijzer-site 0 in januari) = ~105 credits; tempo ~5,5/dag → eind januari ~2.550",
+  "resultaat": "onder 2.700, geen storing: geen extra deploy. Drie pushes zonder [deploy] op main; Netlify: 'Canceled build due to no content change' (0 credits)"
+ },
+ {
+  "datum": "2027-01-02",
+  "site": "alle",
+  "wat": "Dalingen gecontroleerd (25-31 dec tegen 18-24 dec)",
+  "waarom": "boodschappenvergelijk.nl vertoningen 125 tegen 186 (-33%), klikken 7 tegen 34 (-79%); bespaarvriend.nl vertoningen 71 tegen 102 (-30%), klikken 4 tegen 23 (-83%); klikken vrijwel alleen merkzoekopdrachten, kerstweek; December 2026 core-update klaar na 16 dagen + spamupdate. plaatselijkevergunning 1.127 tegen 319 (piek 24-26 dec, daarna ~15/dag), euroroadrules 152 tegen 183, foutcodezoeker en stroomwekker <100",
+  "resultaat": "Googlebot-UA 200 op alle 6 startpagina's, index,follow, sitemaps gelijk aan gisteren (boodschappenvergelijk 562+2.147, bespaarvriend 638); geen fout aan de sites"
+ },
+ {
+  "datum": "2027-01-02",
+  "site": "alle",
+  "wat": "Wijzigingen van 1 jan live gecontroleerd",
+  "waarom": "nachtdeploys 1-2 jan",
+  "resultaat": "live: heffingskorting-titel 'maximaal € 3.164', /aanbiedingen/lidl/ omschrijving met levensmiddel; stroomwekker /api/bespaar 200 (3x); stroomwekker-nachtdeploy 1 jan 13:59 ready (GitHub-cron van 05:55 draait steeds rond 13-14 uur UTC)"
+ },
+ {
+  "datum": "2027-01-02",
+  "site": "boodschappenvergelijk.nl",
+  "wat": "/aanbiedingen/<winkel>/volgende-week/: zolang de acties nog niet bekend zijn, titel met de startdatum (bv. 'Jumbo folder volgende week (week 1): vanaf ma 4 jan'), zelfde afleiding als de omschrijving, alleen als die in dezelfde week valt en ≤ 60 tekens",
+  "waarom": "Bing 28 dagen: 'jumbo folder volgende week' 113x getoond, 0 klikken; Aldi-titel met datum krijgt wel klikken",
+  "resultaat": "build: Jumbo/Dirk/PLUS/DekaMarkt met datum, Aldi/AH ongewijzigd; sitemap 562+2.147 = live, JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten, halfvolle melk 198 treffers, op lijst zetten werkt (lijst-v3), tegel Aanbiedingen 4.295 acties. main 1e723a9"
+ },
+ {
+  "datum": "2027-01-02",
+  "site": "stroomwekker.eu",
+  "wat": "Startpagina: vraag 'Welke apparaten kan ik automatisch laten schakelen bij een lage stroomprijs?' (ook FAQPage) met link naar /gids/wasmachine-slim-aansturen/; alleen feiten die al op de site staan",
+  "waarom": "Search Console: 'apparaten automatisch schakelen lage stroomprijs' plek 70 voor de startpagina",
+  "resultaat": "build in kopie: 18 vragen zichtbaar = 18 in FAQPage, JSON-LD geldig, 390 px zonder scrollen, geen JS-fouten buiten /api (lokaal niet aanwezig). main 8e74591"
+ },
+ {
+  "datum": "2027-01-02",
+  "site": "bespaarvriend.nl",
+  "wat": "/huurtoeslag-2027/: vraag 'Hoeveel spaargeld mag je hebben voor huurtoeslag in 2027?' (was 'vermogen'), antwoord noemt wat meetelt (spaargeld, beleggingen, bezit min schulden, eigen huis niet); 25 ontbrekende teksten per taal vertaald (nieuws 2 jan, datums, deze vraag); paginadatums.json (16 pagina's)",
+  "waarom": "Search Console: 'hoeveel spaargeld mag je hebben voor huurtoeslag 2027' plek 12,5; 'huurtoeslag 2027' plek 19",
+  "resultaat": "build: 9.331/9.331, 0 afgekeurd, 185 pagina's publiceerbaar, sitemap 638 = live, JSON-LD geldig, 390 px zonder scrollen, 0 JS-fouten (NL/EN/AR/PL), rekenhulp werkt (€ 407 p/m bij 850/28.000). main d66e07e"
+ },
+ {
+  "datum": "2027-01-02",
+  "site": "plaatselijkevergunning.nl + euroroadrules.eu + foutcodezoeker.nl",
+  "wat": "Alleen live gecontroleerd",
+  "waarom": "repo's plaatselijkevergunning, euroroadrules en repareerwijzer niet aan deze geplande taak gekoppeld (403)",
+  "resultaat": "Googlebot-UA 200, sitemaps bereikbaar (plaatselijkevergunning 410, foutcodezoeker 5 deelsitemaps ~20.000). Lighthouse: plaatselijkevergunning home 99/100/96/100, /boom/ 99/100/96/100, /familiewoning/ 100/100/96/100 (console ERR_CACHE_MISS bij prefetch /quiz/, /gemeenten/, /app/); euroroadrules home 89/100/96/100 (LCP 3,0 s, script 403), /nl/motorroutes/lofoten-e10/ 99/96/96/100 (contrast <small>), /it/italia/ 95/96/96/100 (aanraakdoelen, script 403); foutcodezoeker home 99/96/100/100 (contrast .h1-sub)"
+ },
+ {
+  "datum": "2027-01-02",
+  "site": "alle",
+  "wat": "Lighthouse live (mediaan van 3)",
+  "waarom": "homepage + 2 pagina's met de meeste vertoningen",
+  "resultaat": "boodschappenvergelijk.nl home 94 (hermeting 95; deploy-permalink van vandaag 97-99: verschil zit in TTFB van het eigen domein en rekenwerk Style & Layout ~950 ms, geen codewijziging), /zo-vergelijken-wij/ en /over/ 100; bespaarvriend.nl home 99, /kwijtschelding-gemeentelijke-belastingen/ en /over/ 100; stroomwekker.eu home 98, /gasprijs-vandaag en /stroomprijs-vandaag 100. Toegankelijkheid, best practices en SEO van deze drie overal 100"
  }
 ]
